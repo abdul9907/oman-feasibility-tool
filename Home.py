@@ -1,12 +1,14 @@
 """Oman Industrial Feasibility Assistant: landing page.
 
-Run with:  streamlit run app.py
+Run with:  streamlit run Home.py
 """
 import streamlit as st
 
 from ofa import APP_NAME, __version__
+from ofa.ui.state import sidebar_summary
 
 st.set_page_config(page_title=APP_NAME, page_icon="🏭", layout="wide")
+sidebar_summary()
 
 st.markdown(
     """
@@ -51,24 +53,26 @@ st.markdown(
 
 ENTRY_POINTS = [
     ("Start New Assessment", "Answer a short guided questionnaire, one step at a time, and build a "
-     "preliminary feasibility case for your plant.", "🚀", "P4"),
+     "preliminary feasibility case for your plant.", "🚀", "pages/1_Setup_Wizard.py"),
     ("Continue Existing Assessment", "Open a saved project or upload a project file to keep "
-     "working on it.", "📂", "P4"),
+     "working on it.", "📂", "pages/9_Projects.py"),
     ("Explore Sample Projects", "Walk through two worked case studies from different "
-     "manufacturing industries.", "🧪", "P8"),
+     "manufacturing industries.", "🧪", "pages/9_Projects.py"),
     ("Compare Industrial Locations", "Run the same plant in several Omani locations and see how "
-     "tariffs, rent and incentives change the economics.", "🗺️", "P5"),
+     "tariffs, rent and incentives change the economics.", "🗺️", "pages/6_Location_Comparison.py"),
     ("Access Economic Data Sources", "Browse every Oman tariff, tax and incentive in the database "
-     "with its official source, date and conditions.", "📚", "P3"),
+     "with its official source, date and conditions.", "📚", "pages/10_Data_Sources.py"),
 ]
 
 cols = st.columns(5, gap="small")
-for col, (title, text, icon, part) in zip(cols, ENTRY_POINTS):
+for col, (title, text, icon, target) in zip(cols, ENTRY_POINTS):
     with col:
         st.markdown(f'<div class="card"><h4>{icon} {title}</h4><p>{text}</p></div>',
                     unsafe_allow_html=True)
         if st.button("Open", key=f"btn_{title}", use_container_width=True):
-            st.info(f"This module is delivered in build part {part}.")
+            if title == "Start New Assessment":
+                st.session_state["wiz"], st.session_state["wiz_step"] = {}, 0
+            st.switch_page(target)
 
 st.write("")
 left, right = st.columns([1.15, 1], gap="large")

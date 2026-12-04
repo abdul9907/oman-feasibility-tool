@@ -7,7 +7,7 @@ AI-enabled techno-economic feasibility assessment tool for industrial projects i
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run app.py
+streamlit run Home.py
 ```
 Run the tests with `python -m pytest`.
 

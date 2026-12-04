@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "name": "Case A: Quicklime plant (Duqm)",
+    "industry": "Metals and minerals",
+    "product": "Quicklime (CaO)",
+    "description": "Validation case A. Stoichiometric limestone demand; all costs and prices are illustrative assumptions, not real plant data.",
+    "technology": "Limestone calcination in a gas-fired shaft kiln",
+    "created": "2026-12-04T15:53:56",
+    "modified": "",
+    "schema_version": 1
+  },
+  "spec": {
+    "capacity_value": 600,
+    "capacity_unit": "t/day",
+    "hours_per_day": 24,
+    "days_per_year": 330,
+    "utilization": 0.85,
+    "ramp_up": [
+      0.6,
+      0.8
+    ],
+    "saleable_yield": 1.0,
+    "lifetime_years": 20,
+    "construction_years": 2,
+    "location_id": "sezad_duqm",
+    "compare_locations": [
+      "sohar_ic",
+      "salalah_fz"
+    ],
+    "density_kg_m3": null
+  },
+  "capex": {
+    "equipment": [
+      {
+        "name": "Shaft kiln with burners",
+        "cost": 9000000,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      },
+      {
+        "name": "Crushing & screening",
+        "cost": 2500000,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      },
+      {
+        "name": "Storage, conveying, dedusting",
+        "cost": 2000000,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      }
+    ],
+    "factor_preset": "solid",
+    "factors": {},
+    "overrides": {},
+    "location_infrastructure": 0.0,
+    "land_premium": 0.0,
+    "contingency_pct": null,
+    "startup_pct_fci": 0.0,
+    "wc_method": "factor_pec",
+    "wc_value": null,
+    "construction_profile": [
+      0.4,
+      0.6
+    ],
+    "vat_applicable_share": 1.0
+  },
+  "opex": {
+    "materials": [
+      {
+        "name": "Limestone (delivered)",
+        "specific_consumption": 1.8787,
+        "unit": "t",
+        "price": 4.0,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Raw materials",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Electricity",
+        "specific_consumption": 45,
+        "unit": "kWh",
+        "price": 0.03,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Electricity",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Natural gas (kiln fuel)",
+        "specific_consumption": 4.0,
+        "unit": "MMBtu",
+        "price": 1.1535,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Natural gas",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Water",
+        "specific_consumption": 0.2,
+        "unit": "m3",
+        "price": 1.32,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Water",
+        "fixed_annual_consumption": 0.0
+      }
+    ],
+    "staff": [
+      {
+        "role": "Management & engineers",
+        "headcount": 8,
+        "monthly_salary": 1800,
+        "months_per_year": 12.0,
+        "on_cost_pct": 0.145
+      },
+      {
+        "role": "Operators & maintenance",
+        "headcount": 40,
+        "monthly_salary": 600,
+        "months_per_year": 12.0,
+        "on_cost_pct": 0.145
+      },
+      {
+        "role": "Administration & sales",
+        "headcount": 10,
+        "monthly_salary": 700,
+        "months_per_year": 12.0,
+        "on_cost_pct": 0.145
+      }
+    ],
+    "maintenance_pct_fci": 0.03,
+    "insurance_pct_fci": 0.005,
+    "land_area_m2": 60000,
+    "land_rent_omr_m2_yr": 0.5,
+    "logistics_per_unit": 3.0,
+    "logistics_fixed": 0.0,
+    "overhead_pct_labour_maint": 0.5,
+    "variable_pct_revenue": 0.0,
+    "other_fixed": [],
+    "other_variable_per_unit": 0.0,
+    "vat_recoverable_on_opex": true
+  },
+  "revenue": {
+    "price": 55.0,
+    "byproducts": [],
+    "price_escalation": 0.0,
+    "cost_escalation": 0.0
+  },
+  "tax": {
+    "cit_rate": 0.15,
+    "tax_holiday_years": 0,
+    "loss_carryforward_years": 5,
+    "losses_cf_from_holiday": false,
+    "vat_rate": 0.05,
+    "vat_recoverable_share": 1.0,
+    "vat_refund_lag_years": 1,
+    "model_vat_timing": true,
+    "customs_duty_rate": 0.05,
+    "dep_method_plant": "declining_balance",
+    "dep_life_plant": 10.0,
+    "dep_rate_plant": 0.15,
+    "dep_method_buildings": "straight_line",
+    "dep_life_buildings": 12.5,
+    "dep_rate_buildings": 0.04,
+    "salvage_pct": 0.0
+  },
+  "financing": {
+    "debt_share": 0.6,
+    "interest_rate": 0.065,
+    "tenor_years": 10,
+    "grace_years": 1,
+    "repayment": "annuity",
+    "discount_rate": 0.1,
+    "cost_of_equity": 0.14
+  },
+  "fx_rates": {
+    "OMR": 1.0,
+    "USD": 0.3845
+  },
+  "provenance": {
+    "opex.maintenance_pct_fci": "default",
+    "opex.insurance_pct_fci": "default",
+    "opex.overhead_pct_labour_maint": "default",
+    "capex.factor_preset": "default",
+    "capex.wc_method": "default",
+    "tax.dep_method_plant": "default",
+    "tax.dep_rate_plant": "default",
+    "tax.dep_method_buildings": "default",
+    "tax.dep_life_buildings": "default",
+    "tax.salvage_pct": "default",
+    "tax.vat_recoverable_share": "default",
+    "tax.vat_refund_lag_years": "default",
+    "spec.days_per_year": "default",
+    "opex.materials[0].price": "user_supplied",
+    "tax.cit_rate": "sourced:cit_standard_rate",
+    "tax.vat_rate": "sourced:vat_standard_rate",
+    "tax.customs_duty_rate": "sourced:customs_duty_general",
+    "tax.loss_carryforward_years": "sourced:loss_carryforward_years",
+    "fx_rates.USD": "sourced:fx_usd_omr",
+    "opex.land_rent_omr_m2_yr": "sourced:land_sezad_heavy",
+    "opex.materials[1].price": "user_supplied",
+    "opex.materials[2].price": "user_supplied",
+    "opex.materials[3].price": "sourced:water_commercial"
+  },
+  "notes": {
+    "stoichiometric": "Limestone demand = 100.09/56.08 / purity = 1.785/0.95 t per t CaO.",
+    "illustrative": "Equipment costs, limestone price (4 OMR/t), product price (55 OMR/t), fuel 4 MMBtu/t, power 45 kWh/t, staffing, salaries, logistics, CRT electricity 0.030 OMR/kWh, gas 3.0 USD/MMBtu and free-zone land rents are illustrative assumptions."
+  },
+  "user_values": {
+    "elec_cost_reflective": 0.03,
+    "natural_gas_industrial": 3.0,
+    "land_sohar_fz": 1.0,
+    "land_salalah_fz": 1.0
+  },
+  "incentives_claimed": {
+    "sezad_duqm": [],
+    "sohar_ic": [],
+    "salalah_fz": []
+  },
+  "land_use_class": "heavy"
+}

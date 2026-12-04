@@ -1,0 +1,347 @@
+"""Module 1 (Project overview) and Module 2 (technical and economic inputs), all editable."""
+import pandas as pd
+import streamlit as st
+
+from ofa.defaults import DEFAULT_ASSUMPTIONS
+from ofa.models import (CAPEX_FACTOR_PRESETS, CAPEX_FACTOR_REFERENCE, ByProduct, CostLine,
+                        EquipmentItem, MaterialLine, StaffLine, get_path, set_path)
+from ofa.ui.state import badge, get_project, num, page, registry, require_project, results, set_project
+from ofa.units import CAPACITY_UNITS, OperatingSchedule, rate_to_annual
+
+page("Project overview and inputs", "Every input is editable. Values from the Oman database "
+     "carry their source; values you type are tagged as user-supplied.", "📋")
+p0 = require_project()
+p = p0.copy()
+changed: set[str] = set()
+
+
+def nin(label, path, fmt="%.4f", minv=None, maxv=None, step=None, help=None, col=st, integer=False):
+    cur = get_path(p, path)
+    val = None if cur is None else (int(cur) if integer else float(cur))
+    v = col.number_input(label, min_value=minv, max_value=maxv, value=val, step=step,
+                         format=None if integer else fmt, help=help, key=f"in_{path}")
+    if v != val:
+        set_path(p, path, v)
+        changed.add(path)
+
+
+def prov(path):
+    t = p.provenance.get(path, "")
+    if t.startswith("sourced"):
+        prm = registry().get(t.split(":", 1)[1])
+        return badge(prm["status"]) + f" <small>{prm['source_org']}</small>" if prm else ""
+    if t == "user_supplied":
+        return badge("user_supplied")
+    if t == "default":
+        return '<span class="badge b-old">Default assumption</span>'
+    if t.startswith("incentive"):
+        return '<span class="badge b-sec">Incentive claimed</span>'
+    return ""
+
+
+tabs = st.tabs(["Overview", "CAPEX", "OPEX", "Revenue", "Financing & tax", "Location data",
+                "Assumptions register"])
+
+# ----------------------------------------------------------------------- Overview
+with tabs[0]:
+    c1, c2, c3 = st.columns(3)
+    p.meta.name = c1.text_input("Project name", p.meta.name)
+    p.meta.industry = c2.text_input("Industry", p.meta.industry)
+    p.meta.product = c3.text_input("Product", p.meta.product)
+    p.meta.technology = st.text_input("Technology / route", p.meta.technology)
+    c1, c2, c3, c4 = st.columns(4)
+    nin("Capacity", "spec.capacity_value", "%.2f", 0.0, col=c1)
+    u = c2.selectbox("Capacity unit", CAPACITY_UNITS, index=CAPACITY_UNITS.index(p.spec.capacity_unit)
+                     if p.spec.capacity_unit in CAPACITY_UNITS else 0)
+    if u != p.spec.capacity_unit:
+        p.spec.capacity_unit = u
+        changed.add("spec.capacity_unit")
+    nin("Hours per day", "spec.hours_per_day", "%.1f", 0.5, 24.0, col=c3)
+    nin("Operating days per year", "spec.days_per_year", "%.0f", 1.0, 366.0, col=c4)
+    c1, c2, c3, c4 = st.columns(4)
+    nin("Steady-state utilization (fraction)", "spec.utilization", "%.3f", 0.0, 1.0, 0.05, col=c1)
+    ramp = c2.text_input("Ramp-up utilizations (comma-separated fractions)",
+                         ", ".join(f"{x:g}" for x in p.spec.ramp_up))
+    try:
+        new_ramp = [float(x) for x in ramp.split(",") if x.strip()]
+        if new_ramp != p.spec.ramp_up:
+            p.spec.ramp_up = new_ramp
+            changed.add("spec.ramp_up")
+    except ValueError:
+        st.error("Ramp-up must be numbers separated by commas")
+    nin("Operating lifetime (years)", "spec.lifetime_years", minv=1, maxv=60, integer=True, col=c3)
+    nin("Construction period (years)", "spec.construction_years", minv=1, maxv=6, integer=True, col=c4)
+    nin("Saleable share of production", "spec.saleable_yield", "%.3f", 0.01, 1.0)
+    try:
+        sched = OperatingSchedule(p.spec.hours_per_day, p.spec.days_per_year)
+        nameplate, bu = rate_to_annual(p.spec.capacity_value or 0, p.spec.capacity_unit, sched)
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Annual operating hours", f"{sched.annual_hours:,.0f} h")
+        c2.metric("Nameplate production", f"{nameplate:,.0f} {bu}/yr")
+        c3.metric("Actual production (steady)", f"{nameplate * p.spec.utilization:,.0f} {bu}/yr")
+        c4.metric("Saleable production", f"{nameplate * p.spec.utilization * p.spec.saleable_yield:,.0f} {bu}/yr")
+    except Exception as exc:  # noqa: BLE001
+        st.error(f"Production cannot be computed: {exc}")
+    locs = {l["id"]: l["name"] for l in registry().locations()}
+    ids = list(locs)
+    lid = st.selectbox("Location", ids, index=ids.index(p.spec.location_id) if p.spec.location_id in ids else 0,
+                       format_func=locs.get)
+    if lid != p.spec.location_id:
+        p.spec.location_id = lid
+        changed.add("spec.location_id")
+    p.spec.compare_locations = st.multiselect("Locations to compare", [i for i in ids if i != lid],
+                                              [i for i in p.spec.compare_locations if i != lid],
+                                              format_func=locs.get)
+
+# ----------------------------------------------------------------------- CAPEX
+with tabs[1]:
+    st.markdown("**Equipment list** (delivered, ex-VAT; CIF if imported)")
+    eq = pd.DataFrame([vars(e) for e in p.capex.equipment] or
+                      [vars(EquipmentItem("Item", 0.0))])[["name", "cost", "currency", "quantity",
+                                                          "imported", "duty_exempt", "ref_capacity",
+                                                          "scaling_exponent", "cost_index_ratio"]]
+    eq = st.data_editor(eq, num_rows="dynamic", use_container_width=True, key="eq", column_config={
+        "currency": st.column_config.SelectboxColumn(options=list(p.fx_rates)),
+        "ref_capacity": st.column_config.NumberColumn("Ref. capacity (annual base units) for scaling"),
+        "cost_index_ratio": st.column_config.NumberColumn("Cost-index ratio (e.g. CEPCI now/then)")})
+    new_eq = [EquipmentItem(**{k: (None if pd.isna(v) else v) for k, v in r.items()})
+              for r in eq.to_dict("records") if r.get("name")]
+    for e in new_eq:
+        e.quantity = int(e.quantity or 1)
+        e.scaling_exponent = e.scaling_exponent if e.scaling_exponent is not None else 0.6
+        e.cost_index_ratio = e.cost_index_ratio if e.cost_index_ratio is not None else 1.0
+        e.imported, e.duty_exempt = bool(e.imported), bool(e.duty_exempt)
+    if [vars(e) for e in new_eq] != [vars(e) for e in p.capex.equipment]:
+        p.capex.equipment = new_eq
+        changed.add("capex.equipment")
+    st.markdown(f"**Capital-cost factors** (fraction of delivered equipment cost). Source: "
+                f"{CAPEX_FACTOR_REFERENCE}.")
+    presets = list(CAPEX_FACTOR_PRESETS) + ["custom"]
+    pr = st.radio("Preset", presets, index=presets.index(p.capex.factor_preset), horizontal=True)
+    if pr != p.capex.factor_preset:
+        p.capex.factor_preset = pr
+        changed.add("capex.factor_preset")
+    base = dict(CAPEX_FACTOR_PRESETS.get(p.capex.factor_preset, {k: 0.0 for k in CAPEX_FACTOR_PRESETS["fluid"]}))
+    fac = pd.DataFrame([{"factor": k, "preset": base.get(k, 0.0),
+                         "your factor": p.capex.factors.get(k, base.get(k, 0.0)),
+                         "or absolute OMR": p.capex.overrides.get(k)} for k in base])
+    fac = st.data_editor(fac, disabled=["factor", "preset"], use_container_width=True, key="fac",
+                         hide_index=True)
+    nf = {r["factor"]: float(r["your factor"]) for r in fac.to_dict("records")
+          if abs(float(r["your factor"]) - base.get(r["factor"], 0)) > 1e-12}
+    no = {r["factor"]: float(r["or absolute OMR"]) for r in fac.to_dict("records")
+          if r["or absolute OMR"] is not None and not pd.isna(r["or absolute OMR"])}
+    if nf != p.capex.factors or no != p.capex.overrides:
+        p.capex.factors, p.capex.overrides = nf, no
+        changed.add("capex.factors")
+    c1, c2, c3 = st.columns(3)
+    nin("Site infrastructure (OMR)", "capex.location_infrastructure", "%.0f", 0.0, col=c1)
+    nin("Land premium, one-off (OMR)", "capex.land_premium", "%.0f", 0.0, col=c2)
+    nin("Start-up costs (fraction of FCI)", "capex.startup_pct_fci", "%.3f", 0.0, 1.0, col=c3)
+    c1, c2 = st.columns(2)
+    cp = c1.number_input("Contingency as fraction of (direct + indirect); blank = preset factor",
+                         0.0, 1.0, p.capex.contingency_pct, format="%.3f")
+    if cp != p.capex.contingency_pct:
+        p.capex.contingency_pct = cp
+        changed.add("capex.contingency_pct")
+    wm = c2.selectbox("Working-capital method", ["factor_pec", "pct_fci", "months_cash_opex", "value"],
+                      index=["factor_pec", "pct_fci", "months_cash_opex", "value"].index(p.capex.wc_method))
+    if wm != p.capex.wc_method:
+        p.capex.wc_method = wm
+        changed.add("capex.wc_method")
+    nin({"factor_pec": "WC factor on PEC (blank = preset)", "pct_fci": "WC as fraction of FCI",
+         "months_cash_opex": "Months of cash operating cost", "value": "WC value (OMR)"}[p.capex.wc_method],
+        "capex.wc_value", "%.3f", 0.0)
+
+# ----------------------------------------------------------------------- OPEX
+with tabs[2]:
+    st.markdown("**Variable inputs: materials and utilities** (consumption per unit of product × "
+                "price). Electricity, water and gas prices come from the location data unless "
+                "you edit them.")
+    cats = ["Raw materials", "Electricity", "Water", "Natural gas", "Other utilities", "Packaging",
+            "Other variable"]
+    mt = pd.DataFrame([vars(m) for m in p.opex.materials] or [vars(MaterialLine("", 0, "t", 0))])
+    mt = st.data_editor(mt, num_rows="dynamic", use_container_width=True, key="mt", column_config={
+        "category": st.column_config.SelectboxColumn(options=cats),
+        "specific_consumption": st.column_config.NumberColumn("Consumption per product unit", format="%.4f"),
+        "price": st.column_config.NumberColumn("Price (OMR/unit)", format="%.4f"),
+        "fixed_annual_consumption": st.column_config.NumberColumn("Fixed annual use")})
+    new_m = []
+    for r in mt.to_dict("records"):
+        if not r.get("name"):
+            continue
+        r = {k: (None if (not isinstance(v, (list, dict)) and pd.isna(v)) else v) for k, v in r.items()}
+        r["imported"], r["duty_exempt"] = bool(r.get("imported")), bool(r.get("duty_exempt"))
+        r["fixed_annual_consumption"] = r.get("fixed_annual_consumption") or 0.0
+        r["specific_consumption"] = r.get("specific_consumption") or 0.0
+        new_m.append(MaterialLine(**r))
+    for i, m in enumerate(new_m):
+        old = p.opex.materials[i] if i < len(p.opex.materials) else None
+        if old is None or old.price != m.price:
+            p.provenance[f"opex.materials[{i}].price"] = "user_supplied"
+    if [vars(m) for m in new_m] != [vars(m) for m in p.opex.materials]:
+        p.opex.materials = new_m
+        changed.add("opex.materials")
+    st.markdown("**Manpower**")
+    sf = pd.DataFrame([vars(s) for s in p.opex.staff] or [vars(StaffLine("", 0, 0))])
+    sf = st.data_editor(sf, num_rows="dynamic", use_container_width=True, key="sf")
+    new_s = [StaffLine(**{k: (0 if pd.isna(v) else v) for k, v in r.items()})
+             for r in sf.to_dict("records") if r.get("role")]
+    if [vars(s) for s in new_s] != [vars(s) for s in p.opex.staff]:
+        p.opex.staff = new_s
+        changed.add("opex.staff")
+    st.markdown("**Other fixed and variable costs**")
+    c1, c2, c3 = st.columns(3)
+    nin("Maintenance (fraction of FCI/yr)", "opex.maintenance_pct_fci", "%.3f", 0.0, 1.0, col=c1)
+    nin("Insurance (fraction of FCI/yr)", "opex.insurance_pct_fci", "%.4f", 0.0, 1.0, col=c2)
+    nin("Plant overheads (fraction of labour + maintenance)", "opex.overhead_pct_labour_maint",
+        "%.2f", 0.0, 3.0, col=c3)
+    c1, c2, c3 = st.columns(3)
+    nin("Land area (m²)", "opex.land_area_m2", "%.0f", 0.0, col=c1)
+    nin("Land rent (OMR/m²/yr)", "opex.land_rent_omr_m2_yr", "%.3f", 0.0, col=c2)
+    nin("Logistics (OMR per saleable unit)", "opex.logistics_per_unit", "%.3f", 0.0, col=c3)
+    c1, c2, c3 = st.columns(3)
+    nin("Fixed logistics (OMR/yr)", "opex.logistics_fixed", "%.0f", 0.0, col=c1)
+    nin("Sales commission / royalties (fraction of revenue)", "opex.variable_pct_revenue", "%.3f",
+        0.0, 1.0, col=c2)
+    nin("Other variable (OMR per unit produced)", "opex.other_variable_per_unit", "%.3f", 0.0, col=c3)
+    of = pd.DataFrame([vars(c) for c in p.opex.other_fixed] or [vars(CostLine("", 0.0))])
+    of = st.data_editor(of, num_rows="dynamic", use_container_width=True, key="of")
+    new_of = [CostLine(r["name"], float(r["annual_cost"] or 0), r.get("category") or "Other fixed")
+              for r in of.to_dict("records") if r.get("name")]
+    if [vars(c) for c in new_of] != [vars(c) for c in p.opex.other_fixed]:
+        p.opex.other_fixed = new_of
+        changed.add("opex.other_fixed")
+    vr = st.checkbox("Input VAT on operating purchases is recoverable", p.opex.vat_recoverable_on_opex)
+    if vr != p.opex.vat_recoverable_on_opex:
+        p.opex.vat_recoverable_on_opex = vr
+        changed.add("opex.vat_recoverable_on_opex")
+
+# ----------------------------------------------------------------------- Revenue
+with tabs[3]:
+    c1, c2, c3 = st.columns(3)
+    nin("Selling price (OMR per base unit, ex-VAT); clear to compute MSP only", "revenue.price",
+        "%.3f", 0.0, col=c1)
+    nin("Price escalation (fraction/yr; 0 = real terms)", "revenue.price_escalation", "%.3f", col=c2)
+    nin("Cost escalation (fraction/yr)", "revenue.cost_escalation", "%.3f", col=c3)
+    if p.revenue.price_escalation or p.revenue.cost_escalation:
+        st.warning("With escalation the analysis is in nominal terms: use a nominal discount rate.")
+    bp = pd.DataFrame([vars(b) for b in p.revenue.byproducts] or [vars(ByProduct("", 0, "t", 0))])
+    bp = st.data_editor(bp, num_rows="dynamic", use_container_width=True, key="bp")
+    new_b = [ByProduct(r["name"], float(r["yield_per_unit"] or 0), r.get("unit") or "t",
+                       float(r["price"] or 0)) for r in bp.to_dict("records") if r.get("name")]
+    if [vars(b) for b in new_b] != [vars(b) for b in p.revenue.byproducts]:
+        p.revenue.byproducts = new_b
+        changed.add("revenue.byproducts")
+    r, _ = results()
+    if r is not None:
+        row = r.table[r.table.year == r.steady_year].iloc[0]
+        st.markdown(f"Steady-state year {r.steady_year}: nameplate **{num(row.nameplate_production)}**, "
+                    f"actual **{num(row.actual_production)}**, saleable **{num(row.saleable_production)}** "
+                    f"{r.base_unit}/yr.")
+
+# ----------------------------------------------------------------------- Financing & tax
+with tabs[4]:
+    st.markdown("**Financing**")
+    c1, c2, c3, c4 = st.columns(4)
+    nin("Debt share of TCI", "financing.debt_share", "%.3f", 0.0, 0.99, col=c1)
+    nin("Interest rate", "financing.interest_rate", "%.4f", 0.0, 1.0, col=c2)
+    nin("Tenor (years)", "financing.tenor_years", minv=1, maxv=60, integer=True, col=c3)
+    nin("Grace (years)", "financing.grace_years", minv=0, maxv=10, integer=True, col=c4)
+    c1, c2, c3 = st.columns(3)
+    rp = c1.selectbox("Repayment", ["annuity", "equal_principal"],
+                      index=["annuity", "equal_principal"].index(p.financing.repayment))
+    if rp != p.financing.repayment:
+        p.financing.repayment = rp
+        changed.add("financing.repayment")
+    nin("Project discount rate", "financing.discount_rate", "%.4f", 0.0, 0.99, col=c2)
+    nin("Cost of equity", "financing.cost_of_equity", "%.4f", 0.0, 0.99, col=c3)
+    st.markdown("**Taxation**")
+    for path, label in [("tax.cit_rate", "Corporate income tax rate"), ("tax.vat_rate", "VAT rate"),
+                        ("tax.customs_duty_rate", "Customs duty rate")]:
+        c1, c2 = st.columns([1, 2])
+        nin(label, path, "%.4f", 0.0, 1.0, col=c1)
+        c2.markdown("<br>" + prov(path), unsafe_allow_html=True)
+    c1, c2, c3, c4 = st.columns(4)
+    nin("Tax holiday (years)", "tax.tax_holiday_years", minv=0, maxv=60, integer=True, col=c1)
+    nin("Loss carry-forward (years)", "tax.loss_carryforward_years", minv=0, maxv=99, integer=True, col=c2)
+    nin("Recoverable share of input VAT", "tax.vat_recoverable_share", "%.2f", 0.0, 1.0, col=c3)
+    nin("VAT refund lag (years)", "tax.vat_refund_lag_years", minv=0, maxv=5, integer=True, col=c4)
+    st.markdown("**Depreciation**")
+    c1, c2, c3 = st.columns(3)
+    dm = c1.selectbox("Plant method", ["straight_line", "declining_balance"],
+                      index=["straight_line", "declining_balance"].index(p.tax.dep_method_plant))
+    if dm != p.tax.dep_method_plant:
+        p.tax.dep_method_plant = dm
+        changed.add("tax.dep_method_plant")
+    nin("Plant life (SL, years)", "tax.dep_life_plant", "%.1f", 1.0, col=c2)
+    nin("Plant rate (DB)", "tax.dep_rate_plant", "%.3f", 0.0, 1.0, col=c3)
+    c1, c2, c3 = st.columns(3)
+    dm = c1.selectbox("Buildings method", ["straight_line", "declining_balance"],
+                      index=["straight_line", "declining_balance"].index(p.tax.dep_method_buildings))
+    if dm != p.tax.dep_method_buildings:
+        p.tax.dep_method_buildings = dm
+        changed.add("tax.dep_method_buildings")
+    nin("Buildings life (SL, years)", "tax.dep_life_buildings", "%.1f", 1.0, col=c2)
+    nin("Salvage value (fraction of depreciable capital)", "tax.salvage_pct", "%.3f", 0.0, 1.0, col=c3)
+
+# ----------------------------------------------------------------------- Location data
+with tabs[5]:
+    rep = st.session_state.get("location_report") or []
+    st.markdown("Values taken from the Oman database for the selected location. "
+                "To supply a value that is unavailable or dated, enter it below.")
+    if rep:
+        st.dataframe(pd.DataFrame(rep), use_container_width=True, hide_index=True,
+                     column_config={"url": st.column_config.LinkColumn("Source link")})
+    reg = registry()
+    need = [prm for prm in reg.parameters() if prm["status"] in ("unavailable", "outdated")
+            and prm["location"] in ("oman", "madayn", p.spec.location_id, *p.spec.compare_locations)]
+    for prm in need:
+        c1, c2 = st.columns([2, 1])
+        c1.markdown(f"{badge(prm['status'])} **{prm['name']}** ({prm['unit']})<br><small>{prm['limitations']}</small>",
+                    unsafe_allow_html=True)
+        cur = p.user_values.get(prm["id"])
+        v = c2.number_input("Your value", min_value=0.0, value=cur, format="%.4f",
+                            key=f"uv_{prm['id']}")
+        if v != cur:
+            if v is None:
+                p.user_values.pop(prm["id"], None)
+            else:
+                p.user_values[prm["id"]] = v
+            changed.add("user_values")
+    st.markdown("**Incentives you expect to qualify for**")
+    loc = reg.location(p.spec.location_id) if p.spec.location_id else None
+    if loc:
+        claimed = set(p.incentives_claimed.get(loc["id"], []))
+        new = []
+        for inc in loc["incentives"]:
+            if st.checkbox(f"{inc['name']} ({inc['value']} {inc['unit']})", inc["id"] in claimed,
+                           help=inc["conditions"], key=f"cl_{inc['id']}"):
+                new.append(inc["id"])
+        if set(new) != claimed:
+            p.incentives_claimed[loc["id"]] = new
+            changed.add("incentives")
+
+# ----------------------------------------------------------------------- Assumptions register
+with tabs[6]:
+    rows = []
+    for path, (val, basis) in DEFAULT_ASSUMPTIONS.items():
+        rows.append({"Input": path, "Current value": str(get_path(p, path)),
+                     "Status": "Default (edit to override)" if p.provenance.get(path) == "default"
+                     else p.provenance.get(path, "edited"), "Basis": basis})
+    for path, tag in sorted(p.provenance.items()):
+        if path not in DEFAULT_ASSUMPTIONS and tag != "default":
+            try:
+                v = get_path(p, path)
+            except Exception:  # noqa: BLE001
+                v = p.fx_rates.get("USD") if path == "fx_rates.USD" else ""
+            rows.append({"Input": path, "Current value": str(v), "Status": tag, "Basis": ""})
+    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+
+# ----------------------------------------------------------------------- apply
+if changed:
+    for path in changed:
+        if path in DEFAULT_ASSUMPTIONS or path.startswith(("tax.", "financing.", "revenue.price")):
+            p.provenance[path] = "user_supplied"
+    set_project(p)
+    st.rerun()

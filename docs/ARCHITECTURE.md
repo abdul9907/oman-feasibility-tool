@@ -29,7 +29,7 @@ consume that same `Results` object, so the report cannot disagree with the dashb
 
 ```
 oman_feasibility_tool/
-├── app.py                     # Landing page (Streamlit entry point)
+├── Home.py                    # Landing page (Streamlit entry point)
 ├── pages/                     # 1 User interface: wizard, overview, inputs, results,
 │                              #   scenarios, sensitivity, locations, AI, report, data, methodology
 ├── ofa/
@@ -174,6 +174,6 @@ AI Assistant (side panel on every page) → Report (PDF, Excel) → Save project
 
 ## 10. Deployment
 
-- **Local:** `pip install -r requirements.txt` then `streamlit run app.py`.
+- **Local:** `pip install -r requirements.txt` then `streamlit run Home.py`.
 - **Online (recommended for the demo):** push to a GitHub repository and deploy on Streamlit
   Community Cloud; AI key added in the app's Secrets settings.
