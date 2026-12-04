@@ -57,7 +57,7 @@ comparison, **P6** AI assistant, **P7** PDF and Excel reports, **P8** case studi
 | G3.6 | NPV | Σ CFₜ/(1+r)ᵗ over t = 0..N; project (unlevered) basis by default, equity basis also available, never mixed | P2 |
 | G3.7 | IRR | Root of NPV(r) = 0 by bracketed Brent's method; reports "no IRR" or "multiple IRRs" when the cash-flow pattern requires it | P2 |
 | G3.8 | ROI | Average annual net profit ÷ TCI × 100% (stated on screen) | P2 |
-| G3.9 | Simple and discounted payback | Time for cumulative (discounted) cash flow to turn non-negative, measured from start of construction, linearly interpolated | P2 |
+| G3.9 | Simple and discounted payback | Time for cumulative (discounted) cash flow to turn non-negative, measured from start-up (construction outflows included), linearly interpolated | P2 |
 | G3.10 | Break-even production capacity | Q_BE = annual fixed costs ÷ (unit price − unit variable cost), also as % of nameplate | P2 |
 | G3.11 | Annual and cumulative cash flows | Full yearly table and charts | P2, P4 |
 | G3.12 | Graphical visualization of performance, sensitivity, scenarios and locations | Plotly charts with units, legends and a data table behind each | P4, P5 |

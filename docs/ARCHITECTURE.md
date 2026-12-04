@@ -109,7 +109,7 @@ These are enforced in code and each has a test.
    tax-deductible and appears only in the equity (levered) cash flow and the P&L.
 6. **Two cash-flow bases, never mixed.**
    - Project (unlevered, free cash flow to firm): revenue − OPEX − tax on unlevered profit − CAPEX
-     − ΔWC + salvage + WC recovery. Discounted at the project discount rate. Default NPV/IRR basis.
+     − ΔWC + salvage + WC recovery. Discounted at the project discount rate. Default NPV/IRR basis. NPV is valued at start of operation; paybacks are counted from start-up.
    - Equity (levered, free cash flow to equity): adds debt drawdown, subtracts interest and principal,
      uses tax after interest. Discounted at the cost of equity.
 7. **Working capital** is invested before/at start-up, adjusted with production, and fully recovered

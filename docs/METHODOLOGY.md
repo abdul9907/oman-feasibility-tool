@@ -1,0 +1,100 @@
+# Economic Calculation Methodology
+
+All results are produced by the deterministic engine in `ofa/engine/`. The AI assistant never
+calculates financial results. This document is shown in the app's Methodology page and summarised
+in the report.
+
+## 1. Conventions
+- Currency: Omani Rial (OMR). Foreign-currency equipment is converted using `fx_rates`
+  (OMR per unit) with a dated source from the Oman database.
+- End-of-year cash flows. Construction years are t = −(c−1)…0; operating years are t = 1…N.
+  NPV is valued at **t = 0, the end of construction / start of operation**.
+- Real (constant-price) analysis by default. If price/cost escalation is entered, the discount
+  rate must be nominal; the app shows this reminder.
+- Estimate class: preliminary / screening (AACE Class 4–5, typically −30 % to +50 %).
+
+## 2. Production
+| Quantity | Formula |
+|---|---|
+| Nameplate (annual) | capacity converted with the operating schedule: `/year` as entered; `/day` × operating days/year; `/h` × hours/day × days/year |
+| Actual production | nameplate × utilization(t) (ramp-up schedule, then steady-state utilization) |
+| Saleable production | actual × saleable yield |
+
+Variable inputs (raw materials, utilities) scale with **actual** production; product revenue and
+variable logistics scale with **saleable** production; by-products scale with actual production.
+
+## 3. Capital investment (TCI)
+Ratio-factor method on delivered purchased-equipment cost (PEC), Peters, Timmerhaus & West (2003),
+Table 6-9 presets (solid, solid–fluid, fluid), every factor editable or replaceable by an absolute
+OMR value.
+
+| Item | Formula |
+|---|---|
+| PEC | Σ equipment cost × quantity × FX × cost-index ratio × (capacity / reference capacity)^n |
+| Direct costs D | PEC + Σ(installation, instrumentation, piping, electrical, buildings, yard improvements, service facilities) + site infrastructure |
+| Indirect costs I | Σ(engineering, construction expenses, legal, contractor fee) |
+| Contingency C | c % × (D + I), or preset factor × PEC |
+| Customs duty Y | duty rate × PEC of imported, non-exempt items (capitalised) |
+| Start-up S | s % × (D + I + C + Y) |
+| FCI | D + I + C + Y + S (ex-VAT) |
+| Input VAT | VAT rate × applicable share × FCI; recoverable part = timing only; non-recoverable part capitalised |
+| Working capital | factor × PEC, % of FCI, months of cash OPEX, or a value |
+| **TCI** | **FCI + non-recoverable VAT + land premium + working capital** |
+
+## 4. Operating cost
+- Variable: Σ (specific consumption × actual production × unit price × (1 + duty if imported) ×
+  (1 + VAT if input VAT not recoverable)); variable logistics × saleable output; % of revenue items.
+- Fixed: manpower (headcount × monthly salary × months × (1 + on-cost)), maintenance % FCI,
+  insurance % FCI, land rental (area × OMR/m²/yr), overheads % (labour + maintenance), fixed
+  logistics, fixed utility use, other fixed lines.
+- Annual electricity cost = annual consumption × tariff; annual raw-material cost = annual
+  consumption × unit price (both appear as separate categories).
+
+## 5. Profit, tax and cash flows
+| Line | Formula |
+|---|---|
+| Revenue | saleable × price + Σ by-product output × by-product price (excl. output VAT) |
+| EBITDA | revenue − operating cost |
+| Depreciation | straight line (base / life) or declining balance (rate × book), separate classes for buildings and plant; non-cash |
+| EBIT | EBITDA − depreciation (+ salvage gain in year N) |
+| EBT | EBIT − interest |
+| Corporate tax | CIT × max(0, EBT − usable losses brought forward); zero in tax-holiday years; losses expire after the carry-forward period; holiday-year losses lapse unless the user enables carry-forward |
+| Net profit | EBT − corporate tax (accounting, levered profit) |
+| **Project cash flow** | revenue − OPEX − tax on EBIT − fixed-capital spend − ΔWC − recoverable VAT paid + VAT refunded + salvage |
+| **Equity cash flow** | project CF + (tax on EBIT − tax on EBT) − interest − principal + debt drawn − interest during construction |
+
+Four quantities are kept distinct: **accounting profit** (net profit), **operating cash flow**
+(EBITDA − tax), **project cash flow** (unlevered) and **equity cash flow** (levered).
+
+### Debt
+Debt = debt share × TCI, drawn with the construction spending profile. Interest-only grace years,
+then annuity (PMT = D·i / (1 − (1+i)^−n)) or equal-principal repayment. Interest is deductible in
+the levered P&L. Interest during multi-year construction is paid by equity and treated as
+non-deductible (conservative simplification).
+
+## 6. Indicators
+| Indicator | Definition |
+|---|---|
+| NPV (project) | Σ CF_t (1 + r)^−t, unlevered CF, project discount rate r |
+| NPV (equity) | Σ CFE_t (1 + k_e)^−t, levered CF, cost of equity k_e |
+| IRR | root of NPV(r) = 0 found by scanning −95 %…1000 % for sign changes and refining each bracket with Brent's method. No sign change → "no IRR"; more than one root → all roots reported and the headline IRR withheld (decide on NPV) |
+| ROI | average annual net profit ÷ TCI |
+| Simple payback | years after start-up until cumulative project CF (including construction outflows) ≥ 0, linearly interpolated |
+| Discounted payback | same with discounted CF |
+| Unit production cost | (OPEX + depreciation) ÷ saleable production, steady-state year; also cash cost and cost including interest, with component breakdown |
+| MSP | main-product price P* with project NPV(P*) = 0 over the lifetime at r (Brent's method on the full model, so tax, VAT timing, WC and by-products are all included) |
+| Break-even capacity | Q_BE = (fixed OPEX + depreciation) ÷ (unit revenue − unit variable cost), steady-state year, linear cost-volume-profit model; reported as saleable quantity and % of nameplate; cash break-even excludes depreciation |
+
+"Steady-state year" = first operating year after the ramp-up.
+
+## 7. Double-counting safeguards (each is a test in `tests/test_engine.py`)
+Recoverable VAT excluded from TCI and depreciation · non-recoverable VAT capitalised once ·
+output VAT not revenue · customs duty capitalised once, exemption sets it to zero · tax holiday
+reduces tax and never adds revenue · depreciation non-cash · principal never an expense ·
+financing affects only equity CF · working capital recovered in full.
+
+## 8. Numerical safeguards
+Unit dimension checking; validation of ranges (utilization 0–100 %, hours ≤ 24, lifetime 1–60 y,
+tenor ≤ lifetime, etc.); missing critical inputs raise an error naming every missing item instead
+of assuming a value; non-finite values rejected; IRR existence and multiplicity handled; MSP
+search reports when no positive price can recover the investment.

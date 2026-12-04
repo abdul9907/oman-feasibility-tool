@@ -22,7 +22,7 @@ and add an API key. Everything else works without it.
 | Part | Content | Status |
 |---|---|---|
 | P1 | Requirements, architecture, skeleton, unit system, landing page | Done |
-| P2 | Calculation engine + verification tests | Next |
+| P2 | Calculation engine + verification tests (79 passing) | Done |
 | P3 | Oman database with referenced sources | Planned |
 | P4 | Setup wizard + dashboard | Planned |
 | P5 | Scenarios, sensitivity, location comparison | Planned |
