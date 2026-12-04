@@ -55,6 +55,7 @@ function shot(s, file, x, y, h, alt) {
   s.addImage({ path: SS + file, x, y, w, h, altText: alt });
   return w;
 }
+const BFD_AR = (() => { const b = require("fs").readFileSync(SS + "BFD_case_A.png"); return b.readUInt32BE(16) / b.readUInt32BE(20); })();
 const fmtM = v => (v / 1e6).toFixed(2) + " M";
 const A = D.cases[0], B = D.cases[1];
 const CH = { catAxisLabelColor: HEX.muted, valAxisLabelColor: HEX.muted, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
@@ -70,7 +71,7 @@ s.addText("Oman Industrial Feasibility Assistant · a working web app for a rapi
   { x: 0.8, y: 4.2, w: 9.0, h: 0.9, fontSize: 18, color: "CFE3E8", isTextBox: true, margin: 0 });
 s.addText([{ text: "Abdulrahman Al Maani · ID 142097", options: { bold: true, breakLine: true } }, { text: "CHPE5412 Plant and Process Design · Sultan Qaboos University · December 2026" }],
   { x: 0.8, y: 5.9, w: 9.2, h: 0.8, fontSize: 14, color: "CFE3E8", isTextBox: true, margin: 0 });
-[["146", "automated tests passed"], ["2", "validated case studies"], ["25", "sourced Oman parameters"]].forEach((k, i) => {
+[["4", "questions to a full AI-drafted assessment"], ["164", "automated tests passed"], ["25", "sourced Oman parameters"]].forEach((k, i) => {
   const y = 1.6 + i * 1.6;
   s.addText(k[0], { x: 10.3, y, w: 2.5, h: 0.85, fontFace: "Cambria", fontSize: 48, bold: true, color: "F2A65A", isTextBox: true, margin: 0 });
   s.addText(k[1], { x: 10.3, y: y + 0.85, w: 2.6, h: 0.4, fontSize: 14, color: C.background1, isTextBox: true, margin: 0 });
@@ -89,7 +90,7 @@ s.addNotes("Scope follows the guideline's expected outcomes: functional tool, va
 pres.addSection({ title: "How it works" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "How it works" });
 title(s, "Architecture: the AI explains, the engine calculates", "Python · Streamlit · SQLite · SciPy · Plotly · ReportLab · openpyxl · Claude API (optional)");
-const boxes = [["Guided setup wizard", "17 questions, one at a time, with options, custom entry and skip"], ["Oman database", "SQLite + JSON, every value with source, date and status"],
+const boxes = [["Quick start with AI", "4 questions; the AI drafts all other inputs and a block flow diagram for approval"], ["Oman database", "SQLite + JSON, every value with source, date and status"],
   ["Deterministic engine", "CAPEX, OPEX, tax, VAT, financing, cash flows, indicators"], ["Analysis", "Scenarios, sensitivity (tornado), location comparison"],
   ["Outputs", "Dashboard, PDF report (19 sections), Excel workbook"]];
 boxes.forEach((b, i) => {
@@ -101,7 +102,7 @@ boxes.forEach((b, i) => {
 });
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 4.8, w: 12.1, h: 1.8, fill: { color: "FBEDE2" }, line: { color: "FBEDE2" }, rectRadius: 0.12 });
 s.addText([{ text: "AI assistant (optional). ", options: { bold: true, color: C.accent2 } },
-  { text: "Reads the project and the engine's results through read-only tools, explains drivers and risks, and can propose an assumption. A proposal changes nothing until the user approves it, and it is then tagged ai_proposed_approved. The app works fully without an API key.", options: { color: C.text1 } }],
+  { text: "Works offline from a built-in process knowledge base: drafts inputs, draws the block flow diagram, interprets results. Claude (with an API key) adds open-ended answers and drafts for products outside the knowledge base. Nothing it proposes enters the assessment until the user approves it.", options: { color: C.text1 } }],
   { x: 0.9, y: 4.95, w: 11.5, h: 1.5, fontSize: 15, isTextBox: true, margin: 0, valign: "middle" });
 s.addNotes("Key design decision: the language model never computes a financial number. All numbers come from one deterministic engine, so the dashboard, PDF and Excel always agree.");
 
@@ -134,15 +135,24 @@ bullets(s, ["Corporate tax 15 %, VAT 5 %, customs 5 % CIF, OMR–USD peg 0.3845,
   "Database is updateable in the app; every edit is checked and logged"], { x: 6.6, y: 1.9, w: 6.1, h: 4.8 });
 s.addNotes("Sources include Central Bank of Oman, Nama, APSR, OPAZ/SEZAD, Invest Oman, Oman Customs, PwC and Deloitte tax summaries. Retrieval date 4 Dec 2026. Dated SEZAD figures are flagged for confirmation.");
 
-// 6 Wizard and dashboard
+// 6 Quick start
 pres.addSection({ title: "The tool" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "The tool" });
-title(s, "Guided setup, then a full dashboard");
-shot(s, "Setup_Wizard.png", 0.6, 1.55, 4.0, "Setup wizard asking one question at a time");
-shot(s, "Results_Dashboard.png", 6.95, 1.55, 4.0, "Results dashboard with twelve indicator cards and cash-flow charts");
-s.addText("One question at a time, required items marked, optional ones skippable, progress shown", { x: 0.6, y: 5.85, w: 5.76, h: 0.8, fontSize: 14, color: C.accent5, isTextBox: true, margin: 0 });
-s.addText("12 indicators; each opens its formula, inputs and interpretation", { x: 6.95, y: 5.85, w: 5.76, h: 0.8, fontSize: 14, color: C.accent5, isTextBox: true, margin: 0 });
-s.addNotes("Live demo starts here: open Case A from Projects, then walk the dashboard. Point out that missing critical inputs block the calculation with a clear message rather than being assumed.");
+title(s, "Four questions; the AI drafts the rest");
+shot(s, "Quick_Start_draft.png", 0.6, 1.55, 4.0, "Quick start: AI-drafted inputs with status labels and a block flow diagram");
+s.addImage({ path: SS + "BFD_case_A.png", x: 6.95, y: 1.7, w: 5.76, h: 5.76 / BFD_AR, altText: "Block flow diagram for Case A quicklime" });
+s.addText("Industry, product, capacity, location → every other input drafted, each labelled stoichiometric, sourced, AI draft or placeholder; edit, untick, approve once", { x: 0.6, y: 5.85, w: 5.76, h: 0.9, fontSize: 14, color: C.accent5, isTextBox: true, margin: 0 });
+s.addText("Block flow diagram (Case A): steps, feeds, utilities, by-products and emissions; also on the dashboard and in the PDF", { x: 6.95, y: 5.85, w: 5.76, h: 0.9, fontSize: 14, color: C.accent5, isTextBox: true, margin: 0 });
+s.addNotes("Built-in templates: quicklime, bottled water, methanol, urea, HDPE pipes, air separation, plus a generic route. Selling prices and Oman tariffs are never drafted: the tool asks for unpublished Oman values and reports the MSP until a price is entered.");
+
+// 6b Dashboard
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "The tool" });
+title(s, "A full dashboard, and a detailed setup if preferred");
+shot(s, "Results_Dashboard.png", 0.6, 1.55, 4.0, "Results dashboard with twelve indicator cards and cash-flow charts");
+shot(s, "Setup_Wizard.png", 6.95, 1.55, 4.0, "Detailed setup wizard asking one question at a time");
+s.addText("12 indicators; each opens its formula, inputs and interpretation", { x: 0.6, y: 5.85, w: 5.76, h: 0.8, fontSize: 14, color: C.accent5, isTextBox: true, margin: 0 });
+s.addText("Optional 17-step setup for users who want to enter every value themselves", { x: 6.95, y: 5.85, w: 5.76, h: 0.8, fontSize: 14, color: C.accent5, isTextBox: true, margin: 0 });
+s.addNotes("Live demo: open Case A or the draft just approved. Missing critical inputs block the calculation with a clear message rather than being assumed.");
 
 // 7 Analysis
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "The tool" });
@@ -155,12 +165,12 @@ s.addNotes("Scenario variations are editable and each shows its basis, e.g. CAPE
 
 // 8 AI
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "The tool" });
-title(s, "Responsible AI: an advisor that cannot change the numbers");
-shot(s, "AI_Assistant.png", 0.6, 1.55, 4.4, "AI assistant page with automatic insights and chat");
-bullets(s, ["Claude via the Messages API with 8 local, read-only tools (inputs, results, cash flows, scenarios, sensitivity, locations, data sources)",
-  "Cannot invent Oman data: it must cite the database or say a value is unavailable",
-  "Proposals wait in an approval queue; approved values are tagged in the assumptions register",
-  "Key and model set by the user (secrets or session only, never saved); rule-based insights work with no key"], { x: 7.2, y: 1.6, w: 5.5, h: 5.0, fontSize: 15 });
+title(s, "Responsible AI: works offline, cannot change the numbers");
+shot(s, "AI_offline.png", 0.6, 1.55, 4.4, "AI assistant page with automatic insights and chat");
+bullets(s, ["Offline (no key): drafts inputs, draws the block flow diagram, explains results, drivers, scenarios and locations from engine outputs only",
+  "With a key: Claude via the Messages API with 8 read-only tools; falls back to offline answers on any error",
+  "Never invents Oman data or selling prices: tariffs come from the sourced database, gaps are asked for",
+  "Every AI value is labelled and needs approval; approved values are tagged in the assumptions register"], { x: 7.2, y: 1.6, w: 5.5, h: 5.0, fontSize: 15 });
 s.addNotes("The assistant was tested with a simulated model in the automated suite (8 tests). A live API call is not part of the tests because it needs a key and costs money.");
 
 // 9 Reports
@@ -193,10 +203,10 @@ s.addNotes(`Case A TCI ${fmtM(A.tci)} OMR, MSP ${A.msp.toFixed(2)} OMR/t vs 55 a
 // 11 Validation
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
 title(s, "Validation: independently recomputed, not just tested");
-s.addText("146 / 146", { x: 0.6, y: 1.7, w: 4.2, h: 1.1, fontFace: "Cambria", fontSize: 54, bold: true, color: C.accent3, isTextBox: true, margin: 0 });
-s.addText("automated tests passed (pytest, 26 s)", { x: 0.6, y: 2.8, w: 4.2, h: 0.4, fontSize: 14, color: C.accent5, isTextBox: true, margin: 0 });
+s.addText("164 / 164", { x: 0.6, y: 1.7, w: 4.2, h: 1.1, fontFace: "Cambria", fontSize: 54, bold: true, color: C.accent3, isTextBox: true, margin: 0 });
+s.addText("automated tests passed (pytest)", { x: 0.6, y: 2.8, w: 4.2, h: 0.4, fontSize: 14, color: C.accent5, isTextBox: true, margin: 0 });
 bullets(s, ["Engine vs hand calculations and closed-form results", "NPV, IRR, annuity vs numpy-financial", "Every page run headlessly with both cases",
-  "PDF and Excel reconciled with the engine", "Database integrity: no value without a source"], { x: 0.6, y: 3.5, w: 4.3, h: 3.2, fontSize: 14 });
+  "PDF and Excel reconciled with the engine", "AI drafts: every value labelled; offline draft reproduces Case A exactly"], { x: 0.6, y: 3.5, w: 4.3, h: 3.2, fontSize: 14 });
 const rows = [["Quantity", "Case A independent", "Case A engine", "Case B independent", "Case B engine"]];
 const vrows = [["TCI (OMR)", A.tci, B.tci], ["NPV (OMR)", A.npv, B.npv]];
 vrows.forEach(r => rows.push([r[0], Math.round(r[1]).toLocaleString("en-US"), Math.round(r[1]).toLocaleString("en-US"), Math.round(r[2]).toLocaleString("en-US"), Math.round(r[2]).toLocaleString("en-US")]));
@@ -213,7 +223,7 @@ s.addNotes("docs/VALIDATION.md is generated by python -m validation.make_report 
 // 12 Limitations
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
 title(s, "Limitations and next improvements");
-card(s, 0.6, 1.6, 5.9, 5.0, "Limitations", ["Screening accuracy only; factored CAPEX, no detailed engineering", "Some Oman values are dated or unavailable and need user confirmation", "Incentive eligibility depends on licensing; the user must confirm", "Simplified tax: asset classes, no inflation unless escalation is entered", "Logistics costs are user inputs, not location models"]);
+card(s, 0.6, 1.6, 5.9, 5.0, "Limitations", ["Screening accuracy only; factored CAPEX, no detailed engineering", "AI-drafted consumptions, equipment costs and prices are unverified drafts", "Some Oman values are dated or unavailable and need user confirmation", "Incentive eligibility depends on licensing; the user must confirm", "Simplified tax: asset classes, no inflation unless escalation is entered", "Logistics costs are user inputs, not location models"].slice(0, 5));
 card(s, 6.8, 1.6, 5.9, 5.0, "Improvements", ["Obtain the 2026 Cost Reflective Tariff and industrial gas price from Nama / MEM", "Equipment cost database with cost-index updates", "Monte Carlo risk analysis on top of the scenarios", "Arabic interface and investor login with saved portfolios", "Live links to official tariff publications for automatic date checks"]);
 s.addNotes("Be explicit: the tool helps decide whether to spend on a detailed study; it does not replace one.");
 
@@ -228,7 +238,7 @@ s.addText([{ text: "AI was used to help write code and documents; the author rev
   { x: 0.8, y: 1.9, w: 6.3, h: 4.6, fontSize: 16, color: C.background1, paraSpaceAfter: 10, isTextBox: true, margin: 0, valign: "top" });
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.6, y: 1.9, w: 5.0, h: 3.9, fill: { color: "17707F" }, line: { color: "17707F" }, rectRadius: 0.12 });
 s.addText("Demo, about 6 minutes", { x: 7.9, y: 2.05, w: 4.5, h: 0.5, fontSize: 18, bold: true, color: "F2A65A", isTextBox: true, margin: 0 });
-s.addText(["Wizard: start a new assessment", "Open Case A, read the dashboard", "Tornado and location comparison", "Ask the AI why NPV is sensitive to price", "Generate the PDF and Excel"].map((t, i, a) =>
+s.addText(["Quick start: 4 questions, approve the AI draft", "Open Case A, read the dashboard", "Tornado and location comparison", "Ask the AI (offline) what drives feasibility", "Generate the PDF and Excel"].map((t, i, a) =>
   ({ text: t, options: { bullet: { type: "number" }, breakLine: i < a.length - 1 } })),
   { x: 7.9, y: 2.7, w: 4.5, h: 3.6, fontSize: 16, color: C.background1, paraSpaceAfter: 10, isTextBox: true, margin: 0, valign: "top" });
 s.addNotes("Run: pip install -r requirements.txt, then streamlit run Home.py. Have the app open on Case A before the talk; keep the PDF pre-generated as a fallback.");
