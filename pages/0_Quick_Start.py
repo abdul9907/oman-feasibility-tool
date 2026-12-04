@@ -1,0 +1,127 @@
+"""Quick start: four questions, then the AI drafts the full set of inputs for one-step approval."""
+import pandas as pd
+import streamlit as st
+
+from ofa.ai.assistant import configured_key
+from ofa.ai.drafter import CLAUDE_DRAFT, apply_review, claude_template, draft_project
+from ofa.defaults import INDUSTRIES
+from ofa.knowledge.processes import PLACEHOLDER, find_template
+from ofa.reporting import bfd
+from ofa.units import CAPACITY_UNITS
+from ofa.ui.state import go, page, registry, set_project
+
+page("Quick start with AI", "Answer four questions. The AI assistant drafts everything else (process steps, raw "
+     "materials, utilities, equipment, staffing, site) from its process knowledge base and the Oman database. "
+     "You review the draft once, edit anything, and approve it.", "🚀")
+reg = registry()
+key = configured_key() or st.session_state.get("user_api_key")
+
+c1, c2 = st.columns(2)
+other = "Other (type it)"
+industry = c1.selectbox("1 ● Industry", list(INDUSTRIES) + [other], key="qs_ind")
+if industry == other:
+    industry = c1.text_input("Industry name", key="qs_ind_txt")
+prods = INDUSTRIES.get(industry, [])
+product = c2.selectbox("2 ● Product", prods + [other], key="qs_prod") if prods else other
+if product == other:
+    product = c2.text_input("Product name", key="qs_prod_txt")
+tid, _ = find_template(product or "", industry or "")
+if product:
+    if tid == "generic":
+        c2.caption("No built-in process template for this product: the draft will use a generic process"
+                   + (" unless you ask Claude below." if key else ". Add an API key on the AI page to let Claude "
+                      "draft a product-specific process."))
+    else:
+        c2.caption("✅ Built-in process template available for this product.")
+c3, c4, c5 = st.columns([1, 1, 2])
+cap = c3.number_input("3 ● Production capacity", min_value=0.0, value=600.0, step=10.0, key="qs_cap")
+unit = c4.selectbox("Unit", CAPACITY_UNITS, index=CAPACITY_UNITS.index("t/day"), key="qs_unit")
+locs = {l["id"]: l["name"] for l in reg.locations()}
+loc = c5.selectbox("4 ● Location in Oman", list(locs), format_func=locs.get, key="qs_loc")
+use_claude = bool(key) and tid == "generic" and st.checkbox(
+    "Ask Claude to draft a process for this product (uses your API key; result is labelled as an unverified AI draft)")
+
+if st.button("Draft my assessment", type="primary", disabled=not (industry and product and cap > 0)):
+    template = None
+    if use_claude:
+        with st.spinner("Claude is drafting the process..."):
+            try:
+                template = claude_template(industry, product, api_key=key)
+            except Exception as e:  # noqa: BLE001 - fall back to the offline draft
+                st.warning(f"Claude's draft could not be used ({e}); using the offline generic template.")
+    try:
+        st.session_state["qs_draft"] = draft_project(industry, product, cap, unit, loc, reg, template=template)
+    except Exception as e:  # noqa: BLE001
+        st.error(f"Could not draft this project: {e}")
+try:
+    st.page_link("pages/1_Setup_Wizard.py", label="Prefer to enter everything yourself? Use the detailed 17-step setup",
+                 icon="🧭")
+except Exception:  # noqa: BLE001 - page registry unavailable when this page runs on its own (tests)
+    st.caption("Prefer to enter everything yourself? Use the detailed setup page.")
+
+d = st.session_state.get("qs_draft")
+if d is None:
+    st.stop()
+
+st.divider()
+st.subheader(f"Draft for: {d.project.meta.product} · {d.project.spec.capacity_value:,.0f} {d.project.spec.capacity_unit}")
+st.caption(f"Source: {d.template_label}. Technology: {d.project.meta.technology}.")
+for w in d.warnings:
+    st.warning(w)
+left, right = st.columns([1, 1.25], gap="large")
+with left:
+    st.markdown("**Block flow diagram (draft)**")
+    st.image(bfd.png(d.project.process), use_container_width=True)
+with right:
+    rows = pd.DataFrame(d.proposals)
+    n_ph = int((rows.status == PLACEHOLDER).sum())
+    st.markdown("**How to read the status column**")
+    st.markdown(
+        "- *Stoichiometric*: from the reaction equation, traceable.\n"
+        "- *Oman database (sourced)*: tariff with source and date for your location.\n"
+        "- *AI draft – unverified* / *" + CLAUDE_DRAFT + "*: engineering estimate to confirm.\n"
+        f"- *Placeholder – replace with a quote*: market prices ({n_ph} in this draft); they only let the model run.")
+    st.info("The selling price is not drafted. Leave it empty and the tool calculates the minimum selling price "
+            "(the price at which NPV = 0); enter your market price to get NPV and IRR.")
+    price = st.number_input(f"Your expected selling price (OMR per {d.project.process.get('product', 'unit')} unit, optional)",
+                            min_value=0.0, value=None, step=1.0, key="qs_price")
+
+st.markdown("**Drafted inputs**: edit any value; untick an item to leave it out.")
+view = rows.copy()
+view.insert(0, "include", True)
+edited = st.data_editor(view[["include", "group", "item", "value", "unit", "status", "basis"]],
+                        hide_index=True, use_container_width=True, height=480, key="qs_editor",
+                        disabled=["group", "item", "unit", "status", "basis"],
+                        column_config={"include": st.column_config.CheckboxColumn("Use", width="small"),
+                                       "value": st.column_config.NumberColumn("Value", format="%.6g")})
+
+uv = {}
+if d.missing:
+    st.markdown("**Oman values not published: enter yours** (the tool never guesses these)")
+    cols = st.columns(len(d.missing))
+    for c, m in zip(cols, d.missing):
+        uv[m["id"]] = c.number_input(f"{m['name']} ({m['unit']})", min_value=0.0, value=None, format="%.4f",
+                                     key=f"qs_uv_{m['id']}", help=m["conditions"])
+        if m["url"]:
+            c.caption(f"[Source to check]({m['url']}) · {m['org']}")
+
+if st.button("Approve draft and calculate", type="primary"):
+    gaps = [m["name"] for m in d.missing if uv.get(m["id"]) is None]
+    if gaps:
+        st.error("Enter these values first (or obtain a quote): " + "; ".join(gaps))
+        st.stop()
+    recs = [dict(r) for r in d.proposals]
+    for r, (_, e) in zip(recs, edited.iterrows()):
+        r["value"] = None if pd.isna(e["value"]) else float(e["value"]) if r["path"] else None
+        r["include"] = bool(e["include"])
+    try:
+        p = apply_review(d, recs, uv)
+    except ValueError as e:
+        st.error(str(e))
+        st.stop()
+    if price:
+        p.revenue.price = float(price)
+        p.provenance["revenue.price"] = "user_supplied"
+    set_project(p, reapply_location=True)
+    st.session_state.pop("qs_draft", None)
+    go("pages/3_Results_Dashboard.py")

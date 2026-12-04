@@ -5,7 +5,7 @@
     "product": "Bottled drinking water, 1.5 L PET",
     "description": "Validation case B (different industry and a count-based unit). All costs and prices are illustrative assumptions, not real plant data.",
     "technology": "Reverse osmosis + ozonation, blow-fill-cap line",
-    "created": "2026-12-04T15:53:56",
+    "created": "2026-12-04T18:24:36",
     "modified": "",
     "schema_version": 1
   },
@@ -264,5 +264,58 @@
       "customs"
     ]
   },
-  "land_use_class": "heavy"
+  "land_use_class": "heavy",
+  "process": {
+    "template": "bottled_water",
+    "source": "built-in template",
+    "product": "Bottled drinking water (0.5 L)",
+    "reaction": "Physical treatment and packaging",
+    "steps": [
+      "Raw water intake",
+      "Filtration & reverse osmosis",
+      "Ozonation / UV",
+      "Preform blow moulding",
+      "Filling & capping",
+      "Labelling & packing",
+      "Storage & dispatch"
+    ],
+    "feeds": [
+      {
+        "name": "PET preform 25 g",
+        "step": 3,
+        "kind": "raw"
+      },
+      {
+        "name": "Cap",
+        "step": 4,
+        "kind": "raw"
+      },
+      {
+        "name": "Label",
+        "step": 5,
+        "kind": "raw"
+      },
+      {
+        "name": "Shrink film & carton (per bottle)",
+        "step": 5,
+        "kind": "raw"
+      },
+      {
+        "name": "Water (incl. RO reject)",
+        "step": 0,
+        "kind": "utility"
+      },
+      {
+        "name": "Electricity",
+        "step": 1,
+        "kind": "utility"
+      }
+    ],
+    "byproducts": [
+      "PET scrap"
+    ],
+    "emissions": [
+      "RO reject brine (0.002 m\u00b3/unit)"
+    ]
+  }
 }

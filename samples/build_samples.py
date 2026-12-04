@@ -17,6 +17,8 @@ from ofa.data.apply import apply_location
 from ofa.data.registry import Registry
 from ofa.defaults import new_project
 from ofa.models import ByProduct, EquipmentItem, MaterialLine, StaffLine
+from ofa.ai.drafter import process_from_template
+from ofa.knowledge.processes import TEMPLATES
 from ofa.storage.projects import save
 
 HERE = Path(__file__).parent
@@ -80,6 +82,7 @@ def case_a_quicklime(reg: Registry):
                         "are illustrative assumptions.",
     }
     p.spec.location_id = "sezad_duqm"
+    p.process = process_from_template(TEMPLATES["quicklime"], "quicklime")
     p, _ = apply_location(p, reg, "sezad_duqm")
     return p
 
@@ -134,6 +137,7 @@ def case_b_bottled_water(reg: Registry):
                                "consumptions, staffing and CRT electricity (0.030 OMR/kWh) are "
                                "illustrative assumptions."}
     p.spec.location_id = "rusayl_ic"
+    p.process = process_from_template(TEMPLATES["bottled_water"], "bottled_water")
     p, _ = apply_location(p, reg, "rusayl_ic")
     return p
 

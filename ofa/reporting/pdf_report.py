@@ -23,6 +23,8 @@ from xml.sax.saxutils import escape  # noqa: E402
 from .. import APP_NAME, __version__  # noqa: E402
 from ..data.registry import STATUS_LABEL  # noqa: E402
 from ..models import CAPEX_FACTOR_REFERENCE  # noqa: E402
+from ..ai.drafter import process_for  # noqa: E402
+from . import bfd  # noqa: E402
 from .bundle import ReportBundle  # noqa: E402
 
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
@@ -173,8 +175,15 @@ def build_pdf(b: ReportBundle) -> bytes:
     s = p.spec
     story += [P("2. Project description", H1),
               P(f"{p.meta.description or 'Manufacture of ' + p.meta.product + '.'} "
-                f"Technology / route: {p.meta.technology or 'not specified'}.", B),
-              P("3. Project specifications", H1)]
+                f"Technology / route: {p.meta.technology or 'not specified'}.", B)]
+    proc = process_for(p)
+    try:
+        story += [KeepTogether([fig_img(bfd.figure(proc), width=14.5 * cm),
+                                P(f"Figure: block flow diagram ({escape(proc.get('source', 'project inputs'))}). "
+                                  "Screening-level diagram, not a process design.", SM)])]
+    except ValueError:
+        pass
+    story += [P("3. Project specifications", H1)]
     row = df[df.year == r.steady_year].iloc[0]
     story.append(table([["Item", "Value"], ["Industry", p.meta.industry], ["Product", p.meta.product],
                         ["Production capacity (nameplate)", f"{s.capacity_value:,.2f} {s.capacity_unit} "

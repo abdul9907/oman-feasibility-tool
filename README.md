@@ -21,19 +21,33 @@ Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report
 `python -m validation.independent_check`.
 
 ## 2. Using the tool
-1. **Home → Start new assessment**: the setup wizard asks one question at a time (required items
-   marked ●, optional ○ can be skipped) and ends with a review page.
-2. **Results Dashboard**: 12 indicators; *Indicator details* shows each formula, method and inputs.
+1. **Home → Start new assessment (Quick Start)**: answer four questions (industry, product, capacity,
+   location). The AI assistant drafts every other input (process steps, raw materials and utilities,
+   equipment, staffing, site, financing) plus a block flow diagram. Each value shows its status
+   (stoichiometric, Oman database, AI draft – unverified, or placeholder price). Edit or untick anything,
+   enter any Oman value the database does not publish, and approve in one step. The selling price is
+   never drafted: leave it empty to get the minimum selling price. The detailed 17-step **Setup
+   Wizard** remains available for users who prefer to enter everything themselves.
+2. **Results Dashboard**: 12 indicators; *Indicator details* shows each formula, method and inputs;
+   *Process* shows the block flow diagram.
 3. **Project Inputs**: edit any CAPEX, OPEX, revenue, financing or tax value; enter your own value
    for any Oman parameter marked unavailable or dated; claim incentives you are eligible for.
 4. **Scenarios / Sensitivity / Location Comparison**: what-if analysis.
-5. **AI Assistant**: rule-based insights always; chat when an API key is configured.
+5. **AI Assistant**: automatic insights and a chat that works offline (answers built from the
+   engine results); with an API key, Claude answers open-ended questions.
 6. **Report**: download the PDF report and the Excel workbook.
 7. **Projects**: save, reopen, download or upload assessments; open the two case studies.
 8. **Data Sources**: browse and update the Oman database (edits are checked and logged).
 9. **Methodology & Validation**: formulas, case studies and a button that runs the test suite.
 
-## 3. AI assistant (optional)
+## 3. AI features and the optional API key
+Without a key the AI features run offline from the built-in process knowledge base
+(`ofa/knowledge/processes.py`: quicklime, bottled water, methanol, urea, HDPE pipes, air separation,
+plus a generic process) and the rule-based assistant (`ofa/ai/offline.py`): input drafting, block flow
+diagrams, result interpretation, drivers, scenarios, location advice. A key adds Claude for open-ended
+questions and for drafting products outside the knowledge base (validated and labelled
+"AI (Claude) draft – unverified").
+
 Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and set
 `ANTHROPIC_API_KEY` (and optionally `AI_MODEL`, default `claude-opus-5-5`). Environment
 variables with the same names also work, or paste a key on the AI page for the current session
@@ -54,14 +68,15 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 ## 6. Project layout
 | Path | Content |
 |---|---|
-| `Home.py`, `pages/` | Streamlit user interface (11 pages) |
+| `Home.py`, `pages/` | Streamlit user interface (12 pages) |
 | `ofa/engine/` | Deterministic calculation engine (CAPEX, operations, tax, financing, cash flow, indicators) |
 | `ofa/data/` | Oman database (SQLite + JSON seed), location application, source listing |
 | `ofa/analysis/` | Scenarios, sensitivity, location comparison |
-| `ofa/ai/` | AI assistant, read-only tools, rule-based insights |
-| `ofa/reporting/` | PDF report and Excel export |
+| `ofa/ai/` | Input drafter, offline assistant, Claude assistant with read-only tools, insights |
+| `ofa/knowledge/` | Process knowledge base (templates with labelled values) |
+| `ofa/reporting/` | PDF report, Excel export, block flow diagrams |
 | `samples/` | Case A (quicklime, Duqm) and Case B (bottled water, Muscat) |
-| `tests/` | 146 automated tests |
+| `tests/` | automated tests (see docs/VALIDATION.md) |
 | `validation/` | Independent recalculation and validation-report generator |
 | `docs/` | Requirements traceability, architecture, methodology, data sources, validation, screenshots |
 | `deliverables/` | Presentation (.pptx), technical report (.docx/.pdf), sample PDF report and Excel workbook |
@@ -76,5 +91,6 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | P5 | Scenarios, sensitivity, location comparison | Done |
 | P6 | AI assistant | Done (tested with a simulated model; not tested live) |
 | P7 | PDF report + Excel export, data sources page | Done |
-| P8 | Case studies + independent validation | Done: 146/146 tests pass |
+| P8 | Case studies + independent validation | Done (see docs/VALIDATION.md) |
+| P10 | AI-drafted inputs (Quick Start), block flow diagrams, offline AI assistant | Done |
 | P9 | Slides, technical report, package | Done |

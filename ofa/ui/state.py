@@ -156,3 +156,11 @@ def kpi(label: str, value: str, sub: str = "") -> str:
 def badge(status: str) -> str:
     t, c = STATUS_BADGE.get(status, (status, "b-na"))
     return f'<span class="badge {c}">{t}</span>'
+
+
+def go(page_path: str, label: str = "Open the results") -> None:
+    """Switch page; when the page registry is unavailable (a page run on its own), show a link instead."""
+    try:
+        st.switch_page(page_path)
+    except st.errors.StreamlitAPIException:
+        st.success(f"Done. {label} from the sidebar.")

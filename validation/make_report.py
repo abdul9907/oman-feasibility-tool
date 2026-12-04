@@ -28,6 +28,9 @@ WHAT = {
     "test_ui_pages.py": "Every Streamlit page runs headlessly with both case studies; report button",
     "test_ai.py": "AI tools are read-only, proposals need approval, refusal/max-token handling (simulated model)",
     "test_reporting.py": "PDF has all sections and prints the engine NPV; Excel formula NPV equals engine NPV",
+    "test_ai_drafting.py": "Offline AI: every drafted value labelled, stoichiometry, drafts run through the engine, "
+                           "unavailable Oman values requested not guessed, review edits, Claude template guard, "
+                           "offline assistant, block flow diagrams, quick-start page",
     "test_independent.py": "Independent recalculation of both case studies equals the engine",
 }
 

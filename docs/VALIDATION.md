@@ -1,19 +1,20 @@
 # Validation report
 
-Generated 04 December 2026 16:19 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
+Generated 04 December 2026 18:30 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
 
 ## 1. Automated test suite
 
-**Result: 146 passed, 0 failed** (pytest exit code 0, 25 s).
+**Result: 164 passed, 0 failed** (pytest exit code 0, 34 s).
 
 | Test file | Passed | Failed | What it checks |
 |---|---:|---:|---|
 | `test_ai.py` | 8 | 0 | AI tools are read-only, proposals need approval, refusal/max-token handling (simulated model) |
+| `test_ai_drafting.py` | 16 | 0 | Offline AI: every drafted value labelled, stoichiometry, drafts run through the engine, unavailable Oman values requested not guessed, review edits, Claude template guard, offline assistant, block flow diagrams, quick-start page |
 | `test_data.py` | 12 | 0 | Oman database integrity rules, provenance, user values never overwritten, incentives only when claimed, unavailable values block calculation, JSON import |
 | `test_engine.py` | 57 | 0 | Engine against hand calculations, closed-form results and numpy-financial; double-counting safeguards; IRR none/multiple; MSP; break-even; validation errors |
 | `test_independent.py` | 16 | 0 | Independent recalculation of both case studies equals the engine |
 | `test_reporting.py` | 6 | 0 | PDF has all sections and prints the engine NPV; Excel formula NPV equals engine NPV |
-| `test_ui_pages.py` | 25 | 0 | Every Streamlit page runs headlessly with both case studies; report button |
+| `test_ui_pages.py` | 27 | 0 | Every Streamlit page runs headlessly with both case studies; report button |
 | `test_units.py` | 22 | 0 | Unit conversion and dimension checks (rates, schedules, mass/volume needs density) |
 
 ## 2. Case studies

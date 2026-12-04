@@ -240,6 +240,8 @@ class Project:
     # incentives the investor expects to qualify for, by location: {"sohar_fz": ["tax_holiday"]}
     incentives_claimed: dict[str, list] = field(default_factory=dict)
     land_use_class: str = "heavy"           # heavy | medium | light (zones with tiered land rent)
+    # process description for the block flow diagram: steps, feeds, products, by-products, emissions
+    process: dict = field(default_factory=dict)
 
     # -- serialisation --------------------------------------------------------------------
     def to_dict(self) -> dict:

@@ -2,6 +2,8 @@
 import pandas as pd
 import streamlit as st
 
+from ofa.ai.drafter import process_for
+from ofa.reporting import bfd
 from ofa.ui import charts
 from ofa.ui.state import kpi, num, omr, page, pct, require_results
 
@@ -48,7 +50,8 @@ if npv is not None:
     st.info(verdict + " This is a screening-level estimate; see the sensitivity and scenario pages "
             "before drawing conclusions.")
 
-t1, t2, t3, t4, t5 = st.tabs(["Cash flows", "Costs", "Unit cost", "Indicator details", "Cash-flow table"])
+t1, t2, t3, t4, t5, t6 = st.tabs(["Cash flows", "Costs", "Unit cost", "Indicator details", "Cash-flow table",
+                                  "Process (block flow diagram)"])
 df = r.table
 
 def show(fig, data: pd.DataFrame, key: str):
@@ -109,3 +112,13 @@ with t5:
     st.dataframe(df[cols].round(2), use_container_width=True, hide_index=True)
     st.download_button("Download full cash-flow table (CSV)", df.to_csv(index=False).encode(),
                        "cash_flows.csv", "text/csv")
+with t6:
+    proc = process_for(st.session_state["project"])
+    c1, c2 = st.columns([1.3, 1])
+    c1.image(bfd.png(proc), use_container_width=True)
+    c2.markdown(f"**Process route:** {st.session_state['project'].meta.technology or 'not specified'}")
+    if proc.get("reaction"):
+        c2.markdown(f"**Chemistry / basis:** {proc['reaction']}")
+    c2.caption(f"Diagram source: {proc.get('source', 'project inputs')}. Main steps come from the process "
+               "knowledge base; feeds are your material and utility lines. It is a screening-level block "
+               "diagram, not a process design.")

@@ -52,8 +52,8 @@ st.markdown(
 )
 
 ENTRY_POINTS = [
-    ("Start New Assessment", "Answer a short guided questionnaire, one step at a time, and build a "
-     "preliminary feasibility case for your plant.", "🚀", "pages/1_Setup_Wizard.py"),
+    ("Start New Assessment", "Answer four questions (industry, product, capacity, location); the AI "
+     "drafts every other input and a block flow diagram for you to approve.", "🚀", "pages/0_Quick_Start.py"),
     ("Continue Existing Assessment", "Open a saved project or upload a project file to keep "
      "working on it.", "📂", "pages/9_Projects.py"),
     ("Explore Sample Projects", "Walk through two worked case studies from different "
@@ -72,6 +72,7 @@ for col, (title, text, icon, target) in zip(cols, ENTRY_POINTS):
         if st.button("Open", key=f"btn_{title}", use_container_width=True):
             if title == "Start New Assessment":
                 st.session_state["wiz"], st.session_state["wiz_step"] = {}, 0
+                st.session_state.pop("qs_draft", None)
             st.switch_page(target)
 
 st.write("")

@@ -152,6 +152,22 @@ reads the database directly, so updating data never changes calculation code.
 
 ## 8. AI assistant design
 
+### 8.0 Offline AI (works without an API key)
+- **Input drafting** (`ofa/ai/drafter.py`): from industry, product, capacity and location, builds a complete
+  draft project from the process knowledge base (`ofa/knowledge/processes.py`). Stoichiometric figures are
+  computed from the reaction; other figures are labelled *AI draft – unverified* or *Placeholder – replace
+  with a quote*. Oman tariffs come only from the database; selling prices are never drafted. The user
+  reviews one table (edit, untick, approve); approved values are tagged `ai_draft_approved:<status>`,
+  edited ones `user_supplied`. Unavailable Oman values must be entered before approval.
+- **Block flow diagram** (`ofa/reporting/bfd.py`): steps, raw-material and utility feeds, product,
+  by-products and emissions; shown on the dashboard and in the PDF report.
+- **Offline assistant** (`ofa/ai/offline.py`): keyword intents answered only with engine outputs
+  (results, drivers, scenarios, locations, missing inputs, next steps, glossary).
+- With a key, Claude handles open-ended chat and can draft a template for a product outside the
+  knowledge base; that template is range-checked (`validate_template`) and labelled
+  *AI (Claude) draft – unverified*. If Claude fails, the offline path answers.
+
+
 - **Role:** industrial feasibility consultant. Explains questions and indicators, flags missing
   inputs, interprets results, identifies risks and drivers, drafts scenarios, explains location
   differences, lists information to obtain before a detailed study.
