@@ -55,7 +55,7 @@ OMR value.
 |---|---|
 | Revenue | saleable × price + Σ by-product output × by-product price (excl. output VAT) |
 | EBITDA | revenue − operating cost |
-| Depreciation | straight line (base / life) or declining balance (rate × book), separate classes for buildings and plant; non-cash |
+| Depreciation | straight line (base / life) or declining balance (rate × book), separate classes for buildings and plant; non-cash. Buildings base = (depreciable base − customs duty) × buildings ÷ direct cost; the rest is plant. Any book value left at year N is written off against the salvage value (salvage gain/loss in EBIT) |
 | EBIT | EBITDA − depreciation (+ salvage gain in year N) |
 | EBT | EBIT − interest |
 | Corporate tax | CIT × max(0, EBT − usable losses brought forward); zero in tax-holiday years; losses expire after the carry-forward period; holiday-year losses lapse unless the user enables carry-forward |

@@ -114,9 +114,11 @@ def compute_capex(project: Project, annual_nameplate_base: float) -> CapexResult
     vat_nonrec = input_vat - vat_rec
     dep_base = fci + vat_nonrec
 
-    buildings_direct = factor_lines["buildings"] + factor_lines["construction_expenses"]
-    share_bld = buildings_direct / (direct + indirect) if (direct + indirect) > 0 else 0.0
-    buildings_base = dep_base * share_bld
+    # Buildings class for tax depreciation: the buildings share of direct cost, applied to the
+    # depreciable base excluding customs duty (duty is paid on imported equipment, so it is plant).
+    # Indirect costs, contingency and start-up are thereby allocated pro rata to all direct items.
+    share_bld = factor_lines["buildings"] / direct if direct > 0 else 0.0
+    buildings_base = (dep_base - duty) * share_bld
 
     cats = {"Equipment (delivered)": pec, "Customs duties": duty}
     for key, val in factor_lines.items():
