@@ -92,6 +92,28 @@ class Registry:
         self.con.execute(f"INSERT OR REPLACE INTO parameters ({','.join(FIELDS)}) VALUES "
                          f"({','.join('?' * len(FIELDS))})", [row[k] for k in FIELDS])
 
+    def import_json(self, text: str) -> int:
+        """Replace the database with an exported/edited JSON file. Every record is checked first;
+        nothing is changed if any record fails the integrity rules."""
+        data = json.loads(text)
+        params, locs = data.get("parameters"), data.get("locations")
+        if not isinstance(params, list) or not isinstance(locs, list):
+            raise DataIntegrityError("file must contain 'parameters' and 'locations' lists")
+        for p in params:
+            check_integrity(p)
+        ts = _dt.datetime.now().isoformat(timespec="seconds")
+        with self.con:
+            self.con.execute("DELETE FROM parameters")
+            self.con.execute("DELETE FROM locations")
+            for p in params:
+                self._insert(p)
+            for loc in locs:
+                self.con.execute("INSERT INTO locations VALUES (?, ?)",
+                                 (loc["id"], json.dumps(loc, ensure_ascii=False)))
+            self.con.execute("INSERT INTO change_log VALUES (?,?,?,?,?,?)",
+                             (ts, "*", "import", "", f"{len(params)} parameters", "JSON import"))
+        return len(params)
+
     def export_json(self) -> str:
         return json.dumps({"schema_version": 1, "exported": _dt.date.today().isoformat(),
                            "base_currency": "OMR", "parameters": self.parameters(),

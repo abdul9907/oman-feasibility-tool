@@ -17,3 +17,13 @@ def test_page_runs(page, sample):
     at.session_state["project"] = load(sample)
     at.run()
     assert not at.exception, [e.message for e in at.exception]
+
+
+def test_report_page_generates_files():
+    at = AppTest.from_file(str(ROOT / "pages" / "8_Report.py"), default_timeout=180)
+    at.session_state["project"] = load(sorted(SAMPLES.glob("*.json"))[0])
+    at.run()
+    at.button[0].click().run()
+    assert not at.exception, [e.message for e in at.exception]
+    pdf, xlsx = at.session_state["report_files"]
+    assert pdf[:5] == b"%PDF-" and xlsx[:2] == b"PK"

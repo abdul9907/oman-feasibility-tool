@@ -123,3 +123,20 @@ def test_user_supplied_input_not_overwritten(reg):
     p.provenance["tax.cit_rate"] = "user_supplied"
     q, _ = apply_location(p, reg, "sohar_ic")
     assert q.tax.cit_rate == 0.03
+
+
+def test_import_json_roundtrip_and_rejects_bad_records():
+    import json
+
+    from ofa.data.registry import DataIntegrityError, Registry
+    a = Registry(":memory:")
+    text = a.export_json()
+    b = Registry(":memory:")
+    assert b.import_json(text) == len(a.parameters())
+    bad = json.loads(text)
+    unav = next(p for p in bad["parameters"] if p["status"] == "unavailable")
+    unav["value"] = 0.05  # an 'unavailable' record may not carry a guessed value
+    before = b.parameters()
+    with pytest.raises(DataIntegrityError):
+        b.import_json(json.dumps(bad))
+    assert b.parameters() == before  # nothing changed
