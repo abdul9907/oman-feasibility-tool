@@ -19,7 +19,7 @@ reg = registry()
 c1, c2, c3 = st.columns(3)
 c1.metric("NPV", omr(r.value("npv")))
 c2.metric("IRR", pct(r.value("irr")))
-c3.metric("Minimum selling price", omr(r.value("msp"), unit="OMR/unit"))
+c3.metric("Minimum selling price", omr(r.value("msp"), 2, r.indicators["msp"].unit))
 
 st.markdown("##### Report options")
 o1, o2 = st.columns(2)
