@@ -1,32 +1,80 @@
 # Oman Industrial Feasibility Assistant
 
 AI-enabled techno-economic feasibility assessment tool for industrial projects in Oman
-(CHPE5412 Plant and Process Design, Sultan Qaboos University).
+(CHPE5412 Plant and Process Design, Sultan Qaboos University, December 2026).
 
-## Run locally
+A web app that takes an investor from a project idea to a screening-level answer: capital and
+operating cost, discounted cash flows, NPV, IRR, paybacks, minimum selling price, break-even,
+scenarios, sensitivity, a comparison of Omani locations, and a downloadable PDF report and
+Excel workbook. Every Oman-specific value carries its source, retrieval date and status.
+
+## 1. Install and run (Windows, macOS, Linux)
+Requires Python 3.10 or newer.
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run Home.py
+streamlit run Home.py              # opens http://localhost:8501
 ```
-Run the tests with `python -m pytest`.
+Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report from a fresh run:
+`python -m validation.make_report`. Independent recalculation of the case studies:
+`python -m validation.independent_check`.
 
-The AI assistant is optional: copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`
-and add an API key. Everything else works without it.
+## 2. Using the tool
+1. **Home → Start new assessment**: the setup wizard asks one question at a time (required items
+   marked ●, optional ○ can be skipped) and ends with a review page.
+2. **Results Dashboard**: 12 indicators; *Indicator details* shows each formula, method and inputs.
+3. **Project Inputs**: edit any CAPEX, OPEX, revenue, financing or tax value; enter your own value
+   for any Oman parameter marked unavailable or dated; claim incentives you are eligible for.
+4. **Scenarios / Sensitivity / Location Comparison**: what-if analysis.
+5. **AI Assistant**: rule-based insights always; chat when an API key is configured.
+6. **Report**: download the PDF report and the Excel workbook.
+7. **Projects**: save, reopen, download or upload assessments; open the two case studies.
+8. **Data Sources**: browse and update the Oman database (edits are checked and logged).
+9. **Methodology & Validation**: formulas, case studies and a button that runs the test suite.
 
-## Documentation
-- `docs/REQUIREMENTS_TRACEABILITY.md`: every guideline requirement mapped to a feature, module and test
-- `docs/ARCHITECTURE.md`: stack, modules, data model, accounting rules, Oman database, AI design
+## 3. AI assistant (optional)
+Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and set
+`ANTHROPIC_API_KEY` (and optionally `AI_MODEL`, default `claude-opus-5-5`). Environment
+variables with the same names also work, or paste a key on the AI page for the current session
+only. `secrets.toml` is git-ignored. The assistant reads results through read-only tools; any
+assumption it proposes needs your approval. The rest of the app works without a key.
 
-## Build status
+## 4. Deploy (Streamlit Community Cloud)
+Push this folder to a GitHub repository, create an app at share.streamlit.io with main file
+`Home.py`, and add `ANTHROPIC_API_KEY` under the app's *Secrets* if you want the AI chat.
+The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fresh deploy.
+
+## 5. Known data gaps (supply your own value in Project Inputs → Location data)
+- Electricity Cost Reflective Tariff for users above 100 MWh/yr (Nama Electricity Supply 2026 PDF; link stored)
+- Industrial natural-gas price (set by allocation agreement with the Ministry of Energy and Minerals)
+- Land lease rates for Sohar, Salalah and Al Mazunah free zones
+- SEZAD land and seasonal electricity figures are official but dated (2019 page): confirm before use
+
+## 6. Project layout
+| Path | Content |
+|---|---|
+| `Home.py`, `pages/` | Streamlit user interface (11 pages) |
+| `ofa/engine/` | Deterministic calculation engine (CAPEX, operations, tax, financing, cash flow, indicators) |
+| `ofa/data/` | Oman database (SQLite + JSON seed), location application, source listing |
+| `ofa/analysis/` | Scenarios, sensitivity, location comparison |
+| `ofa/ai/` | AI assistant, read-only tools, rule-based insights |
+| `ofa/reporting/` | PDF report and Excel export |
+| `samples/` | Case A (quicklime, Duqm) and Case B (bottled water, Muscat) |
+| `tests/` | 146 automated tests |
+| `validation/` | Independent recalculation and validation-report generator |
+| `docs/` | Requirements traceability, architecture, methodology, data sources, validation, screenshots |
+| `deliverables/` | Presentation (.pptx), technical report (.docx/.pdf), sample PDF report and Excel workbook |
+
+## 7. Build status
 | Part | Content | Status |
 |---|---|---|
-| P1 | Requirements, architecture, skeleton, unit system, landing page | Done |
-| P2 | Calculation engine + verification tests (79 passing) | Done |
-| P3 | Oman database with referenced sources | Planned |
-| P4 | Setup wizard + dashboard | Planned |
-| P5 | Scenarios, sensitivity, location comparison | Planned |
-| P6 | AI assistant | Planned |
-| P7 | PDF report + Excel export | Planned |
-| P8 | Case studies + validation | Planned |
-| P9 | Slides, technical report, final package | Planned |
+| P1 | Requirements, architecture, unit system, landing page | Done |
+| P2 | Calculation engine + verification tests | Done |
+| P3 | Oman database with referenced sources | Done |
+| P4 | Setup wizard + dashboard | Done |
+| P5 | Scenarios, sensitivity, location comparison | Done |
+| P6 | AI assistant | Done (tested with a simulated model; not tested live) |
+| P7 | PDF report + Excel export, data sources page | Done |
+| P8 | Case studies + independent validation | Done: 146/146 tests pass |
+| P9 | Slides, technical report, package | Done |

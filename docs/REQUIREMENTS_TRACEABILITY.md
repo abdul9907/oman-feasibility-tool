@@ -133,3 +133,13 @@ conversion; nameplate vs actual vs saleable production; equity vs project cash f
 salvage value; capacity utilization ramp-up over time; AI suggestions require user approval;
 app works without an AI key; Excel export; save and reopen assessments. All are covered in the
 architecture and assigned to parts P2-P7.
+
+## Final delivery check (4 December 2026)
+| Guideline item | Delivered in |
+|---|---|
+| G4.1–G4.6 functional tool, database, indicators, locations, reports | `Home.py`, `pages/1`–`11`, `ofa/` |
+| G4.7 two case studies + independent verification | `samples/`, `validation/independent_check.py`, `docs/VALIDATION.md` (generated from a test run) |
+| G6.1 source code, database, instructions | repository, `ofa/data/seed/oman_parameters.json`, `README.md` |
+| G6.2 PowerPoint, ≤ 15 slides | `deliverables/CHPE5412_Oman_Feasibility_Tool_Presentation.pptx` (13 slides) |
+| G6.3 technical report, ≤ 5 pages | `deliverables/CHPE5412_Technical_Report.docx` / `.pdf` (4 pages) |
+| G7 ethical integrity statement | technical report §7, PDF report final section, slide 13 |
