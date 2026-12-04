@@ -27,10 +27,10 @@ const cap = (s) => new Paragraph({ children: [t(s, { size: 18, italics: true, co
 const body = [
   new Paragraph({ children: [new TextRun({ text: "AI-Enabled Techno-Economic Feasibility Assessment Tool for Industrial Projects in Oman", font: "Cambria", size: 32, bold: true, color: TEAL })], spacing: { after: 80 } }),
   new Paragraph({ children: [t("Technical report · CHPE5412 Plant and Process Design · Sultan Qaboos University · December 2026", { color: "5B6B70" })], spacing: { after: 40 } }),
-  new Paragraph({ children: [t("Team: [student names and IDs]", { color: "5B6B70" })], spacing: { after: 160 } }),
+  new Paragraph({ children: [t("Prepared by: Abdulrahman Al Maani (ID 142097)", { color: "5B6B70" })], spacing: { after: 160 } }),
 
   H("1. Objective and scope"),
-  P("Investors considering a manufacturing plant in Oman need a quick, defensible answer to one question before paying for a detailed feasibility study: is the project worth studying further, and where should it be located? We developed the Oman Industrial Feasibility Assistant, a web application that turns a short guided interview into capital and operating cost estimates, discounted cash flows, profitability indicators, risk analysis, a location comparison and a downloadable report. The tool is a screening instrument (AACE Class 4–5, about −30 % to +50 %); it does not replace a detailed study or constitute investment advice."),
+  P("Investors considering a manufacturing plant in Oman need a quick, defensible answer to one question before paying for a detailed feasibility study: is the project worth studying further, and where should it be located? This project developed the Oman Industrial Feasibility Assistant, a web application that turns a short guided interview into capital and operating cost estimates, discounted cash flows, profitability indicators, risk analysis, a location comparison and a downloadable report. The tool is a screening instrument (AACE Class 4–5, about −30 % to +50 %); it does not replace a detailed study or constitute investment advice."),
 
   H("2. Tool development methodology"),
   P("The application is written in Python and served with Streamlit. It is organised in five layers with one rule between them: the optional AI assistant may read and explain results, but every number comes from a single deterministic engine, so the dashboard, PDF report and Excel workbook always show identical figures."),
@@ -88,7 +88,7 @@ const body = [
   Bl("The AI assistant was tested with a simulated model; live answers depend on the chosen model and remain advisory."),
 
   H("7. Ethical integrity and responsible use of AI"),
-  P([t("Disclosure. ", { bold: true }), t("Anthropic's Claude (Claude Code, Opus 5.5 model) was used to help design and write the source code, tests and documentation, and Claude is the optional assistant inside the tool. The team reviewed, ran and tested the work and remains fully responsible for it.")]),
+  P([t("Disclosure. ", { bold: true }), t("Anthropic's Claude (Claude Code, Opus 5.5 model) was used to help design and write the source code, tests and documentation, and Claude is the optional assistant inside the tool. The author reviewed, ran and tested the work and remains fully responsible for it.")]),
   P([t("Data and traceability. ", { bold: true }), t("No data, references, results or validation outcomes were fabricated. Every Oman value stores its source organisation, URL, retrieval date and status; values that could not be confirmed are marked unavailable rather than estimated. All reported results come from executed code, and the validation figures come from an actual test run.")]),
   P([t("Transparency and verification. ", { bold: true }), t("Each indicator shows its formula, method and inputs; the methodology is documented in the app and report. Economic results were verified independently of the engine and of the AI, which cannot calculate or change results.")]),
   P([t("Acknowledgment, privacy and IP. ", { bold: true }), t("External sources and open-source software are cited below. Project data stay in the user's session or saved files; only when the AI assistant is used are the project's inputs and results sent to the AI provider. API keys are never written to files. Third-party data remain the property of their publishers.")]),
@@ -101,7 +101,7 @@ const body = [
     "PwC Worldwide Tax Summaries, Oman – Other taxes; Tax credits and incentives. https://taxsummaries.pwc.com/oman/corporate/other-taxes (accessed 4 Dec 2026).",
     "Central Bank of Oman. Fixed peg. https://cbo.gov.om/Pages/FixedPeg.aspx (accessed 4 Dec 2026).",
     "Oman Observer (29 Dec 2024). New electricity tariffs come into effect on Wednesday (APSR). https://www.omanobserver.om/article/1164130/oman/community/new-electricity-tariffs-come-into-effect-on-wednesday (accessed 4 Dec 2026).",
-    "Nama Electricity Supply. Cost Reflective Tariff 2026, statement of charges. https://supply.nama.om (listed; not retrievable from our environment).",
+    "Nama Electricity Supply. Cost Reflective Tariff 2026, statement of charges. https://supply.nama.om (listed; could not be downloaded during this work).",
     "Oman Customs. Customs exemptions. https://www.customs.gov.om/en/business-services/procedural_services/customs-exemptions/ (accessed 4 Dec 2026).",
     "Nama Water Services. Services tariffs and fees. https://nws.nama.om/en-us/Services-and-Products/Services-Tariffs-and-Fees (accessed 4 Dec 2026).",
     "SEZAD. Setup & running cost. https://duqm.gov.om/en/invest/start-your-business/setup-running-cost (accessed 4 Dec 2026).",

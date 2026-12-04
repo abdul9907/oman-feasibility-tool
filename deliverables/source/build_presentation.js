@@ -14,7 +14,7 @@ const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 pres.title = "AI-Enabled Techno-Economic Feasibility Assessment Tool for Industrial Projects in Oman";
-pres.author = "CHPE5412 project team";
+pres.author = "Abdulrahman Al Maani";
 const C = pres.SchemeColor;
 const W = 13.333;
 
@@ -68,8 +68,8 @@ s.addText("AI-Enabled Techno-Economic Feasibility Assessment Tool for Industrial
   { x: 0.8, y: 1.6, w: 9.2, h: 2.4, fontFace: "Cambria", fontSize: 38, bold: true, color: C.background1, isTextBox: true, margin: 0, valign: "bottom" });
 s.addText("Oman Industrial Feasibility Assistant · a working web app for a rapid, transparent first look at an industrial investment",
   { x: 0.8, y: 4.2, w: 9.0, h: 0.9, fontSize: 18, color: "CFE3E8", isTextBox: true, margin: 0 });
-s.addText("CHPE5412 Plant and Process Design · Sultan Qaboos University · December 2026",
-  { x: 0.8, y: 6.2, w: 9, h: 0.4, fontSize: 14, color: "CFE3E8", isTextBox: true, margin: 0 });
+s.addText([{ text: "Abdulrahman Al Maani · ID 142097", options: { bold: true, breakLine: true } }, { text: "CHPE5412 Plant and Process Design · Sultan Qaboos University · December 2026" }],
+  { x: 0.8, y: 5.9, w: 9.2, h: 0.8, fontSize: 14, color: "CFE3E8", isTextBox: true, margin: 0 });
 [["146", "automated tests passed"], ["2", "validated case studies"], ["25", "sourced Oman parameters"]].forEach((k, i) => {
   const y = 1.6 + i * 1.6;
   s.addText(k[0], { x: 10.3, y, w: 2.5, h: 0.85, fontFace: "Cambria", fontSize: 48, bold: true, color: "F2A65A", isTextBox: true, margin: 0 });
@@ -221,7 +221,7 @@ s.addNotes("Be explicit: the tool helps decide whether to spend on a detailed st
 pres.addSection({ title: "Close" });
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Close" });
 s.addText("Ethical integrity and live demonstration", { x: 0.8, y: 0.7, w: 11.7, h: 0.9, fontFace: "Cambria", fontSize: 36, bold: true, color: C.background1, isTextBox: true, margin: 0 });
-s.addText([{ text: "AI was used to help write code and documents; the team reviewed, tested and is responsible for all of it.", options: { bullet: true, breakLine: true } },
+s.addText([{ text: "AI was used to help write code and documents; the author reviewed, tested and is responsible for all of it.", options: { bullet: true, breakLine: true } },
   { text: "No fabricated data, references or results: every Oman value carries its source and date, and unknown values are marked unavailable.", options: { bullet: true, breakLine: true } },
   { text: "Validation outcomes come from executed tests and an independent recalculation.", options: { bullet: true, breakLine: true } },
   { text: "Only project inputs and results are sent to the AI service, and only when the assistant is used.", options: { bullet: true } }],
