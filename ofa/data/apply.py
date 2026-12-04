@@ -1,0 +1,157 @@
+"""Bridge between the Oman database and a project: fill location-dependent inputs.
+
+Rules
+* A value the user entered themselves (provenance ``user_supplied``) is never overwritten.
+* Incentives are applied only if the user has claimed them for that location
+  (``project.incentives_claimed[location_id]``); otherwise they are reported as available.
+* If the database has no value (status ``unavailable``) and the user has not supplied one in
+  ``project.user_values``, the input is left empty so the engine asks for it instead of guessing.
+"""
+from __future__ import annotations
+
+from ..models import Project
+from ..units import OperatingSchedule, rate_to_annual
+from .registry import STATUS_LABEL, Registry
+
+CRT_THRESHOLD_KWH = 100_000      # APSR: non-residential > 100 MWh/yr use the Cost Reflective Tariff
+
+
+def _user_set(p: Project, path: str) -> bool:
+    return p.provenance.get(path) == "user_supplied"
+
+
+def _value(reg: Registry, p: Project, pid: str):
+    """Return (value, param, source_tag). User value wins for unavailable/outdated params."""
+    prm = reg.get(pid)
+    if prm is None:
+        return None, None, "missing"
+    if pid in p.user_values and prm["status"] in ("unavailable", "outdated", "user_supplied"):
+        return p.user_values[pid], prm, "user_supplied"
+    if prm["value"] is None:
+        return None, prm, "unavailable"
+    return prm["value"], prm, "sourced:" + pid
+
+
+def annual_electricity_kwh(p: Project) -> float:
+    try:
+        sched = OperatingSchedule(p.spec.hours_per_day, p.spec.days_per_year)
+        nameplate, _ = rate_to_annual(p.spec.capacity_value or 0, p.spec.capacity_unit, sched)
+    except Exception:  # noqa: BLE001 - estimate only
+        return 0.0
+    actual = nameplate * p.spec.utilization
+    return sum(m.specific_consumption * actual + m.fixed_annual_consumption
+               for m in p.opex.materials if m.category == "Electricity")
+
+
+def apply_location(project: Project, reg: Registry, location_id: str | None) -> tuple[Project, list[dict]]:
+    p = project.copy()
+    p.spec.location_id = location_id
+    report: list[dict] = []
+
+    def log(item, value, unit, tag, prm=None, note=""):
+        report.append({"item": item, "value": value, "unit": unit,
+                       "status": STATUS_LABEL.get(prm["status"], tag) if prm and not
+                       tag.startswith("user") else ("User-supplied" if tag.startswith("user")
+                                                    else tag),
+                       "source": (prm or {}).get("source_org", ""),
+                       "url": (prm or {}).get("source_url", ""), "note": note})
+
+    # --- national tax parameters -------------------------------------------------------
+    for path, pid, scale, label in [("tax.cit_rate", "cit_standard_rate", 0.01, "Corporate income tax"),
+                                    ("tax.vat_rate", "vat_standard_rate", 0.01, "VAT"),
+                                    ("tax.customs_duty_rate", "customs_duty_general", 0.01, "Customs duty"),
+                                    ("tax.loss_carryforward_years", "loss_carryforward_years", 1, "Loss carry-forward")]:
+        if _user_set(p, path):
+            log(label, None, "", "user_supplied", note="kept user value")
+            continue
+        v, prm, tag = _value(reg, p, pid)
+        if v is None:
+            log(label, None, "", tag, prm, "no value: enter it manually")
+            continue
+        obj, attr = path.split(".")
+        setattr(getattr(p, obj), attr, int(v) if scale == 1 else v * scale)
+        p.provenance[path] = tag
+        log(label, v, prm["unit"], tag, prm)
+
+    v, prm, tag = _value(reg, p, "fx_usd_omr")
+    if v is not None and not _user_set(p, "fx_rates.USD"):
+        p.fx_rates["USD"] = v
+        p.provenance["fx_rates.USD"] = tag
+        log("USD exchange rate", v, prm["unit"], tag, prm)
+
+    loc = reg.location(location_id) if location_id else None
+
+    # --- incentives ----------------------------------------------------------------------
+    if loc:
+        claimed = set(p.incentives_claimed.get(location_id, []))
+        for inc in loc.get("incentives", []):
+            applied = inc["id"] in claimed
+            if applied and inc["kind"] == "tax_holiday":
+                p.tax.tax_holiday_years = int(min(inc["value"], p.spec.lifetime_years))
+                p.tax.losses_cf_from_holiday = True
+                p.provenance["tax.tax_holiday_years"] = f"incentive:{location_id}"
+            if applied and inc["kind"] == "customs_exempt":
+                p.tax.customs_duty_rate = 0.0
+                p.provenance["tax.customs_duty_rate"] = f"incentive:{location_id}"
+            report.append({"item": f"Incentive: {inc['name']}", "value": inc["value"],
+                           "unit": inc["unit"],
+                           "status": "Applied (user expects to qualify)" if applied
+                           else "Available, not applied (eligibility not confirmed)",
+                           "source": inc["source_org"], "url": inc["source_url"],
+                           "note": inc["conditions"]})
+        if not claimed:
+            p.tax.tax_holiday_years = 0 if not _user_set(p, "tax.tax_holiday_years") \
+                else p.tax.tax_holiday_years
+
+    # --- land rental ---------------------------------------------------------------------
+    if loc and not _user_set(p, "opex.land_rent_omr_m2_yr"):
+        pid = loc.get("land_param")
+        if location_id == "sezad_duqm":
+            pid = {"heavy": "land_sezad_heavy", "medium": "land_sezad_medium",
+                   "light": "land_sezad_light"}.get(p.land_use_class, "land_sezad_heavy")
+        if pid is None:
+            pid = {"sohar_fz": "land_sohar_fz", "salalah_fz": "land_salalah_fz",
+                   "mazunah_fz": "land_mazunah_fz"}.get(location_id)
+        if pid:
+            v, prm, tag = _value(reg, p, pid)
+            p.opex.land_rent_omr_m2_yr = v
+            if v is not None:
+                p.provenance["opex.land_rent_omr_m2_yr"] = tag
+            log("Industrial land rental", v, (prm or {}).get("unit", "OMR/m²/yr"), tag, prm,
+                "" if v is not None else "Obtain a quotation from the zone operator and enter it")
+
+    # --- utilities -----------------------------------------------------------------------
+    kwh = annual_electricity_kwh(p)
+    elec_pid = "elec_nonresidential_flat" if kwh <= CRT_THRESHOLD_KWH else "elec_cost_reflective"
+    ev, eprm, etag = _value(reg, p, elec_pid)
+    wv, wprm, wtag = _value(reg, p, "water_commercial")
+    gv, gprm, gtag = _value(reg, p, "natural_gas_industrial")
+    usd = p.fx_rates.get("USD")
+    for i, m in enumerate(p.opex.materials):
+        path = f"opex.materials[{i}].price"
+        if _user_set(p, path):
+            continue
+        if m.category == "Electricity":
+            m.price = ev
+            p.provenance[path] = etag
+        elif m.category == "Water":
+            m.price = wv
+            p.provenance[path] = wtag
+        elif m.category == "Natural gas":
+            if gv is not None and m.unit.lower() == "mmbtu" and usd:
+                m.price = gv * usd
+                p.provenance[path] = gtag
+            else:
+                m.price = None
+    if any(m.category == "Electricity" for m in p.opex.materials):
+        note = (f"Estimated use {kwh/1000:,.0f} MWh/yr "
+                + ("≤ 100 MWh: flat non-residential tariff" if kwh <= CRT_THRESHOLD_KWH else
+                   "> 100 MWh: Cost Reflective Tariff applies"))
+        log("Electricity tariff", ev, (eprm or {}).get("unit", "OMR/kWh"), etag, eprm, note)
+    if any(m.category == "Water" for m in p.opex.materials):
+        log("Water tariff", wv, (wprm or {}).get("unit", "OMR/m³"), wtag, wprm)
+    if any(m.category == "Natural gas" for m in p.opex.materials):
+        log("Natural gas price", gv, (gprm or {}).get("unit", "USD/MMBtu"), gtag, gprm,
+            "Gas lines must use MMBtu as unit" if gv is not None else
+            "Enter the price from your gas-supply offer")
+    return p, report

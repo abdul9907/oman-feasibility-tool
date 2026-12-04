@@ -1,0 +1,158 @@
+"""Oman economic and regulatory database (SQLite), seeded from a version-controlled JSON file.
+
+* ``seed/oman_parameters.json`` is the reviewed, referenced source of truth shipped with the app.
+* The SQLite file (``data_store/oman.sqlite``) holds the working copy, including edits made on the
+  Data Sources page. Every edit is written to ``change_log``.
+* The calculation engine never reads this module: values reach the engine only through
+  :func:`ofa.data.apply.apply_location`, so updating data never changes calculation code.
+
+Integrity rule: a parameter may only be marked ``verified`` / ``verified_secondary`` /
+``outdated`` if it has a source organisation, a source URL and a retrieval date.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import sqlite3
+from pathlib import Path
+from typing import Optional
+
+SEED = Path(__file__).parent / "seed" / "oman_parameters.json"
+DEFAULT_DB = Path(__file__).resolve().parents[2] / "data_store" / "oman.sqlite"
+
+STATUSES = ("verified", "verified_secondary", "outdated", "unavailable", "user_supplied")
+STATUS_LABEL = {
+    "verified": "Verified (official source)",
+    "verified_secondary": "Verified (credible secondary source)",
+    "outdated": "Official but dated: confirm",
+    "unavailable": "Unavailable: user input required",
+    "user_supplied": "User-supplied",
+}
+FIELDS = ("id", "name", "value", "unit", "currency", "location", "category", "source_org",
+          "source_url", "date_retrieved", "effective", "conditions", "limitations", "status",
+          "secondary_sources", "engine_key")
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS parameters (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, value REAL, unit TEXT, currency TEXT,
+  location TEXT NOT NULL, category TEXT, source_org TEXT, source_url TEXT,
+  date_retrieved TEXT, effective TEXT, conditions TEXT, limitations TEXT,
+  status TEXT NOT NULL, secondary_sources TEXT, engine_key TEXT);
+CREATE TABLE IF NOT EXISTS locations (id TEXT PRIMARY KEY, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS change_log (
+  ts TEXT, param_id TEXT, field TEXT, old TEXT, new TEXT, note TEXT);
+"""
+
+
+class DataIntegrityError(ValueError):
+    pass
+
+
+def check_integrity(p: dict) -> None:
+    if p.get("status") not in STATUSES:
+        raise DataIntegrityError(f"{p.get('id')}: invalid status '{p.get('status')}'")
+    if p["status"] in ("verified", "verified_secondary", "outdated"):
+        missing = [k for k in ("source_org", "source_url", "date_retrieved") if not p.get(k)]
+        if missing:
+            raise DataIntegrityError(f"{p['id']}: status '{p['status']}' requires "
+                                     f"{', '.join(missing)}")
+        if p.get("value") is None:
+            raise DataIntegrityError(f"{p['id']}: a verified parameter needs a value")
+    if p["status"] == "unavailable" and p.get("value") is not None:
+        raise DataIntegrityError(f"{p['id']}: unavailable parameters must not carry a value")
+
+
+class Registry:
+    def __init__(self, path: Optional[Path | str] = None, seed: Path = SEED):
+        self.path = Path(path) if path else DEFAULT_DB
+        if str(self.path) != ":memory:":
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.con = sqlite3.connect(str(self.path), check_same_thread=False)
+        self.con.row_factory = sqlite3.Row
+        self.con.executescript(_SCHEMA)
+        if self.con.execute("SELECT COUNT(*) FROM parameters").fetchone()[0] == 0:
+            self.load_seed(seed)
+
+    # -- loading / export ----------------------------------------------------------------
+    def load_seed(self, seed: Path = SEED) -> None:
+        data = json.loads(Path(seed).read_text(encoding="utf-8"))
+        with self.con:
+            self.con.execute("DELETE FROM parameters")
+            self.con.execute("DELETE FROM locations")
+            for p in data["parameters"]:
+                check_integrity(p)
+                self._insert(p)
+            for loc in data["locations"]:
+                self.con.execute("INSERT INTO locations VALUES (?, ?)",
+                                 (loc["id"], json.dumps(loc, ensure_ascii=False)))
+
+    def _insert(self, p: dict) -> None:
+        row = {k: p.get(k) for k in FIELDS}
+        row["secondary_sources"] = json.dumps(p.get("secondary_sources") or [])
+        self.con.execute(f"INSERT OR REPLACE INTO parameters ({','.join(FIELDS)}) VALUES "
+                         f"({','.join('?' * len(FIELDS))})", [row[k] for k in FIELDS])
+
+    def export_json(self) -> str:
+        return json.dumps({"schema_version": 1, "exported": _dt.date.today().isoformat(),
+                           "base_currency": "OMR", "parameters": self.parameters(),
+                           "locations": self.locations()}, indent=2, ensure_ascii=False)
+
+    # -- queries ---------------------------------------------------------------------------
+    @staticmethod
+    def _row(r) -> dict:
+        d = dict(r)
+        d["secondary_sources"] = json.loads(d.get("secondary_sources") or "[]")
+        return d
+
+    def parameters(self, location: Optional[str] = None, category: Optional[str] = None) -> list[dict]:
+        q, a = "SELECT * FROM parameters WHERE 1=1", []
+        if location:
+            q += " AND location = ?"
+            a.append(location)
+        if category:
+            q += " AND category = ?"
+            a.append(category)
+        return [self._row(r) for r in self.con.execute(q + " ORDER BY category, id", a)]
+
+    def get(self, pid: str) -> Optional[dict]:
+        r = self.con.execute("SELECT * FROM parameters WHERE id = ?", (pid,)).fetchone()
+        return self._row(r) if r else None
+
+    def locations(self) -> list[dict]:
+        return [json.loads(r["data"]) for r in self.con.execute("SELECT data FROM locations")]
+
+    def location(self, lid: str) -> Optional[dict]:
+        r = self.con.execute("SELECT data FROM locations WHERE id = ?", (lid,)).fetchone()
+        return json.loads(r["data"]) if r else None
+
+    def change_log(self, limit: int = 200) -> list[dict]:
+        return [dict(r) for r in self.con.execute(
+            "SELECT * FROM change_log ORDER BY ts DESC LIMIT ?", (limit,))]
+
+    # -- updates ---------------------------------------------------------------------------
+    def update(self, pid: str, changes: dict, note: str = "") -> dict:
+        cur = self.get(pid)
+        if cur is None:
+            raise KeyError(pid)
+        new = {**cur, **changes}
+        if "value" in changes and "date_retrieved" not in changes and new["status"] != "user_supplied":
+            new["date_retrieved"] = _dt.date.today().isoformat()
+        check_integrity(new)
+        ts = _dt.datetime.now().isoformat(timespec="seconds")
+        with self.con:
+            for k, v in changes.items():
+                if cur.get(k) != v:
+                    self.con.execute("INSERT INTO change_log VALUES (?,?,?,?,?,?)",
+                                     (ts, pid, k, json.dumps(cur.get(k)), json.dumps(v), note))
+            self._insert(new)
+        return new
+
+    def add(self, p: dict, note: str = "added") -> None:
+        if self.get(p["id"]):
+            raise DataIntegrityError(f"Parameter '{p['id']}' already exists")
+        check_integrity(p)
+        with self.con:
+            self._insert(p)
+            self.con.execute("INSERT INTO change_log VALUES (?,?,?,?,?,?)",
+                             (_dt.datetime.now().isoformat(timespec="seconds"), p["id"], "*",
+                              "", json.dumps(p.get("value")), note))

@@ -235,6 +235,11 @@ class Project:
     fx_rates: dict[str, float] = field(default_factory=lambda: {"OMR": 1.0})
     provenance: dict[str, str] = field(default_factory=dict)
     notes: dict[str, str] = field(default_factory=dict)
+    # user-supplied values for database parameters that are unavailable/outdated (param id -> value)
+    user_values: dict[str, float] = field(default_factory=dict)
+    # incentives the investor expects to qualify for, by location: {"sohar_fz": ["tax_holiday"]}
+    incentives_claimed: dict[str, list] = field(default_factory=dict)
+    land_use_class: str = "heavy"           # heavy | medium | light (zones with tiered land rent)
 
     # -- serialisation --------------------------------------------------------------------
     def to_dict(self) -> dict:
