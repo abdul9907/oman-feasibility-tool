@@ -1,10 +1,10 @@
 # Validation report
 
-Generated 04 December 2026 18:30 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
+Generated 04 December 2026 18:33 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
 
 ## 1. Automated test suite
 
-**Result: 164 passed, 0 failed** (pytest exit code 0, 34 s).
+**Result: 164 passed, 0 failed** (pytest exit code 0, 33 s).
 
 | Test file | Passed | Failed | What it checks |
 |---|---:|---:|---|

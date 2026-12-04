@@ -59,19 +59,19 @@ with right:
         st.chat_message("user").markdown(q)
         if not key:
             with st.spinner("Working it out from the engine results..."):
-                answer = offline_answer(q, p, r, reg) + "\n\n<small>Offline assistant</small>"
+                answer = offline_answer(q, p, r, reg) + "\n\n*Answered by the offline assistant*"
         else:
             ctx = ToolContext(p, reg, proposals)
             with st.spinner("Consulting (the assistant is querying the calculation engine)..."):
                 try:
                     turn, hist = Assistant(ctx, api_key=key).ask(hist, q)
                     st.session_state["ai_history"] = hist
-                    answer = turn.text + ("\n\n<small>Tools used: " +
-                                          ", ".join(c["tool"] for c in turn.tool_calls) + "</small>"
+                    answer = turn.text + ("\n\n*Tools used: " +
+                                          ", ".join(c["tool"] for c in turn.tool_calls) + "*"
                                           if turn.tool_calls else "")
                 except Exception as exc:  # noqa: BLE001 - fall back to the offline assistant
-                    answer = (offline_answer(q, p, r, reg) + f"\n\n<small>Claude unavailable "
-                              f"({type(exc).__name__}); answered by the offline assistant.</small>")
+                    answer = (offline_answer(q, p, r, reg) + f"\n\n*Claude unavailable "
+                              f"({type(exc).__name__}); answered by the offline assistant.*")
         st.session_state["ai_display"] += [("user", q), ("assistant", answer)]
         st.rerun()
     if st.button("Clear conversation"):

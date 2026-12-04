@@ -36,9 +36,20 @@ def answer(question: str, p: Project, r: Results, reg: Registry) -> str:
     if re.search(r"driv|sensitiv|tornado|most|influen", q):
         lev = [k for k in ["selling_price", "utilization", "capex", "raw_material_price", "electricity_price",
                            "gas_price", "labour_cost"] if k in LEVERS]
+        if p.revenue.price is None:
+            lev = [k for k in lev if k != "selling_price"]
+            df, base = sensitivity.tornado(p, lev, 0.2, metric="msp")
+            if base is None or df.empty:
+                return "Enter a selling price to see what drives NPV."
+            unit = r.indicators["msp"].unit
+            lines = [f"{row.parameter}: MSP from {min(row.low_value, row.high_value):,.2f} to "
+                     f"{max(row.low_value, row.high_value):,.2f} {unit}" for row in df.head(4).itertuples()]
+            return (f"No selling price yet, so I measured what moves the minimum selling price "
+                    f"(base {base:,.2f} {unit}) when one input changes by ±20 %:\n" + _bullets(lines) +
+                    "\n\nCompare the MSP with prices you can achieve; enter a price to get NPV and IRR.")
         df, base = sensitivity.tornado(p, lev, 0.2)
         if base is None or df.empty:
-            return "Sensitivity needs an NPV, so enter a selling price first (the tool reports the MSP until then)."
+            return "Sensitivity needs an NPV: enter a selling price first."
         lines = [f"{row.parameter}: NPV from {_m(min(row.low_value, row.high_value))} to "
                  f"{_m(max(row.low_value, row.high_value))}" for row in df.head(4).itertuples()]
         flip = [row.parameter for row in df.itertuples() if min(row.low_value, row.high_value) < 0 < base]
