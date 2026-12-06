@@ -243,10 +243,12 @@
       "source_url": "https://www.omanobserver.om/article/1164130/oman/community/new-electricity-tariffs-come-into-effect-on-wednesday",
       "date_retrieved": "2026-12-04",
       "effective": "2025-01-01",
-      "conditions": "Flat 25 baisa/kWh for government, commercial, industrial and tourism accounts. Accounts above 100 MWh/yr must use the Cost Reflective Tariff instead.",
-      "limitations": "Most industrial plants exceed 100 MWh/yr and are on the CRT.",
+      "conditions": "APSR Decision 44/2024, effective 1 Jan 2025: flat 25 baisa/kWh for government, commercial, industrial and tourism accounts using up to 100 MWh/yr. Accounts above 100 MWh/yr are on the Cost Reflective Tariff instead.",
+      "limitations": "Secondary report (Oman Observer) of the official APSR decision; the decision text itself was not retrieved. Most production plants exceed 100 MWh/yr, so this rate usually does NOT apply to them.",
       "status": "verified_secondary",
-      "secondary_sources": [],
+      "secondary_sources": [
+        "https://www.omanobserver.om/article/1164082/oman/community/new-cost-reflective-electricity-tariff-system-announced"
+      ],
       "engine_key": "electricity"
     },
     {

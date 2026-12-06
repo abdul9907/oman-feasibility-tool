@@ -4,6 +4,7 @@ import streamlit as st
 
 from ofa.ai.assistant import configured_key
 from ofa.ai.drafter import CLAUDE_DRAFT, apply_review, claude_template, draft_project
+from ofa.data.guidance import how_to_obtain
 from ofa.defaults import INDUSTRIES
 from ofa.knowledge.processes import PLACEHOLDER, find_template
 from ofa.reporting import bfd
@@ -102,6 +103,10 @@ if d.missing:
     for c, m in zip(cols, d.missing):
         uv[m["id"]] = c.number_input(f"{m['name']} ({m['unit']})", min_value=0.0, value=None, format="%.4f",
                                      key=f"qs_uv_{m['id']}", help=m["conditions"])
+        prm = reg.get(m["id"])
+        if prm:
+            h = how_to_obtain(prm)
+            c.caption(f"Ask: {h['who']}. {h['what']}")
         if m["url"]:
             c.caption(f"[Source to check]({m['url']}) · {m['org']}")
 

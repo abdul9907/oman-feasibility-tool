@@ -1,8 +1,10 @@
 """Discounted-cash-flow mathematics: NPV, IRR, payback periods.
 
-Convention: end-of-year cash flows. Year index t is measured from the end of the last
-construction year (start of operation), so construction years have t ≤ 0 and operating years
-t = 1..N. Discount factor DF_t = (1 + r)^−t. NPV is therefore valued at start-up.
+Convention: discrete end-of-year (EOY) cash flows, as in Sullivan, Wicks & Koelling,
+Engineering Economy, Ch. 4-5. EOY 0 is the project start (decision point). With c construction
+years, construction spending falls at EOY 1..c, operation starts at EOY c and operating year j
+falls at EOY c + j. Discount factor DF_t = (1 + r)^−t, so NPV (= present worth, PW) is valued at
+EOY 0. FW = PW·(1 + r)^n and AW = PW·(A/P, r, n), with n the last EOY.
 """
 from __future__ import annotations
 
@@ -79,19 +81,48 @@ def irr(cash_flows, years) -> IRRResult:
                      "flows change sign more than once; use NPV for the decision")
 
 
-def payback(cash_flows, years) -> Optional[float]:
-    """Years after start-up (t = 0) until cumulative cash flow first becomes ≥ 0.
+def payback(cash_flows, years, start: float = 0.0) -> Optional[float]:
+    """Years after ``start`` (the EOY at which operation starts) until the cumulative cash flow
+    first becomes ≥ 0, with linear interpolation inside the recovery year.
 
-    Linear interpolation inside the recovery year. Returns None if never recovered.
-    Cash flows at t ≤ 0 (construction) form the initial cumulative position.
+    All cash flows at EOY ≤ start (construction, working capital) form the initial cumulative
+    position. Returns None if the investment is never recovered.
     """
     cf = np.asarray(cash_flows, dtype=float)
     t = np.asarray(years, dtype=float)
-    cum = float(np.sum(cf[t <= 0]))
+    cum = float(np.sum(cf[t <= start]))
     if cum >= 0:
         return 0.0
-    for c, year in zip(cf[t > 0], t[t > 0]):
+    for c, year in zip(cf[t > start], t[t > start]):
         if cum + c >= 0:
-            return float(year - 1 + (-cum / c if c > 0 else 0.0))
+            return float(year - 1 - start + (-cum / c if c > 0 else 0.0))
         cum += c
     return None
+
+
+def payback_eoy(cash_flows, years) -> Optional[int]:
+    """Textbook payback θ: the smallest EOY k at which the cumulative cash flow (from EOY 0)
+    is ≥ 0 (Sullivan et al., Eq. 5-9 / 5-10). Whole years, no interpolation."""
+    cum = np.cumsum(np.asarray(cash_flows, dtype=float))
+    t = np.asarray(years)
+    invested = False
+    for k, c in zip(t, cum):
+        if c < -1e-9:
+            invested = True
+        elif invested:
+            return int(k)
+    return None if invested else int(t[0])
+
+
+def future_worth(rate: float, pw: float, n: int) -> float:
+    """FW at EOY n of a present worth at EOY 0: FW = PW·(F/P, r, n)."""
+    return float(pw * (1.0 + rate) ** n)
+
+
+def annual_worth(rate: float, pw: float, n: int) -> float:
+    """Equivalent uniform annual worth over EOY 1..n: AW = PW·(A/P, r, n)."""
+    if n <= 0:
+        return float("nan")
+    if abs(rate) < 1e-12:
+        return float(pw / n)
+    return float(pw * rate * (1.0 + rate) ** n / ((1.0 + rate) ** n - 1.0))

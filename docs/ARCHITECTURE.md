@@ -109,7 +109,7 @@ These are enforced in code and each has a test.
    tax-deductible and appears only in the equity (levered) cash flow and the P&L.
 6. **Two cash-flow bases, never mixed.**
    - Project (unlevered, free cash flow to firm): revenue − OPEX − tax on unlevered profit − CAPEX
-     − ΔWC + salvage + WC recovery. Discounted at the project discount rate. Default NPV/IRR basis. NPV is valued at start of operation; paybacks are counted from start-up.
+     − ΔWC + salvage + WC recovery. Discounted at the project discount rate. Default NPV/IRR basis. NPV is the present worth at EOY 0 (project start); paybacks are counted from start-up.
    - Equity (levered, free cash flow to equity): adds debt drawdown, subtracts interest and principal,
      uses tax after interest. Discounted at the cost of equity.
 7. **Working capital** is invested before/at start-up, adjusted with production, and fully recovered
@@ -120,7 +120,9 @@ These are enforced in code and each has a test.
 
 ## 6. Calculation timeline
 
-- Years −k..0 = construction (default one year, CAPEX spending profile editable), year 1..N = operation.
+- End-of-year basis: EOY 0 = project start; construction year k spends at EOY k (k = 1..c, profile
+  editable; c = 0 means investment at EOY 0); operating year j at EOY c + j; terminal flows at EOY c + N.
+  See METHODOLOGY.md §1.
 - Utilization per year can follow a ramp-up profile (e.g. 60%, 80%, then steady state).
 - All money in OMR, real or nominal basis selected once per project (no mixing); optional
   escalation rates for prices and costs.

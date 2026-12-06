@@ -32,6 +32,11 @@ WHAT = {
                            "unavailable Oman values requested not guessed, review edits, Claude template guard, "
                            "offline assistant, block flow diagrams, quick-start page",
     "test_independent.py": "Independent recalculation of both case studies equals the engine",
+    "test_textbook_example.py": "Sullivan et al. Example 5-1 (PW, FW, AW, IRR, paybacks, Table 5-2) run "
+                                "through the engine; textbook answers not present in the engine code",
+    "test_timeline_and_features.py": "EOY timeline and phases, cash-flow components add up, lump-sum CAPEX, "
+                                     "feasibility gap, manufacture vs trade, Excel template round trip, "
+                                     "data guidance coverage",
 }
 
 
@@ -50,6 +55,46 @@ def run_pytest() -> tuple[Counter, Counter, int, float]:
         bad = tc.find("failure") is not None or tc.find("error") is not None
         (failed if bad else passed)[f] += 1
     return passed, failed, proc.returncode, total_time
+
+
+def textbook_section() -> list[str]:
+    from validation.textbook_example_5_1 import build_project, run
+    rows, r = run()
+    p = build_project()
+    out = ["## 3. Textbook validation: Engineering Economy, Example 5-1", "",
+           "Source: Sullivan, Wicks & Koelling, *Engineering Economy*, 17th ed. (Pearson, 2019), Example 5-1 "
+           "(PW, p. 223) and the same project in Examples 5-6 (FW), 5-8 (AW), 5-13 (IRR) and Table 5-2 "
+           "(paybacks).", "",
+           "**Problem.** Equipment costing $25,000 gives $8,000/yr of net savings for 5 years and has a "
+           "$5,000 market value at the end of year 5. MARR = 20 %/yr, end-of-year cash flows, no taxes.", "",
+           "**How it was entered** (`validation/textbook_example_5_1.py`): construction period 0 (investment at "
+           "EOY 0), known fixed capital 25,000, 1,000 units/yr sold at 8.00 with zero operating cost, salvage "
+           "20 % of fixed capital, discount rate 20 %, tax/VAT/duty/debt/working capital all zero. The tool "
+           "then runs its normal `evaluate()`; the book's answers are used only in this comparison.", "",
+           f"Cash flows produced by the engine (EOY 0–5): {', '.join(f'{x:,.0f}' for x in r.table.project_cash_flow)}.", "",
+           "| Quantity | Textbook | Tool | Difference | Result |", "|---|---:|---:|---:|---|"]
+    for x in rows:
+        isr = "rate" in x["quantity"]
+        f = (lambda v: f"{v:.4%}") if isr else (lambda v: f"{v:,.2f}")
+        res = "pass" if x["pass"] else ("explained: " + x["explanation"] if x["explanation"] else "FAIL")
+        out.append(f"| {x['quantity']} | {f(x['textbook'])} | {f(x['tool'])} | "
+                   f"{(x['difference'] * 100):+.4f} pp | {res} |" if isr else
+                   f"| {x['quantity']} | {f(x['textbook'])} | {f(x['tool'])} | {x['difference']:+,.2f} | {res} |")
+    out += ["", "Notes on the differences:", "",
+            "- PW, FW and AW differ from the book only in the second decimal: the book uses 4-digit interest "
+            "factors from its tables; the tool uses exact (1 + i)^n.",
+            "- Table 5-2 prints whole dollars and sums the rounded present worths, so its cumulative column "
+            "drifts by up to 0.5 $ per year from the exact sum; the tolerances allow exactly that.",
+            f"- The book's payback is the whole EOY at which the cumulative balance turns positive (θ = 4, θ′ = 5). "
+            f"The tool also reports an interpolated payback: {r.value('payback'):.3f} and "
+            f"{r.value('discounted_payback'):.3f} years. Both are the same quantity measured differently.",
+            "- Not reproduced: the book's continuous-compounding variant (PW = −$319.60), because the tool uses "
+            "discrete annual compounding throughout, as the course does.", "",
+            "**Corrections made to the tool as a result of this validation:** (1) NPV is now the present worth at "
+            "EOY 0 (project start) rather than at start-up, as in the textbook; (2) the textbook whole-year "
+            "payback θ/θ′ and FW/AW are now reported; (3) a project with no construction period (investment at "
+            "EOY 0) and a known total investment can now be entered.", ""]
+    return out
 
 
 def main() -> None:
@@ -94,7 +139,8 @@ def main() -> None:
             s = f"{v:.1%}" if i.unit.startswith("fraction") else (f"{v:,.4f}" if abs(v) < 1 else f"{v:,.2f}" if abs(v) < 1000 else f"{v:,.0f}")
             out.append(f"| {i.name} | {s} {'' if i.unit.startswith('fraction') else i.unit} |")
         out.append("")
-    out += ["## 3. Independent verification of the economic calculations", "",
+    out += textbook_section()
+    out += ["## 4. Independent verification of the economic calculations", "",
             "`validation/independent_check.py` recomputes each case **without importing the tool's "
             "engine or data model**: it reads the case JSON with the standard library, re-types the "
             "Peters et al. Table 6-9 factors, rebuilds CAPEX, production, OPEX, depreciation, loss "
@@ -112,7 +158,7 @@ def main() -> None:
             "- Hand-calculated mini-projects with closed-form NPV, payback and break-even (`test_engine.py`).",
             "- The Excel export recomputes NPV with its own `SUMPRODUCT` formula; recalculated in "
             "LibreOffice it equals the engine value (`test_reporting.py` checks the formula's inputs).", "",
-            "## 4. What this validation does not show", "",
+            "## 5. What this validation does not show", "",
             "- It shows the arithmetic and accounting are implemented as documented. It does not show "
             "that the illustrative input values (equipment costs, prices) are right for a real plant.",
             "- Oman parameters marked unavailable or dated in the database must be confirmed by the user.",

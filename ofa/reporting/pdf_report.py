@@ -26,6 +26,9 @@ from ..models import CAPEX_FACTOR_REFERENCE  # noqa: E402
 from ..ai.drafter import process_for  # noqa: E402
 from . import bfd  # noqa: E402
 from .bundle import ReportBundle  # noqa: E402
+from .assumptions import register  # noqa: E402
+from .cashflow_statement import COMPONENT_COLOR, COMPONENTS, long_table  # noqa: E402
+import numpy as np  # noqa: E402
 
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 TEAL = colors.HexColor("#0F5C6E")
@@ -184,7 +187,7 @@ def build_pdf(b: ReportBundle) -> bytes:
     except ValueError:
         pass
     story += [P("3. Project specifications", H1)]
-    row = df[df.year == r.steady_year].iloc[0]
+    row = df[df.operating_year == r.steady_year].iloc[0]
     story.append(table([["Item", "Value"], ["Industry", p.meta.industry], ["Product", p.meta.product],
                         ["Production capacity (nameplate)", f"{s.capacity_value:,.2f} {s.capacity_unit} "
                          f"= {r.nameplate_annual:,.0f} {u}/yr"],
@@ -194,8 +197,11 @@ def build_pdf(b: ReportBundle) -> bytes:
                          + (", ".join(f"{x:.0%}" for x in s.ramp_up) or "none")],
                         ["Actual / saleable production (steady state)",
                          f"{row.actual_production:,.0f} / {row.saleable_production:,.0f} {u}/yr"],
-                        ["Project lifetime", f"{s.lifetime_years} operating years + "
-                         f"{s.construction_years} construction year(s)"],
+                        ["Project timeline (end-of-year basis)",
+                         f"EOY 0 project start; construction EOY 1–{s.construction_years}; "
+                         f"operation EOY {s.construction_years + 1}–{s.construction_years + s.lifetime_years} "
+                         f"({s.lifetime_years} operating years)" if s.construction_years else
+                         f"Investment at EOY 0; operation EOY 1–{s.lifetime_years}"],
                         ["Location", locname]], [6 * cm, 10.8 * cm]))
 
     # ---- 4 Location and site assumptions
@@ -210,7 +216,15 @@ def build_pdf(b: ReportBundle) -> bytes:
                            [4.4 * cm, 1.6 * cm, 2.6 * cm, 3.6 * cm, 4.6 * cm], font=7))
 
     # ---- 5 Technical and economic assumptions
-    story += [P("5. Technical and economic assumptions", H1)]
+    story += [P("5. Technical and economic assumptions", H1),
+              P("Assumptions register: basis of each key external input. Only values read from the "
+                "responsible authority's own publication are labelled 'Official source'.", B)]
+    areg = register(p, b.registry)
+    story.append(table([["Input", "Value", "Unit", "Basis", "Source", "Date"]] +
+                       [[x.Input, "n/a" if x.Value is None else f"{x.Value:,.4g}", x.Unit, x.Basis,
+                         x.Source, x.Date] for x in areg.itertuples()],
+                       [3.4 * cm, 1.6 * cm, 1.9 * cm, 3.6 * cm, 4.2 * cm, 2.1 * cm], font=6.5))
+    story.append(Spacer(1, 4))
     mats = [["Input", "Category", "Consumption per unit product", "Price (OMR/unit)", "Provenance"]]
     for i, m in enumerate(p.opex.materials):
         mats.append([m.name, m.category, f"{m.specific_consumption:g} {m.unit}",
@@ -261,12 +275,12 @@ def build_pdf(b: ReportBundle) -> bytes:
                 f"{num(p.revenue.price)} OMR/{u} = main-product revenue {omr(row.revenue_main, 'OMR/yr')}; "
                 f"by-products {omr(row.revenue_byproducts, 'OMR/yr')}. Output VAT is not revenue.", B)]
     fig, ax = _ax("Annual revenue vs operating costs", "OMR/yr")
-    op = df[df.phase == "operation"]
+    op = df[df.operating_year > 0]
     w = 0.28
     ax.bar(op.year - w, op.revenue, w, label="Revenue", color=SERIES[0])
     ax.bar(op.year, op.variable_opex, w, label="Variable OPEX", color=SERIES[1])
     ax.bar(op.year + w, op.fixed_opex, w, label="Fixed OPEX", color=SERIES[2])
-    ax.set_xlabel("Operating year")
+    ax.set_xlabel("End of year (EOY)")
     ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper left", bbox_to_anchor=(0, -0.18))
     story.append(fig_img(fig))
 
@@ -285,13 +299,13 @@ def build_pdf(b: ReportBundle) -> bytes:
     # ---- 10 Methodology
     story += [PageBreak(), P("10. Economic calculation methodology", H1)]
     for t in [
-        "Timeline: end-of-year cash flows; construction years t ≤ 0, operation t = 1…N; NPV valued at start of operation.",
+        f"Timeline: discrete end-of-year (EOY) cash flows (Sullivan et al., Engineering Economy). EOY 0 = project start; construction year k spends at EOY k (k = 1…c); working capital at start-up (EOY c); operating year j at EOY c + j; salvage and working-capital recovery at the last EOY. NPV is the present worth at EOY 0.",
         "Production: nameplate (capacity × schedule) → actual (× utilization) → saleable (× saleable share).",
         f"CAPEX: ratio-factor method on delivered equipment cost ({CAPEX_FACTOR_REFERENCE}); customs duty and non-recoverable VAT capitalised; recoverable VAT excluded from TCI.",
         "Profit: EBITDA − depreciation (non-cash) − interest = EBT; corporate tax with tax holiday and loss carry-forward; net profit = EBT − tax.",
         "Project cash flow (unlevered): revenue − OPEX − tax on EBIT − capital spend − Δworking capital − recoverable VAT paid + VAT refunded + salvage. Used for NPV, IRR, paybacks and MSP.",
         "Equity cash flow (levered): project CF + interest tax shield − interest − principal + debt drawn. Loan principal is never an expense; incentives reduce tax or cost, never add revenue.",
-        "IRR: grid bracketing + Brent's method; reports no IRR or multiple IRRs where applicable. MSP: price giving project NPV = 0 (Brent's method on the full model). ROI = average net profit ÷ TCI. Paybacks counted from start-up with interpolation. Break-even: (fixed OPEX + depreciation) ÷ (unit revenue − unit variable cost)."]:
+        "IRR: grid bracketing + Brent's method; reports no IRR or multiple IRRs where applicable. MSP: price giving project NPV = 0 (Brent's method on the full model). ROI = average net profit ÷ TCI. Paybacks counted from start-up with interpolation; the whole-year textbook payback EOY (θ) is also given. Break-even: (fixed OPEX + depreciation) ÷ (unit revenue − unit variable cost)."]:
         story.append(P("• " + t, B))
 
     # ---- 11 Indicators
@@ -304,22 +318,46 @@ def build_pdf(b: ReportBundle) -> bytes:
     story.append(table(rows, [4.3 * cm, 2.6 * cm, 2.6 * cm, 7.3 * cm], font=7))
 
     # ---- 12 Cash-flow table
-    story += [PageBreak(), P("12. Annual cash-flow table (OMR)", H1)]
-    cols = ["year", "revenue", "opex", "depreciation", "interest", "corporate_tax", "net_profit",
-            "project_cash_flow", "cumulative_project_cf", "equity_cash_flow"]
-    hdr = ["Year", "Revenue", "OPEX", "Depr.", "Interest", "Tax", "Net profit", "Project CF",
-           "Cum. CF", "Equity CF"]
-    story.append(table([hdr] + [[int(x.year)] + [f"{x[c]:,.0f}" for c in cols[1:]]
-                                for _, x in df.iterrows()], font=6.4))
+    story += [PageBreak(), P("12. Annual cash-flow table (OMR, end-of-year basis)", H1)]
+    lt = long_table(df)
+    inv = (lt["Fixed capital investment"] + lt["Working capital investment"]
+           + lt["Recoverable VAT paid / refunded"])
+    term = lt["Terminal: salvage (market) value"] + lt["Terminal: working-capital recovery"]
+    short = {"Project start": "Start", "Investment": "Invest.", "Construction": "Constr.",
+             "Commissioning & ramp-up": "Ramp-up", "Operation": "Operation"}
+    hdr = ["EOY", "Phase", "Investment", "Op. CF pre-tax", "Income tax", "Terminal", "Net CF",
+           "Cum. CF", "Cum. PW", "Depr. (memo)", "Net profit"]
+    story.append(table([hdr] + [[int(lt.EOY[i]), short.get(lt.Phase[i], lt.Phase[i]),
+                                 f"{inv[i]:,.0f}",
+                                 f"{lt['Operating cash flow before tax (revenue − OPEX)'][i]:,.0f}",
+                                 f"{lt['Income tax (project basis)'][i]:,.0f}", f"{term[i]:,.0f}",
+                                 f"{lt['Net project cash flow'][i]:,.0f}",
+                                 f"{lt['Cumulative cash flow'][i]:,.0f}",
+                                 f"{lt['Cumulative present worth'][i]:,.0f}",
+                                 f"{lt['Depreciation (non-cash, memo)'][i]:,.0f}",
+                                 f"{df.net_profit.iloc[i]:,.0f}"] for i in range(len(lt))], font=6.2))
+    story.append(P("Investment = fixed capital + working capital + recoverable VAT timing (negative = "
+                   "outflow). Income tax is on the project (unlevered) basis used for NPV/IRR; net "
+                   "profit is after interest and tax. Depreciation is not a cash flow: it only "
+                   "reduces taxable income.", SM))
     fig, ax = _ax("Annual and cumulative project cash flow", "OMR")
-    ax.bar(df.year, df.project_cash_flow, color=[SERIES[0] if x >= 0 else SERIES[7] for x in df.project_cash_flow],
-           label="Annual project CF")
+    bottom_pos = np.zeros(len(df))
+    bottom_neg = np.zeros(len(df))
+    for name, f_, _k in COMPONENTS:
+        y = f_(df).astype(float).values
+        if np.all(np.abs(y) < 1e-6):
+            continue
+        pos, neg = np.clip(y, 0, None), np.clip(y, None, 0)
+        ax.bar(df.year, pos, bottom=bottom_pos, color=COMPONENT_COLOR[name], label=name, width=0.7)
+        ax.bar(df.year, neg, bottom=bottom_neg, color=COMPONENT_COLOR[name], width=0.7)
+        bottom_pos += pos
+        bottom_neg += neg
     ax.plot(df.year, df.cumulative_project_cf, color=SERIES[1], lw=2, marker="o", ms=3, label="Cumulative")
     ax.plot(df.year, df.cumulative_discounted_project_cf, color=SERIES[6], lw=2, marker="o", ms=3,
             label="Cumulative discounted")
     ax.axhline(0, color="#555", lw=0.8)
-    ax.set_xlabel("Year (0 = end of construction)")
-    ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper left", bbox_to_anchor=(0, -0.18))
+    ax.set_xlabel("End of year (EOY 0 = project start)")
+    ax.legend(frameon=False, fontsize=6.5, ncol=3, loc="upper left", bbox_to_anchor=(0, -0.18))
     story.append(fig_img(fig))
 
     # ---- 13 Scenarios

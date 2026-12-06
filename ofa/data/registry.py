@@ -22,11 +22,11 @@ DEFAULT_DB = Path(__file__).resolve().parents[2] / "data_store" / "oman.sqlite"
 
 STATUSES = ("verified", "verified_secondary", "outdated", "unavailable", "user_supplied")
 STATUS_LABEL = {
-    "verified": "Verified (official source)",
-    "verified_secondary": "Verified (credible secondary source)",
+    "verified": "Official source",
+    "verified_secondary": "Published secondary summary: confirm",
     "outdated": "Official but dated: confirm",
-    "unavailable": "Unavailable: user input required",
-    "user_supplied": "User-supplied",
+    "unavailable": "Not published: user input required",
+    "user_supplied": "User-supplied estimate",
 }
 FIELDS = ("id", "name", "value", "unit", "currency", "location", "category", "source_org",
           "source_url", "date_retrieved", "effective", "conditions", "limitations", "status",

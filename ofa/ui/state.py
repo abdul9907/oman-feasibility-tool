@@ -164,3 +164,15 @@ def go(page_path: str, label: str = "Open the results") -> None:
         st.switch_page(page_path)
     except st.errors.StreamlitAPIException:
         st.success(f"Done. {label} from the sidebar.")
+
+
+def next_steps(items: list[tuple[str, str, str]], title: str = "Next step") -> None:
+    """Show 'what to do next' links at the bottom of a page: [(page path, label, icon)]."""
+    st.divider()
+    st.markdown(f"**{title}**")
+    cols = st.columns(len(items))
+    for c, (path, label, icon) in zip(cols, items):
+        try:
+            c.page_link(path, label=label, icon=icon)
+        except Exception:  # noqa: BLE001 - page registry unavailable when a page runs on its own
+            c.caption(f"{icon} {label}")

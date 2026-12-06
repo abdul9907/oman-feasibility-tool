@@ -119,7 +119,7 @@ class ToolContext:
 
     def _get_cash_flow_table(self):
         r = evaluate(self.project, compute_msp=False)
-        cols = ["year", "utilization", "saleable_production", "revenue", "opex", "depreciation",
+        cols = ["year", "operating_year", "phase", "utilization", "saleable_production", "revenue", "opex", "depreciation",
                 "interest", "corporate_tax", "net_profit", "project_cash_flow",
                 "cumulative_project_cf", "equity_cash_flow"]
         return r.table[cols].round(2).to_dict("records")

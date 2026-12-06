@@ -73,8 +73,30 @@ def equipment_cost_omr(item, fx_rates: dict[str, float], annual_capacity_base: f
     return cost
 
 
+def _lump_sum_capex(project: Project) -> CapexResult:
+    """Known fixed capital (e.g. an EPC quote): no factoring, whole amount depreciated as plant."""
+    c, t = project.capex, project.tax
+    fci = float(c.fci_lump_sum)
+    if fci <= 0:
+        raise InputError("Known fixed capital investment must be greater than zero")
+    input_vat = (t.vat_rate or 0.0) * c.vat_applicable_share * fci
+    vat_rec = input_vat * t.vat_recoverable_share
+    vat_nonrec = input_vat - vat_rec
+    dep_base = fci + vat_nonrec
+    cats = {"Fixed capital (known total, user estimate)": fci,
+            "Non-recoverable VAT": vat_nonrec, "Land premium": c.land_premium}
+    return CapexResult(pec=0.0, equipment_lines=[], customs_duty=0.0, direct=fci, indirect=0.0,
+                       contingency=0.0, startup=0.0, fci=fci, input_vat=input_vat,
+                       vat_recoverable=vat_rec, vat_non_recoverable=vat_nonrec,
+                       depreciable_base=dep_base, buildings_base=0.0, plant_base=dep_base,
+                       land_premium=c.land_premium, fixed_capital=dep_base + c.land_premium,
+                       factor_lines={}, categories=cats)
+
+
 def compute_capex(project: Project, annual_nameplate_base: float) -> CapexResult:
     c, t = project.capex, project.tax
+    if c.fci_lump_sum is not None:
+        return _lump_sum_capex(project)
     factors = effective_factors(project)
 
     lines, pec, dutiable = [], 0.0, 0.0

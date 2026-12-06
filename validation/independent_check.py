@@ -111,26 +111,28 @@ def recompute(d: dict) -> dict:
             taxable -= use
         tax[t] = tx["cit_rate"] * taxable
 
-    # ---- project cash flow, index 0 = year -(c-1)
-    L = c + N
+    # ---- project cash flow on the EOY timeline: index k = EOY k
+    #      EOY 0 project start, construction year k pays at EOY k, start-up at EOY c,
+    #      operating year j at EOY c + j
+    L = c + N + 1
     cf = np.zeros(L)
     prof = cx["construction_profile"]
-    for i in range(c):
-        cf[i] -= prof[i] * fci + prof[i] * vat
-        cf[min(i + tx["vat_refund_lag_years"], L - 1)] += prof[i] * vat
+    for k in range(1, c + 1):
+        cf[k] -= prof[k - 1] * fci + prof[k - 1] * vat
+        cf[min(k + tx["vat_refund_lag_years"], L - 1)] += prof[k - 1] * vat
     wc_req = wc * actual / actual[min(len(sp["ramp_up"]), N - 1)]
-    cf[c - 1] -= wc_req[0]
+    cf[c] -= wc_req[0]
     for t in range(1, N):
-        cf[c - 1 + t] -= wc_req[t] - wc_req[t - 1]
+        cf[c + t] -= wc_req[t] - wc_req[t - 1]
     cf[L - 1] += wc_req[-1]
-    cf[c:] += revenue - opex - tax
+    cf[c + 1:] += revenue - opex - tax
 
     r = fn["discount_rate"]
-    npv = npf.npv(r, cf) * (1 + r) ** (c - 1)               # valued at t = 0 (start of operation)
+    npv = npf.npv(r, cf)                                     # numpy-financial: first value at t = 0
     irr = npf.irr(cf)
     cum = np.cumsum(cf)
-    i = int(np.argmax(cum >= 0))
-    payback = (i - (c - 1) - 1) + (-cum[i - 1] / cf[i]) if cum[-1] >= 0 else None
+    i = c + 1 + int(np.argmax(cum[c + 1:] >= 0))            # first operating EOY with cum ≥ 0
+    payback = (i - c - 1) + (-cum[i - 1] / cf[i]) if cum[-1] >= 0 else None   # years after start-up
     steady = min(len(sp["ramp_up"]), N - 1)
     return {"pec": pec, "fci": fci, "tci": tci, "revenue": revenue[steady], "opex_total": opex[steady],
             "npv": npv, "irr": irr, "payback": payback}

@@ -10,6 +10,7 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 from .bundle import ReportBundle
+from .cashflow_statement import statement
 
 HDR = PatternFill("solid", fgColor="0F5C6E")
 
@@ -64,6 +65,8 @@ def build_xlsx(b: ReportBundle) -> bytes:
     ws[f"A{n + 3}"] = "NPV recomputed by Excel"
     ws[f"B{n + 3}"] = f"=SUMPRODUCT({cc}2:{cc}{n},(1+B{n + 2})^(-{yc}2:{yc}{n}))"
     ws[f"A{n + 4}"], ws[f"B{n + 4}"] = "NPV from engine", r.value("npv")
+    _sheet(wb, "Cash-flow statement (EOY)", statement(r.table).reset_index().rename(
+        columns={"index": "Item (OMR; EOY 0 = project start)"}))
     _sheet(wb, "Scenarios", b.scenario_table.reset_index())
     if not b.tornado.empty:
         _sheet(wb, "Sensitivity", b.tornado)

@@ -7,8 +7,19 @@ in the report.
 ## 1. Conventions
 - Currency: Omani Rial (OMR). Foreign-currency equipment is converted using `fx_rates`
   (OMR per unit) with a dated source from the Oman database.
-- End-of-year cash flows. Construction years are t = −(c−1)…0; operating years are t = 1…N.
-  NPV is valued at **t = 0, the end of construction / start of operation**.
+- **Timeline: discrete end-of-year (EOY) cash flows** (Sullivan, Wicks & Koelling, *Engineering
+  Economy*, Ch. 4–5). With c construction years and N operating years:
+
+  | EOY | Phase | Cash flows booked there |
+  |---|---|---|
+  | 0 | Project start (decision) | land premium; if c = 0, the whole investment |
+  | 1 … c | Construction | construction year k spends its profile share of fixed capital (and recoverable VAT) at EOY k; loan draws and interest during construction |
+  | c | Start-up | working capital committed |
+  | c + 1 … c + N | Commissioning & ramp-up, then operation | operating year j at EOY c + j: revenue − OPEX, income tax, working-capital changes, debt service |
+  | c + N | Terminal | salvage (market) value and working-capital recovery |
+
+  NPV is the **present worth at EOY 0**: NPV = Σ CF_t (1 + r)^−t for t = 0 … c + N. FW = NPV (1 + r)^(c+N);
+  AW = NPV (A/P, r, c + N). Depreciation and the tax holiday start in operating year 1.
 - Real (constant-price) analysis by default. If price/cost escalation is entered, the discount
   rate must be nominal; the app shows this reminder.
 - Estimate class: preliminary / screening (AACE Class 4–5, typically −30 % to +50 %).
@@ -79,8 +90,9 @@ non-deductible (conservative simplification).
 | NPV (equity) | Σ CFE_t (1 + k_e)^−t, levered CF, cost of equity k_e |
 | IRR | root of NPV(r) = 0 found by scanning −95 %…1000 % for sign changes and refining each bracket with Brent's method. No sign change → "no IRR"; more than one root → all roots reported and the headline IRR withheld (decide on NPV) |
 | ROI | average annual net profit ÷ TCI |
-| Simple payback | years after start-up until cumulative project CF (including construction outflows) ≥ 0, linearly interpolated |
-| Discounted payback | same with discounted CF |
+| Simple payback | years after start-up (EOY c) until cumulative project CF (all outflows up to start-up form the opening balance) ≥ 0, linearly interpolated; also reported from EOY 0 and as the whole EOY at which the balance turns positive (textbook θ, Sullivan Eq. 5-9) |
+| Discounted payback | same with CF discounted to EOY 0 (textbook θ′, Eq. 5-10) |
+| FW, AW | future worth at the last EOY and equivalent uniform annual worth over EOY 1 … c + N |
 | Unit production cost | (OPEX + depreciation) ÷ saleable production, steady-state year; also cash cost and cost including interest, with component breakdown |
 | MSP | main-product price P* with project NPV(P*) = 0 over the lifetime at r (Brent's method on the full model, so tax, VAT timing, WC and by-products are all included) |
 | Break-even capacity | Q_BE = (fixed OPEX + depreciation) ÷ (unit revenue − unit variable cost), steady-state year, linear cost-volume-profit model; reported as saleable quantity and % of nameplate; cash break-even excludes depreciation |

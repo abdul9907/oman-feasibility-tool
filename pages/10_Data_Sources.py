@@ -4,6 +4,7 @@ import datetime as dt
 import pandas as pd
 import streamlit as st
 
+from ofa.data.guidance import BASIS_EXPLAINED, how_to_obtain
 from ofa.data.registry import STATUS_LABEL, DataIntegrityError
 from ofa.ui.state import get_project, page, registry, set_project
 
@@ -17,8 +18,9 @@ cols = st.columns(len(STATUS_LABEL))
 for c, (k, label) in zip(cols, STATUS_LABEL.items()):
     c.metric(label, int(counts.get(k, 0)))
 
-tab_p, tab_l, tab_e, tab_log, tab_io = st.tabs(
-    ["Parameters", "Locations & incentives", "Update a value", "Change log", "Export / import"])
+tab_p, tab_h, tab_l, tab_e, tab_log, tab_io = st.tabs(
+    ["Parameters", "How to obtain a value", "Locations & incentives", "Update a value", "Change log",
+     "Export / import"])
 
 with tab_p:
     f1, f2, f3 = st.columns(3)
@@ -35,9 +37,24 @@ with tab_p:
                         "Conditions": p["conditions"], "Limitations": p["limitations"]} for p in rows])
     st.dataframe(df, hide_index=True, use_container_width=True, height=520,
                  column_config={"Link": st.column_config.LinkColumn(display_text="open source")})
-    st.caption("Verified = official source with URL and retrieval date. Credible secondary = a recognised "
-               "tax/advisory publication. Official but dated = confirm before use. Unavailable = no "
-               "public figure found; the tool requires your own value.")
+    with st.expander("What the status labels mean"):
+        for k, txt in BASIS_EXPLAINED.items():
+            st.markdown(f"- **{STATUS_LABEL[k]}**: {txt}")
+    st.caption("No value in this database is presented as official unless it was read from the "
+               "responsible authority's own publication. Everything else is labelled, and every value "
+               "can be replaced by your own in the project inputs.")
+
+with tab_h:
+    st.markdown("Where to get, or whom to ask for, the correct current figure. Use this before relying "
+                "on any value that is not marked *Official source*, and for every value marked *Not "
+                "published*.")
+    hrows = []
+    for p_ in params:
+        h = how_to_obtain(p_)
+        hrows.append({"Parameter": p_["name"], "Status": STATUS_LABEL[p_["status"]],
+                      "Ask / check with": h["who"], "What to ask for": h["what"], "Link": h["link"]})
+    st.dataframe(pd.DataFrame(hrows), hide_index=True, use_container_width=True, height=520,
+                 column_config={"Link": st.column_config.LinkColumn(display_text="open")})
 
 with tab_l:
     for loc in reg.locations():

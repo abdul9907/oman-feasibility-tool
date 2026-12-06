@@ -15,7 +15,8 @@ from ..engine.cashflow import Results
 from ..models import Project
 from .insights import interpret, missing_and_weak_inputs
 
-SUGGESTIONS = ["Explain my results in plain language", "Which inputs are missing or weak?",
+SUGGESTIONS = ["Explain my results in plain language", "What would make the project feasible?",
+               "Which inputs are missing or weak?",
                "What drives feasibility most?", "Generate a cautious scenario",
                "Which location is best?", "What should I obtain before a detailed feasibility study?"]
 
@@ -31,6 +32,18 @@ def _bullets(items):
 def answer(question: str, p: Project, r: Results, reg: Registry) -> str:
     q = question.lower()
     ins = interpret(p, r, reg)
+    if re.search(r"make .*feasib|what would|feasibility gap|margin of safety|break.?even change", q):
+        from ..analysis import gap
+        if r.value("npv") is None:
+            return ("Enter a selling price first. Without one, the minimum selling price "
+                    f"({_m(r.value('msp'), r.indicators['msp'].unit)}) is the price the project needs.")
+        df = gap.gap_table(p)
+        rows = [f"{x.parameter}: {x.change:+.1%}" + (f" ({x.status})" if x.status else "")
+                for x in df.itertuples() if x.change == x.change and x.change is not None]
+        return ("**Feasibility gap** (calculated by the engine: each input changed alone until NPV = 0):\n"
+                + _bullets(rows) + "\n\n" + " ".join(gap.explain(df, r.value("npv") >= 0))
+                + "\n\nThese are calculated targets, not recommendations: check each against quotations and "
+                "the market before changing any input.")
     if re.search(r"missing|weak|gap|incomplete", q):
         return "**Missing or weak inputs** (from the input checks):\n" + _bullets(missing_and_weak_inputs(p, reg))
     if re.search(r"driv|sensitiv|tornado|most|influen", q):

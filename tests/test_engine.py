@@ -132,7 +132,7 @@ def test_production_chain_nameplate_actual_saleable():
     p.spec.utilization = 0.8
     p.spec.saleable_yield = 0.95
     r = evaluate(p)
-    row = r.table[r.table.year == 1].iloc[0]
+    row = r.table[r.table.operating_year == 1].iloc[0]
     assert row.nameplate_production == pytest.approx(30_000)
     assert row.actual_production == pytest.approx(24_000)
     assert row.saleable_production == pytest.approx(22_800)
@@ -172,11 +172,14 @@ def test_byproduct_revenue():
 def test_cash_flows_npv_irr_against_numpy_financial():
     r = evaluate(base_project())
     cf = r.table.project_cash_flow.values
-    assert cf == pytest.approx(EXPECTED_CF)
-    expected_npv = -1_100_000 + 700_000 * AF10 + 100_000 * DF10
+    # EOY 0 = project start (nothing spent), EOY 1 = construction, EOY 2..11 = operating years
+    assert cf == pytest.approx([0.0] + EXPECTED_CF)
+    expected_npv = (-1_100_000 + 700_000 * AF10 + 100_000 * DF10) / (1 + R)   # PW at EOY 0
     assert r.value("npv") == pytest.approx(expected_npv)
-    assert r.value("npv") == pytest.approx(npf.npv(R, EXPECTED_CF))
+    assert r.value("npv") == pytest.approx(npf.npv(R, [0.0] + EXPECTED_CF))
     assert r.value("irr") == pytest.approx(npf.irr(EXPECTED_CF), abs=1e-9)
+    assert r.value("fw") == pytest.approx(expected_npv * (1 + R) ** 11)
+    assert r.value("aw") == pytest.approx(npf.pmt(R, 11, -expected_npv))
 
 
 def test_paybacks():
@@ -217,7 +220,7 @@ def test_breakeven_closed_form_and_consistency():
     assert r.value("breakeven_fraction") == pytest.approx(0.25)
     p = base_project()
     p.spec.utilization = r.value("breakeven_fraction")
-    row = evaluate(p, compute_msp=False).table.query("year == 1").iloc[0]
+    row = evaluate(p, compute_msp=False).table.query("operating_year == 1").iloc[0]
     assert row.ebt == pytest.approx(0, abs=1e-6)
 
 
@@ -242,7 +245,7 @@ def test_corporate_tax_with_tax():
     r = evaluate(p)
     # EBIT = 600 000, tax 90 000 -> CF 610 000 ; depreciation is NOT a cash outflow
     cf = r.table.project_cash_flow.values
-    assert cf[1] == pytest.approx(610_000)
+    assert cf[2] == pytest.approx(610_000)          # first operating year = EOY 2
     assert r.value("avg_net_profit") == pytest.approx(510_000)
 
 
@@ -291,12 +294,12 @@ def test_recoverable_vat_not_in_tci_or_depreciation():
     r = evaluate(p)
     assert r.value("tci") == pytest.approx(1_100_000)
     assert r.capex.depreciable_base == pytest.approx(1_000_000)
-    # cash timing: 50 000 paid in year 0, refunded year 1
+    # cash timing: 50 000 paid with construction at EOY 1, refunded one year later (EOY 2)
     t = r.table
-    assert t.vat_paid_recoverable.iloc[0] == pytest.approx(50_000)
-    assert t.vat_refund.iloc[1] == pytest.approx(50_000)
+    assert t.vat_paid_recoverable.iloc[1] == pytest.approx(50_000)
+    assert t.vat_refund.iloc[2] == pytest.approx(50_000)
     assert r.value("npv") == pytest.approx(evaluate(base_project()).value("npv")
-                                           - 50_000 + 50_000 / 1.1)
+                                           + (-50_000 + 50_000 / 1.1) / 1.1)
 
 
 def test_vat_timing_switch_and_zero_lag():
@@ -393,9 +396,10 @@ def test_multi_year_construction_and_idc():
     p.capex.construction_profile = [0.4, 0.6]
     r = evaluate(p)
     t = r.table
-    assert list(t.year[:2]) == [-1, 0]
-    assert t.fixed_capital_spend[:2].sum() == pytest.approx(r.capex.fixed_capital)
-    assert t.interest_during_construction.iloc[1] == pytest.approx(
+    assert list(t.year[:3]) == [0, 1, 2]
+    assert list(t.phase[:3]) == ["Project start", "Construction", "Construction"]
+    assert t.fixed_capital_spend[:3].sum() == pytest.approx(r.capex.fixed_capital)
+    assert t.interest_during_construction.iloc[2] == pytest.approx(
         0.07 * 0.4 * 0.6 * r.value("tci"))
 
 
@@ -406,8 +410,8 @@ def test_working_capital_recovered_and_ramp():
     r = evaluate(p)
     w = r.table.working_capital_change
     assert w.sum() == pytest.approx(0, abs=1e-6)
-    assert w.iloc[0] == pytest.approx(50_000)
-    assert w.iloc[1] == pytest.approx(25_000)
+    assert w.iloc[1] == pytest.approx(50_000)      # EOY 1 = start-up (construction_years = 1)
+    assert w.iloc[2] == pytest.approx(25_000)
     assert r.steady_year == 3
 
 

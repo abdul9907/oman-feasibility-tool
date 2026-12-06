@@ -97,6 +97,9 @@ class CapexInputs:
     wc_method: str = "factor_pec"          # factor_pec | pct_fci | months_cash_opex | value
     wc_value: Optional[float] = None       # meaning depends on method; None -> preset factor
     construction_profile: list[float] = field(default_factory=lambda: [1.0])
+    # Known fixed capital investment (ex-VAT, incl. duty, e.g. an EPC or vendor quote). When set it
+    # replaces the factored estimate on equipment cost; depreciated as plant.
+    fci_lump_sum: Optional[float] = None
     vat_applicable_share: float = 1.0      # share of FCI on which input VAT is charged
 
 
@@ -205,6 +208,9 @@ class ProjectSpec:
     ramp_up: list[float] = field(default_factory=list)  # utilization for first operating years
     saleable_yield: float = 1.0               # saleable / actual production
     lifetime_years: int = 20                  # operating years
+    # Construction years before start-up (0 = equipment bought ready to run at EOY 0).
+    # Timeline (end-of-year convention): EOY 0 = project start; construction year k spends at
+    # EOY k; operating year j falls at EOY (construction_years + j).
     construction_years: int = 1
     location_id: Optional[str] = None
     compare_locations: list[str] = field(default_factory=list)
@@ -242,6 +248,8 @@ class Project:
     land_use_class: str = "heavy"           # heavy | medium | light (zones with tiered land rent)
     # process description for the block flow diagram: steps, feeds, products, by-products, emissions
     process: dict = field(default_factory=dict)
+    # optional "buy and resell instead of manufacturing" alternative (see ofa.analysis.trading)
+    trading: dict = field(default_factory=dict)
 
     # -- serialisation --------------------------------------------------------------------
     def to_dict(self) -> dict:

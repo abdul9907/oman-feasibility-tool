@@ -70,7 +70,26 @@ with tabs[0]:
     except ValueError:
         st.error("Ramp-up must be numbers separated by commas")
     nin("Operating lifetime (years)", "spec.lifetime_years", minv=1, maxv=60, integer=True, col=c3)
-    nin("Construction period (years)", "spec.construction_years", minv=1, maxv=6, integer=True, col=c4)
+    nin("Construction period (years)", "spec.construction_years", minv=0, maxv=6, integer=True, col=c4,
+        help="0 = equipment bought ready to run at EOY 0 (no construction phase)")
+    cy, ly = p.spec.construction_years or 0, p.spec.lifetime_years or 0
+    prof_txt = st.text_input(
+        "Construction spending profile (share of fixed capital per construction year, comma-separated)",
+        ", ".join(f"{x:g}" for x in p.capex.construction_profile), disabled=cy == 0,
+        help="e.g. 0.4, 0.6 for a two-year build; normalised to 100 %")
+    try:
+        new_prof = [float(x) for x in prof_txt.split(",") if x.strip()]
+        if cy and new_prof != p.capex.construction_profile:
+            p.capex.construction_profile = new_prof
+            changed.add("capex.construction_profile")
+        if cy and len(new_prof) != cy:
+            st.warning(f"Enter {cy} shares (one per construction year); an even split is used until then.")
+    except ValueError:
+        st.error("Spending profile must be numbers separated by commas")
+    st.info(("**Timeline (end-of-year basis):** EOY 0 project start → construction spending at EOY "
+             f"1–{cy} → start-up at EOY {cy} → operating years at EOY {cy + 1}–{cy + ly} → salvage and "
+             f"working-capital recovery at EOY {cy + ly}.") if cy else
+            (f"**Timeline (end-of-year basis):** investment at EOY 0 → operating years at EOY 1–{ly}."))
     nin("Saleable share of production", "spec.saleable_yield", "%.3f", 0.01, 1.0)
     try:
         sched = OperatingSchedule(p.spec.hours_per_day, p.spec.days_per_year)
@@ -95,7 +114,19 @@ with tabs[0]:
 
 # ----------------------------------------------------------------------- CAPEX
 with tabs[1]:
-    st.markdown("**Equipment list** (delivered, ex-VAT; CIF if imported)")
+    known = st.toggle("I already have a total fixed-capital figure (e.g. an EPC or vendor quote)",
+                      value=p.capex.fci_lump_sum is not None,
+                      help="Replaces the factored estimate below. Use only with a quotation or a published "
+                           "estimate; the factored method is the default for a screening study.")
+    if known:
+        nin("Known fixed capital investment, ex-VAT, incl. duty (OMR)", "capex.fci_lump_sum", "%.0f", 0.0)
+        if p.capex.fci_lump_sum is None:
+            st.caption("Enter the amount to use it.")
+    elif p.capex.fci_lump_sum is not None:
+        p.capex.fci_lump_sum = None
+        changed.add("capex.fci_lump_sum")
+    st.markdown("**Equipment list** (delivered, ex-VAT; CIF if imported)"
+                + (" — not used while a known total is entered" if known else ""))
     eq = pd.DataFrame([vars(e) for e in p.capex.equipment] or
                       [vars(EquipmentItem("Item", 0.0))])[["name", "cost", "currency", "quantity",
                                                           "imported", "duty_exempt", "ref_capacity",
@@ -235,7 +266,7 @@ with tabs[3]:
         changed.add("revenue.byproducts")
     r, _ = results()
     if r is not None:
-        row = r.table[r.table.year == r.steady_year].iloc[0]
+        row = r.table[r.table.operating_year == r.steady_year].iloc[0]
         st.markdown(f"Steady-state year {r.steady_year}: nameplate **{num(row.nameplate_production)}**, "
                     f"actual **{num(row.actual_production)}**, saleable **{num(row.saleable_production)}** "
                     f"{r.base_unit}/yr.")

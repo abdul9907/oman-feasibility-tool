@@ -37,7 +37,20 @@ Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report
    engine results); with an API key, Claude answers open-ended questions.
 6. **Report**: download the PDF report and the Excel workbook.
 7. **Projects**: save, reopen, download or upload assessments; open the two case studies.
-8. **Data Sources**: browse and update the Oman database (edits are checked and logged).
+8. **Data Sources**: browse and update the Oman database (edits are checked and logged); the tab
+   *How to obtain a value* says whom to ask for each tariff, tax or rent.
+9. **Upload a filled template** (Step 1): download the Excel input template, fill it offline, upload it;
+   the tool lists missing/invalid inputs, runs the engine and leads to the report. Only this template
+   (and the tool's own .json project files) are read; PDFs, Word files or other spreadsheets are not parsed.
+10. **Feasibility gap & make vs trade** (Step 3): goal-seek of each input to NPV = 0 (what would make it
+   feasible, or the margin of safety), and a like-for-like comparison of manufacturing with importing
+   and reselling the product (NPV, incremental IRR, import parity price).
+11. **Methodology & validation**: formulas, the textbook validation (Sullivan et al. Example 5-1), the
+   case studies and the test suite.
+
+Cash flows use the end-of-year convention: EOY 0 = project start, construction spending at EOY 1…c,
+operation at EOY c+1…c+N, terminal flows at EOY c+N; NPV is the present worth at EOY 0. Textbook
+validation: `python -m validation.textbook_example_5_1`.
 9. **Methodology & Validation**: formulas, case studies and a button that runs the test suite.
 
 ## 3. AI features and the optional API key
@@ -68,7 +81,7 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 ## 6. Project layout
 | Path | Content |
 |---|---|
-| `Home.py`, `pages/` | Streamlit user interface (12 pages) |
+| `Home.py`, `pages/` | Streamlit user interface: `Home.py` holds the step-by-step navigation (Start → Step 1 define → Step 2 results → Step 3 test → Step 4 report → Reference); 15 pages |
 | `ofa/engine/` | Deterministic calculation engine (CAPEX, operations, tax, financing, cash flow, indicators) |
 | `ofa/data/` | Oman database (SQLite + JSON seed), location application, source listing |
 | `ofa/analysis/` | Scenarios, sensitivity, location comparison |

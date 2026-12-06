@@ -40,6 +40,8 @@ def apply_lever(project: Project, lever: str, change: float) -> Project:
             e.cost *= f
         p.capex.overrides = {k: v * f for k, v in p.capex.overrides.items()}
         p.capex.location_infrastructure *= f
+        if p.capex.fci_lump_sum is not None:
+            p.capex.fci_lump_sum *= f
     elif lever == "construction_cost":
         from ..engine.capex import effective_factors
         fac = effective_factors(p)

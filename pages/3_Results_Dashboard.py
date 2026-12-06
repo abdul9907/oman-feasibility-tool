@@ -4,8 +4,10 @@ import streamlit as st
 
 from ofa.ai.drafter import process_for
 from ofa.reporting import bfd
+from ofa.reporting.assumptions import register, unverified_count
+from ofa.reporting.cashflow_statement import long_table, statement
 from ofa.ui import charts
-from ofa.ui.state import kpi, num, omr, page, pct, require_results
+from ofa.ui.state import kpi, num, omr, page, pct, registry, require_results
 
 page("Results dashboard", "All figures come from the deterministic calculation engine. "
      "Open any indicator to see its formula, inputs and interpretation.", "📊")
@@ -32,8 +34,9 @@ cards = [
     ("NPV (project)", omr(I["npv"].value), f"at {pct(p.financing.discount_rate)} discount rate"),
     ("IRR (project)", pct(I["irr"].value), r.irr_project.message[:60] if r.irr_project.message else "unlevered"),
     ("ROI", pct(I["roi"].value) + "/yr", "avg net profit ÷ TCI"),
-    ("Payback (simple / discounted)", f"{yrs(I['payback'].value)}",
-     f"discounted: {yrs(I['discounted_payback'].value)}"),
+    ("Payback after start-up", f"{yrs(I['payback'].value)}",
+     f"discounted: {yrs(I['discounted_payback'].value)} · recovered at EOY "
+     f"{'—' if I['payback_eoy'].value is None else int(I['payback_eoy'].value)}"),
     ("Break-even capacity", pct(I["breakeven_fraction"].value) + " of nameplate",
      f"{num(I['breakeven_quantity'].value)} {u}/yr saleable"),
     ("Equity NPV / IRR", omr(I["npv_equity"].value), f"equity IRR {pct(I['irr_equity'].value)}"),
@@ -50,9 +53,19 @@ if npv is not None:
     st.info(verdict + " This is a screening-level estimate; see the sensitivity and scenario pages "
             "before drawing conclusions.")
 
-t1, t2, t3, t4, t5, t6 = st.tabs(["Cash flows", "Costs", "Unit cost", "Indicator details", "Cash-flow table",
-                                  "Process (block flow diagram)"])
+areg = register(p, registry())
+n_unv = unverified_count(areg)
+with st.expander(f"Assumptions register: where the key inputs come from ({n_unv} of {len(areg)} are not "
+                 "from an official source)", expanded=False):
+    st.dataframe(areg, hide_index=True, use_container_width=True,
+                 column_config={"Link": st.column_config.LinkColumn(display_text="open")})
+    st.caption("Only values read from the responsible authority's own publication are labelled *Official source*. "
+               "Change any value on the Project Inputs page; see Data Sources → *How to obtain a value* for whom to ask.")
+
+t1, t2, t3, t4, t5, t6 = st.tabs(["Cash-flow diagram", "Costs", "Unit cost", "Indicator details",
+                                  "Cash-flow table", "Process (block flow diagram)"])
 df = r.table
+c_yrs, N = p.spec.construction_years, p.spec.lifetime_years
 
 def show(fig, data: pd.DataFrame, key: str):
     st.plotly_chart(fig, use_container_width=True, key=f"fig_{key}")
@@ -60,6 +73,19 @@ def show(fig, data: pd.DataFrame, key: str):
         st.dataframe(data, use_container_width=True, hide_index=True)
 
 with t1:
+    if c_yrs:
+        st.markdown(f"**Timeline (end-of-year basis):** EOY 0 project start · construction years 1–{c_yrs} "
+                    f"(spending booked at EOY 1–{c_yrs}) · start-up and working capital at EOY {c_yrs} · "
+                    f"operating years 1–{N} at EOY {c_yrs + 1}–{c_yrs + N} · salvage and working-capital "
+                    f"recovery at EOY {c_yrs + N}. NPV is the present worth at EOY 0.")
+    else:
+        st.markdown(f"**Timeline (end-of-year basis):** investment at EOY 0 · operating years at EOY 1–{N} · "
+                    f"salvage and working-capital recovery at EOY {N}. NPV is the present worth at EOY 0.")
+    show(charts.cash_flow_diagram(df), long_table(df).iloc[:, :11], "cfd")
+    st.caption("Bars below zero are cash out (construction investment, working capital, income tax); bars above "
+               "zero are cash in (operating cash flow, terminal salvage and working-capital recovery). The black "
+               "line is the net project cash flow used for NPV, IRR and payback. Depreciation is not a cash flow; "
+               "it only lowers the income tax (see the cash-flow table).")
     c1, c2 = st.columns(2)
     with c1:
         show(charts.annual_cash_flow(df), df[["year", "project_cash_flow"]], "acf")
@@ -67,7 +93,7 @@ with t1:
         show(charts.cumulative_cash_flow(df),
              df[["year", "cumulative_project_cf", "cumulative_discounted_project_cf"]], "ccf")
     show(charts.revenue_vs_cost(df),
-         df[df.phase == "operation"][["year", "revenue", "variable_opex", "fixed_opex"]], "rvc")
+         df[df.operating_year > 0][["year", "operating_year", "revenue", "variable_opex", "fixed_opex"]], "rvc")
     show(charts.annual_cash_flow(df, "equity_cash_flow", "Annual equity cash flow (after debt service)"),
          df[["year", "equity_cash_flow", "debt_drawdown", "interest", "principal_repayment"]], "ecf")
 with t2:
@@ -104,12 +130,23 @@ with t4:
             if ind.interpretation:
                 st.markdown(f"**Interpretation:** {ind.interpretation}")
 with t5:
-    cols = ["year", "phase", "utilization", "actual_production", "saleable_production", "revenue",
+    view = st.radio("Layout", ["Cash-flow statement (items × EOY)", "Year by year (EOY × items)", "Full engine table"],
+                    horizontal=True, key="cf_layout")
+    if view.startswith("Cash-flow statement"):
+        stmt = statement(df)
+        st.dataframe(stmt.style.format("{:,.0f}").format("{:.4f}", subset=pd.IndexSlice[
+            ["Discount factor (P/F, r, EOY)"], :]), use_container_width=True)
+        st.caption("Discount factor row: (P/F, r, EOY) = (1 + r)^−EOY. Net project cash flow = sum of the "
+                   "component rows above it; depreciation is shown as a memo line only.")
+    elif view.startswith("Year by year"):
+        st.dataframe(long_table(df).round(4), use_container_width=True, hide_index=True)
+    cols = ["year", "operating_year", "phase", "utilization", "actual_production", "saleable_production", "revenue",
             "opex", "ebitda", "depreciation", "interest", "ebt", "corporate_tax", "net_profit",
             "fixed_capital_spend", "working_capital_change", "vat_paid_recoverable", "vat_refund",
             "salvage_value", "project_cash_flow", "cumulative_project_cf", "discounted_project_cf",
             "cumulative_discounted_project_cf", "equity_cash_flow"]
-    st.dataframe(df[cols].round(2), use_container_width=True, hide_index=True)
+    if view == "Full engine table":
+        st.dataframe(df[cols].round(2), use_container_width=True, hide_index=True)
     st.download_button("Download full cash-flow table (CSV)", df.to_csv(index=False).encode(),
                        "cash_flows.csv", "text/csv")
 with t6:

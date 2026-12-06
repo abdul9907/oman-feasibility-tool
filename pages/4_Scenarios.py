@@ -60,7 +60,7 @@ for i, n in enumerate(order):
                         line=dict(color=cl[i], width=2), marker=dict(size=8))
 fig.add_hline(y=0, line_color="#7A8894", line_width=1)
 st.plotly_chart(charts._layout(fig, "Cumulative project cash flow by scenario", "OMR",
-                               "Year (0 = end of construction)"), use_container_width=True)
+                               "End of year (EOY 0 = project start)"), use_container_width=True)
 st.markdown("**Scenario comparison table**")
 st.dataframe(table.T.style.format(lambda v: "—" if v is None or (isinstance(v, float) and pd.isna(v))
                                   else (f"{v:,.4f}" if isinstance(v, float) and abs(v) < 2 else

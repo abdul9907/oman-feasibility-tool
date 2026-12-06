@@ -41,12 +41,12 @@ def validate(p: Project) -> tuple[list[str], list[str]]:
         E.append("Saleable yield must be in (0, 100 %]")
     if not (isinstance(s.lifetime_years, int) and 1 <= s.lifetime_years <= 60):
         E.append("Project lifetime must be a whole number of years between 1 and 60")
-    if not (isinstance(s.construction_years, int) and 1 <= s.construction_years <= 6):
-        E.append("Construction period must be 1 to 6 whole years")
+    if not (isinstance(s.construction_years, int) and 0 <= s.construction_years <= 6):
+        E.append("Construction period must be 0 to 6 whole years (0 = bought ready to run)")
     if s.ramp_up and isinstance(s.lifetime_years, int) and len(s.ramp_up) >= s.lifetime_years:
         E.append("Ramp-up schedule is as long as the project lifetime")
     prof = c.construction_profile or []
-    if prof and len(prof) != s.construction_years:
+    if prof and s.construction_years > 0 and len(prof) != s.construction_years:
         W.append("Construction spending profile length differs from construction period; "
                  "an even profile is used")
     if prof and any(x < 0 for x in prof):
@@ -96,6 +96,12 @@ def validate(p: Project) -> tuple[list[str], list[str]]:
     for st in o.staff:
         if st.headcount < 0 or st.monthly_salary < 0:
             E.append(f"Staff '{st.role}': headcount and salary must be non-negative")
+    if c.fci_lump_sum is not None:
+        if not _num(c.fci_lump_sum) or c.fci_lump_sum <= 0:
+            E.append("Known fixed capital investment must be a positive number")
+        elif c.wc_method == "factor_pec" and c.wc_value is None:
+            W.append("Fixed capital is a known total, so working capital as a factor of equipment "
+                     "cost is zero: choose % of FCI, months of operating cost or a value")
     if t.salvage_pct < 0:
         E.append("Salvage value cannot be negative")
     if p.revenue.price is None:

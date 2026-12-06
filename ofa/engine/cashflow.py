@@ -1,6 +1,12 @@
 """Year-by-year cash-flow model and the single public entry point :func:`evaluate`.
 
-Timeline: construction years t = −(c−1)..0, operating years t = 1..N.
+Timeline (discrete end-of-year, EOY, convention; see docs/METHODOLOGY.md §Timeline):
+    EOY 0            project start: land premium (and, when c = 0, the whole investment)
+    EOY 1..c         construction year k spends its share of fixed capital at EOY k
+    EOY c            working capital is committed when the plant starts up
+    EOY c+1..c+N     operating year j = 1..N (ramp-up years are labelled commissioning)
+    EOY c+N          terminal flows: salvage (market) value and working-capital recovery
+All discounting is to EOY 0, so NPV = present worth at the project start.
 
 Accounting (levered P&L, used for net profit and ROI)
     EBITDA = revenue − operating costs (cash)
@@ -29,7 +35,8 @@ from ..models import InputError, Project
 from ..units import OperatingSchedule, UnitError, rate_to_annual
 from .capex import CapexResult, compute_capex, working_capital
 from .financing import loan_schedule
-from .indicators import IRRResult, discount_factors, irr, npv, payback
+from .indicators import (IRRResult, annual_worth, discount_factors, future_worth, irr, npv,
+                         payback, payback_eoy)
 from .operations import FIXED_ORDER, VARIABLE_ORDER, operating_year, utilization_for_year
 from .tax import corporate_tax, depreciation_schedule
 from .validation import validate
@@ -75,11 +82,20 @@ class Results:
 # ----------------------------------------------------------------------------------------------
 def _profile(project: Project) -> list[float]:
     c = project.spec.construction_years
+    if c == 0:
+        return [1.0]
     prof = list(project.capex.construction_profile or [])
     if len(prof) != c or sum(prof) <= 0:
         prof = [1.0 / c] * c
     s = sum(prof)
     return [x / s for x in prof]
+
+
+def phase_labels(c: int, n_ramp: int, N: int) -> list[str]:
+    """Phase of each EOY 0..c+N, for tables and the cash-flow diagram."""
+    out = ["Investment" if c == 0 else "Project start"] + ["Construction"] * c
+    out += ["Commissioning & ramp-up" if j <= n_ramp else "Operation" for j in range(1, N + 1)]
+    return out
 
 
 def _core(p: Project, price: Optional[float]) -> dict:
@@ -112,23 +128,28 @@ def _core(p: Project, price: Optional[float]) -> dict:
         ref = actual[steady - 1]
         wc_req = wc_base * (actual / ref if ref > 0 else np.ones(N))
 
-    L = c + N
-    years = np.arange(-(c - 1), N + 1)
-    op = slice(c, L)
+    L = c + N + 1                                       # EOY 0 .. c+N
+    years = np.arange(0, L)
+    op = slice(c + 1, L)                                # operating years 1..N at EOY c+1..c+N
+    spend_idx = [0] if c == 0 else list(range(1, c + 1))
     capex_out = np.zeros(L)
-    capex_out[:c] = np.array(prof) * capex.fixed_capital
+    capex_out[0] += capex.land_premium                  # land secured at the project start
+    for k, share in zip(spend_idx, prof):
+        capex_out[k] += share * capex.depreciable_base
     vat_paid = np.zeros(L)
     vat_refund = np.zeros(L)
     if tx.model_vat_timing and capex.vat_recoverable > 0:
-        for i in range(c):
-            amt = prof[i] * capex.vat_recoverable
-            vat_paid[i] += amt
-            vat_refund[min(i + tx.vat_refund_lag_years, L - 1)] += amt
-    wc_flow = np.zeros(L)
-    wc_flow[c - 1] = wc_req[0]
+        for k, share in zip(spend_idx, prof):
+            amt = share * capex.vat_recoverable
+            vat_paid[k] += amt
+            vat_refund[min(k + tx.vat_refund_lag_years, L - 1)] += amt
+    wc_flow = np.zeros(L)                               # + = cash tied up, − = released
+    wc_flow[c] = wc_req[0]                              # committed at start-up (EOY c)
     for t in range(1, N):
-        wc_flow[c + t - 1] = wc_req[t] - wc_req[t - 1]
-    wc_flow[L - 1] += -wc_req[N - 1]
+        wc_flow[c + t] = wc_req[t] - wc_req[t - 1]      # change at the start of operating year t+1
+    wc_recovery = np.zeros(L)
+    wc_recovery[L - 1] = wc_req[N - 1]
+    wc_flow[L - 1] -= wc_req[N - 1]
 
     dep_plant = depreciation_schedule(capex.plant_base, tx.dep_method_plant, N,
                                       tx.dep_life_plant, tx.dep_rate_plant)
@@ -142,12 +163,13 @@ def _core(p: Project, price: Optional[float]) -> dict:
     # financing
     D = fin.debt_share * capex.tci
     draws = np.zeros(L)
-    draws[:c] = np.array(prof) * D
-    idc = np.zeros(L)
+    for k, share in zip(spend_idx, prof):
+        draws[k] = share * D
+    idc = np.zeros(L)                                   # interest on earlier draws, paid in cash
     bal = 0.0
-    for i in range(c):
-        idc[i] = fin.interest_rate * bal
-        bal += draws[i]
+    for k in spend_idx:
+        idc[k] = fin.interest_rate * bal
+        bal += draws[k]
     loan = loan_schedule(D, fin.interest_rate, fin.tenor_years, fin.grace_years, N,
                          fin.repayment)
 
@@ -176,9 +198,13 @@ def _core(p: Project, price: Optional[float]) -> dict:
     equity_cf = (project_cf + full(tax_unlev) - full(tax_lev) - full(loan["interest"])
                  - full(loan["principal"]) + draws - idc)
 
+    bal_end = np.zeros(L)
+    bal_end[:c + 1] = np.cumsum(draws[:c + 1])
+    bal_end[c + 1:] = loan["closing"]
     df = pd.DataFrame({
         "year": years,
-        "phase": ["construction"] * c + ["operation"] * N,
+        "operating_year": np.r_[np.zeros(c + 1, dtype=int), np.arange(1, N + 1)],
+        "phase": phase_labels(c, len(spec.ramp_up or []), N),
         "utilization": full(util),
         "nameplate_production": full(np.full(N, nameplate)),
         "actual_production": full(actual),
@@ -202,13 +228,16 @@ def _core(p: Project, price: Optional[float]) -> dict:
         "vat_paid_recoverable": vat_paid,
         "vat_refund": vat_refund,
         "working_capital_change": wc_flow,
+        "working_capital_investment": wc_flow + wc_recovery,
+        "working_capital_recovery": wc_recovery,
+        "operating_cash_flow_pre_tax": full(ebitda),
         "salvage_value": salvage_row,
         "tax_unlevered": full(tax_unlev),
         "project_cash_flow": project_cf,
         "debt_drawdown": draws,
         "interest_during_construction": idc,
         "principal_repayment": full(loan["principal"]),
-        "debt_balance_end": np.r_[np.cumsum(draws[:c]), loan["closing"]],
+        "debt_balance_end": bal_end,
         "equity_cash_flow": equity_cf,
     })
     for cat in VARIABLE_ORDER:
@@ -258,8 +287,10 @@ def evaluate(project: Project, compute_msp: bool = True) -> Results:
     r = p.financing.discount_rate
     years = core["years"]
     s = core["steady"]
-    srow = df[df.year == s].iloc[0]
-    oprows = df[df.phase == "operation"]
+    c_yrs = p.spec.construction_years
+    n_last = int(years[-1])                               # last EOY = c + N
+    srow = df[df.operating_year == s].iloc[0]
+    oprows = df[df.operating_year > 0]
     sops = core["ops"][s - 1]
     unit = core["base_unit"]
     has_price = price is not None
@@ -286,8 +317,12 @@ def evaluate(project: Project, compute_msp: bool = True) -> Results:
     df["discounted_project_cf"] = pcf * df.discount_factor
     df["cumulative_project_cf"] = np.cumsum(pcf)
     df["cumulative_discounted_project_cf"] = np.cumsum(df.discounted_project_cf)
-    pb = payback(pcf, years) if has_price else None
-    dpb = payback(df.discounted_project_cf.values, years) if has_price else None
+    pb = payback(pcf, years, c_yrs) if has_price else None
+    dpb = payback(df.discounted_project_cf.values, years, c_yrs) if has_price else None
+    pb_eoy = payback_eoy(pcf, years) if has_price else None
+    dpb_eoy = payback_eoy(df.discounted_project_cf.values, years) if has_price else None
+    fw_p = future_worth(r, npv_p, n_last) if npv_p is not None else None
+    aw_p = annual_worth(r, npv_p, n_last) if npv_p is not None else None
     ke = p.financing.cost_of_equity
     ecf = df.equity_cash_flow.values
     df["cumulative_equity_cf"] = np.cumsum(ecf)
@@ -363,8 +398,9 @@ def evaluate(project: Project, compute_msp: bool = True) -> Results:
         {"Discount rate": r, "Lifetime": p.spec.lifetime_years},
         "Lowest price that recovers all costs, taxes and the required return on capital.")
     add("npv", "Net present value (project)", npv_p, "OMR",
-        "NPV = Σ CF_t / (1 + r)^t, t from construction to year N", f"Unlevered project cash flow, "
-        f"r = {_fmt_pct(r)}, valued at start of operation", {"r": r},
+        "NPV = Σ CF_t / (1 + r)^t, t = EOY 0 … EOY c+N", f"Unlevered project cash flow, "
+        f"r = {_fmt_pct(r)}, present worth at EOY 0 (project start, before construction)",
+        {"r": r, "construction years c": c_yrs, "last EOY": n_last},
         "" if npv_p is None else ("Positive: the project earns more than the required return."
                                   if npv_p > 0 else "Negative: the project does not earn the "
                                   "required return at these assumptions."))
@@ -381,11 +417,29 @@ def evaluate(project: Project, compute_msp: bool = True) -> Results:
     add("roi", "Return on investment (ROI)", roi, "fraction/year",
         "ROI = average annual net profit / TCI", "Net profit after interest and tax",
         {"Average net profit": avg_np, "TCI": c.tci}, "")
+    add("fw", "Future worth (project)", fw_p, "OMR",
+        "FW = NPV·(1 + r)^n, n = last EOY", f"Equivalent value at EOY {n_last}", {"n": n_last}, "")
+    add("aw", "Annual worth (project)", aw_p, "OMR/year",
+        "AW = NPV·(A/P, r, n) = NPV·r(1+r)^n / ((1+r)^n − 1)",
+        f"Equivalent uniform amount over EOY 1..{n_last}", {"n": n_last},
+        "Equivalent yearly surplus above the required return.")
     add("payback", "Simple payback period", pb, "years from start-up",
-        "Years until cumulative undiscounted project CF ≥ 0", "Linear interpolation", {},
-        "" if has_price and pb is None else "")
+        "Operating years until cumulative undiscounted project CF ≥ 0",
+        f"Counted from start-up (EOY {c_yrs}); construction and start-up outlays form the "
+        "initial balance; linear interpolation inside the recovery year",
+        {"From project start (EOY 0)": None if pb is None else pb + c_yrs,
+         "Recovered at EOY (whole years, textbook θ)": pb_eoy}, "")
     add("discounted_payback", "Discounted payback period", dpb, "years from start-up",
-        "Years until cumulative discounted project CF ≥ 0", "Linear interpolation", {}, "")
+        "Operating years until cumulative discounted project CF ≥ 0",
+        f"As above, cash flows discounted to EOY 0 at r = {_fmt_pct(r)}",
+        {"From project start (EOY 0)": None if dpb is None else dpb + c_yrs,
+         "Recovered at EOY (whole years, textbook θ′)": dpb_eoy}, "")
+    add("payback_eoy", "Payback EOY (textbook θ)", pb_eoy, "EOY",
+        "Smallest EOY k with Σ_{t≤k} CF_t ≥ 0", "Sullivan et al. Eq. 5-9, whole years from EOY 0",
+        {}, "")
+    add("discounted_payback_eoy", "Discounted payback EOY (textbook θ′)", dpb_eoy, "EOY",
+        "Smallest EOY k with Σ_{t≤k} CF_t(1+r)^−t ≥ 0",
+        "Sullivan et al. Eq. 5-10, whole years from EOY 0", {}, "")
     add("breakeven_fraction", "Break-even production capacity", be_frac,
         "fraction of nameplate",
         "Q_BE = (fixed OPEX + depreciation) / (unit revenue − unit variable cost)",
