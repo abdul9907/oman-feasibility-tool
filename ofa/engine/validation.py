@@ -93,6 +93,21 @@ def validate(p: Project) -> tuple[list[str], list[str]]:
     for e in c.equipment:
         if not _num(e.cost) or e.cost < 0:
             E.append(f"Equipment '{e.name}': cost must be a non-negative number")
+        if e.ref_capacity:
+            if not (0.2 <= e.scaling_exponent <= 1.0):
+                W.append(f"Equipment '{e.name}': cost-capacity exponent {e.scaling_exponent:g} is outside "
+                         "the usual 0.2–1.0 range for equipment (0.6 is only the average)")
+            try:
+                from ..units import OperatingSchedule, rate_to_annual
+                annual, _ = rate_to_annual(s.capacity_value or 0, s.capacity_unit,
+                                           OperatingSchedule(s.hours_per_day, s.days_per_year))
+                ratio = annual / e.ref_capacity if e.ref_capacity > 0 else 0
+                if ratio and not (0.1 <= ratio <= 10):
+                    W.append(f"Equipment '{e.name}': capacity is {ratio:.2g}× the size its cost was quoted "
+                             "for; the cost-capacity (six-tenths) rule is unreliable beyond about 10× up or "
+                             "down. Get a quotation at the new size")
+            except (UnitError, ValueError, TypeError):
+                pass
     for st in o.staff:
         if st.headcount < 0 or st.monthly_salary < 0:
             E.append(f"Staff '{st.role}': headcount and salary must be non-negative")

@@ -1,22 +1,24 @@
 # Validation report
 
-Generated 06 December 2026 18:07 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
+Generated 06 December 2026 19:23 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
 
 ## 1. Automated test suite
 
-**Result: 216 passed, 0 failed** (pytest exit code 0, 36 s).
+**Result: 276 passed, 0 failed** (pytest exit code 0, 74 s).
 
 | Test file | Passed | Failed | What it checks |
 |---|---:|---:|---|
 | `test_ai.py` | 8 | 0 | AI tools are read-only, proposals need approval, refusal/max-token handling (simulated model) |
-| `test_ai_drafting.py` | 16 | 0 | Offline AI: every drafted value labelled, stoichiometry, drafts run through the engine, unavailable Oman values requested not guessed, review edits, Claude template guard, offline assistant, block flow diagrams, quick-start page |
+| `test_ai_drafting.py` | 18 | 0 | Offline AI: every drafted value labelled, stoichiometry, drafts run through the engine, unavailable Oman values requested not guessed, review edits, Claude template guard, offline assistant, block flow diagrams, quick-start page |
 | `test_data.py` | 12 | 0 | Oman database integrity rules, provenance, user values never overwritten, incentives only when claimed, unavailable values block calculation, JSON import |
 | `test_engine.py` | 57 | 0 | Engine against hand calculations, closed-form results and numpy-financial; double-counting safeguards; IRR none/multiple; MSP; break-even; validation errors |
 | `test_independent.py` | 16 | 0 | Independent recalculation of both case studies equals the engine |
-| `test_reporting.py` | 6 | 0 | PDF has all sections and prints the engine NPV; Excel formula NPV equals engine NPV |
+| `test_pdf_extract.py` | 5 | 0 |  |
+| `test_reporting.py` | 12 | 0 | PDF has all sections and prints the engine NPV; Excel formula NPV equals engine NPV |
+| `test_samples_alternatives.py` | 9 | 0 |  |
 | `test_textbook_example.py` | 32 | 0 | Sullivan et al. Example 5-1 (PW, FW, AW, IRR, paybacks, Table 5-2) run through the engine; textbook answers not present in the engine code |
-| `test_timeline_and_features.py` | 14 | 0 | EOY timeline and phases, cash-flow components add up, lump-sum CAPEX, feasibility gap, manufacture vs trade, Excel template round trip, data guidance coverage |
-| `test_ui_pages.py` | 33 | 0 | Every Streamlit page runs headlessly with both case studies; report button |
+| `test_timeline_and_features.py` | 20 | 0 | EOY timeline and phases, cash-flow components add up, lump-sum CAPEX, feasibility gap, manufacture vs trade, Excel template round trip, data guidance coverage |
+| `test_ui_pages.py` | 65 | 0 | Every Streamlit page runs headlessly with both case studies; report button |
 | `test_units.py` | 22 | 0 | Unit conversion and dimension checks (rates, schedules, mass/volume needs density) |
 
 ## 2. Case studies
@@ -29,7 +31,7 @@ Two manufacturing cases from different industries are shipped in `samples/`. The
 
 - *Stoichiometric*: Limestone demand = 100.09/56.08 / purity = 1.785/0.95 t per t CaO.
 - *Illustrative*: Equipment costs, limestone price (4 OMR/t), product price (55 OMR/t), fuel 4 MMBtu/t, power 45 kWh/t, staffing, salaries, logistics, CRT electricity 0.030 OMR/kWh, gas 3.0 USD/MMBtu and free-zone land rents are illustrative assumptions.
-- Provenance tags on inputs: default (13), sourced (7), user_supplied (3)
+- Provenance tags on inputs: default (13), sourced (7), user_value (2), user_supplied (1)
 
 | Indicator | Value |
 |---|---:|
@@ -50,7 +52,7 @@ Two manufacturing cases from different industries are shipped in `samples/`. The
 120,000 units/day, location `rusayl_ic`, 15 operating years, discount rate 12%, incentives claimed: customs.
 
 - *Illustrative*: All equipment costs, material prices, bottle price (75 baisa), consumptions, staffing and CRT electricity (0.030 OMR/kWh) are illustrative assumptions.
-- Provenance tags on inputs: default (13), sourced (6), user_supplied (5), incentive (1)
+- Provenance tags on inputs: default (13), sourced (6), user_supplied (4), incentive (1), user_value (1)
 
 | Indicator | Value |
 |---|---:|

@@ -87,7 +87,10 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     # equipment (six-tenths rule from the template's reference size)
     for i, (nm, cost) in enumerate(T["equipment"]):
         c = round(cost * scale ** 0.6, -3)
-        p.capex.equipment.append(EquipmentItem(nm, c, "USD", imported=True))
+        # keep the scaling basis: if the capacity is changed later, the engine rescales this item
+        # from the drafted size with the same exponent instead of leaving a stale cost
+        p.capex.equipment.append(EquipmentItem(nm, c, "USD", imported=True, ref_capacity=annual,
+                                               scaling_exponent=0.6))
         rows.append(_row("Equipment (delivered cost)", nm, f"capex.equipment[{i}].cost", c, "USD", bas(DRAFT),
                          f"{cost:,.0f} USD at {T['ref_capacity']:,.0f} {T['unit']}/yr, scaled by "
                          f"(capacity ratio {scale:.2f})^0.6", list_key=f"capex.equipment[{i}]"))

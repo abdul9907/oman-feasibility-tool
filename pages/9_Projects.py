@@ -20,8 +20,10 @@ if p is not None:
                "file as your permanent copy.")
 
 st.subheader("Sample projects (validation case studies)")
-st.caption("Both samples combine stoichiometric balances and referenced Oman data with clearly "
-           "labelled **illustrative assumptions** (costs, prices). They are not real plant data.")
+st.caption("All samples combine stoichiometric balances and referenced Oman data with clearly "
+           "labelled **illustrative assumptions** (costs, prices). They are not real plant data. "
+           "Case C is deliberately infeasible: open *Feasibility gap & make vs trade* to see its diagnosis "
+           "and five alternatives. Case D was entered through the setup wizard (see the worked example).")
 for s in store.list_samples():
     c1, c2 = st.columns([4, 1])
     c1.markdown(f"**{s['name']}**: {s['product']}")

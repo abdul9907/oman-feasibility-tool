@@ -2,8 +2,8 @@
 import pandas as pd
 import streamlit as st
 
-from ofa.defaults import GLOSSARY, INDUSTRIES, new_project
-from ofa.models import (ByProduct, EquipmentItem, MaterialLine, StaffLine)
+from ofa.defaults import GLOSSARY, INDUSTRIES
+from ofa.wizard import RAMP_OPTIONS, project_from_answers
 from ofa.ui.state import page, registry, set_project
 from ofa.units import CAPACITY_UNITS
 
@@ -135,9 +135,8 @@ elif s == "Capacity utilization":
                    fmt=lambda u: f"{u:.0%}", step_=0.05)
     if W["util"] > 1:
         missing = "Utilization cannot exceed 100 % (enter a fraction, e.g. 0.85)"
-    ramp = st.radio("Start-up ramp-up", ["None", "2 years (60 %, 80 %)", "3 years (50 %, 70 %, 85 %)"],
-                    index=["None", "2 years (60 %, 80 %)", "3 years (50 %, 70 %, 85 %)"].index(
-                        W.get("ramp", "None")), horizontal=True)
+    ramp = st.radio("Start-up ramp-up", list(RAMP_OPTIONS),
+                    index=list(RAMP_OPTIONS).index(W.get("ramp", "None")), horizontal=True)
     W["ramp"] = ramp
     st.caption("A ramp-up reduces output in the first years while the plant is commissioned. "
                "These profiles are editable assumptions, not benchmarks.")
@@ -318,55 +317,7 @@ elif s == "Review":
                "capital) start from documented published values and are listed, with their basis, "
                "on the Project Overview page, where everything can be edited.")
     if st.button("Create assessment and calculate", type="primary"):
-        p = new_project(W.get("name") or f"{W.get('product')} plant")
-        p.meta.industry, p.meta.product = W.get("industry", ""), W.get("product", "")
-        p.meta.description, p.meta.technology = W.get("description", ""), W.get("technology", "")
-        sp = p.spec
-        sp.capacity_value, sp.capacity_unit = float(W["capacity"]), W["cap_unit"]
-        sp.hours_per_day, sp.days_per_year = float(W["hours"]), float(W["days"])
-        sp.utilization = float(W["util"])
-        sp.ramp_up = {"None": [], "2 years (60 %, 80 %)": [0.6, 0.8],
-                      "3 years (50 %, 70 %, 85 %)": [0.5, 0.7, 0.85]}[W.get("ramp", "None")]
-        sp.lifetime_years, sp.construction_years = int(W["life"]), int(W["construction"])
-        sp.compare_locations = W.get("compare", [])
-        sp.saleable_yield = float(W.get("saleable", 1.0))
-        sp.density_kg_m3 = W.get("density") or None
-        p.capex.factor_preset = W.get("plant_type", "solid_fluid")
-        p.capex.construction_profile = [1 / sp.construction_years] * sp.construction_years
-        p.capex.location_infrastructure = float(W.get("infra", 0.0))
-        p.capex.equipment = [EquipmentItem(r["name"] or f"Item {i+1}", float(r["cost"]),
-                                           r.get("currency", "OMR"), int(r.get("quantity", 1)),
-                                           bool(r.get("imported", True)))
-                             for i, r in enumerate(W["equipment"]) if float(r["cost"]) > 0]
-        p.opex.materials = [MaterialLine(r["name"], float(r["consumption"]), r.get("unit", "t"),
-                                         float(r["price"]), bool(r.get("imported", False)))
-                            for r in W.get("materials", [])]
-        for i, m in enumerate(p.opex.materials):
-            p.provenance[f"opex.materials[{i}].price"] = "user_supplied"
-        for cat, key, unit in [("Electricity", "elec", "kWh"), ("Water", "water", "m3"),
-                               ("Natural gas", "gas", "MMBtu")]:
-            if W.get(key, 0) > 0:
-                p.opex.materials.append(MaterialLine(cat, float(W[key]), unit, 0.0, category=cat))
-        p.opex.staff = [StaffLine(r["role"], float(r["headcount"]), float(r["salary"]),
-                                  on_cost_pct=float(r.get("oncost", 0)))
-                        for r in W.get("staff", []) if float(r.get("headcount", 0)) > 0]
-        p.opex.land_area_m2 = float(W.get("land_m2", 0.0))
-        p.land_use_class = W.get("land_class", "heavy")
-        p.revenue.price = W.get("price")
-        p.revenue.byproducts = [ByProduct(r["name"], float(r["yield"]), r.get("unit", "t"),
-                                          float(r["price"])) for r in W.get("byproducts", [])]
-        f = p.financing
-        f.discount_rate = float(W["disc"])
-        f.debt_share = float(W.get("debt", 0))
-        if f.debt_share > 0:
-            f.interest_rate, f.tenor_years = float(W["rate"]), int(W["tenor"])
-            f.grace_years, f.cost_of_equity = int(W["grace"]), float(W["ke"])
-        else:
-            f.cost_of_equity = float(W["disc"])
-        p.incentives_claimed = {W["location"]: W.get("claimed", [])}
-        for path in ["revenue.price", "financing.discount_rate", "spec.capacity_value"]:
-            p.provenance[path] = "user_supplied"
-        p.spec.location_id = W["location"]
+        p = project_from_answers(W)
         set_project(p)
         st.session_state["wiz_step"] = 0
         st.switch_page("pages/3_Results_Dashboard.py")

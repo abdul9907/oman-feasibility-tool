@@ -9,7 +9,7 @@ import pandas as pd
 
 from ..data.guidance import how_to_obtain
 from ..data.registry import STATUS_LABEL, Registry
-from ..models import Project
+from ..models import Project, get_path
 
 TAG_LABEL = {
     "user_supplied": "User-supplied estimate",
@@ -29,15 +29,23 @@ def _basis(tag: str | None, reg: Registry) -> tuple[str, str, str, str]:
         if prm:
             return (STATUS_LABEL.get(prm["status"], prm["status"]), prm["source_org"],
                     prm["date_retrieved"] or prm["effective"], prm["source_url"])
+    if tag.startswith("document:"):
+        src, _, pg = tag.split(":", 1)[1].rpartition(" p.")
+        return "From an uploaded document, checked and approved by the user", src, f"page {pg}", ""
+    if tag.startswith("user_value:"):
+        prm = reg.get(tag.split(":", 1)[1])
+        return ("User-supplied value (no official figure available)", "Your quotation / estimate",
+                "", (prm or {}).get("source_url", ""))
     if tag.startswith("incentive:"):
         return "Incentive claimed by the user (eligibility to confirm)", tag.split(":", 1)[1], "", ""
     return TAG_LABEL.get(tag, tag), "", "", ""
 
 
 def register(p: Project, reg: Registry) -> pd.DataFrame:
-    rows = []
+    rows, seen = [], set()
 
     def add(item, value, unit, path):
+        seen.add(path)
         basis, src, date, link = _basis(p.provenance.get(path), reg)
         rows.append({"Input": item, "Value": value, "Unit": unit, "Basis": basis, "Source": src,
                      "Date": date, "Link": link})
@@ -59,6 +67,23 @@ def register(p: Project, reg: Registry) -> pd.DataFrame:
     add("Discount rate (MARR)", f.discount_rate, "fraction", "financing.discount_rate")
     if f.debt_share:
         add("Loan interest rate", f.interest_rate, "fraction", "financing.interest_rate")
+    for path, tag in sorted(p.provenance.items()):     # anything else imported from a document
+        if tag.startswith("document:") and path not in seen:
+            try:
+                val = get_path(p, path)
+            except (AttributeError, IndexError, KeyError, ValueError):
+                continue
+            item = path.replace("capex.equipment", "Equipment").replace("opex.materials", "Material") \
+                .replace("spec.", "").replace("opex.", "").replace("capex.", "").replace("_", " ")
+            if path.startswith("capex.equipment["):
+                item = f"Equipment: {get_path(p, path.rsplit('.', 1)[0] + '.name')}"
+                unit = get_path(p, path.rsplit('.', 1)[0] + '.currency')
+            elif path.startswith("opex.materials["):
+                m = get_path(p, path.rsplit('.', 1)[0] + '.name')
+                item, unit = f"{m}: {path.rsplit('.', 1)[1].replace('_', ' ')}", "per unit of product"
+            else:
+                unit = ""
+            add(item, val, unit, path)
     return pd.DataFrame(rows)
 
 

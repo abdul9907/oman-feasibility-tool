@@ -52,6 +52,45 @@ OMR value.
 | Working capital | factor × PEC, % of FCI, months of cash OPEX, or a value |
 | **TCI** | **FCI + non-recoverable VAT + land premium + working capital** |
 
+### 3a. Capacity scaling: where the six-tenths rule is (and is not) used
+
+The cost-capacity ("six-tenths") rule, C₂ = C₁ (Q₂/Q₁)ⁿ, is an **empirical correlation for the purchased cost
+of equipment items** (Peters, Timmerhaus & West 2003, ch. 6; Turton et al.). n ≈ 0.6 is an average over many
+equipment types; published exponents range from about 0.3 to 1.0 (e.g. pumps, compressors, vessels differ), and
+the rule is only reliable within roughly a 10-fold capacity range of the quoted size. It is not a law.
+
+How the tool applies it (checked in December 2026):
+
+| Quantity | Scaling with capacity | Why |
+|---|---|---|
+| Purchased equipment cost (per item) | (Q/Q_ref)ⁿ, n per item (default 0.6, editable) | the empirical rule above; only when the item has a reference capacity |
+| Installation, piping, buildings, engineering, contingency, working capital | factors × PEC | Peters Table 6-9 ratio method: they follow PEC, not 0.6 again |
+| Total CAPEX / FCI | never scaled directly by 0.6 | would double-count with the factored estimate |
+| Raw materials, utilities, consumables | **linear** (specific consumption × production) | mass and energy balances are per tonne |
+| Operating labour (capacity alternatives and AI draft only) | (Q/Q_ref)^0.25 | rule of thumb, labelled as such; enter your own staffing |
+| Land (capacity alternatives and AI draft only) | (Q/Q_ref)^0.5 | layout heuristic, labelled as such |
+
+Safeguards: the input check warns when an exponent is outside 0.2–1.0 or when the capacity is more than 10× above
+or below an item's reference capacity. A user-entered equipment cost without a reference capacity is used as
+entered (no scaling). No misuse on OPEX, utilities or materials was found in the code; the AI draft now stores the
+reference capacity with each scaled item so a later capacity change rescales it from the right basis.
+
+### 3b. Alternatives (Feasibility gap & make vs trade page)
+
+Each alternative is a complete project evaluated by the same engine (capacity variant, location variant, a
+different technology or partial-manufacturing route described as its own project file) or the import-and-trade
+option. Mutually exclusive options are ranked by **NPV** at the project discount rate; IRR and payback are shown for
+information. The diagnosis lists computed facts only: NPV, MSP vs price, cash cost + capital-recovery charge per
+unit (TCI × (A/P, i, N) ÷ annual sales), largest equipment share, largest unit costs, break-even and the one-at-a-time
+changes that bring NPV to zero.
+
+### 3c. Values read from PDF documents
+
+Page text is read (pdfplumber) and pages without text are read by OCR (rapidocr, optional). Only numbers followed by
+a recognised unit are listed, with their page and line. Nothing enters the calculation until the user ticks it;
+imported values are tagged `document:<file> p.<page>` and appear in the assumptions register of the report.
+GJ are converted to MMBtu with 1 GJ = 0.947817 MMBtu and hectares to m² with 1 ha = 10,000 m².
+
 ## 4. Operating cost
 - Variable: Σ (specific consumption × actual production × unit price × (1 + duty if imported) ×
   (1 + VAT if input VAT not recoverable)); variable logistics × saleable output; % of revenue items.

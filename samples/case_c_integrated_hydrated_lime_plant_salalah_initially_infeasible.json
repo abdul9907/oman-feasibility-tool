@@ -1,0 +1,1564 @@
+{
+  "meta": {
+    "name": "Case C: Integrated hydrated lime plant (Salalah), initially infeasible",
+    "industry": "Metals and minerals",
+    "product": "Hydrated lime (Ca(OH)2)",
+    "description": "Sample for the alternatives analysis. A small integrated plant: it burns its own quicklime and hydrates it. All costs and prices are illustrative assumptions, not real plant or market data.",
+    "technology": "Own shaft kiln (limestone calcination) + atmospheric hydrator",
+    "created": "2026-12-06T19:15:36",
+    "modified": "",
+    "schema_version": 1
+  },
+  "spec": {
+    "capacity_value": 150,
+    "capacity_unit": "t/day",
+    "hours_per_day": 24,
+    "days_per_year": 330,
+    "utilization": 0.85,
+    "ramp_up": [
+      0.6,
+      0.8
+    ],
+    "saleable_yield": 0.98,
+    "lifetime_years": 20,
+    "construction_years": 2,
+    "location_id": "raysut_ic",
+    "compare_locations": [
+      "sohar_ic",
+      "sezad_duqm"
+    ],
+    "density_kg_m3": null
+  },
+  "capex": {
+    "equipment": [
+      {
+        "name": "Shaft kiln with burners (scaled)",
+        "cost": 3485000.0,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      },
+      {
+        "name": "Crushing & screening (scaled)",
+        "cost": 968000.0,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      },
+      {
+        "name": "Storage, conveying, dedusting (scaled)",
+        "cost": 774000.0,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      },
+      {
+        "name": "Hydrator with dust scrubber",
+        "cost": 1200000,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      },
+      {
+        "name": "Air classifier & reject mill",
+        "cost": 800000,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      },
+      {
+        "name": "Product silos, bagging & bulk loading",
+        "cost": 900000,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      }
+    ],
+    "factor_preset": "solid",
+    "factors": {},
+    "overrides": {},
+    "location_infrastructure": 0.0,
+    "land_premium": 0.0,
+    "contingency_pct": null,
+    "startup_pct_fci": 0.0,
+    "wc_method": "factor_pec",
+    "wc_value": null,
+    "construction_profile": [
+      0.4,
+      0.6
+    ],
+    "fci_lump_sum": null,
+    "vat_applicable_share": 1.0
+  },
+  "opex": {
+    "materials": [
+      {
+        "name": "Limestone (95 % CaCO3, delivered)",
+        "specific_consumption": 1.422,
+        "unit": "t",
+        "price": 4.0,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Raw materials",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Bags, 25 kg (half of output bagged: 20 bags per t)",
+        "specific_consumption": 20.0,
+        "unit": "bag",
+        "price": 0.075,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Raw materials",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Electricity",
+        "specific_consumption": 62.0,
+        "unit": "kWh",
+        "price": 0.03,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Electricity",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Natural gas (kiln fuel)",
+        "specific_consumption": 3.291,
+        "unit": "MMBtu",
+        "price": 1.1535,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Natural gas",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Water",
+        "specific_consumption": 0.515,
+        "unit": "m3",
+        "price": 1.32,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Water",
+        "fixed_annual_consumption": 0.0
+      }
+    ],
+    "staff": [
+      {
+        "role": "Management & engineers",
+        "headcount": 6,
+        "monthly_salary": 1800,
+        "months_per_year": 12.0,
+        "on_cost_pct": 0.145
+      },
+      {
+        "role": "Operators & maintenance",
+        "headcount": 34,
+        "monthly_salary": 600,
+        "months_per_year": 12.0,
+        "on_cost_pct": 0.145
+      },
+      {
+        "role": "Administration & sales",
+        "headcount": 8,
+        "monthly_salary": 700,
+        "months_per_year": 12.0,
+        "on_cost_pct": 0.145
+      }
+    ],
+    "maintenance_pct_fci": 0.03,
+    "insurance_pct_fci": 0.005,
+    "land_area_m2": 40000,
+    "land_rent_omr_m2_yr": 1.0,
+    "logistics_per_unit": 3.0,
+    "logistics_fixed": 0.0,
+    "overhead_pct_labour_maint": 0.5,
+    "variable_pct_revenue": 0.0,
+    "other_fixed": [],
+    "other_variable_per_unit": 0.0,
+    "vat_recoverable_on_opex": true
+  },
+  "revenue": {
+    "price": 62.0,
+    "byproducts": [],
+    "price_escalation": 0.0,
+    "cost_escalation": 0.0
+  },
+  "tax": {
+    "cit_rate": 0.15,
+    "tax_holiday_years": 0,
+    "loss_carryforward_years": 5,
+    "losses_cf_from_holiday": false,
+    "vat_rate": 0.05,
+    "vat_recoverable_share": 1.0,
+    "vat_refund_lag_years": 1,
+    "model_vat_timing": true,
+    "customs_duty_rate": 0.05,
+    "dep_method_plant": "declining_balance",
+    "dep_life_plant": 10.0,
+    "dep_rate_plant": 0.15,
+    "dep_method_buildings": "straight_line",
+    "dep_life_buildings": 12.5,
+    "dep_rate_buildings": 0.04,
+    "salvage_pct": 0.0
+  },
+  "financing": {
+    "debt_share": 0.5,
+    "interest_rate": 0.065,
+    "tenor_years": 8,
+    "grace_years": 1,
+    "repayment": "annuity",
+    "discount_rate": 0.1,
+    "cost_of_equity": 0.14
+  },
+  "fx_rates": {
+    "OMR": 1.0,
+    "USD": 0.3845
+  },
+  "provenance": {
+    "opex.maintenance_pct_fci": "default",
+    "opex.insurance_pct_fci": "default",
+    "opex.overhead_pct_labour_maint": "default",
+    "capex.factor_preset": "default",
+    "capex.wc_method": "default",
+    "tax.dep_method_plant": "default",
+    "tax.dep_rate_plant": "default",
+    "tax.dep_method_buildings": "default",
+    "tax.dep_life_buildings": "default",
+    "tax.salvage_pct": "default",
+    "tax.vat_recoverable_share": "default",
+    "tax.vat_refund_lag_years": "default",
+    "spec.days_per_year": "default",
+    "opex.materials[0].price": "user_supplied",
+    "opex.materials[1].price": "user_supplied",
+    "tax.cit_rate": "sourced:cit_standard_rate",
+    "tax.vat_rate": "sourced:vat_standard_rate",
+    "tax.customs_duty_rate": "sourced:customs_duty_general",
+    "tax.loss_carryforward_years": "sourced:loss_carryforward_years",
+    "fx_rates.USD": "sourced:fx_usd_omr",
+    "opex.land_rent_omr_m2_yr": "sourced:land_madayn_industrial",
+    "opex.materials[2].price": "user_value:elec_cost_reflective",
+    "opex.materials[3].price": "user_value:natural_gas_industrial",
+    "opex.materials[4].price": "sourced:water_commercial"
+  },
+  "notes": {
+    "stoichiometric": "CaO + H2O -> Ca(OH)2: 0.757 t CaO per t; quicklime at 92 % available CaO = 0.8227 t/t; limestone = 100.09/74.09/0.95 = 1.422 t/t.",
+    "six_tenths": "Kiln, crushing and storage costs scaled from the quicklime reference plant (198,000 t/yr CaO) to 40,724 t/yr CaO with exponent 0.6 (equipment only, ratio inside the 0.1-10 range of the rule).",
+    "illustrative": "Equipment costs, limestone 4 OMR/t, bags, hydrated lime price 62 OMR/t, fuel 4 MMBtu/t CaO, power, water, staffing, salaries, logistics, CRT electricity 0.030 OMR/kWh and gas 3.0 USD/MMBtu are illustrative assumptions."
+  },
+  "user_values": {
+    "elec_cost_reflective": 0.03,
+    "natural_gas_industrial": 3.0
+  },
+  "incentives_claimed": {
+    "raysut_ic": [],
+    "sohar_ic": [],
+    "sezad_duqm": []
+  },
+  "land_use_class": "heavy",
+  "process": {
+    "template": "hydrated_lime (integrated route)",
+    "source": "built-in template",
+    "product": "Hydrated lime (Ca(OH)\u2082)",
+    "reaction": "CaO + H\u2082O \u2192 Ca(OH)\u2082 (exothermic, about 1.1 GJ/t CaO released)",
+    "steps": [
+      "Limestone receiving & crushing",
+      "Calcination (shaft kiln)",
+      "Lime cooling",
+      "Crushing / sizing",
+      "Hydrator",
+      "Air classification",
+      "Milling of rejects",
+      "Silo storage, bagging & bulk dispatch"
+    ],
+    "feeds": [
+      {
+        "name": "Limestone (95 % CaCO3, delivered)",
+        "step": 0,
+        "kind": "raw"
+      },
+      {
+        "name": "Natural gas (kiln fuel)",
+        "step": 1,
+        "kind": "utility"
+      },
+      {
+        "name": "Electricity",
+        "step": 0,
+        "kind": "utility"
+      },
+      {
+        "name": "Water",
+        "step": 4,
+        "kind": "utility"
+      }
+    ],
+    "byproducts": [],
+    "emissions": [
+      "CO2 from calcination (0.594 t/t)"
+    ]
+  },
+  "trading": {},
+  "alternatives": [
+    {
+      "name": "Partial manufacturing: hydrate purchased quicklime",
+      "kind": "variant",
+      "description": "Buy quicklime (34 OMR/t delivered, illustrative) and only hydrate it: no kiln, no gas, smaller crew, 1-year construction.",
+      "basis": "Hydration section costs as in the integrated plant; quicklime price illustrative.",
+      "project": {
+        "meta": {
+          "name": "Partial manufacturing: hydrate purchased quicklime",
+          "industry": "Metals and minerals",
+          "product": "Hydrated lime (Ca(OH)2)",
+          "description": "Sample for the alternatives analysis. A small integrated plant: it burns its own quicklime and hydrates it. All costs and prices are illustrative assumptions, not real plant or market data.",
+          "technology": "Hydration of purchased quicklime (no kiln)",
+          "created": "2026-12-06T19:15:36",
+          "modified": "",
+          "schema_version": 1
+        },
+        "spec": {
+          "capacity_value": 150,
+          "capacity_unit": "t/day",
+          "hours_per_day": 24,
+          "days_per_year": 330,
+          "utilization": 0.85,
+          "ramp_up": [
+            0.6,
+            0.8
+          ],
+          "saleable_yield": 0.98,
+          "lifetime_years": 20,
+          "construction_years": 1,
+          "location_id": "raysut_ic",
+          "compare_locations": [
+            "sohar_ic",
+            "sezad_duqm"
+          ],
+          "density_kg_m3": null
+        },
+        "capex": {
+          "equipment": [
+            {
+              "name": "Hydrator with dust scrubber",
+              "cost": 1200000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": null,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Air classifier & reject mill",
+              "cost": 800000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": null,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Product silos, bagging & bulk loading",
+              "cost": 900000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": null,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            }
+          ],
+          "factor_preset": "solid",
+          "factors": {},
+          "overrides": {},
+          "location_infrastructure": 0.0,
+          "land_premium": 0.0,
+          "contingency_pct": null,
+          "startup_pct_fci": 0.0,
+          "wc_method": "factor_pec",
+          "wc_value": null,
+          "construction_profile": [
+            1.0
+          ],
+          "fci_lump_sum": null,
+          "vat_applicable_share": 1.0
+        },
+        "opex": {
+          "materials": [
+            {
+              "name": "Quicklime (92 % available CaO, delivered)",
+              "specific_consumption": 0.8227,
+              "unit": "t",
+              "price": 34.0,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Raw materials",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Bags, 25 kg (half of output bagged: 20 bags per t)",
+              "specific_consumption": 20.0,
+              "unit": "bag",
+              "price": 0.075,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Raw materials",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Electricity",
+              "specific_consumption": 25.0,
+              "unit": "kWh",
+              "price": 0.0,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Electricity",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Water",
+              "specific_consumption": 0.35,
+              "unit": "m3",
+              "price": 0.0,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Water",
+              "fixed_annual_consumption": 0.0
+            }
+          ],
+          "staff": [
+            {
+              "role": "Management & engineers",
+              "headcount": 3,
+              "monthly_salary": 1800,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            },
+            {
+              "role": "Operators & maintenance",
+              "headcount": 16,
+              "monthly_salary": 600,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            },
+            {
+              "role": "Administration & sales",
+              "headcount": 5,
+              "monthly_salary": 700,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            }
+          ],
+          "maintenance_pct_fci": 0.03,
+          "insurance_pct_fci": 0.005,
+          "land_area_m2": 15000,
+          "land_rent_omr_m2_yr": 1.0,
+          "logistics_per_unit": 3.0,
+          "logistics_fixed": 0.0,
+          "overhead_pct_labour_maint": 0.5,
+          "variable_pct_revenue": 0.0,
+          "other_fixed": [],
+          "other_variable_per_unit": 0.0,
+          "vat_recoverable_on_opex": true
+        },
+        "revenue": {
+          "price": 62.0,
+          "byproducts": [],
+          "price_escalation": 0.0,
+          "cost_escalation": 0.0
+        },
+        "tax": {
+          "cit_rate": 0.15,
+          "tax_holiday_years": 0,
+          "loss_carryforward_years": 5,
+          "losses_cf_from_holiday": false,
+          "vat_rate": 0.05,
+          "vat_recoverable_share": 1.0,
+          "vat_refund_lag_years": 1,
+          "model_vat_timing": true,
+          "customs_duty_rate": 0.05,
+          "dep_method_plant": "declining_balance",
+          "dep_life_plant": 10.0,
+          "dep_rate_plant": 0.15,
+          "dep_method_buildings": "straight_line",
+          "dep_life_buildings": 12.5,
+          "dep_rate_buildings": 0.04,
+          "salvage_pct": 0.0
+        },
+        "financing": {
+          "debt_share": 0.5,
+          "interest_rate": 0.065,
+          "tenor_years": 8,
+          "grace_years": 1,
+          "repayment": "annuity",
+          "discount_rate": 0.1,
+          "cost_of_equity": 0.14
+        },
+        "fx_rates": {
+          "OMR": 1.0,
+          "USD": 0.3845
+        },
+        "provenance": {
+          "opex.maintenance_pct_fci": "default",
+          "opex.insurance_pct_fci": "default",
+          "opex.overhead_pct_labour_maint": "default",
+          "capex.factor_preset": "default",
+          "capex.wc_method": "default",
+          "tax.dep_method_plant": "default",
+          "tax.dep_rate_plant": "default",
+          "tax.dep_method_buildings": "default",
+          "tax.dep_life_buildings": "default",
+          "tax.salvage_pct": "default",
+          "tax.vat_recoverable_share": "default",
+          "tax.vat_refund_lag_years": "default",
+          "spec.days_per_year": "default",
+          "opex.materials[0].price": "user_supplied",
+          "opex.materials[1].price": "user_supplied",
+          "tax.cit_rate": "sourced:cit_standard_rate",
+          "tax.vat_rate": "sourced:vat_standard_rate",
+          "tax.customs_duty_rate": "sourced:customs_duty_general",
+          "tax.loss_carryforward_years": "sourced:loss_carryforward_years",
+          "fx_rates.USD": "sourced:fx_usd_omr",
+          "opex.land_rent_omr_m2_yr": "sourced:land_madayn_industrial",
+          "opex.materials[2].price": "user_value:elec_cost_reflective",
+          "opex.materials[3].price": "user_value:natural_gas_industrial",
+          "opex.materials[4].price": "sourced:water_commercial"
+        },
+        "notes": {
+          "stoichiometric": "CaO + H2O -> Ca(OH)2: 0.757 t CaO per t; quicklime at 92 % available CaO = 0.8227 t/t; limestone = 100.09/74.09/0.95 = 1.422 t/t.",
+          "six_tenths": "Kiln, crushing and storage costs scaled from the quicklime reference plant (198,000 t/yr CaO) to 40,724 t/yr CaO with exponent 0.6 (equipment only, ratio inside the 0.1-10 range of the rule).",
+          "illustrative": "Equipment costs, limestone 4 OMR/t, bags, hydrated lime price 62 OMR/t, fuel 4 MMBtu/t CaO, power, water, staffing, salaries, logistics, CRT electricity 0.030 OMR/kWh and gas 3.0 USD/MMBtu are illustrative assumptions."
+        },
+        "user_values": {
+          "elec_cost_reflective": 0.03
+        },
+        "incentives_claimed": {
+          "raysut_ic": [],
+          "sohar_ic": [],
+          "sezad_duqm": []
+        },
+        "land_use_class": "heavy",
+        "process": {
+          "template": "hydrated_lime",
+          "source": "built-in template",
+          "product": "Hydrated lime (Ca(OH)\u2082)",
+          "reaction": "CaO + H\u2082O \u2192 Ca(OH)\u2082 (exothermic, about 1.1 GJ/t CaO released)",
+          "steps": [
+            "Quicklime receiving & storage",
+            "Crushing / sizing",
+            "Hydrator",
+            "Air classification",
+            "Milling of rejects",
+            "Silo storage, bagging & bulk dispatch"
+          ],
+          "feeds": [
+            {
+              "name": "Quicklime (92 % available CaO, delivered)",
+              "step": 0,
+              "kind": "raw"
+            },
+            {
+              "name": "Water (hydration + evaporation)",
+              "step": 2,
+              "kind": "utility"
+            },
+            {
+              "name": "Electricity",
+              "step": 3,
+              "kind": "utility"
+            }
+          ],
+          "byproducts": [],
+          "emissions": [
+            "Water vapour from hydrator (dedusted) (0.1 t/t)"
+          ]
+        },
+        "trading": {},
+        "alternatives": []
+      }
+    },
+    {
+      "name": "Integrated plant at 2.5 \u00d7 capacity (375 t/day)",
+      "kind": "variant",
+      "description": "Same process at 2.5 \u00d7 capacity (375 t/day).",
+      "basis": "Equipment scaled with each item's cost-capacity exponent (default 0.6) from the current size; staff \u00d7 factor^0.25; land \u00d7 factor^0.5; per-unit consumptions and prices unchanged. The market must absorb the extra output.",
+      "project": {
+        "meta": {
+          "name": "Integrated plant at 2.5 \u00d7 capacity (375 t/day)",
+          "industry": "Metals and minerals",
+          "product": "Hydrated lime (Ca(OH)2)",
+          "description": "Sample for the alternatives analysis. A small integrated plant: it burns its own quicklime and hydrates it. All costs and prices are illustrative assumptions, not real plant or market data.",
+          "technology": "Own shaft kiln (limestone calcination) + atmospheric hydrator",
+          "created": "2026-12-06T19:15:36",
+          "modified": "",
+          "schema_version": 1
+        },
+        "spec": {
+          "capacity_value": 375.0,
+          "capacity_unit": "t/day",
+          "hours_per_day": 24,
+          "days_per_year": 330,
+          "utilization": 0.85,
+          "ramp_up": [
+            0.6,
+            0.8
+          ],
+          "saleable_yield": 0.98,
+          "lifetime_years": 20,
+          "construction_years": 2,
+          "location_id": "raysut_ic",
+          "compare_locations": [
+            "sohar_ic",
+            "sezad_duqm"
+          ],
+          "density_kg_m3": null
+        },
+        "capex": {
+          "equipment": [
+            {
+              "name": "Shaft kiln with burners (scaled)",
+              "cost": 3485000.0,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": 49500.0,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Crushing & screening (scaled)",
+              "cost": 968000.0,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": 49500.0,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Storage, conveying, dedusting (scaled)",
+              "cost": 774000.0,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": 49500.0,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Hydrator with dust scrubber",
+              "cost": 1200000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": 49500.0,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Air classifier & reject mill",
+              "cost": 800000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": 49500.0,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Product silos, bagging & bulk loading",
+              "cost": 900000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": 49500.0,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            }
+          ],
+          "factor_preset": "solid",
+          "factors": {},
+          "overrides": {},
+          "location_infrastructure": 0.0,
+          "land_premium": 0.0,
+          "contingency_pct": null,
+          "startup_pct_fci": 0.0,
+          "wc_method": "factor_pec",
+          "wc_value": null,
+          "construction_profile": [
+            0.4,
+            0.6
+          ],
+          "fci_lump_sum": null,
+          "vat_applicable_share": 1.0
+        },
+        "opex": {
+          "materials": [
+            {
+              "name": "Limestone (95 % CaCO3, delivered)",
+              "specific_consumption": 1.422,
+              "unit": "t",
+              "price": 4.0,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Raw materials",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Bags, 25 kg (half of output bagged: 20 bags per t)",
+              "specific_consumption": 20.0,
+              "unit": "bag",
+              "price": 0.075,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Raw materials",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Electricity",
+              "specific_consumption": 62.0,
+              "unit": "kWh",
+              "price": 0.03,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Electricity",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Natural gas (kiln fuel)",
+              "specific_consumption": 3.291,
+              "unit": "MMBtu",
+              "price": 1.1535,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Natural gas",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Water",
+              "specific_consumption": 0.515,
+              "unit": "m3",
+              "price": 1.32,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Water",
+              "fixed_annual_consumption": 0.0
+            }
+          ],
+          "staff": [
+            {
+              "role": "Management & engineers",
+              "headcount": 8,
+              "monthly_salary": 1800,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            },
+            {
+              "role": "Operators & maintenance",
+              "headcount": 43,
+              "monthly_salary": 600,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            },
+            {
+              "role": "Administration & sales",
+              "headcount": 10,
+              "monthly_salary": 700,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            }
+          ],
+          "maintenance_pct_fci": 0.03,
+          "insurance_pct_fci": 0.005,
+          "land_area_m2": 63200.0,
+          "land_rent_omr_m2_yr": 1.0,
+          "logistics_per_unit": 3.0,
+          "logistics_fixed": 0.0,
+          "overhead_pct_labour_maint": 0.5,
+          "variable_pct_revenue": 0.0,
+          "other_fixed": [],
+          "other_variable_per_unit": 0.0,
+          "vat_recoverable_on_opex": true
+        },
+        "revenue": {
+          "price": 62.0,
+          "byproducts": [],
+          "price_escalation": 0.0,
+          "cost_escalation": 0.0
+        },
+        "tax": {
+          "cit_rate": 0.15,
+          "tax_holiday_years": 0,
+          "loss_carryforward_years": 5,
+          "losses_cf_from_holiday": false,
+          "vat_rate": 0.05,
+          "vat_recoverable_share": 1.0,
+          "vat_refund_lag_years": 1,
+          "model_vat_timing": true,
+          "customs_duty_rate": 0.05,
+          "dep_method_plant": "declining_balance",
+          "dep_life_plant": 10.0,
+          "dep_rate_plant": 0.15,
+          "dep_method_buildings": "straight_line",
+          "dep_life_buildings": 12.5,
+          "dep_rate_buildings": 0.04,
+          "salvage_pct": 0.0
+        },
+        "financing": {
+          "debt_share": 0.5,
+          "interest_rate": 0.065,
+          "tenor_years": 8,
+          "grace_years": 1,
+          "repayment": "annuity",
+          "discount_rate": 0.1,
+          "cost_of_equity": 0.14
+        },
+        "fx_rates": {
+          "OMR": 1.0,
+          "USD": 0.3845
+        },
+        "provenance": {
+          "opex.maintenance_pct_fci": "default",
+          "opex.insurance_pct_fci": "default",
+          "opex.overhead_pct_labour_maint": "default",
+          "capex.factor_preset": "default",
+          "capex.wc_method": "default",
+          "tax.dep_method_plant": "default",
+          "tax.dep_rate_plant": "default",
+          "tax.dep_method_buildings": "default",
+          "tax.dep_life_buildings": "default",
+          "tax.salvage_pct": "default",
+          "tax.vat_recoverable_share": "default",
+          "tax.vat_refund_lag_years": "default",
+          "spec.days_per_year": "default",
+          "opex.materials[0].price": "user_supplied",
+          "opex.materials[1].price": "user_supplied",
+          "tax.cit_rate": "sourced:cit_standard_rate",
+          "tax.vat_rate": "sourced:vat_standard_rate",
+          "tax.customs_duty_rate": "sourced:customs_duty_general",
+          "tax.loss_carryforward_years": "sourced:loss_carryforward_years",
+          "fx_rates.USD": "sourced:fx_usd_omr",
+          "opex.land_rent_omr_m2_yr": "sourced:land_madayn_industrial",
+          "opex.materials[2].price": "user_value:elec_cost_reflective",
+          "opex.materials[3].price": "user_value:natural_gas_industrial",
+          "opex.materials[4].price": "sourced:water_commercial"
+        },
+        "notes": {
+          "stoichiometric": "CaO + H2O -> Ca(OH)2: 0.757 t CaO per t; quicklime at 92 % available CaO = 0.8227 t/t; limestone = 100.09/74.09/0.95 = 1.422 t/t.",
+          "six_tenths": "Kiln, crushing and storage costs scaled from the quicklime reference plant (198,000 t/yr CaO) to 40,724 t/yr CaO with exponent 0.6 (equipment only, ratio inside the 0.1-10 range of the rule).",
+          "illustrative": "Equipment costs, limestone 4 OMR/t, bags, hydrated lime price 62 OMR/t, fuel 4 MMBtu/t CaO, power, water, staffing, salaries, logistics, CRT electricity 0.030 OMR/kWh and gas 3.0 USD/MMBtu are illustrative assumptions."
+        },
+        "user_values": {
+          "elec_cost_reflective": 0.03,
+          "natural_gas_industrial": 3.0
+        },
+        "incentives_claimed": {
+          "raysut_ic": [],
+          "sohar_ic": [],
+          "sezad_duqm": []
+        },
+        "land_use_class": "heavy",
+        "process": {
+          "template": "hydrated_lime (integrated route)",
+          "source": "built-in template",
+          "product": "Hydrated lime (Ca(OH)\u2082)",
+          "reaction": "CaO + H\u2082O \u2192 Ca(OH)\u2082 (exothermic, about 1.1 GJ/t CaO released)",
+          "steps": [
+            "Limestone receiving & crushing",
+            "Calcination (shaft kiln)",
+            "Lime cooling",
+            "Crushing / sizing",
+            "Hydrator",
+            "Air classification",
+            "Milling of rejects",
+            "Silo storage, bagging & bulk dispatch"
+          ],
+          "feeds": [
+            {
+              "name": "Limestone (95 % CaCO3, delivered)",
+              "step": 0,
+              "kind": "raw"
+            },
+            {
+              "name": "Natural gas (kiln fuel)",
+              "step": 1,
+              "kind": "utility"
+            },
+            {
+              "name": "Electricity",
+              "step": 0,
+              "kind": "utility"
+            },
+            {
+              "name": "Water",
+              "step": 4,
+              "kind": "utility"
+            }
+          ],
+          "byproducts": [],
+          "emissions": [
+            "CO2 from calcination (0.594 t/t)"
+          ]
+        },
+        "trading": {},
+        "alternatives": []
+      }
+    },
+    {
+      "name": "Partial manufacturing at 250 t/day",
+      "kind": "variant",
+      "description": "Hydrate purchased quicklime at 250 t/day instead of 150 t/day. Only valid if a market study confirms the extra sales.",
+      "basis": "Equipment scaled with each item's cost-capacity exponent (default 0.6) from the current size; staff \u00d7 factor^0.25; land \u00d7 factor^0.5; per-unit consumptions and prices unchanged. The market must absorb the extra output.",
+      "project": {
+        "meta": {
+          "name": "Partial manufacturing at 250 t/day",
+          "industry": "Metals and minerals",
+          "product": "Hydrated lime (Ca(OH)2)",
+          "description": "Sample for the alternatives analysis. A small integrated plant: it burns its own quicklime and hydrates it. All costs and prices are illustrative assumptions, not real plant or market data.",
+          "technology": "Hydration of purchased quicklime (no kiln)",
+          "created": "2026-12-06T19:15:36",
+          "modified": "",
+          "schema_version": 1
+        },
+        "spec": {
+          "capacity_value": 250.0,
+          "capacity_unit": "t/day",
+          "hours_per_day": 24,
+          "days_per_year": 330,
+          "utilization": 0.85,
+          "ramp_up": [
+            0.6,
+            0.8
+          ],
+          "saleable_yield": 0.98,
+          "lifetime_years": 20,
+          "construction_years": 1,
+          "location_id": "raysut_ic",
+          "compare_locations": [
+            "sohar_ic",
+            "sezad_duqm"
+          ],
+          "density_kg_m3": null
+        },
+        "capex": {
+          "equipment": [
+            {
+              "name": "Hydrator with dust scrubber",
+              "cost": 1200000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": 49500.0,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Air classifier & reject mill",
+              "cost": 800000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": 49500.0,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Product silos, bagging & bulk loading",
+              "cost": 900000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": 49500.0,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            }
+          ],
+          "factor_preset": "solid",
+          "factors": {},
+          "overrides": {},
+          "location_infrastructure": 0.0,
+          "land_premium": 0.0,
+          "contingency_pct": null,
+          "startup_pct_fci": 0.0,
+          "wc_method": "factor_pec",
+          "wc_value": null,
+          "construction_profile": [
+            1.0
+          ],
+          "fci_lump_sum": null,
+          "vat_applicable_share": 1.0
+        },
+        "opex": {
+          "materials": [
+            {
+              "name": "Quicklime (92 % available CaO, delivered)",
+              "specific_consumption": 0.8227,
+              "unit": "t",
+              "price": 34.0,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Raw materials",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Bags, 25 kg (half of output bagged: 20 bags per t)",
+              "specific_consumption": 20.0,
+              "unit": "bag",
+              "price": 0.075,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Raw materials",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Electricity",
+              "specific_consumption": 25.0,
+              "unit": "kWh",
+              "price": 0.0,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Electricity",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Water",
+              "specific_consumption": 0.35,
+              "unit": "m3",
+              "price": 0.0,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Water",
+              "fixed_annual_consumption": 0.0
+            }
+          ],
+          "staff": [
+            {
+              "role": "Management & engineers",
+              "headcount": 3,
+              "monthly_salary": 1800,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            },
+            {
+              "role": "Operators & maintenance",
+              "headcount": 18,
+              "monthly_salary": 600,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            },
+            {
+              "role": "Administration & sales",
+              "headcount": 6,
+              "monthly_salary": 700,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            }
+          ],
+          "maintenance_pct_fci": 0.03,
+          "insurance_pct_fci": 0.005,
+          "land_area_m2": 19400.0,
+          "land_rent_omr_m2_yr": 1.0,
+          "logistics_per_unit": 3.0,
+          "logistics_fixed": 0.0,
+          "overhead_pct_labour_maint": 0.5,
+          "variable_pct_revenue": 0.0,
+          "other_fixed": [],
+          "other_variable_per_unit": 0.0,
+          "vat_recoverable_on_opex": true
+        },
+        "revenue": {
+          "price": 62.0,
+          "byproducts": [],
+          "price_escalation": 0.0,
+          "cost_escalation": 0.0
+        },
+        "tax": {
+          "cit_rate": 0.15,
+          "tax_holiday_years": 0,
+          "loss_carryforward_years": 5,
+          "losses_cf_from_holiday": false,
+          "vat_rate": 0.05,
+          "vat_recoverable_share": 1.0,
+          "vat_refund_lag_years": 1,
+          "model_vat_timing": true,
+          "customs_duty_rate": 0.05,
+          "dep_method_plant": "declining_balance",
+          "dep_life_plant": 10.0,
+          "dep_rate_plant": 0.15,
+          "dep_method_buildings": "straight_line",
+          "dep_life_buildings": 12.5,
+          "dep_rate_buildings": 0.04,
+          "salvage_pct": 0.0
+        },
+        "financing": {
+          "debt_share": 0.5,
+          "interest_rate": 0.065,
+          "tenor_years": 8,
+          "grace_years": 1,
+          "repayment": "annuity",
+          "discount_rate": 0.1,
+          "cost_of_equity": 0.14
+        },
+        "fx_rates": {
+          "OMR": 1.0,
+          "USD": 0.3845
+        },
+        "provenance": {
+          "opex.maintenance_pct_fci": "default",
+          "opex.insurance_pct_fci": "default",
+          "opex.overhead_pct_labour_maint": "default",
+          "capex.factor_preset": "default",
+          "capex.wc_method": "default",
+          "tax.dep_method_plant": "default",
+          "tax.dep_rate_plant": "default",
+          "tax.dep_method_buildings": "default",
+          "tax.dep_life_buildings": "default",
+          "tax.salvage_pct": "default",
+          "tax.vat_recoverable_share": "default",
+          "tax.vat_refund_lag_years": "default",
+          "spec.days_per_year": "default",
+          "opex.materials[0].price": "user_supplied",
+          "opex.materials[1].price": "user_supplied",
+          "tax.cit_rate": "sourced:cit_standard_rate",
+          "tax.vat_rate": "sourced:vat_standard_rate",
+          "tax.customs_duty_rate": "sourced:customs_duty_general",
+          "tax.loss_carryforward_years": "sourced:loss_carryforward_years",
+          "fx_rates.USD": "sourced:fx_usd_omr",
+          "opex.land_rent_omr_m2_yr": "sourced:land_madayn_industrial",
+          "opex.materials[2].price": "user_value:elec_cost_reflective",
+          "opex.materials[3].price": "user_value:natural_gas_industrial",
+          "opex.materials[4].price": "sourced:water_commercial"
+        },
+        "notes": {
+          "stoichiometric": "CaO + H2O -> Ca(OH)2: 0.757 t CaO per t; quicklime at 92 % available CaO = 0.8227 t/t; limestone = 100.09/74.09/0.95 = 1.422 t/t.",
+          "six_tenths": "Kiln, crushing and storage costs scaled from the quicklime reference plant (198,000 t/yr CaO) to 40,724 t/yr CaO with exponent 0.6 (equipment only, ratio inside the 0.1-10 range of the rule).",
+          "illustrative": "Equipment costs, limestone 4 OMR/t, bags, hydrated lime price 62 OMR/t, fuel 4 MMBtu/t CaO, power, water, staffing, salaries, logistics, CRT electricity 0.030 OMR/kWh and gas 3.0 USD/MMBtu are illustrative assumptions."
+        },
+        "user_values": {
+          "elec_cost_reflective": 0.03
+        },
+        "incentives_claimed": {
+          "raysut_ic": [],
+          "sohar_ic": [],
+          "sezad_duqm": []
+        },
+        "land_use_class": "heavy",
+        "process": {
+          "template": "hydrated_lime",
+          "source": "built-in template",
+          "product": "Hydrated lime (Ca(OH)\u2082)",
+          "reaction": "CaO + H\u2082O \u2192 Ca(OH)\u2082 (exothermic, about 1.1 GJ/t CaO released)",
+          "steps": [
+            "Quicklime receiving & storage",
+            "Crushing / sizing",
+            "Hydrator",
+            "Air classification",
+            "Milling of rejects",
+            "Silo storage, bagging & bulk dispatch"
+          ],
+          "feeds": [
+            {
+              "name": "Quicklime (92 % available CaO, delivered)",
+              "step": 0,
+              "kind": "raw"
+            },
+            {
+              "name": "Water (hydration + evaporation)",
+              "step": 2,
+              "kind": "utility"
+            },
+            {
+              "name": "Electricity",
+              "step": 3,
+              "kind": "utility"
+            }
+          ],
+          "byproducts": [],
+          "emissions": [
+            "Water vapour from hydrator (dedusted) (0.1 t/t)"
+          ]
+        },
+        "trading": {},
+        "alternatives": []
+      }
+    },
+    {
+      "name": "Same plant at SEZAD Duqm",
+      "kind": "variant",
+      "description": "Same plant at SEZAD Duqm.",
+      "basis": "Tariffs, land rent and taxes from the Oman database for that location; your own entered values and incentive claims carried over.",
+      "project": {
+        "meta": {
+          "name": "Case C: Integrated hydrated lime plant (Salalah), initially infeasible: at SEZAD Duqm",
+          "industry": "Metals and minerals",
+          "product": "Hydrated lime (Ca(OH)2)",
+          "description": "Sample for the alternatives analysis. A small integrated plant: it burns its own quicklime and hydrates it. All costs and prices are illustrative assumptions, not real plant or market data.",
+          "technology": "Own shaft kiln (limestone calcination) + atmospheric hydrator",
+          "created": "2026-12-06T19:15:36",
+          "modified": "",
+          "schema_version": 1
+        },
+        "spec": {
+          "capacity_value": 150,
+          "capacity_unit": "t/day",
+          "hours_per_day": 24,
+          "days_per_year": 330,
+          "utilization": 0.85,
+          "ramp_up": [
+            0.6,
+            0.8
+          ],
+          "saleable_yield": 0.98,
+          "lifetime_years": 20,
+          "construction_years": 2,
+          "location_id": "sezad_duqm",
+          "compare_locations": [
+            "sohar_ic",
+            "sezad_duqm"
+          ],
+          "density_kg_m3": null
+        },
+        "capex": {
+          "equipment": [
+            {
+              "name": "Shaft kiln with burners (scaled)",
+              "cost": 3485000.0,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": null,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Crushing & screening (scaled)",
+              "cost": 968000.0,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": null,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Storage, conveying, dedusting (scaled)",
+              "cost": 774000.0,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": null,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Hydrator with dust scrubber",
+              "cost": 1200000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": null,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Air classifier & reject mill",
+              "cost": 800000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": null,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            },
+            {
+              "name": "Product silos, bagging & bulk loading",
+              "cost": 900000,
+              "currency": "USD",
+              "quantity": 1,
+              "imported": true,
+              "duty_exempt": false,
+              "ref_capacity": null,
+              "scaling_exponent": 0.6,
+              "cost_index_ratio": 1.0
+            }
+          ],
+          "factor_preset": "solid",
+          "factors": {},
+          "overrides": {},
+          "location_infrastructure": 0.0,
+          "land_premium": 0.0,
+          "contingency_pct": null,
+          "startup_pct_fci": 0.0,
+          "wc_method": "factor_pec",
+          "wc_value": null,
+          "construction_profile": [
+            0.4,
+            0.6
+          ],
+          "fci_lump_sum": null,
+          "vat_applicable_share": 1.0
+        },
+        "opex": {
+          "materials": [
+            {
+              "name": "Limestone (95 % CaCO3, delivered)",
+              "specific_consumption": 1.422,
+              "unit": "t",
+              "price": 4.0,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Raw materials",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Bags, 25 kg (half of output bagged: 20 bags per t)",
+              "specific_consumption": 20.0,
+              "unit": "bag",
+              "price": 0.075,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Raw materials",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Electricity",
+              "specific_consumption": 62.0,
+              "unit": "kWh",
+              "price": 0.03,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Electricity",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Natural gas (kiln fuel)",
+              "specific_consumption": 3.291,
+              "unit": "MMBtu",
+              "price": 1.1535,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Natural gas",
+              "fixed_annual_consumption": 0.0
+            },
+            {
+              "name": "Water",
+              "specific_consumption": 0.515,
+              "unit": "m3",
+              "price": 1.32,
+              "imported": false,
+              "duty_exempt": false,
+              "category": "Water",
+              "fixed_annual_consumption": 0.0
+            }
+          ],
+          "staff": [
+            {
+              "role": "Management & engineers",
+              "headcount": 6,
+              "monthly_salary": 1800,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            },
+            {
+              "role": "Operators & maintenance",
+              "headcount": 34,
+              "monthly_salary": 600,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            },
+            {
+              "role": "Administration & sales",
+              "headcount": 8,
+              "monthly_salary": 700,
+              "months_per_year": 12.0,
+              "on_cost_pct": 0.145
+            }
+          ],
+          "maintenance_pct_fci": 0.03,
+          "insurance_pct_fci": 0.005,
+          "land_area_m2": 40000,
+          "land_rent_omr_m2_yr": 1.0,
+          "logistics_per_unit": 3.0,
+          "logistics_fixed": 0.0,
+          "overhead_pct_labour_maint": 0.5,
+          "variable_pct_revenue": 0.0,
+          "other_fixed": [],
+          "other_variable_per_unit": 0.0,
+          "vat_recoverable_on_opex": true
+        },
+        "revenue": {
+          "price": 62.0,
+          "byproducts": [],
+          "price_escalation": 0.0,
+          "cost_escalation": 0.0
+        },
+        "tax": {
+          "cit_rate": 0.15,
+          "tax_holiday_years": 0,
+          "loss_carryforward_years": 5,
+          "losses_cf_from_holiday": false,
+          "vat_rate": 0.05,
+          "vat_recoverable_share": 1.0,
+          "vat_refund_lag_years": 1,
+          "model_vat_timing": true,
+          "customs_duty_rate": 0.05,
+          "dep_method_plant": "declining_balance",
+          "dep_life_plant": 10.0,
+          "dep_rate_plant": 0.15,
+          "dep_method_buildings": "straight_line",
+          "dep_life_buildings": 12.5,
+          "dep_rate_buildings": 0.04,
+          "salvage_pct": 0.0
+        },
+        "financing": {
+          "debt_share": 0.5,
+          "interest_rate": 0.065,
+          "tenor_years": 8,
+          "grace_years": 1,
+          "repayment": "annuity",
+          "discount_rate": 0.1,
+          "cost_of_equity": 0.14
+        },
+        "fx_rates": {
+          "OMR": 1.0,
+          "USD": 0.3845
+        },
+        "provenance": {
+          "opex.maintenance_pct_fci": "default",
+          "opex.insurance_pct_fci": "default",
+          "opex.overhead_pct_labour_maint": "default",
+          "capex.factor_preset": "default",
+          "capex.wc_method": "default",
+          "tax.dep_method_plant": "default",
+          "tax.dep_rate_plant": "default",
+          "tax.dep_method_buildings": "default",
+          "tax.dep_life_buildings": "default",
+          "tax.salvage_pct": "default",
+          "tax.vat_recoverable_share": "default",
+          "tax.vat_refund_lag_years": "default",
+          "spec.days_per_year": "default",
+          "opex.materials[0].price": "user_supplied",
+          "opex.materials[1].price": "user_supplied",
+          "opex.materials[2].price": "user_value:elec_cost_reflective",
+          "opex.materials[3].price": "user_value:natural_gas_industrial"
+        },
+        "notes": {
+          "stoichiometric": "CaO + H2O -> Ca(OH)2: 0.757 t CaO per t; quicklime at 92 % available CaO = 0.8227 t/t; limestone = 100.09/74.09/0.95 = 1.422 t/t.",
+          "six_tenths": "Kiln, crushing and storage costs scaled from the quicklime reference plant (198,000 t/yr CaO) to 40,724 t/yr CaO with exponent 0.6 (equipment only, ratio inside the 0.1-10 range of the rule).",
+          "illustrative": "Equipment costs, limestone 4 OMR/t, bags, hydrated lime price 62 OMR/t, fuel 4 MMBtu/t CaO, power, water, staffing, salaries, logistics, CRT electricity 0.030 OMR/kWh and gas 3.0 USD/MMBtu are illustrative assumptions."
+        },
+        "user_values": {
+          "elec_cost_reflective": 0.03,
+          "natural_gas_industrial": 3.0
+        },
+        "incentives_claimed": {
+          "raysut_ic": [],
+          "sohar_ic": [],
+          "sezad_duqm": []
+        },
+        "land_use_class": "heavy",
+        "process": {
+          "template": "hydrated_lime (integrated route)",
+          "source": "built-in template",
+          "product": "Hydrated lime (Ca(OH)\u2082)",
+          "reaction": "CaO + H\u2082O \u2192 Ca(OH)\u2082 (exothermic, about 1.1 GJ/t CaO released)",
+          "steps": [
+            "Limestone receiving & crushing",
+            "Calcination (shaft kiln)",
+            "Lime cooling",
+            "Crushing / sizing",
+            "Hydrator",
+            "Air classification",
+            "Milling of rejects",
+            "Silo storage, bagging & bulk dispatch"
+          ],
+          "feeds": [
+            {
+              "name": "Limestone (95 % CaCO3, delivered)",
+              "step": 0,
+              "kind": "raw"
+            },
+            {
+              "name": "Natural gas (kiln fuel)",
+              "step": 1,
+              "kind": "utility"
+            },
+            {
+              "name": "Electricity",
+              "step": 0,
+              "kind": "utility"
+            },
+            {
+              "name": "Water",
+              "step": 4,
+              "kind": "utility"
+            }
+          ],
+          "byproducts": [],
+          "emissions": [
+            "CO2 from calcination (0.594 t/t)"
+          ]
+        },
+        "trading": {},
+        "alternatives": []
+      }
+    },
+    {
+      "name": "Import and trade hydrated lime",
+      "kind": "trading",
+      "description": "Buy bagged/bulk hydrated lime from a regional producer (48 OMR/t CIF, illustrative), pay customs duty (rate from the Oman database), store and resell at the same price.",
+      "basis": "Warehouse and handling investment, fixed costs and CIF price are illustrative.",
+      "trading": {
+        "purchase_price": 48.0,
+        "dutiable": true,
+        "handling_per_unit": 4.0,
+        "fixed_costs": 150000.0,
+        "investment": 800000.0,
+        "inventory_months": 2.0,
+        "same_tax_holiday": false
+      }
+    }
+  ]
+}

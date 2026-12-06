@@ -5,7 +5,7 @@
     "product": "Bottled drinking water, 1.5 L PET",
     "description": "Validation case B (different industry and a count-based unit). All costs and prices are illustrative assumptions, not real plant data.",
     "technology": "Reverse osmosis + ozonation, blow-fill-cap line",
-    "created": "2026-12-04T18:24:36",
+    "created": "2026-12-06T19:15:36",
     "modified": "",
     "schema_version": 1
   },
@@ -76,6 +76,7 @@
     "construction_profile": [
       1.0
     ],
+    "fci_lump_sum": null,
     "vat_applicable_share": 1.0
   },
   "opex": {
@@ -245,7 +246,7 @@
     "fx_rates.USD": "sourced:fx_usd_omr",
     "opex.land_rent_omr_m2_yr": "sourced:land_madayn_industrial",
     "opex.materials[4].price": "sourced:water_commercial",
-    "opex.materials[5].price": "user_supplied"
+    "opex.materials[5].price": "user_value:elec_cost_reflective"
   },
   "notes": {
     "illustrative": "All equipment costs, material prices, bottle price (75 baisa), consumptions, staffing and CRT electricity (0.030 OMR/kWh) are illustrative assumptions."
@@ -317,5 +318,7 @@
     "emissions": [
       "RO reject brine (0.002 m\u00b3/unit)"
     ]
-  }
+  },
+  "trading": {},
+  "alternatives": []
 }

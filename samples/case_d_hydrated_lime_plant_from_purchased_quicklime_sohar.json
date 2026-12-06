@@ -1,0 +1,275 @@
+{
+  "meta": {
+    "name": "Case D: Hydrated lime plant from purchased quicklime (Sohar)",
+    "industry": "Metals and minerals",
+    "product": "Hydrated lime (Ca(OH)2)",
+    "description": "Sample project for the worked wizard example: a hydrating plant that buys quicklime and sells hydrated lime. All costs and prices are illustrative.",
+    "technology": "Atmospheric hydration of purchased quicklime, air classification",
+    "created": "2026-12-06T19:15:37",
+    "modified": "",
+    "schema_version": 1
+  },
+  "spec": {
+    "capacity_value": 250.0,
+    "capacity_unit": "t/day",
+    "hours_per_day": 24.0,
+    "days_per_year": 330.0,
+    "utilization": 0.85,
+    "ramp_up": [
+      0.6,
+      0.8
+    ],
+    "saleable_yield": 0.98,
+    "lifetime_years": 20,
+    "construction_years": 1,
+    "location_id": "sohar_ic",
+    "compare_locations": [
+      "rusayl_ic",
+      "sezad_duqm"
+    ],
+    "density_kg_m3": null
+  },
+  "capex": {
+    "equipment": [
+      {
+        "name": "Hydrator with dust scrubber",
+        "cost": 1630000.0,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      },
+      {
+        "name": "Air classifier & reject mill",
+        "cost": 1090000.0,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      },
+      {
+        "name": "Product silos, bagging & bulk loading",
+        "cost": 1220000.0,
+        "currency": "USD",
+        "quantity": 1,
+        "imported": true,
+        "duty_exempt": false,
+        "ref_capacity": null,
+        "scaling_exponent": 0.6,
+        "cost_index_ratio": 1.0
+      }
+    ],
+    "factor_preset": "solid",
+    "factors": {},
+    "overrides": {},
+    "location_infrastructure": 50000.0,
+    "land_premium": 0.0,
+    "contingency_pct": null,
+    "startup_pct_fci": 0.0,
+    "wc_method": "factor_pec",
+    "wc_value": null,
+    "construction_profile": [
+      1.0
+    ],
+    "fci_lump_sum": null,
+    "vat_applicable_share": 1.0
+  },
+  "opex": {
+    "materials": [
+      {
+        "name": "Quicklime (92 % available CaO, delivered)",
+        "specific_consumption": 0.8227,
+        "unit": "t",
+        "price": 34.0,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Raw materials",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Bags, 25 kg (half of output bagged: 20 bags per t)",
+        "specific_consumption": 20.0,
+        "unit": "bag",
+        "price": 0.075,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Raw materials",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Electricity",
+        "specific_consumption": 25.0,
+        "unit": "kWh",
+        "price": 0.03,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Electricity",
+        "fixed_annual_consumption": 0.0
+      },
+      {
+        "name": "Water",
+        "specific_consumption": 0.35,
+        "unit": "m3",
+        "price": 1.32,
+        "imported": false,
+        "duty_exempt": false,
+        "category": "Water",
+        "fixed_annual_consumption": 0.0
+      }
+    ],
+    "staff": [
+      {
+        "role": "Plant manager / engineers",
+        "headcount": 3.0,
+        "monthly_salary": 1800.0,
+        "months_per_year": 12.0,
+        "on_cost_pct": 0.145
+      },
+      {
+        "role": "Operators and technicians",
+        "headcount": 18.0,
+        "monthly_salary": 600.0,
+        "months_per_year": 12.0,
+        "on_cost_pct": 0.145
+      },
+      {
+        "role": "Administration and sales",
+        "headcount": 6.0,
+        "monthly_salary": 700.0,
+        "months_per_year": 12.0,
+        "on_cost_pct": 0.145
+      }
+    ],
+    "maintenance_pct_fci": 0.03,
+    "insurance_pct_fci": 0.005,
+    "land_area_m2": 19000.0,
+    "land_rent_omr_m2_yr": 1.0,
+    "logistics_per_unit": 3.0,
+    "logistics_fixed": 0.0,
+    "overhead_pct_labour_maint": 0.5,
+    "variable_pct_revenue": 0.0,
+    "other_fixed": [],
+    "other_variable_per_unit": 0.0,
+    "vat_recoverable_on_opex": true
+  },
+  "revenue": {
+    "price": 62.0,
+    "byproducts": [],
+    "price_escalation": 0.0,
+    "cost_escalation": 0.0
+  },
+  "tax": {
+    "cit_rate": 0.15,
+    "tax_holiday_years": 0,
+    "loss_carryforward_years": 5,
+    "losses_cf_from_holiday": false,
+    "vat_rate": 0.05,
+    "vat_recoverable_share": 1.0,
+    "vat_refund_lag_years": 1,
+    "model_vat_timing": true,
+    "customs_duty_rate": 0.05,
+    "dep_method_plant": "declining_balance",
+    "dep_life_plant": 10.0,
+    "dep_rate_plant": 0.15,
+    "dep_method_buildings": "straight_line",
+    "dep_life_buildings": 12.5,
+    "dep_rate_buildings": 0.04,
+    "salvage_pct": 0.0
+  },
+  "financing": {
+    "debt_share": 0.5,
+    "interest_rate": 0.065,
+    "tenor_years": 8,
+    "grace_years": 1,
+    "repayment": "annuity",
+    "discount_rate": 0.1,
+    "cost_of_equity": 0.14
+  },
+  "fx_rates": {
+    "OMR": 1.0,
+    "USD": 0.3845
+  },
+  "provenance": {
+    "opex.maintenance_pct_fci": "default",
+    "opex.insurance_pct_fci": "default",
+    "opex.overhead_pct_labour_maint": "default",
+    "capex.factor_preset": "default",
+    "capex.wc_method": "default",
+    "tax.dep_method_plant": "default",
+    "tax.dep_rate_plant": "default",
+    "tax.dep_method_buildings": "default",
+    "tax.dep_life_buildings": "default",
+    "tax.salvage_pct": "default",
+    "tax.vat_recoverable_share": "default",
+    "tax.vat_refund_lag_years": "default",
+    "spec.days_per_year": "default",
+    "opex.materials[0].price": "user_supplied",
+    "opex.materials[1].price": "user_supplied",
+    "revenue.price": "user_supplied",
+    "financing.discount_rate": "user_supplied",
+    "spec.capacity_value": "user_supplied",
+    "tax.cit_rate": "sourced:cit_standard_rate",
+    "tax.vat_rate": "sourced:vat_standard_rate",
+    "tax.customs_duty_rate": "sourced:customs_duty_general",
+    "tax.loss_carryforward_years": "sourced:loss_carryforward_years",
+    "fx_rates.USD": "sourced:fx_usd_omr",
+    "opex.land_rent_omr_m2_yr": "sourced:land_madayn_industrial",
+    "opex.materials[2].price": "user_value:elec_cost_reflective",
+    "opex.materials[3].price": "sourced:water_commercial"
+  },
+  "notes": {
+    "stoichiometric": "Quicklime = 56.08/74.09 \u00f7 0.92 available CaO = 0.8227 t per t Ca(OH)2.",
+    "illustrative": "Equipment costs, quicklime 34 OMR/t, bags, hydrated lime price 62 OMR/t, power 25 kWh/t, water 0.35 m3/t, staffing, salaries, logistics 3 OMR/t, site infrastructure and CRT electricity 0.030 OMR/kWh are illustrative assumptions.",
+    "wizard": "Built from the wizard answers in samples/wizard_answers.py plus two post-wizard edits."
+  },
+  "user_values": {
+    "elec_cost_reflective": 0.03
+  },
+  "incentives_claimed": {
+    "sohar_ic": []
+  },
+  "land_use_class": "heavy",
+  "process": {
+    "template": "hydrated_lime",
+    "source": "built-in template",
+    "product": "Hydrated lime (Ca(OH)\u2082)",
+    "reaction": "CaO + H\u2082O \u2192 Ca(OH)\u2082 (exothermic, about 1.1 GJ/t CaO released)",
+    "steps": [
+      "Quicklime receiving & storage",
+      "Crushing / sizing",
+      "Hydrator",
+      "Air classification",
+      "Milling of rejects",
+      "Silo storage, bagging & bulk dispatch"
+    ],
+    "feeds": [
+      {
+        "name": "Quicklime (92 % available CaO, delivered)",
+        "step": 0,
+        "kind": "raw"
+      },
+      {
+        "name": "Water (hydration + evaporation)",
+        "step": 2,
+        "kind": "utility"
+      },
+      {
+        "name": "Electricity",
+        "step": 3,
+        "kind": "utility"
+      }
+    ],
+    "byproducts": [],
+    "emissions": [
+      "Water vapour from hydrator (dedusted) (0.1 t/t)"
+    ]
+  },
+  "trading": {},
+  "alternatives": []
+}

@@ -9,3 +9,6 @@ matplotlib>=3.8     # static charts in the PDF report
 anthropic>=0.40      # optional: only needed for the AI assistant
 numpy-financial>=1.0 # tests only: independent cross-check of NPV/IRR/PMT
 pytest>=8.0          # tests only
+pdfplumber>=0.11     # reading PDF documents (text layer)
+pypdfium2>=4.0       # rendering scanned PDF pages for OCR
+rapidocr_onnxruntime>=1.2  # optional: OCR of scanned pages (large download; the tool works without it)

@@ -5,7 +5,7 @@
     "product": "Quicklime (CaO)",
     "description": "Validation case A. Stoichiometric limestone demand; all costs and prices are illustrative assumptions, not real plant data.",
     "technology": "Limestone calcination in a gas-fired shaft kiln",
-    "created": "2026-12-04T18:24:36",
+    "created": "2026-12-06T19:15:36",
     "modified": "",
     "schema_version": 1
   },
@@ -78,6 +78,7 @@
       0.4,
       0.6
     ],
+    "fci_lump_sum": null,
     "vat_applicable_share": 1.0
   },
   "opex": {
@@ -216,8 +217,8 @@
     "tax.loss_carryforward_years": "sourced:loss_carryforward_years",
     "fx_rates.USD": "sourced:fx_usd_omr",
     "opex.land_rent_omr_m2_yr": "sourced:land_sezad_heavy",
-    "opex.materials[1].price": "user_supplied",
-    "opex.materials[2].price": "user_supplied",
+    "opex.materials[1].price": "user_value:elec_cost_reflective",
+    "opex.materials[2].price": "user_value:natural_gas_industrial",
     "opex.materials[3].price": "sourced:water_commercial"
   },
   "notes": {
@@ -275,5 +276,7 @@
     "emissions": [
       "CO\u2082 from calcination (0.785 t/t)"
     ]
-  }
+  },
+  "trading": {},
+  "alternatives": []
 }

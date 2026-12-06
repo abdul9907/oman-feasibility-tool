@@ -16,7 +16,7 @@ from pathlib import Path
 from ofa.data.apply import apply_location
 from ofa.data.registry import Registry
 from ofa.defaults import new_project
-from ofa.models import ByProduct, EquipmentItem, MaterialLine, StaffLine
+from ofa.models import ByProduct, EquipmentItem, MaterialLine, Project, StaffLine
 from ofa.ai.drafter import process_from_template
 from ofa.knowledge.processes import TEMPLATES
 from ofa.storage.projects import save
@@ -142,9 +142,172 @@ def case_b_bottled_water(reg: Registry):
     return p
 
 
+# ---------------------------------------------------------------- Cases C and D (hydrated lime)
+# CaO + H2O -> Ca(OH)2 ; M(CaO) = 56.08, M(Ca(OH)2) = 74.09, M(CaCO3) = 100.09 g/mol
+CAO_PER_T_HL = 56.08 / 74.09                                  # 0.757 t CaO per t Ca(OH)2
+QUICKLIME_PER_T_HL = round(CAO_PER_T_HL / 0.92, 4)            # 92 % available CaO (illustrative)
+LIMESTONE_PER_T_HL = round(100.09 / 74.09 / LIMESTONE_PURITY, 4)   # 1.422 t/t
+
+HL_PRICE = 62.0          # OMR/t hydrated lime, illustrative (same in C, D and every alternative)
+
+
+def _six_tenths(cost: float, size: float, ref: float, n: float = 0.6) -> float:
+    return round(cost * (size / ref) ** n, -3)
+
+
+def case_c_integrated_hydrated_lime(reg: Registry):
+    """Initially infeasible: a small integrated plant (own kiln + hydrator) in Salalah."""
+    p = new_project("Case C: Integrated hydrated lime plant (Salalah), initially infeasible")
+    p.meta.industry = "Metals and minerals"
+    p.meta.product = "Hydrated lime (Ca(OH)2)"
+    p.meta.technology = "Own shaft kiln (limestone calcination) + atmospheric hydrator"
+    p.meta.description = ("Sample for the alternatives analysis. A small integrated plant: it burns its "
+                          "own quicklime and hydrates it. All costs and prices are illustrative "
+                          "assumptions, not real plant or market data.")
+    s = p.spec
+    s.capacity_value, s.capacity_unit = 150, "t/day"
+    s.hours_per_day, s.days_per_year = 24, 330
+    s.utilization, s.ramp_up = 0.85, [0.6, 0.8]
+    s.lifetime_years, s.construction_years = 20, 2
+    s.saleable_yield = 0.98
+    s.compare_locations = ["sohar_ic", "sezad_duqm"]
+    p.capex.factor_preset = "solid"
+    p.capex.construction_profile = [0.4, 0.6]
+    annual_hl = 150 * 330                                     # t/yr at nameplate
+    annual_cao = annual_hl * QUICKLIME_PER_T_HL               # quicklime made in-house
+    q = TEMPLATES["quicklime"]
+    h = TEMPLATES["hydrated_lime"]
+    p.capex.equipment = [EquipmentItem(f"{nm} (scaled)", _six_tenths(c, annual_cao, q["ref_capacity"]),
+                                       "USD", imported=True)
+                         for nm, c in q["equipment"]]
+    p.capex.equipment += [EquipmentItem(nm, c, "USD", imported=True) for nm, c in h["equipment"]]
+    p.opex.materials = [
+        MaterialLine("Limestone (95 % CaCO3, delivered)", LIMESTONE_PER_T_HL, "t", 4.0),
+        MaterialLine("Bags, 25 kg (half of output bagged: 20 bags per t)", 20.0, "bag", 0.075),
+        MaterialLine("Electricity", round(45 * QUICKLIME_PER_T_HL + 25, 1), "kWh", 0.0,
+                     category="Electricity"),
+        MaterialLine("Natural gas (kiln fuel)", round(4.0 * QUICKLIME_PER_T_HL, 3), "MMBtu", 0.0,
+                     category="Natural gas"),
+        MaterialLine("Water", round(0.2 * QUICKLIME_PER_T_HL + 0.35, 3), "m3", 0.0, category="Water"),
+    ]
+    p.opex.staff = [StaffLine("Management & engineers", 6, 1800, on_cost_pct=0.145),
+                    StaffLine("Operators & maintenance", 34, 600, on_cost_pct=0.145),
+                    StaffLine("Administration & sales", 8, 700, on_cost_pct=0.145)]
+    p.opex.land_area_m2 = 40_000
+    p.opex.logistics_per_unit = 3.0
+    p.revenue.price = HL_PRICE
+    f = p.financing
+    f.discount_rate, f.debt_share, f.interest_rate = 0.10, 0.5, 0.065
+    f.tenor_years, f.grace_years, f.cost_of_equity = 8, 1, 0.14
+    p.land_use_class = "heavy"
+    p.user_values = {"elec_cost_reflective": 0.030, "natural_gas_industrial": 3.0}
+    p.incentives_claimed = {"raysut_ic": [], "sohar_ic": [], "sezad_duqm": []}
+    for i in range(2):
+        p.provenance[f"opex.materials[{i}].price"] = "user_supplied"
+    p.notes = {
+        "stoichiometric": (f"CaO + H2O -> Ca(OH)2: {CAO_PER_T_HL:.3f} t CaO per t; quicklime at 92 % "
+                           f"available CaO = {QUICKLIME_PER_T_HL} t/t; limestone = 100.09/74.09/0.95 = "
+                           f"{LIMESTONE_PER_T_HL} t/t."),
+        "six_tenths": (f"Kiln, crushing and storage costs scaled from the quicklime reference plant "
+                       f"({q['ref_capacity']:,} t/yr CaO) to {annual_cao:,.0f} t/yr CaO with exponent 0.6 "
+                       "(equipment only, ratio inside the 0.1-10 range of the rule)."),
+        "illustrative": ("Equipment costs, limestone 4 OMR/t, bags, hydrated lime price 62 OMR/t, fuel "
+                         "4 MMBtu/t CaO, power, water, staffing, salaries, logistics, CRT electricity "
+                         "0.030 OMR/kWh and gas 3.0 USD/MMBtu are illustrative assumptions."),
+    }
+    proc = process_from_template(h, "hydrated_lime")
+    proc["steps"] = ["Limestone receiving & crushing", "Calcination (shaft kiln)", "Lime cooling"] + \
+        proc["steps"][1:]
+    proc["feeds"] = [dict(name="Limestone (95 % CaCO3, delivered)", step=0, kind="raw"),
+                     dict(name="Natural gas (kiln fuel)", step=1, kind="utility"),
+                     dict(name="Electricity", step=0, kind="utility"),
+                     dict(name="Water", step=4, kind="utility")]
+    proc["emissions"] = [f"CO2 from calcination ({0.785 * QUICKLIME_PER_T_HL * 0.92:.3f} t/t)"]
+    proc["template"] = "hydrated_lime (integrated route)"
+    p.process = proc
+    p.spec.location_id = "raysut_ic"
+    p, _ = apply_location(p, reg, "raysut_ic")
+    p.alternatives = case_c_alternatives(p, reg)
+    return p
+
+
+def case_c_alternatives(p, reg: Registry) -> list:
+    from ofa.analysis import alternatives as alt
+    from ofa.analysis.trading import TradingInputs
+    out = []
+    # 1. Partial manufacturing: buy quicklime, hydrate only (same site, same output)
+    v = p.copy()
+    h = TEMPLATES["hydrated_lime"]
+    v.meta.technology = "Hydration of purchased quicklime (no kiln)"
+    v.spec.construction_years = 1
+    v.capex.construction_profile = [1.0]
+    v.capex.equipment = [EquipmentItem(nm, c, "USD", imported=True) for nm, c in h["equipment"]]
+    v.opex.materials = [
+        MaterialLine("Quicklime (92 % available CaO, delivered)", QUICKLIME_PER_T_HL, "t", 34.0),
+        MaterialLine("Bags, 25 kg (half of output bagged: 20 bags per t)", 20.0, "bag", 0.075),
+        MaterialLine("Electricity", 25.0, "kWh", 0.0, category="Electricity"),
+        MaterialLine("Water", 0.35, "m3", 0.0, category="Water"),
+    ]
+    v.opex.staff = [StaffLine("Management & engineers", 3, 1800, on_cost_pct=0.145),
+                    StaffLine("Operators & maintenance", 16, 600, on_cost_pct=0.145),
+                    StaffLine("Administration & sales", 5, 700, on_cost_pct=0.145)]
+    v.opex.land_area_m2 = 15_000
+    v.user_values = {"elec_cost_reflective": 0.030}
+    v.process = process_from_template(h, "hydrated_lime")
+    v.meta.name = "Partial manufacturing: hydrate purchased quicklime"
+    out.append(alt.project_variant(
+        v, v.meta.name, "Buy quicklime (34 OMR/t delivered, illustrative) and only hydrate it: no kiln, "
+        "no gas, smaller crew, 1-year construction.",
+        "Hydration section costs as in the integrated plant; quicklime price illustrative."))
+    # 2. Larger integrated plant (economies of scale, six-tenths rule on equipment)
+    out.append(alt.capacity_variant(p, 2.5, "Integrated plant at 2.5 × capacity (375 t/day)"))
+    # 3. Partial manufacturing at a larger scale (the market must absorb 250 t/day: to be checked)
+    pv = Project.from_dict(out[0]["project"])
+    big = alt.capacity_variant(pv, 250 / 150, "Partial manufacturing at 250 t/day")
+    big["description"] = ("Hydrate purchased quicklime at 250 t/day instead of 150 t/day. Only valid if a "
+                          "market study confirms the extra sales.")
+    out.append(big)
+    # 4. Same integrated plant at another location
+    out.append(alt.location_variant(p, "sezad_duqm", "SEZAD Duqm"))
+    # 5. Import and trade
+    ti = TradingInputs(purchase_price=48.0, dutiable=True, handling_per_unit=4.0,
+                       fixed_costs=150_000.0, investment=800_000.0, inventory_months=2.0)
+    p.trading = ti.to_dict()          # also pre-fills the "Manufacture vs trade" tab
+    out.append(alt.trading_alternative(
+        ti, "Import and trade hydrated lime",
+        "Buy bagged/bulk hydrated lime from a regional producer (48 OMR/t CIF, illustrative), pay customs "
+        "duty (rate from the Oman database), store and resell at the same price.",
+        "Warehouse and handling investment, fixed costs and CIF price are illustrative."))
+    return out
+
+
+def case_d_hydration_plant(reg: Registry):
+    """Feasible sample built from the wizard answers (see samples/wizard_answers.py)."""
+    from ofa.models import set_path
+    from ofa.wizard import project_from_answers
+    from samples.wizard_answers import CASE_D_ANSWERS, POST_WIZARD_EDITS
+    p = project_from_answers(CASE_D_ANSWERS)
+    for path, value in POST_WIZARD_EDITS.items():
+        if path.startswith("user_values."):
+            p.user_values[path.split(".", 1)[1]] = value
+        else:
+            set_path(p, path, value)
+    p.process = process_from_template(TEMPLATES["hydrated_lime"], "hydrated_lime")
+    p.notes = {
+        "stoichiometric": "Quicklime = 56.08/74.09 ÷ 0.92 available CaO = 0.8227 t per t Ca(OH)2.",
+        "illustrative": ("Equipment costs, quicklime 34 OMR/t, bags, hydrated lime price 62 OMR/t, "
+                         "power 25 kWh/t, water 0.35 m3/t, staffing, salaries, logistics 3 OMR/t, site "
+                         "infrastructure and CRT electricity 0.030 OMR/kWh are illustrative assumptions."),
+        "wizard": "Built from the wizard answers in samples/wizard_answers.py plus two post-wizard edits.",
+    }
+    p, _ = apply_location(p, reg, p.spec.location_id)
+    return p
+
+
 def main():
     reg = Registry(":memory:")
-    for builder in (case_a_quicklime, case_b_bottled_water):
+    for builder in (case_a_quicklime, case_b_bottled_water, case_c_integrated_hydrated_lime,
+                    case_d_hydration_plant):
         path = save(builder(reg), HERE)
         print("wrote", path)
 

@@ -16,7 +16,8 @@ import numpy as np
 import numpy_financial as npf
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = sorted((ROOT / "samples").glob("case_*.json"))
+# Cases A and B only: C and D use features (stored alternatives, wizard build) checked by the unit tests.
+CASES = sorted((ROOT / "samples").glob("case_[ab]_*.json"))
 
 # Peters, Timmerhaus & West (2003), Table 6-9 (fractions of delivered equipment cost), typed in again
 TABLE_6_9 = {

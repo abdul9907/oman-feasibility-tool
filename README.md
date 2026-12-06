@@ -36,13 +36,19 @@ Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report
 5. **AI Assistant**: automatic insights and a chat that works offline (answers built from the
    engine results); with an API key, Claude answers open-ended questions.
 6. **Report**: download the PDF report and the Excel workbook.
-7. **Projects**: save, reopen, download or upload assessments; open the two case studies.
+7. **Projects**: save, reopen, download or upload assessments; open the four sample projects (A quicklime,
+   B bottled water, C integrated hydrated lime: initially infeasible with five alternatives, D hydrated lime
+   from purchased quicklime: feasible, built from the wizard answers in `samples/wizard_answers.py`).
 8. **Data Sources**: browse and update the Oman database (edits are checked and logged); the tab
    *How to obtain a value* says whom to ask for each tariff, tax or rent.
-9. **Upload a filled template** (Step 1): download the Excel input template, fill it offline, upload it;
-   the tool lists missing/invalid inputs, runs the engine and leads to the report. Only this template
-   (and the tool's own .json project files) are read; PDFs, Word files or other spreadsheets are not parsed.
-10. **Feasibility gap & make vs trade** (Step 3): goal-seek of each input to NPV = 0 (what would make it
+9. **Upload template or PDF** (Step 1): download the Excel input template, fill it offline, upload it;
+   the tool lists missing/invalid inputs, runs the engine and leads to the report. Or upload a **PDF**
+   (quotation, datasheet, report): each page's text is read (scanned pages by OCR when
+   `rapidocr_onnxruntime` is installed), values with units are listed with their page number, and only
+   the ones you tick are imported, tagged with file and page. Try it with `tests/fixtures/sample_quotation.pdf`.
+10. **Feasibility gap & make vs trade** (Step 3): rule-based diagnosis and comparison of alternatives
+   (capacity, location, other technology / partial manufacturing as a project file, import and trade) on
+   NPV; goal-seek of each input to NPV = 0 (what would make it
    feasible, or the margin of safety), and a like-for-like comparison of manufacturing with importing
    and reselling the product (NPV, incremental IRR, import parity price).
 11. **Methodology & validation**: formulas, the textbook validation (Sullivan et al. Example 5-1), the
@@ -51,7 +57,6 @@ Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report
 Cash flows use the end-of-year convention: EOY 0 = project start, construction spending at EOY 1…c,
 operation at EOY c+1…c+N, terminal flows at EOY c+N; NPV is the present worth at EOY 0. Textbook
 validation: `python -m validation.textbook_example_5_1`.
-9. **Methodology & Validation**: formulas, case studies and a button that runs the test suite.
 
 ## 3. AI features and the optional API key
 Without a key the AI features run offline from the built-in process knowledge base
@@ -88,7 +93,8 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | `ofa/ai/` | Input drafter, offline assistant, Claude assistant with read-only tools, insights |
 | `ofa/knowledge/` | Process knowledge base (templates with labelled values) |
 | `ofa/reporting/` | PDF report, Excel export, block flow diagrams |
-| `samples/` | Case A (quicklime, Duqm) and Case B (bottled water, Muscat) |
+| `samples/` | Cases A–D (`build_samples.py` regenerates them; `wizard_answers.py` holds Case D's wizard answers) |
+| `ofa/documents/` | PDF text/OCR reading and candidate extraction with page numbers |
 | `tests/` | automated tests (see docs/VALIDATION.md) |
 | `validation/` | Independent recalculation and validation-report generator |
 | `docs/` | Requirements traceability, architecture, methodology, data sources, validation, screenshots |
@@ -107,3 +113,4 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | P8 | Case studies + independent validation | Done (see docs/VALIDATION.md) |
 | P10 | AI-drafted inputs (Quick Start), block flow diagrams, offline AI assistant | Done |
 | P9 | Slides, technical report, package | Done |
+| P11 | Samples C/D, alternatives and diagnosis, PDF reading with OCR, six-tenths rule review | Done (Dec 2026) |

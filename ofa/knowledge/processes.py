@@ -16,7 +16,7 @@ from __future__ import annotations
 STOICH, DRAFT, PLACEHOLDER = "Stoichiometric", "AI draft – unverified", "Placeholder – replace with a quote"
 
 M = {"CaCO3": 100.09, "CaO": 56.08, "CO2": 44.01, "NH3": 17.03, "urea": 60.06, "CH4": 16.04,
-     "CH3OH": 32.04, "O2": 32.00, "N2": 28.01, "Ar": 39.95}
+     "CH3OH": 32.04, "O2": 32.00, "N2": 28.01, "Ar": 39.95, "CaOH2": 74.09, "H2O": 18.02}
 
 
 def mat(name, category, unit, sc, basis, note, price=0.0, price_basis=None, imported=False, step=0):
@@ -25,6 +25,32 @@ def mat(name, category, unit, sc, basis, note, price=0.0, price_basis=None, impo
 
 
 TEMPLATES: dict[str, dict] = {
+    "hydrated_lime": dict(
+        product="Hydrated lime (Ca(OH)₂)", unit="t",
+        aliases=["hydrated lime", "slaked lime", "calcium hydroxide", "hydrated lime (ca(oh)2)"],
+        technology="Atmospheric hydration of purchased quicklime, air classification", preset="solid",
+        hours=24, days=330, lifetime=20, construction_years=1,
+        reaction="CaO + H₂O → Ca(OH)₂ (exothermic, about 1.1 GJ/t CaO released)",
+        steps=["Quicklime receiving & storage", "Crushing / sizing", "Hydrator", "Air classification",
+               "Milling of rejects", "Silo storage, bagging & bulk dispatch"],
+        materials=[
+            mat("Quicklime (92 % available CaO, delivered)", "Raw materials", "t",
+                round(M["CaO"] / M["CaOH2"] / 0.92, 4), STOICH,
+                "56.08/74.09 t CaO per t Ca(OH)₂, ÷ 0.92 available CaO (0.92 is a draft assumption)",
+                40.0, PLACEHOLDER, step=0),
+            mat("Water (hydration + evaporation)", "Water", "m3", 0.35, DRAFT,
+                f"{M['H2O'] / M['CaOH2']:.3f} t/t is chemically bound; the rest leaves as steam", step=2),
+            mat("Electricity", "Electricity", "kWh", 25, DRAFT, "Hydrator drive, classifier fan, conveying",
+                step=3),
+        ],
+        emissions=[("Water vapour from hydrator (dedusted)", 0.1, "t/t", DRAFT)],
+        byproducts=[], ref_capacity=49_500,
+        equipment=[("Hydrator with dust scrubber", 1_200_000), ("Air classifier & reject mill", 800_000),
+                   ("Product silos, bagging & bulk loading", 900_000)],
+        staff=[("Management & engineers", 3, 1800), ("Operators & maintenance", 16, 600),
+               ("Administration & sales", 5, 700)],
+        land_m2=15_000, logistics=3.0, pct_revenue=0.0),
+
     "quicklime": dict(
         product="Quicklime (CaO)", unit="t", aliases=["limestone / lime", "quicklime", "lime", "quicklime (cao)"],
         technology="Limestone calcination in a gas-fired shaft kiln", preset="solid",

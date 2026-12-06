@@ -133,7 +133,7 @@ def build_template(p: Project | None = None, locations: list[dict] | None = None
         "1. Fill the sheet 'Project' (column D). Yellow rows are required.",
         "2. Fill the list sheets (Equipment, Materials and utilities, Staff, ...): one row per item.",
         "3. Leave a cell blank to use the tool's default or the Oman database value for your location.",
-        "4. Upload the file on the page 'Upload a filled template'. The tool lists missing or invalid inputs,",
+        "4. Upload the file on the page 'Upload template or PDF'. The tool lists missing or invalid inputs,",
         "   then runs the same calculation engine and can produce the PDF report.",
         "",
         "Only this template is read automatically. PDFs, Word files or other spreadsheets are not parsed.",

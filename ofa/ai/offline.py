@@ -15,7 +15,8 @@ from ..engine.cashflow import Results
 from ..models import Project
 from .insights import interpret, missing_and_weak_inputs
 
-SUGGESTIONS = ["Explain my results in plain language", "What would make the project feasible?",
+SUGGESTIONS = ["Explain my results in plain language", "Why is it not feasible, and what are the alternatives?",
+               "What would make the project feasible?",
                "Which inputs are missing or weak?",
                "What drives feasibility most?", "Generate a cautious scenario",
                "Which location is best?", "What should I obtain before a detailed feasibility study?"]
@@ -32,6 +33,24 @@ def _bullets(items):
 def answer(question: str, p: Project, r: Results, reg: Registry) -> str:
     q = question.lower()
     ins = interpret(p, r, reg)
+    if re.search(r"why|diagnos|alternativ|option|instead|partial|trad|capacity|technolog", q):
+        from ..analysis import alternatives as alt
+        from ..data.apply import apply_location
+        out = "**Diagnosis** (rule-based, from the engine results):\n" + _bullets(alt.diagnose(p, r))
+        if p.alternatives:
+            df = alt.compare(p, lambda x: apply_location(x, reg, x.spec.location_id)[0]
+                             if x.spec.location_id else x).sort_values("NPV (OMR)", ascending=False)
+            rows = [f"{x['Option']}: NPV {_m(x['NPV (OMR)'])}, IRR "
+                    + ("n/a" if x["IRR"] is None or x["IRR"] != x["IRR"] else f"{x['IRR']:.1%}")
+                    for _, x in df.iterrows() if x["NPV (OMR)"] == x["NPV (OMR)"]]
+            out += ("\n\n**Stored alternatives, ranked by NPV** (same engine, same price and discount rate):\n"
+                    + _bullets(rows) + "\n\nNPV is the decision criterion for mutually exclusive options. Check "
+                    "each alternative's basis on the *Feasibility gap & make vs trade* page before relying on it.")
+        else:
+            out += ("\n\nNo alternatives are stored yet. On the *Feasibility gap & make vs trade* page you can add "
+                    "a different capacity, location, an import-and-trade option, or another technology / partial "
+                    "manufacturing route as its own project file, and compare them on NPV.")
+        return out
     if re.search(r"make .*feasib|what would|feasibility gap|margin of safety|break.?even change", q):
         from ..analysis import gap
         if r.value("npv") is None:

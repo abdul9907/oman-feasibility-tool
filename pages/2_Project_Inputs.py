@@ -30,8 +30,10 @@ def prov(path):
     if t.startswith("sourced"):
         prm = registry().get(t.split(":", 1)[1])
         return badge(prm["status"]) + f" <small>{prm['source_org']}</small>" if prm else ""
-    if t == "user_supplied":
+    if t == "user_supplied" or t.startswith("user_value:"):
         return badge("user_supplied")
+    if t.startswith("document:"):
+        return f'<span class="badge b-usr">From document</span> <small>{t.split(":", 1)[1]}</small>'
     if t == "default":
         return '<span class="badge b-old">Default assumption</span>'
     if t.startswith("incentive"):

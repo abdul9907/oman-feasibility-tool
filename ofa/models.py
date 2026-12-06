@@ -18,7 +18,7 @@ import json
 from dataclasses import asdict, dataclass, field, fields, is_dataclass
 from typing import Any, Optional
 
-PROVENANCE_TAGS = ("sourced", "published_reference", "user_supplied", "illustrative",
+PROVENANCE_TAGS = ("sourced", "published_reference", "user_supplied", "user_value", "illustrative",
                    "ai_proposed_approved", "default")
 
 
@@ -250,6 +250,9 @@ class Project:
     process: dict = field(default_factory=dict)
     # optional "buy and resell instead of manufacturing" alternative (see ofa.analysis.trading)
     trading: dict = field(default_factory=dict)
+    # alternatives compared with this (base) project, see ofa.analysis.alternatives:
+    # [{"name", "kind": "variant" | "trading", "description", "basis", "project": {...} | "trading": {...}}]
+    alternatives: list = field(default_factory=list)
 
     # -- serialisation --------------------------------------------------------------------
     def to_dict(self) -> dict:

@@ -17,7 +17,8 @@ CRT_THRESHOLD_KWH = 100_000      # APSR: non-residential > 100 MWh/yr use the Co
 
 
 def _user_set(p: Project, path: str) -> bool:
-    return p.provenance.get(path) == "user_supplied"
+    t = p.provenance.get(path) or ""
+    return t == "user_supplied" or t.startswith("document:")     # never overwrite the user's own values
 
 
 def _value(reg: Registry, p: Project, pid: str):
@@ -26,7 +27,7 @@ def _value(reg: Registry, p: Project, pid: str):
     if prm is None:
         return None, None, "missing"
     if pid in p.user_values and prm["status"] in ("unavailable", "outdated", "user_supplied"):
-        return p.user_values[pid], prm, "user_supplied"
+        return p.user_values[pid], prm, "user_value:" + pid   # refreshed on every apply
     if prm["value"] is None:
         return None, prm, "unavailable"
     return prm["value"], prm, "sourced:" + pid
