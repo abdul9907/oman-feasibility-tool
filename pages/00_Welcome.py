@@ -74,8 +74,9 @@ def _start_new():
 with st.container(key="hero"):
     st.markdown(
         '<div class="oman-pill">🇴🇲 Oman</div>'
-        '<div class="hero-title">Turn Your Industrial Idea into a <span class="g">Feasible Investment</span></div>'
-        '<p class="hero-sub">Explore. Analyze. Make Confident Decisions.</p><div class="hero-rule"></div>',
+        '<div class="hero-title">Screen an industrial project idea <span class="g">for Oman</span></div>'
+        '<p class="hero-sub">A screening-level techno-economic assessment. Results are preliminary estimates '
+        'to be confirmed with quotations and official tariffs.</p><div class="hero-rule"></div>',
         unsafe_allow_html=True)
     b1, b2, _ = st.columns([1.15, 0.95, 2.6])
     if b1.button("Start New Assessment", type="primary", icon=":material/play_circle:", use_container_width=True):
@@ -172,13 +173,6 @@ with c3, st.container(key="card_learn"):
                 st.switch_page("pages/10_Data_Sources.py")
             st.session_state["guide_section"] = section
             st.switch_page("pages/15_Guides_and_Help.py")
-
-with st.container(key="features"):
-    f = st.columns(4)
-    f[0].markdown(":material/monitoring: Comprehensive economic analysis")
-    f[1].markdown(":material/verified_user: Reliable, sourced Oman-specific data")
-    f[2].markdown(":material/settings: Multiple investment strategies")
-    f[3].markdown(":material/handshake: Make informed investment decisions")
 
 with st.expander("How the assessment works, and the design principles behind it"):
     left, right = st.columns([1.15, 1], gap="large")

@@ -30,7 +30,7 @@ xlink:href='{data_uri("logo_fort.jpg")}'/><text x='130' y='140' text-anchor='mid
 font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='17.5' font-weight='700' fill='{INK}'>Oman Industrial</text>
 <text x='130' y='162' text-anchor='middle' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='17.5'
 font-weight='700' fill='{INK}'>Feasibility Assistant</text><text x='130' y='186' text-anchor='middle'
-font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='{MUTED}'>Plan  •  Analyze  •  Invest</text></svg>"""
+font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12.5' fill='{MUTED}'>Plan  •  Analyze  •  Compare</text></svg>"""
     return "data:image/svg+xml;base64," + base64.b64encode(svg.replace("\n", " ").encode()).decode()
 
 
