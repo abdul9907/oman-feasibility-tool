@@ -91,6 +91,33 @@ a recognised unit are listed, with their page and line. Nothing enters the calcu
 imported values are tagged `document:<file> p.<page>` and appear in the assumptions register of the report.
 GJ are converted to MMBtu with 1 GJ = 0.947817 MMBtu and hectares to m² with 1 ha = 10,000 m².
 
+### 3d. Main-equipment costs from published correlations (Equipment costs & 3D plant page)
+
+Purchase cost of each item = correlation cost at its CEPCI basis × (CEPCI target ÷ CEPCI basis); delivered cost =
+purchase × 1.10 (delivery about 10 % of purchased cost, Peters, Timmerhaus & West 2003). The 25 correlations are
+Seider, Lewin, Seader, Widagdo, Gani & Ng (2017), *Product and Process Design Principles*, 4th ed., ch. 16, as coded in
+BioSTEAM 2.56.1 (MIT licence; file and function listed for every item so it can be checked), plus the
+Apostolakou et al. (2009) stainless mixing tank. Base CEPCI 567 (2013), 500 for trayed columns, 525.4 for the mixing
+tank. Default target CEPCI 797.9 = 2023 annual average (Chemical Engineering, Sept 2024); later values are paywalled
+and can be typed in.
+
+Examples (A in ft², W in lb, S = Q[gpm]·H[ft]^0.5): fixed-head exchanger C = exp(11.4185 − 0.9228 lnA + 0.09861 (lnA)²);
+vertical vessel C = exp(7.1390 + 0.18255 lnW + 0.02297 (lnW)²) + 410 D^0.7396 L^0.70684 with W from the ASME shell
+thickness (S = 15,000 psi, E = 0.85, 1/8 in corrosion allowance, design pressure max(P + 30 psi, 1.1 P)); centrifugal pump
+C = exp(12.1656 − 1.1448 lnS + 0.0862 (lnS)²); cone-roof tank C = 265 V[gal]^0.513. Every correlation states its valid
+size range; a size outside it is flagged, and the drafting step splits large duties over parallel units (at most 4
+tanks, 8 other units). Items with no correlation (kilns, electrolysers, packaging lines, silos, filters, membranes,
+granulators, cooling towers, boilers) get no cost until the user enters a quotation, and the page refuses to write
+the list to the assessment while such a gap remains.
+
+**Sizes are drafts.** The process family is recognised by keyword rules (20 families, 2 generic fallbacks); each item
+is sized from the product rate (nameplate t/yr ÷ operating h/yr) with the rule written next to it (e.g. 15 days of
+storage, 0.45·√(t/h) column diameter) and labelled *AI draft – unverified size*. Claude may propose a list instead;
+its JSON is validated against the database (unknown correlations are dropped to quotation items, negative or missing
+sizes rejected) and costed locally. Applying the list replaces the project's equipment lines (USD, delivered,
+tagged `correlation:<id>` or `user_supplied` for quotations); the Peters factors then build FCI as before. No Oman
+location factor is applied (none published was found); accuracy is screening level (about ±25–40 %).
+
 ## 4. Operating cost
 - Variable: Σ (specific consumption × actual production × unit price × (1 + duty if imported) ×
   (1 + VAT if input VAT not recoverable)); variable logistics × saleable output; % of revenue items.
@@ -99,6 +126,17 @@ GJ are converted to MMBtu with 1 GJ = 0.947817 MMBtu and hectares to m² with 1 
   logistics, fixed utility use, other fixed lines.
 - Annual electricity cost = annual consumption × tariff; annual raw-material cost = annual
   consumption × unit price (both appear as separate categories).
+
+### 4a. Electricity price (Oman 2026)
+
+Accounts above 100 MWh/yr pay Nama's Cost Reflective Tariff (CRT) = bulk supply cost + transmission + distribution +
+supply charges (APSR Decision 44/2024, effective 1 Jan 2025). The bulk part is OPWP's Bulk Supply Tariff 2026
+(RO/MWh by month and time band, MIS and DPS tables in `ofa/data/electricity.py`). The tool prices every operating hour
+at its band for the plant's pattern (continuous, two shifts 06–22, day shift 07–15; weekdays 5/7, weekends 2/7 of
+days): annual average = Σ_months Σ_hours rate × days ÷ Σ energy. MIS, continuous: 16.75 RO/MWh (May–Sep 22.93,
+other months 12.29); DPS, continuous: 17.20 RO/MWh. Because the 2026 network and supply charges could not be
+retrieved, the BST is never used alone: the user enters the CRT (tag `user_value`), or a network and supply charge
+that is added to the weighted BST (tag `estimate:crt_bst_plus_network`, shown as *Estimate*).
 
 ## 5. Profit, tax and cash flows
 | Line | Formula |

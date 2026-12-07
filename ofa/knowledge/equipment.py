@@ -553,18 +553,21 @@ def design_for(p) -> dict:
 
 
 def annual_tonnes(p) -> float:
+    """Nameplate production in t/yr from the project's capacity and unit (any rate unit the tool accepts)."""
+    from ofa.units import OperatingSchedule, rate_to_annual
     s = p.spec
-    cap = s.capacity_value or 0.0
-    unit = (s.capacity_unit or "t/year").lower()
-    if unit.startswith("t"):
-        return cap
-    if unit.startswith("kg"):
-        return cap / 1000.0
-    if unit.startswith("m3") or unit.startswith("m³"):
-        return cap * (s.density_kg_m3 or 1000.0) / 1000.0
-    if unit.startswith("unit") or unit.startswith("bottle"):
-        return cap * 0.5 / 1000.0          # 0.5 L units (bottled-water template): water mass only
-    return cap
+    if not s.capacity_value:
+        return 0.0
+    annual, base = rate_to_annual(s.capacity_value, s.capacity_unit or "t/year",
+                                  OperatingSchedule(s.hours_per_day, s.days_per_year))
+    if base == "t":
+        return annual
+    if base == "m3":
+        return annual * (s.density_kg_m3 or 1000.0) / 1000.0
+    if base == "unit":
+        # count units: 0.5 kg per unit (a 0.5 L bottle of water) as a sizing basis, stated on the page
+        return annual * 0.0005
+    return annual
 
 
 def new_design(p, family: Optional[str] = None) -> dict:

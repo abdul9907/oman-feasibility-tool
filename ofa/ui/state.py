@@ -13,23 +13,7 @@ from ..data.registry import Registry
 from ..engine import evaluate
 from ..models import InputError, Project
 
-CSS = """
-<style>
-.block-container {padding-top: 1.6rem; max-width: 1250px;}
-.kpi {background:#fff; border:1px solid #DCE3E8; border-radius:10px; padding:.75rem .9rem;
-      min-height: 96px; margin-bottom:.6rem;}
-.kpi .l {font-size:.74rem; color:#5B6B77; text-transform:uppercase; letter-spacing:.03em;}
-.kpi .v {font-size:1.35rem; font-weight:700; color:#12232E; margin-top:.15rem;}
-.kpi .s {font-size:.75rem; color:#5B6B77;}
-.badge {display:inline-block; font-size:.7rem; font-weight:600; padding:.08rem .45rem;
-        border-radius:6px; margin-left:.3rem;}
-.b-ver {background:#E3F4E8; color:#0B6B26;} .b-sec {background:#E6F0FB; color:#1B5FA8;}
-.b-old {background:#FFF3D6; color:#8A5A00;} .b-na {background:#FDE6E6; color:#A42222;}
-.b-usr {background:#EEE9FB; color:#4B36A8;}
-.pagehead {border-left:5px solid #0F5C6E; padding:.2rem 0 .2rem .8rem; margin-bottom:1rem;}
-.pagehead h2 {margin:0; color:#0B3C49;} .pagehead p {margin:.1rem 0 0 0; color:#5B6B77;}
-</style>
-"""
+CSS = ""  # styling now lives in ofa.ui.theme (applied once by Home.py for every page)
 
 STATUS_BADGE = {"verified": ("Official", "b-ver"), "verified_secondary": ("Secondary", "b-sec"),
                 "outdated": ("Dated", "b-old"), "unavailable": ("Unavailable", "b-na"),
@@ -38,9 +22,8 @@ STATUS_BADGE = {"verified": ("Official", "b-ver"), "verified_secondary": ("Secon
 
 def page(title: str, subtitle: str = "", icon: str = "🏭") -> None:
     st.set_page_config(page_title=f"{title} · {APP_NAME}", page_icon=icon, layout="wide")
-    st.markdown(CSS, unsafe_allow_html=True)
-    st.markdown(f'<div class="pagehead"><h2>{title}</h2><p>{subtitle}</p></div>',
-                unsafe_allow_html=True)
+    st.markdown(f'<div class="pagehead"><h2>{title}</h2><p>{subtitle}</p>'
+                f'<div class="rule"></div></div>', unsafe_allow_html=True)
     sidebar_summary()
 
 

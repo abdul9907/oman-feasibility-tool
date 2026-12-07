@@ -53,6 +53,19 @@ Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report
    and reselling the product (NPV, incremental IRR, import parity price).
 11. **Methodology & validation**: formulas, the textbook validation (Sullivan et al. Example 5-1), the
    case studies and the test suite.
+12. **Equipment costs & 3D plant** (Step 1): the process is recognised (20 families: lime, minerals, methanol,
+   ammonia, urea, sulfuric acid, fermentation, biodiesel, chlor-alkali, hydrogen, polymers, air separation,
+   fertiliser, food, blending, refining…), its main equipment is listed with draft sizes, each item is costed
+   with a published correlation (Seider et al. 2017 via BioSTEAM; formula, numbers, source and CEPCI shown), and
+   the plant is drawn as a rotatable 3D sketch (also on the dashboard *Process* tab). Items without a correlation
+   need your quotation; *Use these costs in the assessment* writes the list to CAPEX.
+13. **Electricity** (Project inputs → Location data): the OPWP 2026 bulk supply tariff by month and time band for
+   the plant's system (MIS/DPS) and operating hours, with the seasonal chart; enter your CRT, or a network
+   charge to get a labelled estimate.
+14. **Guides & help**: user guide, the Case D worked example, the 2026 tariff tables and the costing method.
+
+The interface follows the author's reference design (deep teal and sand, glass cards, fort artwork cropped from the
+reference image; colours in `.streamlit/config.toml` and `ofa/ui/theme.py`).
 
 Cash flows use the end-of-year convention: EOY 0 = project start, construction spending at EOY 1…c,
 operation at EOY c+1…c+N, terminal flows at EOY c+N; NPV is the present worth at EOY 0. Textbook
@@ -78,7 +91,8 @@ Push this folder to a GitHub repository, create an app at share.streamlit.io wit
 The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fresh deploy.
 
 ## 5. Known data gaps (supply your own value in Project Inputs → Location data)
-- Electricity Cost Reflective Tariff for users above 100 MWh/yr (Nama Electricity Supply 2026 PDF; link stored)
+- Electricity Cost Reflective Tariff for users above 100 MWh/yr (Nama Electricity Supply 2026 PDF; link stored). The
+  published OPWP 2026 bulk tariff is built in; the network and supply part is the missing piece
 - Industrial natural-gas price (set by allocation agreement with the Ministry of Energy and Minerals)
 - Land lease rates for Sohar, Salalah and Al Mazunah free zones
 - SEZAD land and seasonal electricity figures are official but dated (2019 page): confirm before use
@@ -86,12 +100,13 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 ## 6. Project layout
 | Path | Content |
 |---|---|
-| `Home.py`, `pages/` | Streamlit user interface: `Home.py` holds the step-by-step navigation (Start → Step 1 define → Step 2 results → Step 3 test → Step 4 report → Reference); 15 pages |
+| `Home.py`, `pages/` | Streamlit user interface: `Home.py` holds the step-by-step navigation (Start → Step 1 define → Step 2 results → Step 3 test → Step 4 report → Reference) and applies the theme; 17 pages |
 | `ofa/engine/` | Deterministic calculation engine (CAPEX, operations, tax, financing, cash flow, indicators) |
 | `ofa/data/` | Oman database (SQLite + JSON seed), location application, source listing |
 | `ofa/analysis/` | Scenarios, sensitivity, location comparison |
 | `ofa/ai/` | Input drafter, offline assistant, Claude assistant with read-only tools, insights |
-| `ofa/knowledge/` | Process knowledge base (templates with labelled values) |
+| `ofa/knowledge/` | Process knowledge base (templates with labelled values) and process-family recognition with typed equipment lists (`equipment.py`) |
+| `ofa/costing/` | Equipment purchase-cost correlations and CEPCI |
 | `ofa/reporting/` | PDF report, Excel export, block flow diagrams |
 | `samples/` | Cases A–D (`build_samples.py` regenerates them; `wizard_answers.py` holds Case D's wizard answers) |
 | `ofa/documents/` | PDF text/OCR reading and candidate extraction with page numbers |
@@ -114,3 +129,4 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | P10 | AI-drafted inputs (Quick Start), block flow diagrams, offline AI assistant | Done |
 | P9 | Slides, technical report, package | Done |
 | P11 | Samples C/D, alternatives and diagnosis, PDF reading with OCR, six-tenths rule review | Done (Dec 2026) |
+| P12 | Oman 2026 electricity tariffs (seasonal, time-of-use), equipment cost correlations with CEPCI, process recognition and typed equipment lists, 3D process sketch, new theme and homepage | Done (Dec 2026) |

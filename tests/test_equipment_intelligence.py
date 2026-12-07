@@ -142,3 +142,12 @@ def test_every_shape_kind_renders():
     for k in eq.SHAPES:
         traces, top, foot = process3d.shape({"kind": k, "name": k, "params": {}}, 0, 0, "#888888")
         assert traces and top > 0 and foot > 0
+
+
+def test_product_rate_handles_daily_and_count_units():
+    p = Project()
+    p.spec.capacity_value, p.spec.capacity_unit = 250, "t/day"
+    assert eq.annual_tonnes(p) == pytest.approx(250 * 330)
+    assert eq.product_rate_tph(eq.annual_tonnes(p), 24, 330) == pytest.approx(250 / 24)
+    p.spec.capacity_value, p.spec.capacity_unit = 1000, "units/day"
+    assert eq.annual_tonnes(p) == pytest.approx(1000 * 330 * 0.0005)

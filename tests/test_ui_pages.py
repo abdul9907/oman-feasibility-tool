@@ -27,3 +27,22 @@ def test_report_page_generates_files():
     assert not at.exception, [e.message for e in at.exception]
     pdf, xlsx = at.session_state["report_files"]
     assert pdf[:5] == b"%PDF-" and xlsx[:2] == b"PK"
+
+
+def test_equipment_page_writes_costed_list_to_the_project():
+    from ofa.knowledge import equipment as eq
+    p = load(sorted(SAMPLES.glob("case_d*.json"))[0])
+    p.equipment_design = eq.new_design(p)
+    for it in p.equipment_design["items"]:
+        if not it["correlation"]:
+            it["quote_usd"] = 250_000.0
+    at = AppTest.from_file(str(ROOT / "pages" / "14_Equipment_and_3D.py"), default_timeout=120)
+    at.session_state["project"] = p
+    at.run()
+    btn = [b for b in at.button if b.label == "Use these costs in the assessment"][0]
+    assert not btn.disabled
+    btn.click().run()
+    assert not at.exception, [e.message for e in at.exception]
+    q = at.session_state["project"]
+    assert len(q.capex.equipment) == len(p.equipment_design["items"])
+    assert any(v.startswith("correlation:") for v in q.provenance.values())

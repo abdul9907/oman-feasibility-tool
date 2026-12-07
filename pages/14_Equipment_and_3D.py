@@ -95,7 +95,7 @@ with tab_db:
 
 if p is None:
     with tab_list:
-        st.info("Open or create an assessment first (Quick start or Open / save projects). The cost database "
+        st.info("Open or create an assessment first (New assessment or Saved projects). The cost database "
                 "tab works without one.")
     st.stop()
 
@@ -120,7 +120,8 @@ with tab_list:
                            index=fams.index(design.get("family", rec["family"])),
                            format_func=lambda f: eq.FAMILIES[f]["name"])
     tph = eq.product_rate_tph(eq.annual_tonnes(p), p.spec.hours_per_day, p.spec.days_per_year)
-    c2.metric("Product rate used for sizing", f"{tph:,.2f} t/h")
+    c2.metric("Product rate used for sizing", f"{tph:,.2f} t/h", help="Nameplate capacity ÷ operating hours. "
+              "Count units (bottles, pieces) are converted at 0.5 kg per unit for sizing only.")
     target = c3.number_input("Target CEPCI", 100.0, 2000.0, float(design.get("target_ce", cepci.DEFAULT_TARGET)),
                              step=1.0, help=cepci_label(cepci.DEFAULT_TARGET) + ". Enter a newer index if you "
                              "have one (Chemical Engineering magazine).")

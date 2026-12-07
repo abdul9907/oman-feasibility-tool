@@ -316,6 +316,6 @@ def figure(rows: list[dict], step_names: list[str] | None = None, title: str = "
         margin=dict(l=0, r=0, t=40 if title else 10, b=0), paper_bgcolor="rgba(0,0,0,0)",
         scene=dict(aspectmode="data", xaxis=dict(visible=False), yaxis=dict(visible=False),
                    zaxis=dict(visible=False), bgcolor="rgba(0,0,0,0)",
-                   camera=dict(eye=dict(x=-0.85, y=-1.05, z=0.55), up=dict(x=0, y=0, z=1))),
+                   camera=dict(eye=dict(x=-1.0, y=-1.3, z=0.7), up=dict(x=0, y=0, z=1))),
         hoverlabel=dict(bgcolor="white", font_size=12))
     return fig
