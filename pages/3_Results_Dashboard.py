@@ -63,7 +63,7 @@ with st.expander(f"Assumptions register: where the key inputs come from ({n_unv}
                "Change any value on the Project Inputs page; see Data Sources → *How to obtain a value* for whom to ask.")
 
 t1, t2, t3, t4, t5, t6 = st.tabs(["Cash-flow diagram", "Costs", "Unit cost", "Indicator details",
-                                  "Cash-flow table", "Process (block flow diagram)"])
+                                  "Cash-flow table", "Process (3D sketch and block flow diagram)"])
 df = r.table
 c_yrs, N = p.spec.construction_years, p.spec.lifetime_years
 
@@ -150,7 +150,22 @@ with t5:
     st.download_button("Download full cash-flow table (CSV)", df.to_csv(index=False).encode(),
                        "cash_flows.csv", "text/csv")
 with t6:
-    proc = process_for(st.session_state["project"])
+    from ofa.costing.equipment_list import cost_items
+    from ofa.knowledge import equipment as eqk
+    from ofa.ui import process3d
+    _p = st.session_state["project"]
+    proc = process_for(_p)
+    _d = eqk.design_for(_p)
+    _rows = cost_items(_d["items"], _d.get("target_ce", 797.9))
+    st.plotly_chart(process3d.figure(_rows, proc.get("steps") or eqk.FAMILIES[_d["family"]]["steps"],
+                                     f"3D process sketch: {eqk.FAMILIES[_d['family']]['name']}", height=520),
+                    use_container_width=True, config={"displaylogo": False})
+    st.caption("Rotatable sketch of the main equipment (drag to rotate, hover for size, cost and source). Edit the "
+               "equipment, sizes and quotations on the *Equipment costs & 3D plant* page.")
+    try:
+        st.page_link("pages/14_Equipment_and_3D.py", label="Open Equipment costs & 3D plant", icon="🏗️")
+    except Exception:  # noqa: BLE001
+        pass
     c1, c2 = st.columns([1.3, 1])
     c1.image(bfd.png(proc), use_container_width=True)
     c2.markdown(f"**Process route:** {st.session_state['project'].meta.technology or 'not specified'}")

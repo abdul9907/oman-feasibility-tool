@@ -32,6 +32,14 @@ def _basis(tag: str | None, reg: Registry) -> tuple[str, str, str, str]:
     if tag.startswith("document:"):
         src, _, pg = tag.split(":", 1)[1].rpartition(" p.")
         return "From an uploaded document, checked and approved by the user", src, f"page {pg}", ""
+    if tag.startswith("estimate:crt"):
+        return ("Estimate: OPWP 2026 bulk supply tariff for your operating hours (published) + your network and "
+                "supply charge", "OPWP Bulk Supply Tariff 2026", "2026-12-07", "https://omanpwp.om/public/BST/MISen.html")
+    if tag.startswith("correlation:"):
+        from ofa.costing.correlations import CORRELATIONS
+        c = CORRELATIONS.get(tag.split(":", 1)[1])
+        return ("Published cost correlation (size is an assumption to confirm), CEPCI-escalated",
+                c.source if c else tag, "", "https://github.com/BioSTEAMDevelopmentGroup/biosteam")
     if tag.startswith("user_value:"):
         prm = reg.get(tag.split(":", 1)[1])
         return ("User-supplied value (no official figure available)", "Your quotation / estimate",

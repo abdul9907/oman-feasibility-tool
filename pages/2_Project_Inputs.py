@@ -1,7 +1,10 @@
 """Module 1 (Project overview) and Module 2 (technical and economic inputs), all editable."""
 import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 
+from ofa.data import electricity as elec
+from ofa.data.apply import annual_electricity_kwh
 from ofa.defaults import DEFAULT_ASSUMPTIONS
 from ofa.models import (CAPEX_FACTOR_PRESETS, CAPEX_FACTOR_REFERENCE, ByProduct, CostLine,
                         EquipmentItem, MaterialLine, StaffLine, get_path, set_path)
@@ -32,6 +35,10 @@ def prov(path):
         return badge(prm["status"]) + f" <small>{prm['source_org']}</small>" if prm else ""
     if t == "user_supplied" or t.startswith("user_value:"):
         return badge("user_supplied")
+    if t.startswith("estimate:"):
+        return '<span class="badge b-old">Estimate</span> <small>bulk tariff + your network charge</small>'
+    if t.startswith("correlation:"):
+        return f'<span class="badge b-sec">Cost correlation</span> <small>{t.split(":", 1)[1]}</small>'
     if t.startswith("document:"):
         return f'<span class="badge b-usr">From document</span> <small>{t.split(":", 1)[1]}</small>'
     if t == "default":
@@ -327,6 +334,45 @@ with tabs[5]:
         st.dataframe(pd.DataFrame(rep), use_container_width=True, hide_index=True,
                      column_config={"url": st.column_config.LinkColumn("Source link")})
     reg = registry()
+    kwh_yr = annual_electricity_kwh(p)
+    if kwh_yr > 0:
+        with st.expander(f"⚡ Electricity: Oman 2026 tariffs for this plant ({kwh_yr / 1000:,.0f} MWh/yr)",
+                         expanded=kwh_yr > 100_000):
+            if kwh_yr <= 100_000:
+                st.markdown("Below 100 MWh/yr: the flat non-residential tariff of 25 baisa/kWh applies "
+                            "(APSR Decision 44/2024).")
+            else:
+                est = elec.crt_estimate(p.spec.location_id, p.spec.hours_per_day,
+                                        p.user_values.get("elec_crt_network_charge") or 0.0)
+                prof = est["profile"]
+                st.markdown(
+                    f"Above 100 MWh/yr the plant pays the **Cost Reflective Tariff** = bulk supply (generation) "
+                    f"cost + transmission, distribution and supply charges. The bulk part is published: OPWP "
+                    f"[Bulk Supply Tariff 2026]({elec.SYSTEMS[est['system']]['url']}), "
+                    f"{elec.SYSTEMS[est['system']]['name']} ({est['system_note']}). Weighted over your operating "
+                    f"hours (*{elec.PATTERNS[est['pattern']][0]}*) and months it averages "
+                    f"**{prof.annual_ro_mwh:.2f} RO/MWh** ({', '.join(prof.summer_months)}: "
+                    f"{prof.summer_ro_mwh:.2f}; other months: {prof.winter_ro_mwh:.2f}).")
+                mdf = pd.DataFrame(prof.monthly)
+                fig = go.Figure(go.Bar(x=mdf.month, y=mdf.rate, marker_color=[
+                    "#C8873A" if r > elec.HIGH_RATE_THRESHOLD else "#0F6B5C" for r in mdf.rate],
+                    hovertemplate="%{x}: %{y:.2f} RO/MWh<extra></extra>"))
+                fig.add_hline(y=prof.annual_ro_mwh, line_dash="dot",
+                              annotation_text=f"annual average {prof.annual_ro_mwh:.2f}")
+                fig.update_layout(height=260, margin=dict(l=10, r=10, t=10, b=10),
+                                  yaxis_title="Bulk supply tariff, RO/MWh")
+                st.plotly_chart(fig, use_container_width=True)
+                if "elec_cost_reflective" in p.user_values:
+                    st.success(f"Using your CRT rate {p.user_values['elec_cost_reflective']:.4f} OMR/kWh.")
+                elif "elec_crt_network_charge" in p.user_values:
+                    st.info(f"Estimated CRT = {est['bst_omr_kwh']:.4f} (bulk, published) + "
+                            f"{est['network_omr_kwh']:.4f} (your network/supply charge) = "
+                            f"**{est['crt_omr_kwh']:.4f} OMR/kWh**.")
+                else:
+                    st.warning("The network and supply part is not published in a form the tool could retrieve. "
+                               "Enter either your full CRT rate (*Electricity, Cost Reflective Tariff*) or the "
+                               "*transmission, distribution and supply charges* below; the bulk tariff alone "
+                               "would understate the cost.")
     need = [prm for prm in reg.parameters() if prm["status"] in ("unavailable", "outdated")
             and prm["location"] in ("oman", "madayn", p.spec.location_id, *p.spec.compare_locations)]
     for prm in need:

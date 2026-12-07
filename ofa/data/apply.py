@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from ..models import Project
 from ..units import OperatingSchedule, rate_to_annual
+from .electricity import PATTERNS, crt_estimate
 from .registry import STATUS_LABEL, Registry
 
 CRT_THRESHOLD_KWH = 100_000      # APSR: non-residential > 100 MWh/yr use the Cost Reflective Tariff
@@ -50,10 +51,13 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
     report: list[dict] = []
 
     def log(item, value, unit, tag, prm=None, note=""):
-        report.append({"item": item, "value": value, "unit": unit,
-                       "status": STATUS_LABEL.get(prm["status"], tag) if prm and not
-                       tag.startswith("user") else ("User-supplied" if tag.startswith("user")
-                                                    else tag),
+        if tag.startswith("estimate"):
+            status = "Estimate: published 2026 bulk tariff + your network charge"
+        elif prm and not tag.startswith("user"):
+            status = STATUS_LABEL.get(prm["status"], tag)
+        else:
+            status = "User-supplied" if tag.startswith("user") else tag
+        report.append({"item": item, "value": value, "unit": unit, "status": status,
                        "source": (prm or {}).get("source_org", ""),
                        "url": (prm or {}).get("source_url", ""), "note": note})
 
@@ -125,6 +129,19 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
     kwh = annual_electricity_kwh(p)
     elec_pid = "elec_nonresidential_flat" if kwh <= CRT_THRESHOLD_KWH else "elec_cost_reflective"
     ev, eprm, etag = _value(reg, p, elec_pid)
+    crt_note = ""
+    if kwh > CRT_THRESHOLD_KWH:
+        est = crt_estimate(location_id, p.spec.hours_per_day,
+                           p.user_values.get("elec_crt_network_charge") or 0.0)
+        crt_note = (f"; 2026 bulk supply tariff ({est['system']}, {PATTERNS[est['pattern']][0].lower()}): "
+                    f"{est['bst_omr_kwh'] * 1000:.2f} RO/MWh averaged over your operating hours")
+        if ev is None and "elec_crt_network_charge" in p.user_values:
+            ev, etag = est["crt_omr_kwh"], "estimate:crt_bst_plus_network"
+            crt_note += (f" + network/supply charge {est['network_omr_kwh'] * 1000:.2f} RO/MWh (yours) = "
+                         f"{ev * 1000:.2f} RO/MWh estimated CRT")
+        elif ev is None:
+            crt_note += (". Enter your CRT rate, or the network and supply charge to add to this bulk tariff "
+                         "(Location data tab)")
     wv, wprm, wtag = _value(reg, p, "water_commercial")
     gv, gprm, gtag = _value(reg, p, "natural_gas_industrial")
     usd = p.fx_rates.get("USD")
@@ -147,7 +164,7 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
     if any(m.category == "Electricity" for m in p.opex.materials):
         note = (f"Estimated use {kwh/1000:,.0f} MWh/yr "
                 + ("≤ 100 MWh: flat non-residential tariff" if kwh <= CRT_THRESHOLD_KWH else
-                   "> 100 MWh: Cost Reflective Tariff applies"))
+                   "> 100 MWh: Cost Reflective Tariff applies") + crt_note)
         log("Electricity tariff", ev, (eprm or {}).get("unit", "OMR/kWh"), etag, eprm, note)
     if any(m.category == "Water" for m in p.opex.materials):
         log("Water tariff", wv, (wprm or {}).get("unit", "OMR/m³"), wtag, wprm)

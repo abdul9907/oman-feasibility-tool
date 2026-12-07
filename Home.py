@@ -15,6 +15,7 @@ nav = st.navigation({
     "Step 1 · Define the project": [P("0_Quick_Start.py", "Quick start (AI draft)", "🚀"),
                                     P("1_Setup_Wizard.py", "Detailed setup wizard", "🧭"),
                                     P("2_Project_Inputs.py", "Review and edit inputs", "✏️"),
+                                    P("14_Equipment_and_3D.py", "Equipment costs & 3D plant", "🏗️"),
                                     P("12_Upload_Template.py", "Upload template or PDF", "📥")],
     "Step 2 · Results": [P("3_Results_Dashboard.py", "Results dashboard", "📊")],
     "Step 3 · Test the decision": [P("4_Scenarios.py", "Scenarios", "🎯"),

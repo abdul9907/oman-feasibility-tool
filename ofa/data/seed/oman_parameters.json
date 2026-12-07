@@ -270,6 +270,47 @@
       "engine_key": null
     },
     {
+      "id": "elec_bst_2026",
+      "name": "Electricity bulk supply tariff 2026 (OPWP), generation component of the CRT",
+      "value": 16.75,
+      "unit": "RO/MWh (annual average for continuous operation on the MIS; full month × time-band tables in ofa/data/electricity.py)",
+      "currency": "OMR",
+      "location": "oman",
+      "category": "Electricity",
+      "source_org": "Nama Power & Water Procurement (OPWP) – Bulk Supply Tariff 2026, MIS and Dhofar",
+      "source_url": "https://omanpwp.om/public/BST/MISen.html",
+      "date_retrieved": "2026-12-07",
+      "effective": "2026-01-01",
+      "conditions": "Applies 1 Jan–31 Dec 2026 at bulk supply purchase points. MIS: 12–13 RO/MWh Oct–Apr; May–Jul off-peak 19, night-peak 45, day-peak 35 (weekday) / 32 (weekend); Aug–Sep 15/27/18/17. Dhofar: see https://omanpwp.om/public/BST/DPSen.html.",
+      "limitations": "Wholesale generation cost only. The end-user Cost Reflective Tariff adds transmission, distribution and supply charges (APSR Decision 44/2024) and OPWP's tariff balancing charge, which are not in this table. Used by the tool only together with a network charge you enter, never alone.",
+      "status": "verified",
+      "secondary_sources": [
+        "https://omanpwp.om/public/BST/DPSen.html",
+        "https://omanpwp.om/BST"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "elec_crt_network_charge",
+      "name": "Electricity CRT: transmission, distribution and supply charges (added to the bulk supply tariff)",
+      "value": null,
+      "unit": "OMR/kWh",
+      "currency": "OMR",
+      "location": "oman",
+      "category": "Electricity",
+      "source_org": "Nama Electricity Supply – CRT statement of charges 2026; APSR Decision 44/2024 (CRT = bulk supply + transmission + distribution + supply costs)",
+      "source_url": "https://supply.nama.om/UploadsAll/Pages/2026-1-11-10-21-41CRT%20Tariff%20EN%202026.pdf",
+      "date_retrieved": "2026-12-07",
+      "effective": "2026",
+      "conditions": "Depends on connection voltage. Alternative to entering the full CRT rate: the tool adds this charge to the 2026 bulk supply tariff weighted over your operating hours and months.",
+      "limitations": "UNAVAILABLE: the Nama statement could not be retrieved automatically. Read the network and supply components for your voltage level from it (or from your supply offer).",
+      "status": "unavailable",
+      "secondary_sources": [
+        "https://www.omanobserver.om/article/1164082/oman/community/new-cost-reflective-electricity-tariff-system-announced"
+      ],
+      "engine_key": null
+    },
+    {
       "id": "water_commercial",
       "name": "Water tariff, commercial (Nama Water Services)",
       "value": 1.32,

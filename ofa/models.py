@@ -253,6 +253,9 @@ class Project:
     # alternatives compared with this (base) project, see ofa.analysis.alternatives:
     # [{"name", "kind": "variant" | "trading", "description", "basis", "project": {...} | "trading": {...}}]
     alternatives: list = field(default_factory=list)
+    # typed main-equipment list for costing by published correlations and the 3D sketch (see
+    # ofa.knowledge.equipment): {"family", "tph", "target_ce", "items": [{name, kind, correlation, params, ...}]}
+    equipment_design: dict = field(default_factory=dict)
 
     # -- serialisation --------------------------------------------------------------------
     def to_dict(self) -> dict:
