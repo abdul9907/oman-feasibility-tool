@@ -132,11 +132,21 @@ location factor is applied (none published was found); accuracy is screening lev
 Accounts above 100 MWh/yr pay Nama's Cost Reflective Tariff (CRT) = bulk supply cost + transmission + distribution +
 supply charges (APSR Decision 44/2024, effective 1 Jan 2025). The bulk part is OPWP's Bulk Supply Tariff 2026
 (RO/MWh by month and time band, MIS and DPS tables in `ofa/data/electricity.py`). The tool prices every operating hour
-at its band for the plant's pattern (continuous, two shifts 06–22, day shift 07–15; weekdays 5/7, weekends 2/7 of
-days): annual average = Σ_months Σ_hours rate × days ÷ Σ energy. MIS, continuous: 16.75 RO/MWh (May–Sep 22.93,
+at its band for the plant's pattern (continuous, two shifts 06–22, day shift 07–15, or for any other number of
+hours a contiguous window starting 06:00, wrapping past midnight; weekdays 5/7, weekends 2/7 of days): annual average = Σ_months Σ_hours rate × days ÷ Σ energy. MIS, continuous: 16.75 RO/MWh (May–Sep 22.93,
 other months 12.29); DPS, continuous: 17.20 RO/MWh. Because the 2026 network and supply charges could not be
 retrieved, the BST is never used alone: the user enters the CRT (tag `user_value`), or a network and supply charge
 that is added to the weighted BST (tag `estimate:crt_bst_plus_network`, shown as *Estimate*).
+Accounts at or below 100 MWh/yr get the flat 25 baisa/kWh non-residential tariff. Utility lines in other units are
+converted to the tariff unit (1 MWh = 1,000 kWh, 1 GJ = 277.8 kWh; gas 1 GJ = 0.9478 MMBtu); a unit that cannot be
+converted leaves the price empty and the location report says so, instead of mispricing.
+
+### 4b. Products without a built-in template
+The process family is recognised from the product name (word match, product > technology > industry). Its six
+steps become the block flow diagram, the CAPEX preset follows the family (solid or fluid), and each main item is
+costed with its published correlation (tag `correlation:<id>`). Items with no correlation get a labelled placeholder
+(the generic template's 8 M USD allowance at 50,000 t/yr, scaled ^0.6 and shared over the items) and stay marked
+*quotation needed* on the Equipment page. Materials remain generic placeholders.
 
 ## 5. Profit, tax and cash flows
 | Line | Formula |
@@ -175,6 +185,17 @@ non-deductible (conservative simplification).
 | Break-even capacity | Q_BE = (fixed OPEX + depreciation) ÷ (unit revenue − unit variable cost), steady-state year, linear cost-volume-profit model; reported as saleable quantity and % of nameplate; cash break-even excludes depreciation |
 
 "Steady-state year" = first operating year after the ramp-up.
+
+## 6a. Environmental screening (Environmental assessment page)
+* CO₂ from natural gas = MMBtu × 1.055056 GJ/MMBtu × 56.1 kg/GJ (IPCC 2006 Vol. 2 Table 2.2 default), minus carbon
+  bound in the product where the template states it (methanol: 44.01/32.04 t CO₂ per t). Process CO₂ from the
+  template (e.g. calcination 44.01/56.08 t/t CaO, stoichiometric); CO₂ already counted from gas is not added again.
+* Indirect CO₂ from electricity only with a grid factor entered by the user (no verified Oman value is stored).
+* Air limits: MD 118/2004 Annex, chosen by process family and fuel. Value checked = user design value, else a typical
+  uncontrolled concentration (AI draft – unverified). Exceedance gives the removal needed, 1 − limit/value, and a
+  rule-based corrective measure. The Annex CO₂ value (5 g/m³) is shown as *confirm with authority* because any
+  gas flue gas exceeds it. Stack heights: MD 118/2004 minimums. Sea discharge: MD 159/2005 Annex 1.
+* Unofficial English translations: the Arabic Official Gazette text and the Environment Authority permit prevail.
 
 ## 7. Double-counting safeguards (each is a test in `tests/test_engine.py`)
 Recoverable VAT excluded from TCI and depreciation · non-recoverable VAT capitalised once ·

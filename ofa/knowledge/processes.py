@@ -16,7 +16,8 @@ from __future__ import annotations
 STOICH, DRAFT, PLACEHOLDER = "Stoichiometric", "AI draft – unverified", "Placeholder – replace with a quote"
 
 M = {"CaCO3": 100.09, "CaO": 56.08, "CO2": 44.01, "NH3": 17.03, "urea": 60.06, "CH4": 16.04,
-     "CH3OH": 32.04, "O2": 32.00, "N2": 28.01, "Ar": 39.95, "CaOH2": 74.09, "H2O": 18.02}
+     "CH3OH": 32.04, "O2": 32.00, "N2": 28.01, "Ar": 39.95, "CaOH2": 74.09, "H2O": 18.02,
+     "H2": 2.016, "S": 32.06, "H2SO4": 98.08, "NaCl": 58.44, "NaOH": 40.00, "Cl2": 70.90}
 
 
 def mat(name, category, unit, sc, basis, note, price=0.0, price_basis=None, imported=False, step=0):
@@ -116,6 +117,7 @@ TEMPLATES: dict[str, dict] = {
                 8000, PLACEHOLDER, imported=True, step=3),
         ],
         emissions=[("CO₂ (flue gas)", 0.5, "t/t", DRAFT)],
+        carbon_in_product=round(M["CO2"] / M["CH3OH"], 3),     # carbon leaving in methanol, as t CO₂ per t
         byproducts=[], ref_capacity=1_000_000,
         equipment=[("Reformer & heat recovery", 90_000_000), ("Compression", 45_000_000),
                    ("Synthesis loop", 35_000_000), ("Distillation & storage", 30_000_000)],
@@ -192,6 +194,147 @@ TEMPLATES: dict[str, dict] = {
                ("Distribution & sales", 8, 600)],
         land_m2=15_000, logistics=15.0, pct_revenue=0.0),
 
+    "ammonia": dict(
+        product="Ammonia (natural-gas based)", unit="t", aliases=["ammonia", "grey ammonia", "anhydrous ammonia"],
+        exclude=["green", "renewable", "sulphate", "sulfate", "nitrate"],
+        technology="Steam methane reforming, shift and CO₂ removal, Haber-Bosch synthesis loop", preset="fluid",
+        hours=24, days=340, lifetime=25, construction_years=3,
+        reaction="CH₄ + H₂O → CO + 3H₂ ; CO + H₂O → CO₂ + H₂ ; N₂ + 3H₂ → 2NH₃",
+        steps=["Gas desulphurisation", "Primary & secondary reforming", "Shift & CO₂ removal",
+               "Syngas compression", "Ammonia synthesis loop", "Refrigeration & storage"],
+        materials=[
+            mat("Natural gas (feed + fuel)", "Natural gas", "MMBtu", 30.0, DRAFT,
+                "Feed + fuel for a modern SMR plant (about 28-33 MMBtu/t in screening studies); confirm with the licensor",
+                step=0),
+            mat("Electricity", "Electricity", "kWh", 100, DRAFT, "Pumps, fans, auxiliaries (main compressors on steam)",
+                step=3),
+            mat("Water (cooling & boiler make-up)", "Water", "m3", 2.0, DRAFT, "Make-up only", step=1),
+            mat("Catalysts & chemicals", "Raw materials", "t", 0.0003, DRAFT, "Average replacement rate", 8000,
+                PLACEHOLDER, imported=True, step=4),
+        ],
+        emissions=[("CO₂ (process, from shift; often sold for urea)", 1.2, "t/t", DRAFT),
+                   ("CO₂ (reformer flue gas)", 0.6, "t/t", DRAFT)],
+        byproducts=[], ref_capacity=660_000,
+        equipment=[("Reformers & heat recovery", 110_000_000), ("Shift & CO₂ removal", 50_000_000),
+                   ("Compression", 60_000_000), ("Synthesis loop & refrigeration", 55_000_000),
+                   ("Ammonia storage & utilities", 35_000_000)],
+        staff=[("Management & engineers", 25, 2500), ("Operators & maintenance", 110, 800),
+               ("Administration", 20, 900)],
+        land_m2=200_000, logistics=6.0, pct_revenue=0.0),
+
+    "green_ammonia": dict(
+        product="Green ammonia", unit="t",
+        aliases=["green ammonia", "renewable ammonia", "e-ammonia", "electrolytic ammonia", "power-to-ammonia",
+                 "green hydrogen derivatives"],
+        technology="Water electrolysis (hydrogen) + cryogenic air separation (nitrogen) + Haber-Bosch synthesis loop",
+        preset="fluid", hours=24, days=340, lifetime=25, construction_years=3,
+        reaction="2H₂O → 2H₂ + O₂ (electrolysis) ; N₂ + 3H₂ → 2NH₃ (Haber-Bosch)",
+        steps=["Water treatment", "Electrolysis (hydrogen)", "Air separation (nitrogen)", "Syngas compression",
+               "Ammonia synthesis loop", "Refrigeration & storage"],
+        materials=[
+            mat("Demineralised water (electrolysis feed)", "Water", "m3",
+                round(3 * M["H2O"] / (2 * M["NH3"]) * 1.0, 3), STOICH,
+                "3 × 18.02 / (2 × 17.03) t water per t NH₃ for the hydrogen (100 % yield); treatment losses not included",
+                step=0),
+            mat("Water (cooling make-up)", "Water", "m3", 3.0, DRAFT, "Cooling tower make-up", step=4),
+            mat("Electricity (electrolysis, ASU, compression)", "Electricity", "kWh", 10_000, DRAFT,
+                "About 9-10 MWh/t NH₃ in published screening studies; electrolysis is ≈ 90 % of it. "
+                "Hydrogen needed: 3 × 2.016 / (2 × 17.03) = 0.178 t H₂/t NH₃ (stoichiometric)", step=1),
+            mat("Catalyst & chemicals", "Raw materials", "t", 0.0002, DRAFT, "Average replacement rate", 8000,
+                PLACEHOLDER, imported=True, step=4),
+        ],
+        emissions=[("Oxygen vent (electrolysis)", round(1.5 * M["O2"] / M["NH3"], 3), "t/t", STOICH),
+                   ("Purge gas (H₂/N₂/Ar, flared or recycled)", 0.01, "t/t", DRAFT)],
+        byproducts=[dict(name="Oxygen (if sold)", yield_per_unit=0.0, unit="t", price=40, basis=PLACEHOLDER)],
+        ref_capacity=330_000,
+        equipment=[("Electrolyser plant (stacks, power electronics, balance of plant)", 180_000_000),
+                   ("Air separation unit (nitrogen)", 25_000_000),
+                   ("Syngas compression", 30_000_000), ("Ammonia synthesis loop & refrigeration", 60_000_000),
+                   ("Refrigerated ammonia storage", 25_000_000), ("Water treatment & cooling", 15_000_000)],
+        staff=[("Management & engineers", 20, 2500), ("Operators & maintenance", 80, 800),
+               ("Administration", 15, 900)],
+        land_m2=300_000, logistics=6.0, pct_revenue=0.0),
+
+    "sulphuric_acid": dict(
+        product="Sulphuric acid (98 %)", unit="t",
+        aliases=["sulphuric acid", "sulfuric acid", "sulphuric acid (98 %)", "h2so4"],
+        technology="Sulphur burning, double-contact double-absorption (DCDA)", preset="fluid",
+        hours=24, days=330, lifetime=25, construction_years=2,
+        reaction="S + O₂ → SO₂ ; SO₂ + ½O₂ → SO₃ ; SO₃ + H₂O → H₂SO₄",
+        steps=["Sulphur melting & filtration", "Sulphur burning", "Waste heat boiler",
+               "SO₂ converter (catalyst beds)", "Absorption towers", "Acid cooling & storage"],
+        materials=[
+            mat("Sulphur", "Raw materials", "t", round(M["S"] / M["H2SO4"], 4), STOICH,
+                "32.06 / 98.08 t S per t H₂SO₄ (100 % yield)", 100, PLACEHOLDER, step=0),
+            mat("Electricity", "Electricity", "kWh", 60, DRAFT, "Air blower, pumps", step=1),
+            mat("Water (process + cooling make-up)", "Water", "m3", 2.0, DRAFT,
+                "Includes 18.02/98.08 = 0.18 t/t reaction water", step=4),
+            mat("Vanadium catalyst", "Raw materials", "t", 0.00005, DRAFT, "Screening/replacement", 15000,
+                PLACEHOLDER, imported=True, step=3),
+        ],
+        emissions=[("SO₂ in tail gas (before limits check)", 0.002, "t/t", DRAFT)],
+        byproducts=[dict(name="Export steam", yield_per_unit=1.2, unit="t", price=3, basis=PLACEHOLDER)],
+        ref_capacity=330_000,
+        equipment=[("Sulphur handling & burner", 8_000_000), ("Waste heat boiler", 7_000_000),
+                   ("Converter & catalyst", 9_000_000), ("Absorption, cooling & storage", 10_000_000)],
+        staff=[("Management & engineers", 8, 2200), ("Operators & maintenance", 40, 700),
+               ("Administration", 8, 800)],
+        land_m2=50_000, logistics=8.0, pct_revenue=0.0),
+
+    "hydrogen": dict(
+        product="Hydrogen (electrolytic)", unit="t",
+        aliases=["hydrogen", "green hydrogen", "electrolytic hydrogen", "hydrogen (electrolytic)"],
+        exclude=["peroxide", "derivative", "ammonia"],
+        technology="Water electrolysis (alkaline or PEM) with purification and compression", preset="fluid",
+        hours=24, days=340, lifetime=20, construction_years=2,
+        reaction="2H₂O → 2H₂ + O₂",
+        steps=["Water treatment", "Electrolysis", "Gas-liquid separation", "Deoxo & drying",
+               "Compression", "Storage & dispatch"],
+        materials=[
+            mat("Demineralised water", "Water", "m3", round(M["H2O"] / M["H2"], 2), STOICH,
+                "18.02 / 2.016 t water per t H₂ (100 % yield); treatment losses not included", step=0),
+            mat("Electricity", "Electricity", "kWh", 55_000, DRAFT,
+                "About 50-55 kWh/kg H₂ at system level for current electrolysers; confirm with the vendor", step=1),
+            mat("Water (cooling make-up)", "Water", "m3", 10.0, DRAFT, "Cooling tower make-up", step=1),
+        ],
+        emissions=[("Oxygen vent", round(M["O2"] / (2 * M["H2"]), 2), "t/t", STOICH)],
+        byproducts=[dict(name="Oxygen (if sold)", yield_per_unit=0.0, unit="t", price=40, basis=PLACEHOLDER)],
+        ref_capacity=20_000,
+        equipment=[("Electrolyser plant (stacks, power electronics, balance of plant)", 60_000_000),
+                   ("Purification & compression", 15_000_000), ("Storage, water treatment & cooling", 10_000_000)],
+        staff=[("Management & engineers", 8, 2500), ("Operators & maintenance", 30, 800),
+               ("Administration", 6, 900)],
+        land_m2=60_000, logistics=40.0, pct_revenue=0.0),
+
+    "caustic_soda": dict(
+        product="Caustic soda (with chlorine)", unit="t",
+        aliases=["caustic soda / chlorine", "caustic soda", "chlor-alkali", "sodium hydroxide", "chlorine"],
+        technology="Membrane-cell chlor-alkali electrolysis", preset="fluid",
+        hours=24, days=340, lifetime=25, construction_years=2,
+        reaction="2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂",
+        steps=["Salt dissolving & brine purification", "Membrane electrolysis", "Caustic evaporation",
+               "Chlorine drying & compression", "Hydrogen handling", "Storage & dispatch"],
+        materials=[
+            mat("Salt (NaCl)", "Raw materials", "t", round(M["NaCl"] / M["NaOH"], 4), STOICH,
+                "58.44 / 40.00 t NaCl per t NaOH (100 % yield)", 25, PLACEHOLDER, step=0),
+            mat("Electricity", "Electricity", "kWh", 2_500, DRAFT,
+                "Membrane cells ≈ 2.2-2.5 MWh/t NaOH plus auxiliaries; confirm with the licensor", step=1),
+            mat("Natural gas (evaporation steam)", "Natural gas", "MMBtu", 2.0, DRAFT, "Caustic concentration", step=2),
+            mat("Water (process + cooling)", "Water", "m3", 3.0, DRAFT, "Brine make-up and cooling", step=0),
+        ],
+        emissions=[("Brine purge (to treatment)", 0.1, "t/t", DRAFT)],
+        byproducts=[dict(name="Chlorine", yield_per_unit=round(M["Cl2"] / (2 * M["NaOH"]), 4), unit="t", price=50,
+                         basis=PLACEHOLDER),
+                    dict(name="Hydrogen", yield_per_unit=round(M["H2"] / (2 * M["NaOH"]), 4), unit="t", price=500,
+                         basis=PLACEHOLDER)],
+        ref_capacity=100_000,
+        equipment=[("Brine purification", 8_000_000), ("Membrane electrolysers", 30_000_000),
+                   ("Evaporation", 6_000_000), ("Chlorine & hydrogen treatment", 10_000_000),
+                   ("Storage & utilities", 6_000_000)],
+        staff=[("Management & engineers", 10, 2200), ("Operators & maintenance", 45, 700),
+               ("Administration", 8, 800)],
+        land_m2=60_000, logistics=8.0, pct_revenue=0.0),
+
     "generic": dict(
         product="Manufactured product", unit="t", aliases=[],
         technology="Generic process (no built-in template for this product)", preset="solid_fluid",
@@ -213,14 +356,23 @@ TEMPLATES: dict[str, dict] = {
 
 
 def find_template(product: str, industry: str = "") -> tuple[str, dict]:
-    """Return (template id, template). Falls back to the generic template."""
+    """Return (template id, template). Exact alias first, then the longest alias found as whole words in the
+    product name (a template's ``exclude`` words veto it). Falls back to the generic template."""
+    import re
     key = (product or "").strip().lower()
     for tid, t in TEMPLATES.items():
         if key and (key in t["aliases"] or key == t["product"].lower()):
             return tid, t
+    best = None
     for tid, t in TEMPLATES.items():
-        if key and any(a and (a in key or key in a) for a in t["aliases"]):
-            return tid, t
+        if not key or any(x in key for x in t.get("exclude", [])):
+            continue
+        for a in t["aliases"]:
+            if a and re.search(r"(?<![a-z0-9])" + re.escape(a) + r"(?![a-z0-9])", key):
+                if best is None or len(a) > best[0]:
+                    best = (len(a), tid)
+    if best:
+        return best[1], TEMPLATES[best[1]]
     return "generic", TEMPLATES["generic"]
 
 

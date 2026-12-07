@@ -1,10 +1,10 @@
 # Validation report
 
-Generated 07 December 2026 17:27 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
+Generated 07 December 2026 21:53 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
 
 ## 1. Automated test suite
 
-**Result: 326 passed, 0 failed** (pytest exit code 0, 116 s).
+**Result: 416 passed, 0 failed** (pytest exit code 0, 163 s).
 
 | Test file | Passed | Failed | What it checks |
 |---|---:|---:|---|
@@ -13,15 +13,18 @@ Generated 07 December 2026 17:27 by `python -m validation.make_report` (Python 3
 | `test_costing.py` | 12 | 0 |  |
 | `test_data.py` | 12 | 0 | Oman database integrity rules, provenance, user values never overwritten, incentives only when claimed, unavailable values block calculation, JSON import |
 | `test_electricity.py` | 4 | 0 |  |
+| `test_electricity_all_cases.py` | 24 | 0 |  |
 | `test_engine.py` | 57 | 0 | Engine against hand calculations, closed-form results and numpy-financial; double-counting safeguards; IRR none/multiple; MSP; break-even; validation errors |
-| `test_equipment_intelligence.py` | 25 | 0 |  |
+| `test_environment.py` | 9 | 0 |  |
+| `test_equipment_intelligence.py` | 26 | 0 |  |
 | `test_independent.py` | 16 | 0 | Independent recalculation of both case studies equals the engine |
 | `test_pdf_extract.py` | 5 | 0 |  |
+| `test_product_sweep.py` | 52 | 0 |  |
 | `test_reporting.py` | 12 | 0 | PDF has all sections and prints the engine NPV; Excel formula NPV equals engine NPV |
 | `test_samples_alternatives.py` | 9 | 0 |  |
 | `test_textbook_example.py` | 32 | 0 | Sullivan et al. Example 5-1 (PW, FW, AW, IRR, paybacks, Table 5-2) run through the engine; textbook answers not present in the engine code |
 | `test_timeline_and_features.py` | 20 | 0 | EOY timeline and phases, cash-flow components add up, lump-sum CAPEX, feasibility gap, manufacture vs trade, Excel template round trip, data guidance coverage |
-| `test_ui_pages.py` | 74 | 0 | Every Streamlit page runs headlessly with both case studies; report button |
+| `test_ui_pages.py` | 78 | 0 | Every Streamlit page runs headlessly with both case studies; report button |
 | `test_units.py` | 22 | 0 | Unit conversion and dimension checks (rates, schedules, mass/volume needs density) |
 
 ## 2. Case studies

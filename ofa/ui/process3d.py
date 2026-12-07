@@ -1,8 +1,10 @@
-"""Interactive 3D process sketch (Plotly): main equipment drawn as simple solids, laid out in process order.
+"""Interactive 3D isometric process flow diagram (Plotly): main equipment drawn as flat-shaded solids with
+outlines, on concrete pads, connected by an overhead pipe rack, laid out in process order.
 
 It is a screening sketch, not a plot plan: shapes show what each item is (column, reactor, exchanger...),
 vessel and column dimensions follow their size inputs, other items use nominal sizes. Hovering an item shows
 its size, cost and source. Items without a cost (quotation needed) are drawn in sand colour.
+The view is an orthographic (isometric) projection; it can be rotated with the mouse.
 """
 from __future__ import annotations
 
@@ -12,7 +14,18 @@ import numpy as np
 import plotly.graph_objects as go
 
 STEEL, TEAL, SAND, DARK, PIPE = "#9FB3B0", "#0F6B5C", "#E3A857", "#3E4A48", "#C8873A"
-GROUND = "#E4ECE9"
+GROUND, PAD, EDGE, UTIL = "#EEF3F1", "#D6DFDC", "#2F3B39", "#3F7CAC"
+# flat, vector-like shading: strong ambient light, no specular highlights
+FLAT = dict(ambient=0.78, diffuse=0.45, specular=0.0, roughness=1.0, fresnel=0.0)
+LIGHT_POS = dict(x=-1000, y=-2000, z=3000)
+_EDGES: list = []          # outline segments collected while drawing; added as one trace per figure
+
+
+def _edge(pts, closed=False):
+    P = [tuple(map(float, q)) for q in pts]
+    if closed:
+        P.append(P[0])
+    _EDGES.extend(P + [(None, None, None)])
 KIND_COLOR = {"column": "#7FA7A0", "reactor": "#4E8C7F", "heat_exchanger": "#5FA6B8", "furnace": "#B5654A",
               "pump": "#3F7CAC", "motor": "#3F7CAC", "compressor": "#2E6E9E", "tank": "#A9BDB9",
               "sphere": "#C9D6D3", "vessel_vertical": "#8FAAA5", "vessel_horizontal": "#8FAAA5",
@@ -23,7 +36,7 @@ KIND_COLOR = {"column": "#7FA7A0", "reactor": "#4E8C7F", "heat_exchanger": "#5FA
 
 
 # ---------------------------------------------------------------------------------------------- primitives
-def _frustum(p0, p1, r0, r1, color, n=28, name="", opacity=1.0):
+def _frustum(p0, p1, r0, r1, color, n=24, name="", opacity=1.0, outline=True):
     """Closed truncated cone between points p0 and p1 (any axis)."""
     p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
     ax = p1 - p0
@@ -45,34 +58,44 @@ def _frustum(p0, p1, r0, r1, color, n=28, name="", opacity=1.0):
         I += [2 * n, 2 * n + 1]
         J += [b, n + a]
         K += [a, n + b]
+    if outline and opacity >= 1.0:
+        if r0 > 0.12:
+            _edge(ring0, closed=True)
+        if r1 > 0.12:
+            _edge(ring1, closed=True)
     return go.Mesh3d(x=pts[:, 0], y=pts[:, 1], z=pts[:, 2], i=I, j=J, k=K, color=color, opacity=opacity,
-                     flatshading=False, hoverinfo="skip", name=name, showscale=False,
-                     lighting=dict(ambient=0.55, diffuse=0.8, specular=0.35, roughness=0.5),
-                     lightposition=dict(x=100, y=200, z=300))
+                     flatshading=True, hoverinfo="skip", name=name, showscale=False,
+                     lighting=FLAT, lightposition=LIGHT_POS)
 
 
 def _cyl(p0, p1, r, color, **kw):
     return _frustum(p0, p1, r, r, color, **kw)
 
 
-def _sphere(c, r, color, n=18):
+def _sphere(c, r, color, n=14):
     th, ph = np.meshgrid(np.linspace(0, 2 * math.pi, n), np.linspace(0, math.pi, n // 2 + 1))
     x = c[0] + r * np.cos(th) * np.sin(ph)
     y = c[1] + r * np.sin(th) * np.sin(ph)
     z = c[2] + r * np.cos(ph)
     return go.Mesh3d(x=x.ravel(), y=y.ravel(), z=z.ravel(), alphahull=0, color=color, hoverinfo="skip",
-                     lighting=dict(ambient=0.55, diffuse=0.8, specular=0.4), showscale=False)
+                     flatshading=True, lighting=FLAT, lightposition=LIGHT_POS, showscale=False)
 
 
-def _box(c, dx, dy, dz, color, z0=None):
+def _box(c, dx, dy, dz, color, z0=None, outline=True):
     x0, y0 = c[0] - dx / 2, c[1] - dy / 2
     z0 = c[2] if z0 is None else z0
     X = [x0, x0 + dx, x0 + dx, x0, x0, x0 + dx, x0 + dx, x0]
     Y = [y0, y0, y0 + dy, y0 + dy, y0, y0, y0 + dy, y0 + dy]
     Z = [z0] * 4 + [z0 + dz] * 4
+    if outline:
+        V = list(zip(X, Y, Z))
+        _edge(V[:4], closed=True)
+        _edge(V[4:], closed=True)
+        for q in range(4):
+            _edge([V[q], V[q + 4]])
     return go.Mesh3d(x=X, y=Y, z=Z, i=[7, 0, 0, 0, 4, 4, 6, 6, 4, 0, 3, 2], j=[3, 4, 1, 2, 5, 6, 5, 2, 0, 1, 6, 3],
                      k=[0, 7, 2, 3, 6, 7, 1, 1, 5, 5, 7, 6], color=color, flatshading=True, hoverinfo="skip",
-                     lighting=dict(ambient=0.6, diffuse=0.7), showscale=False)
+                     lighting=FLAT, lightposition=LIGHT_POS, showscale=False)
 
 
 def _beam(p0, p1, w, color):
@@ -85,9 +108,10 @@ def _beam(p0, p1, w, color):
     pts = [p0 - side, p1 - side, p1 + side, p0 + side]
     pts += [q + up for q in pts]
     P = np.array(pts)
+    _edge(P[4:], closed=True)
     return go.Mesh3d(x=P[:, 0], y=P[:, 1], z=P[:, 2], i=[7, 0, 0, 0, 4, 4, 6, 6, 4, 0, 3, 2],
                      j=[3, 4, 1, 2, 5, 6, 5, 2, 0, 1, 6, 3], k=[0, 7, 2, 3, 6, 7, 1, 1, 5, 5, 7, 6], color=color,
-                     flatshading=True, hoverinfo="skip", showscale=False)
+                     flatshading=True, lighting=FLAT, lightposition=LIGHT_POS, hoverinfo="skip", showscale=False)
 
 
 def _line(pts, color=PIPE, width=5, dash=None):
@@ -213,10 +237,12 @@ def shape(item, x, y, color):
                            DARK, 5))
         return T, 4.3 + hh, r
     if k == "electrolyser":
-        for j in range(4):
-            T.append(_box((x - 3 + 2 * j, y, 0), 1.4, 2.4, 2.4, color))
-        T.append(_box((x, y + 2.2, 0), 8.0, 0.6, 0.6, DARK))
-        return T, 2.8, 4.2
+        for j in range(4):                                                   # stack modules
+            T.append(_box((x - 4.2 + 2.8 * j, y, 0), 2.2, 3.2, 2.8, color))
+            T.append(_box((x - 4.2 + 2.8 * j, y, 2.8), 1.6, 2.6, 0.35, "#2F6F63"))
+        T.append(_box((x, y + 2.6, 0), 11.0, 0.7, 0.8, DARK))                 # DC busbar / headers
+        T.append(_box((x + 6.6, y, 0), 1.8, 2.4, 2.6, "#5E6E6C"))             # rectifier / transformer
+        return T, 3.6, 6.0
     if k == "extruder":
         T += [_box((x, y, 0), 7.0, 1.4, 1.0, DARK), _cyl((x - 3.0, y, 1.5), (x + 3.0, y, 1.5), 0.4, color),
               _frustum((x - 2.6, y, 3.4), (x - 2.6, y, 1.9), 0.9, 0.25, "#7E8C8A")]
@@ -260,52 +286,95 @@ def layout_positions(rows: list[dict]) -> list[tuple[float, float]]:
     return pos
 
 
+def _aspect(gx, gy, zmax, k=2.6):
+    """True-scale aspect ratio, enlarged so the orthographic view fills the frame."""
+    ex, ey, ez = gx[1] - gx[0], gy[1] - gy[0], max(zmax, 1.0)
+    m = max(ex, ey)
+    return dict(x=k * ex / m, y=k * ey / m, z=k * ez / m)
+
+
 def figure(rows: list[dict], step_names: list[str] | None = None, title: str = "", height: int = 620) -> go.Figure:
+    """Isometric, flat-shaded 3D process flow diagram of the included equipment rows."""
     rows = [r for r in rows if r.get("include", True)]
     fig = go.Figure()
     if not rows:
         return fig
+    _EDGES.clear()
     pos = layout_positions(rows)
     xs = [p[0] for p in pos]
     ys = [p[1] for p in pos]
     pad = 10
+    rack_y, rack_z = max(ys) + 8.0, 7.5
     gx = [min(xs) - pad, max(xs) + pad]
-    gy = [min(ys) - pad, max(ys) + pad]
-    fig.add_trace(go.Mesh3d(x=[gx[0], gx[1], gx[1], gx[0]], y=[gy[0], gy[0], gy[1], gy[1]], z=[-0.05] * 4,
+    gy = [min(ys) - 12, rack_y + 5]
+    fig.add_trace(go.Mesh3d(x=[gx[0], gx[1], gx[1], gx[0]], y=[gy[0], gy[0], gy[1], gy[1]], z=[-0.06] * 4,
                             i=[0, 0], j=[1, 2], k=[2, 3], color=GROUND, opacity=1.0, hoverinfo="skip",
-                            showscale=False))
-    tops, hx, hy, hz, text, labels = [], [], [], [], [], []
+                            flatshading=True, lighting=FLAT, showscale=False))
+    # light site grid (8 m)
+    grid = []
+    for gxv in np.arange(math.ceil(gx[0] / 8) * 8, gx[1], 8):
+        grid += [(gxv, gy[0], -0.04), (gxv, gy[1], -0.04), (None, None, None)]
+    for gyv in np.arange(math.ceil(gy[0] / 8) * 8, gy[1], 8):
+        grid += [(gx[0], gyv, -0.04), (gx[1], gyv, -0.04), (None, None, None)]
+    G = np.array(grid, dtype=object)
+    fig.add_trace(go.Scatter3d(x=G[:, 0], y=G[:, 1], z=G[:, 2], mode="lines", hoverinfo="skip", showlegend=False,
+                               line=dict(color="#D3DDDA", width=1)))
+    tops, hx, hy, hz, text, labels, foots = [], [], [], [], [], [], []
     for r, (x, y) in zip(rows, pos):
         base = KIND_COLOR.get(r.get("kind", "other"), STEEL)
         color = base if r.get("delivered_usd") else SAND
         traces, top, foot = shape(r, x, y, color)
+        fp = min(foot, 7.5) * 2 + 1.2
+        fig.add_trace(_box((x, y, -0.04), fp, min(fp, 9.0), 0.18, PAD))           # concrete pad
         for t in traces:
             fig.add_trace(t)
         tops.append(top)
+        foots.append(foot)
         hx.append(x)
         hy.append(y)
         hz.append(top / 2)
         text.append(_hover(r))
         nm = r["name"] if len(r["name"]) < 26 else r["name"][:24] + "…"
         labels.append(nm + (f" ×{r['quantity']}" if r.get("quantity", 1) > 1 else ""))
-    # pipes / transfer lines between consecutive process steps (overhead rack at 6 m)
     by_step: dict[int, list[int]] = {}
     for i, r in enumerate(rows):
         by_step.setdefault(int(r.get("step", 0)), []).append(i)
     order = sorted(by_step)
+    # overhead pipe rack: process line (copper) and utility header (blue) on steel supports
+    x0, x1 = min(xs) - 4, max(xs) + 4
+    fig.add_trace(_cyl((x0, rack_y, rack_z), (x1, rack_y, rack_z), 0.28, PIPE, n=10))
+    fig.add_trace(_cyl((x0, rack_y + 1.0, rack_z), (x1, rack_y + 1.0, rack_z), 0.22, UTIL, n=10))
+    for sx in np.arange(x0, x1 + 0.1, 8.0):
+        fig.add_trace(_line([(sx, rack_y - 0.6, 0), (sx, rack_y - 0.6, rack_z - 0.35), (sx, rack_y + 1.6, rack_z - 0.35),
+                             (sx, rack_y + 1.6, 0)], DARK, 4))
+    # flow arrows along the rack, one between each pair of consecutive steps
     for a, b in zip(order, order[1:]):
-        i, j = by_step[a][0], by_step[b][0]
-        z = 6.0
-        fig.add_trace(_line([(hx[i], hy[i], 1.0), (hx[i], hy[i], z), (hx[j], hy[j], z), (hx[j], hy[j], 1.0)]))
-        for k in by_step[b][1:]:
-            fig.add_trace(_line([(hx[j], hy[j], z), (hx[k], hy[k], z), (hx[k], hy[k], 1.0)], width=3))
-    # step names on the ground
+        cx = (hx[by_step[a][0]] + hx[by_step[b][0]]) / 2
+        fig.add_trace(_frustum((cx - 0.9, rack_y, rack_z + 1.0), (cx + 0.9, rack_y, rack_z + 1.0), 0.55, 0.04, PIPE,
+                               n=12))
+    # every item: side nozzle, riser and branch to the rack (process items) or utility header (cooling tower etc.)
+    for i, r in enumerate(rows):
+        x, y, foot = hx[i], hy[i], foots[i]
+        zc = min(max(tops[i] * 0.35, 0.9), 3.5)
+        side = y + min(foot, 4.0)
+        fig.add_trace(_cyl((x + 0.9, side - 0.35, zc), (x + 0.9, side + 0.45, zc), 0.2, DARK, n=10))   # nozzle
+        util = r.get("kind") in ("cooling_tower", "boiler")
+        col, ry = (UTIL, rack_y + 1.0) if util else (PIPE, rack_y)
+        fig.add_trace(_line([(x + 0.9, side + 0.45, zc), (x + 0.9, side + 1.2, zc), (x + 0.9, side + 1.2, rack_z),
+                             (x + 0.9, ry, rack_z)], col, 5))
+    # step names on the ground, in front of the rack
     if step_names:
-        sx = {s: hx[by_step[s][0]] for s in order}
-        fig.add_trace(go.Scatter3d(x=[sx[s] for s in order], y=[gy[0] + 2] * len(order), z=[0.1] * len(order),
-                                   mode="text", text=[f"{s + 1}. {step_names[s]}" if s < len(step_names) else f"Step {s + 1}"
-                                                      for s in order],
+        sx = {s_: hx[by_step[s_][0]] for s_ in order}
+        fig.add_trace(go.Scatter3d(x=[sx[s_] for s_ in order], y=[min(ys) - 8.5] * len(order), z=[0.1] * len(order),
+                                   mode="text", text=[f"{s_ + 1}. {step_names[s_]}" if s_ < len(step_names) else f"Step {s_ + 1}"
+                                                      for s_ in order],
                                    textfont=dict(size=11, color=TEAL), hoverinfo="skip", showlegend=False))
+    # all outlines in one trace (vector-illustration look)
+    if _EDGES:
+        E_ = np.array(_EDGES, dtype=object)
+        fig.add_trace(go.Scatter3d(x=E_[:, 0], y=E_[:, 1], z=E_[:, 2], mode="lines", hoverinfo="skip", showlegend=False,
+                                   line=dict(color=EDGE, width=1.6)))
+        _EDGES.clear()
     # hover markers + labels
     fig.add_trace(go.Scatter3d(x=hx, y=hy, z=hz, mode="markers", marker=dict(size=14, color="rgba(0,0,0,0)"),
                                hovertext=text, hoverinfo="text", showlegend=False, name="equipment"))
@@ -314,8 +383,9 @@ def figure(rows: list[dict], step_names: list[str] | None = None, title: str = "
     fig.update_layout(
         title=dict(text=title, font=dict(color=TEAL, size=16)), height=height, showlegend=False,
         margin=dict(l=0, r=0, t=40 if title else 10, b=0), paper_bgcolor="rgba(0,0,0,0)",
-        scene=dict(aspectmode="data", xaxis=dict(visible=False), yaxis=dict(visible=False),
+        scene=dict(aspectmode="manual", aspectratio=_aspect(gx, gy, max(tops + [rack_z + 2])), xaxis=dict(visible=False), yaxis=dict(visible=False),
                    zaxis=dict(visible=False), bgcolor="rgba(0,0,0,0)",
-                   camera=dict(eye=dict(x=-1.0, y=-1.3, z=0.7), up=dict(x=0, y=0, z=1))),
+                   camera=dict(projection=dict(type="orthographic"), eye=dict(x=-0.62, y=-0.62, z=0.5),
+                               up=dict(x=0, y=0, z=1))),
         hoverlabel=dict(bgcolor="white", font_size=12))
     return fig

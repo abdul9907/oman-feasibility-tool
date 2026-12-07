@@ -62,7 +62,7 @@ def test_draft_runs_through_engine_and_needs_no_price(case, reg):
     p2, _ = apply_location(p, reg, case[3])
     r = evaluate(p2)
     assert r.value("tci") > 0 and r.value("msp") > 0
-    assert all(v.startswith(("ai_draft_approved", "default", "user_supplied", "user_value", "ai_draft", "sourced", "incentive"))
+    assert all(v.startswith(("ai_draft_approved", "default", "user_supplied", "user_value", "ai_draft", "sourced", "incentive", "correlation:"))
                for v in p.provenance.values())
     assert bfd.png(p.process)[:4] == b"\x89PNG"
 

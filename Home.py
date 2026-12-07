@@ -25,6 +25,7 @@ nav = st.navigation({
                                    P("5_Sensitivity.py", "Sensitivity analysis", "show_chart"),
                                    P("6_Location_Comparison.py", "Location comparison", "location_on"),
                                    P("13_Improve_and_Alternatives.py", "Feasibility gap & make vs trade", "build"),
+                                   P("16_Environmental_Assessment.py", "Environmental assessment", "eco"),
                                    P("7_AI_Assistant.py", "AI assistant", "auto_awesome")],
     "Step 4 · Report": [P("8_Report.py", "Download report", "description")],
     "Reference": [P("10_Data_Sources.py", "Oman database", "database"),

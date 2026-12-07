@@ -28,7 +28,8 @@ def test_recognition(product, industry, family):
 def test_unknown_process_falls_back_and_says_so():
     r = eq.recognize("Widget", "")
     assert r["family"] == "generic_fluid" and "fallback" in r["how"]
-    assert eq.recognize("Clay bricks", "")["family"] == "generic_solid"
+    assert eq.recognize("Widget flakes", "")["family"] == "generic_solid"
+    assert eq.recognize("Clay bricks", "")["family"] == "ceramics"
 
 
 def test_every_family_drafts_valid_items_at_small_and_large_rates():
@@ -135,7 +136,31 @@ def test_3d_figure_draws_every_item_with_hover_text():
     assert len(hover.hovertext) == len(rows)
     assert any("Quotation needed" in h or "quotation" in h for h in hover.hovertext)
     assert sum(1 for t in fig.data if t.type == "mesh3d") > len(rows)
-    assert fig.layout.scene.aspectmode == "data"
+    # isometric: orthographic projection, true-scale aspect ratio, flat shading, outlines and a pipe rack
+    sc = fig.layout.scene
+    assert sc.camera.projection.type == "orthographic" and sc.aspectmode == "manual"
+    meshes = [t for t in fig.data if t.type == "mesh3d"]
+    assert all(t.flatshading for t in meshes)
+    assert any(t.type == "scatter3d" and t.mode == "lines" and t.line.color == process3d.EDGE for t in fig.data)
+    assert any(t.type == "scatter3d" and t.mode == "lines" and t.line.color == process3d.PIPE for t in fig.data)
+
+
+def test_green_ammonia_sketch_has_electrolyser_asu_and_converter():
+    from ofa.ai.drafter import draft_project
+    from ofa.data.registry import Registry
+    d = draft_project("Chemicals and petrochemicals", "Green ammonia", 300, "t/day", "sezad_duqm", Registry())
+    assert d.template_id == "green_ammonia"
+    names = [m.name for m in d.project.opex.materials]
+    assert any("Electricity" in n for n in names) and any("water" in n.lower() for n in names)
+    rec = eq.recognize("Green ammonia", "Chemicals and petrochemicals")
+    assert rec["family"] == "green_ammonia"
+    rows = cost_items(eq.new_design(d.project)["items"])
+    kinds = {r["kind"] for r in rows}
+    labels = " ".join(r["name"] for r in rows)
+    assert "electrolyser" in kinds and "ASU" in labels and "Ammonia converter" in labels
+    fig = process3d.figure(rows, eq.FAMILIES["green_ammonia"]["steps"])
+    hover = [t for t in fig.data if getattr(t, "name", None) == "equipment"][0]
+    assert len(hover.hovertext) == len(rows)
 
 
 def test_every_shape_kind_renders():

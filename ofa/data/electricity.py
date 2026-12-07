@@ -109,10 +109,35 @@ PATTERNS = {
 }
 
 
-def pattern_for_hours(hours_per_day: float) -> str:
-    if hours_per_day >= 23.5:
+DEFAULT_START_HOUR = 6          # a plant that does not run 24 h is assumed to start its day at 06:00
+
+
+def pattern_for_hours(hours_per_day: float, start_hour: int = DEFAULT_START_HOUR) -> str:
+    """Operating pattern for any number of hours per day: continuous, the two named shift patterns, or a
+    contiguous window of whole hours starting at ``start_hour`` (wrapping past midnight)."""
+    h = max(1, min(24, int(round(hours_per_day or 24))))
+    if h >= 24:
         return "continuous"
-    return "two_shift" if hours_per_day > 12 else "day_shift"
+    if h == 16 and start_hour == 6:
+        return "two_shift"
+    if h == 8 and start_hour in (6, 7):
+        return "day_shift"
+    return f"window_{int(start_hour) % 24:02d}_{h}"
+
+
+def pattern_hours(pattern: str) -> list[int]:
+    if pattern in PATTERNS:
+        return PATTERNS[pattern][1]
+    _, start, n = pattern.split("_")
+    return [(int(start) + k) % 24 for k in range(int(n))]
+
+
+def pattern_label(pattern: str) -> str:
+    if pattern in PATTERNS:
+        return PATTERNS[pattern][0]
+    hrs = pattern_hours(pattern)
+    end = (hrs[-1] + 1) % 24
+    return f"{len(hrs)} h/day, {hrs[0]:02d}:00-{end:02d}:00"
 
 
 def system_for(location_id: str | None) -> tuple[str, str]:
@@ -137,7 +162,7 @@ class TariffProfile:
 def profile(system: str, pattern: str = "continuous") -> TariffProfile:
     table = SYSTEMS[system]["table"]
     band = _band_mis if system == "MIS" else _band_dps
-    hours = PATTERNS[pattern][1]
+    hours = pattern_hours(pattern)
     monthly, tot_e, tot_c = [], 0.0, 0.0
     for m in range(12):
         rates = table[m]

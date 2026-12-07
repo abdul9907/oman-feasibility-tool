@@ -331,8 +331,7 @@ FAMILIES: dict[str, dict] = {
     "minerals": dict(
         name="Mineral processing (crushing, grinding, classifying)", rho=1.0, bulk=1.4, solid=True,
         keywords=["gypsum", "silica", "sand", "aggregate", "marble", "limestone powder", "calcium carbonate",
-                  "gcc", "chromite", "copper concentrate", "ore", "mineral", "crushing", "grinding", "dolomite powder",
-                  "cement grinding", "clinker"],
+                  "gcc", "chromite", "copper concentrate", "ore", "mineral", "crushing", "grinding", "dolomite powder"],
         steps=["Raw material receiving", "Primary crushing", "Screening", "Grinding / milling", "Classification",
                "Storage & dispatch"],
         equipment=[
@@ -366,7 +365,8 @@ FAMILIES: dict[str, dict] = {
     "polymer_processing": dict(
         name="Polymer processing (extrusion, moulding)", rho=0.95, bulk=0.55, solid=True,
         keywords=["hdpe", "pvc", "pipe", "polymer", "plastic", "extrusion", "film", "moulding", "molding", "pet",
-                  "polyethylene", "polypropylene", "masterbatch", "recycling"],
+                  "polyethylene", "polypropylene", "masterbatch", "recycling", "preform", "disposables",
+                  "syringe", "bags"],
         steps=["Resin receiving & drying", "Extrusion", "Sizing & cooling", "Haul-off & cutting", "Coiling / stacking",
                "QC & dispatch"],
         equipment=[
@@ -398,7 +398,7 @@ FAMILIES: dict[str, dict] = {
     "liquid_blending": dict(
         name="Liquid formulation and blending (detergents, lubricants, paints)", rho=1.0, bulk=1.0, solid=False,
         keywords=["detergent", "soap", "shampoo", "lubricant", "lube", "paint", "coating", "adhesive", "blending",
-                  "formulation", "cosmetic", "disinfectant", "liquid fertilizer"],
+                  "formulation", "cosmetic", "disinfectant", "liquid fertilizer", "surfactant"],
         steps=["Raw material receiving", "Weighing & dosing", "Mixing", "Quality control", "Filling",
                "Storage & dispatch"],
         equipment=[
@@ -412,7 +412,8 @@ FAMILIES: dict[str, dict] = {
     "food_processing": dict(
         name="Food and dairy processing (pasteurising, drying, refining)", rho=1.03, bulk=0.5, solid=False,
         keywords=["milk", "dairy", "yogurt", "cheese", "edible oil", "oil refining", "date paste", "date syrup",
-                  "food", "sugar", "flour", "powder", "tomato", "fish", "honey", "camel"],
+                  "food", "sugar", "flour", "powder", "tomato", "fish", "honey", "camel", "bakery",
+                  "bread", "biscuit"],
         steps=["Receiving", "Preparation & mixing", "Heat treatment", "Separation / concentration", "Drying / filling",
                "Cold storage & dispatch"],
         equipment=[
@@ -444,6 +445,220 @@ FAMILIES: dict[str, dict] = {
             E("Product storage tanks", "tank", "tank_floating_roof", tank(15), 5, 2),
             E("Cooling tower", "cooling_tower", None, none, 4),
         ]),
+    "green_ammonia": dict(
+        name="Green ammonia (water electrolysis + air separation + Haber-Bosch loop)", rho=0.68, bulk=1.0, solid=False,
+        keywords=["green ammonia", "renewable ammonia", "e-ammonia", "electrolytic ammonia", "power-to-ammonia"],
+        steps=["Water treatment", "Electrolysis (hydrogen)", "Air separation (nitrogen)", "Syngas compression",
+               "Ammonia synthesis loop", "Refrigeration & storage"],
+        equipment=[
+            E("Water treatment (RO + polishing)", "membrane", None, none, 0),
+            E("Demineralised water tank", "tank", "mix_tank", tank(0.3, "water (≈1.6 t per t NH₃)"), 0),
+            E("Electrolyser stacks", "electrolyser", None, none, 1,
+              note="Main cost item: vendor quote in USD/kW (≈ 9-10 MWh electricity per t NH₃, draft)"),
+            E("Hydrogen gas separators", "vessel_vertical", "vessel_vertical", vessel(5, 3, 30), 1, 2),
+            E("Hydrogen compressor", "compressor", "compressor_reciprocating", power(450, lo=100), 1),
+            E("ASU main air compressor", "compressor", "compressor_centrifugal", power(210, lo=200), 2),
+            E("ASU cold box (main heat exchanger)", "other", None, none, 2, note="Brazed aluminium: vendor quote"),
+            E("ASU nitrogen column", "column", "column_trayed", column(0.45, 50, 0.3, 5), 2,
+              note="Packed in practice; trayed-tower cost used for screening"),
+            E("Syngas (H₂/N₂) compressor", "compressor", "compressor_centrifugal", power(150, lo=200), 3),
+            E("Ammonia converter", "reactor", "vessel_vertical", vessel(15, 4, 150), 4,
+              note="High-pressure converter: catalyst and internals need a quote"),
+            E("Loop feed/effluent exchanger", "heat_exchanger", "hx_floating_head", hx(40), 4),
+            E("Ammonia separator", "vessel_vertical", "vessel_vertical", vessel(5, 3, 150), 4),
+            E("Refrigeration compressor", "compressor", "compressor_centrifugal", power(80, lo=200), 5),
+            E("Refrigerated ammonia storage", "tank", None, none, 5, note="Refrigerated tank: vendor quote"),
+            E("Cooling tower", "cooling_tower", None, none, 4),
+        ]),
+    "cement": dict(
+        name="Cement (clinker burning and grinding)", rho=1.0, bulk=1.4, solid=True,
+        keywords=["cement", "clinker", "portland"],
+        steps=["Quarrying & crushing", "Raw meal grinding", "Preheater & kiln", "Clinker cooling", "Cement grinding",
+               "Storage & packing"],
+        equipment=[
+            E("Limestone crusher", "crusher", "hammer_mill", solids("throughput", 1.6, "t/h feed", 2), 0),
+            E("Raw material belt conveyor", "conveyor", "belt_conveyor", solids("flow", 1.6, "", 5), 0, 2),
+            E("Raw mill", "crusher", None, none, 1, note="Vertical roller / ball mill: vendor quote"),
+            E("Preheater tower", "other", None, none, 2),
+            E("Rotary kiln with burner", "kiln", None, none, 2, note="Main cost item: kiln vendor quote"),
+            E("Clinker cooler", "other", None, none, 3),
+            E("Kiln bag filter", "filter", None, none, 2),
+            E("Cement mill", "crusher", None, none, 4, note="Ball mill: vendor quote"),
+            E("Cement silos", "silo", None, none, 5, 2),
+            E("Packing plant", "packaging", None, none, 5),
+        ]),
+    "glass": dict(
+        name="Glass melting and forming", rho=2.5, bulk=1.3, solid=True,
+        keywords=["glass", "float glass", "container glass", "glass bottles"],
+        steps=["Batch house", "Melting furnace", "Forming", "Annealing", "Inspection & cutting", "Packing"],
+        equipment=[
+            E("Raw material silos", "silo", None, none, 0, 3),
+            E("Batch feed screws", "conveyor", "screw_feeder", solids("flow", 1.2, "", 12), 0, 2),
+            E("Cullet crusher", "crusher", "hammer_mill", solids("throughput", 0.25, "t/h", 2), 0),
+            E("Glass melting furnace", "furnace", None, none, 1, note="Main cost item: furnace vendor quote"),
+            E("Forming machine / float bath", "other", None, none, 2),
+            E("Annealing lehr", "kiln", None, none, 3),
+            E("Inspection & packing line", "packaging", None, none, 5),
+            E("Cooling tower", "cooling_tower", None, none, 1),
+        ]),
+    "ceramics": dict(
+        name="Ceramic tiles and sanitaryware", rho=1.0, bulk=1.2, solid=True,
+        keywords=["ceramic", "tiles", "porcelain", "sanitaryware", "bricks"],
+        steps=["Raw material preparation", "Wet milling", "Spray drying", "Pressing & glazing", "Kiln firing",
+               "Sorting & packing"],
+        equipment=[
+            E("Clay crusher", "crusher", "hammer_mill", solids("throughput", 1.2, "t/h", 2), 0),
+            E("Ball mill", "crusher", None, none, 1, note="Vendor quote"),
+            E("Slip tank", "tank", "mix_tank", tank(0.05, "slip"), 1),
+            E("Spray dryer", "dryer", "spray_dryer", evap(400), 2),
+            E("Hydraulic presses & glazing line", "other", None, none, 3),
+            E("Roller kiln", "kiln", None, none, 4, note="Main cost item: kiln vendor quote"),
+            E("Sorting & packing line", "packaging", None, none, 5),
+        ]),
+    "metals": dict(
+        name="Metals melting, casting and rolling (steel, aluminium, copper)", rho=7.0, bulk=2.0, solid=True,
+        keywords=["steel", "rebar", "billet", "aluminium", "aluminum", "copper", "metal", "rolling mill", "foundry",
+                  "cathode"],
+        steps=["Scrap / feed handling", "Melting", "Refining & casting", "Reheating", "Rolling / forming",
+               "Cutting, bundling & dispatch"],
+        equipment=[
+            E("Feed belt conveyor", "conveyor", "belt_conveyor", solids("flow", 1.1, "", 5), 0),
+            E("Melting furnace (EAF / induction)", "furnace", None, none, 1, note="Main cost item: vendor quote"),
+            E("Bag filter (melt shop)", "filter", None, none, 1),
+            E("Continuous caster", "other", None, none, 2),
+            E("Reheating furnace", "furnace", "fired_heater", power(400, "duty", 1000), 3),
+            E("Rolling mill stands", "other", None, none, 4),
+            E("Cooling water pump", "pump", "pump_centrifugal", pump(15, 30), 4),
+            E("Cooling tower", "cooling_tower", None, none, 4),
+            E("Cutting & bundling", "packaging", None, none, 5),
+        ]),
+    "pharma_solid": dict(
+        name="Pharmaceutical solid dosage (tablets, capsules, nutraceuticals)", rho=1.0, bulk=0.5, solid=True,
+        keywords=["tablet", "capsule", "nutraceutical", "pharmaceutical", "pharma", "vitamin"],
+        steps=["Dispensing", "Granulation", "Drying", "Blending & compression", "Coating", "Blister packing"],
+        equipment=[
+            E("Binder solution vessel", "reactor", "reactor_agitated", reactor(0.5, 0.3, 0), 0),
+            E("High-shear granulator", "granulator", None, none, 1),
+            E("Fluid-bed dryer", "dryer", None, none, 2),
+            E("Tablet press", "other", None, none, 3, note="GMP equipment: vendor quote"),
+            E("Coating pan", "granulator", None, none, 4),
+            E("Blister packing line", "packaging", None, none, 5),
+            E("Purified water system", "membrane", None, none, 0),
+        ]),
+    "sterile_liquids": dict(
+        name="Sterile liquids (IV fluids, injectables)", rho=1.0, bulk=1.0, solid=False,
+        keywords=["iv fluid", "infusion", "saline", "injectable", "sterile", "dialysis"],
+        steps=["Water for injection", "Compounding", "Sterile filtration", "Form-fill-seal", "Terminal sterilisation",
+               "Inspection & packing"],
+        equipment=[
+            E("Water-for-injection system", "membrane", None, none, 0),
+            E("WFI storage tank", "tank", "mix_tank", tank(0.1, "WFI"), 0),
+            E("Compounding vessel", "reactor", "reactor_agitated", reactor(1, 0.2, 1), 1),
+            E("Transfer pump", "pump", "pump_centrifugal", pump(1.2, 30), 1),
+            E("Sterile filter housings", "filter", None, none, 2),
+            E("Form-fill-seal machine", "packaging", None, none, 3),
+            E("Autoclave", "vessel_horizontal", None, none, 4, note="GMP steriliser: vendor quote"),
+            E("Inspection & packing line", "packaging", None, none, 5),
+        ]),
+    "assembly": dict(
+        name="Assembly manufacturing (solar modules, batteries, electronics)", rho=1.0, bulk=0.5, solid=True,
+        keywords=["solar panel", "solar module", "battery", "batteries", "assembly", "electronics", "pv module"],
+        steps=["Component receiving", "Cell / part preparation", "Assembly", "Lamination / curing", "Testing",
+               "Packing"],
+        equipment=[
+            E("Component storage racks", "other", None, none, 0),
+            E("Preparation line (stringer / electrode line)", "other", None, none, 1),
+            E("Assembly line", "packaging", None, none, 2),
+            E("Laminator / formation equipment", "other", None, none, 3),
+            E("Test stations", "other", None, none, 4),
+            E("Packing line", "packaging", None, none, 5),
+        ]),
+    "paper_packaging": dict(
+        name="Paper and packaging (pulping, paper machine, converting)", rho=1.0, bulk=0.6, solid=True,
+        keywords=["paper", "carton", "corrugated", "tissue", "paperboard", "cardboard"],
+        steps=["Waste paper / pulp receiving", "Pulping", "Cleaning & refining", "Paper machine", "Converting",
+               "Packing & dispatch"],
+        equipment=[
+            E("Feed conveyor", "conveyor", "belt_conveyor", solids("flow", 1.2, "", 5), 0),
+            E("Pulper", "reactor", "reactor_agitated", reactor(0.5, 0.5, 0), 1),
+            E("Stock chest", "tank", "mix_tank", tank(0.02, "stock"), 2),
+            E("Stock pump", "pump", "pump_centrifugal", pump(25, 30), 2),
+            E("Paper machine", "other", None, none, 3, note="Main cost item: vendor quote"),
+            E("Converting / corrugator line", "packaging", None, none, 4),
+            E("White-water clarifier", "clarifier", "clarifier", solids("area", 4, "m²", 20), 3),
+        ]),
+    "textiles": dict(
+        name="Textiles (spinning, weaving, dyeing)", rho=1.0, bulk=0.3, solid=True,
+        keywords=["textile", "yarn", "fabric", "garment", "spinning", "weaving", "dyeing"],
+        steps=["Fibre receiving", "Spinning", "Weaving / knitting", "Dyeing & finishing", "Drying", "Packing"],
+        equipment=[
+            E("Spinning frames", "other", None, none, 1),
+            E("Looms / knitting machines", "other", None, none, 2),
+            E("Dyeing vessels", "reactor", "reactor_agitated", reactor(1, 0.3, 2), 3, 2),
+            E("Dye-house heat exchanger", "heat_exchanger", "hx_fixed_head", hx(10), 3),
+            E("Stenter dryer", "kiln", None, none, 4),
+            E("Effluent clarifier", "clarifier", "clarifier", solids("area", 20, "m²", 20), 3),
+            E("Packing line", "packaging", None, none, 5),
+        ]),
+    "concrete": dict(
+        name="Concrete products (ready-mix, blocks, precast)", rho=2.3, bulk=1.5, solid=True,
+        keywords=["concrete", "ready-mix", "blocks", "precast", "pavers"],
+        steps=["Aggregate receiving", "Storage bins & silos", "Weighing", "Mixing", "Forming / truck loading",
+               "Curing & dispatch"],
+        equipment=[
+            E("Aggregate belt conveyor", "conveyor", "belt_conveyor", solids("flow", 0.8, "", 5), 0),
+            E("Aggregate bins", "silo", None, none, 1, 2),
+            E("Cement silo", "silo", None, none, 1),
+            E("Cement screw feeder", "conveyor", "screw_feeder", solids("flow", 0.15, "", 12), 2),
+            E("Concrete mixer", "other", None, none, 3),
+            E("Block machine / truck loading", "packaging", None, none, 4),
+            E("Water tank", "tank", "mix_tank", tank(0.02, "water"), 3),
+        ]),
+    "ammonium_sulphate": dict(
+        name="Ammonium sulphate (neutralisation and crystallisation)", rho=1.0, bulk=0.9, solid=True,
+        keywords=["ammonium sulphate", "ammonium sulfate"],
+        steps=["Ammonia & acid receiving", "Neutralisation", "Crystallisation", "Centrifuging", "Drying",
+               "Screening & bagging"],
+        equipment=[
+            E("Sulphuric acid tank", "tank", "tank_cone_roof", tank(7, "acid"), 0),
+            E("Neutraliser / saturator", "reactor", "reactor_agitated", reactor(1, 0.3, 1), 1),
+            E("Crystalliser", "reactor", "reactor_agitated", reactor(3, 0.2, 0), 2),
+            E("Evaporator heater", "heat_exchanger", "hx_fixed_head", hx(15), 2),
+            E("Centrifuge", "filter", None, none, 3),
+            E("Rotary dryer", "kiln", None, none, 4),
+            E("Product screens", "screen", "vibrating_screen", solids("area", 0.4, "m²", 2), 5),
+            E("Scrubber", "column", "column_trayed", column(0.3, 6, 0.6, 0), 4),
+            E("Bagging line", "packaging", None, none, 5),
+        ]),
+    "co2_recovery": dict(
+        name="CO₂ recovery and liquefaction", rho=1.03, bulk=1.0, solid=False,
+        keywords=["carbon dioxide", "co2", "dry ice", "liquid co2"],
+        steps=["Gas intake & scrubbing", "Absorption", "Stripping", "Compression & drying", "Liquefaction", "Storage"],
+        equipment=[
+            E("Feed gas scrubber", "column", "column_trayed", column(0.5, 8, 0.6, 0.5), 0),
+            E("CO₂ absorber", "column", "column_trayed", column(0.6, 20, 0.6, 0.5), 1),
+            E("Solvent stripper", "column", "column_trayed", column(0.5, 20, 0.6, 1), 2),
+            E("Reboiler", "heat_exchanger", "hx_kettle", hx(20), 2),
+            E("CO₂ compressor", "compressor", "compressor_reciprocating", power(120, lo=100), 3),
+            E("Dryer vessels", "vessel_vertical", "vessel_vertical", vessel(10, 3, 20), 3, 2),
+            E("Liquefier (condenser)", "heat_exchanger", "hx_fixed_head", hx(15), 4),
+            E("Liquid CO₂ storage tanks", "vessel_horizontal", "vessel_horizontal",
+              fixed("typical 50 m³ insulated tank", diameter=3.0, length=8.0, pressure=22.0), 5, 2),
+        ]),
+    "hydrogen_peroxide": dict(
+        name="Hydrogen peroxide (anthraquinone process)", rho=1.2, bulk=1.0, solid=False,
+        keywords=["hydrogen peroxide", "h2o2"],
+        steps=["Hydrogen supply", "Hydrogenation", "Oxidation", "Extraction", "Concentration", "Storage"],
+        equipment=[
+            E("Hydrogenator", "reactor", "reactor_agitated", reactor(0.5, 0.3, 3), 1),
+            E("Oxidiser column", "column", "column_trayed", column(0.6, 15, 0.6, 3), 2),
+            E("Extraction column", "column", "column_trayed", column(0.5, 30, 0.6, 1), 3),
+            E("Working-solution heat exchanger", "heat_exchanger", "hx_fixed_head", hx(20), 2),
+            E("Concentration column", "column", "column_trayed", column(0.4, 25, 0.6, 0), 4),
+            E("Product pumps", "pump", "pump_centrifugal", pump(1.2, 30), 5, 2),
+            E("Product storage (passivated)", "tank", "mix_tank", tank(0.3), 5, 2),
+            E("Hydrogen supply (electrolyser or purchase)", "electrolyser", None, none, 0),
+        ]),
     "generic_fluid": dict(
         name="Generic liquid / gas chemical process", rho=1.0, bulk=1.0, solid=False, keywords=[],
         steps=["Raw material receiving", "Preparation", "Reaction", "Separation", "Purification", "Storage"],
@@ -473,7 +688,8 @@ FAMILIES: dict[str, dict] = {
 }
 
 # built-in Quick Start templates -> family
-TEMPLATE_FAMILY = {"quicklime": "lime_calcination", "hydrated_lime": "lime_hydration", "bottled_water": "bottling",
+TEMPLATE_FAMILY = {"ammonia": "ammonia", "green_ammonia": "green_ammonia", "sulphuric_acid": "sulfuric_acid", "hydrogen": "hydrogen",
+                   "caustic_soda": "chlor_alkali", "quicklime": "lime_calcination", "hydrated_lime": "lime_hydration", "bottled_water": "bottling",
                    "methanol": "syngas_methanol", "urea": "urea", "hdpe_pipe": "polymer_processing",
                    "air_separation": "air_separation"}
 
@@ -492,21 +708,26 @@ def recognize(product: str = "", industry: str = "", technology: str = "", descr
         fid = TEMPLATE_FAMILY[tid]
         return dict(family=fid, name=FAMILIES[fid]["name"], how=f"built-in template '{tid}'", matched=[product],
                     score=10.0, alternatives=[])
-    text = _text(product, industry, technology, description)
     prod = _text(product)
+    detail = _text(technology, description)
+    ind = _text(industry)
+
+    def hit(k, t):
+        return re.search(r"(?<![a-z0-9])" + re.escape(k) + r"(?:s|es)?(?![a-z0-9])", t) is not None
     scores = []
     for fid, F in FAMILIES.items():
-        hits = [k for k in F["keywords"] if re.search(r"(?<![a-z])" + re.escape(k) + r"(?![a-z])", text)]
+        hits = [k for k in F["keywords"] if hit(k, prod) or hit(k, detail) or hit(k, ind)]
         if not hits:
             continue
-        # longer, more specific keywords and hits in the product name count more
-        s = sum(1.0 + 0.15 * len(k.split()) + (1.0 if k in prod else 0.0) for k in hits)
+        # the product name counts most, then technology/description, the industry name least
+        s = sum((2.0 if hit(k, prod) else 1.0 if hit(k, detail) else 0.5) + 0.15 * len(k.split()) for k in hits)
         scores.append((s, fid, hits))
     scores.sort(key=lambda x: -x[0])
     if scores:
         s, fid, hits = scores[0]
         return dict(family=fid, name=FAMILIES[fid]["name"], how="keyword match", matched=hits, score=round(s, 2),
                     alternatives=[f for _, f, _ in scores[1:4]])
+    text = _text(product, industry, technology, description)
     fid = "generic_solid" if any(h in text for h in _SOLID_HINTS) else "generic_fluid"
     return dict(family=fid, name=FAMILIES[fid]["name"], how="no keyword matched: generic fallback", matched=[],
                 score=0.0, alternatives=[])

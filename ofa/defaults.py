@@ -30,7 +30,7 @@ DEFAULT_ASSUMPTIONS = {
 }
 
 INDUSTRIES = {
-    "Chemicals and petrochemicals": ["Methanol", "Ammonia", "Sulphuric acid", "Caustic soda / chlorine",
+    "Chemicals and petrochemicals": ["Methanol", "Ammonia", "Green ammonia", "Sulphuric acid", "Caustic soda / chlorine",
                                      "Hydrogen peroxide", "Surfactants / detergents", "Paints and coatings"],
     "Food and beverage": ["Bottled drinking water", "Dairy products", "Date processing / date syrup",
                           "Edible oil refining", "Fish processing", "Juice and soft drinks", "Bakery products"],

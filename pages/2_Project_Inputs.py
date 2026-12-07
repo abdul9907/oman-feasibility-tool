@@ -350,7 +350,7 @@ with tabs[5]:
                     f"cost + transmission, distribution and supply charges. The bulk part is published: OPWP "
                     f"[Bulk Supply Tariff 2026]({elec.SYSTEMS[est['system']]['url']}), "
                     f"{elec.SYSTEMS[est['system']]['name']} ({est['system_note']}). Weighted over your operating "
-                    f"hours (*{elec.PATTERNS[est['pattern']][0]}*) and months it averages "
+                    f"hours (*{elec.pattern_label(est['pattern'])}*) and months it averages "
                     f"**{prof.annual_ro_mwh:.2f} RO/MWh** ({', '.join(prof.summer_months)}: "
                     f"{prof.summer_ro_mwh:.2f}; other months: {prof.winter_ro_mwh:.2f}).")
                 mdf = pd.DataFrame(prof.monthly)

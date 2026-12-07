@@ -256,6 +256,9 @@ class Project:
     # typed main-equipment list for costing by published correlations and the 3D sketch (see
     # ofa.knowledge.equipment): {"family", "tph", "target_ce", "items": [{name, kind, correlation, params, ...}]}
     equipment_design: dict = field(default_factory=dict)
+    # environmental screening settings (see ofa.environment): grid_factor, design concentrations, stack height,
+    # discharge_to_sea, effluent values, wastes
+    environment: dict = field(default_factory=dict)
 
     # -- serialisation --------------------------------------------------------------------
     def to_dict(self) -> dict:

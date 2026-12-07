@@ -226,7 +226,7 @@ with tab_3d:
                     use_container_width=True, config={"displaylogo": False})
     st.caption("Drag to rotate, scroll to zoom, hover an item for its size, cost and source. Items are placed in "
                "process order (one bay per step) and joined by the overhead pipe rack. Sand-coloured items have no "
-               "cost yet (quotation needed). It is a screening sketch, not a plot plan: columns, vessels, reactors "
+               "cost yet (quotation needed). Isometric (orthographic) view with flat shading; pipes are schematic. It is a screening sketch, not a plot plan: columns, vessels, reactors "
                "and tanks are drawn at their size inputs, other items at a nominal size.")
 
 next_steps([("pages/3_Results_Dashboard.py", "Results dashboard", "📊"),

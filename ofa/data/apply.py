@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from ..models import Project
 from ..units import OperatingSchedule, rate_to_annual
-from .electricity import PATTERNS, crt_estimate
+from .electricity import crt_estimate, pattern_label
 from .registry import STATUS_LABEL, Registry
 
 CRT_THRESHOLD_KWH = 100_000      # APSR: non-residential > 100 MWh/yr use the Cost Reflective Tariff
@@ -34,6 +34,19 @@ def _value(reg: Registry, p: Project, pid: str):
     return prm["value"], prm, "sourced:" + pid
 
 
+# units accepted for utility lines, as a factor to the tariff unit (kWh, MMBtu, m³)
+UNIT_FACTORS = {
+    "Electricity": {"kwh": 1.0, "mwh": 1000.0, "gwh": 1e6, "gj": 277.778, "mj": 0.277778},
+    "Natural gas": {"mmbtu": 1.0, "gj": 0.947817, "mwh": 3.41214, "therm": 0.1},
+    "Water": {"m3": 1.0, "m³": 1.0, "t": 1.0, "l": 0.001, "litre": 0.001, "kl": 1.0},
+}
+
+
+def unit_factor(category: str, unit: str) -> float | None:
+    """Tariff units per material unit (e.g. 1000 kWh per MWh); None if the unit is not convertible."""
+    return UNIT_FACTORS.get(category, {}).get((unit or "").strip().lower())
+
+
 def annual_electricity_kwh(p: Project) -> float:
     try:
         sched = OperatingSchedule(p.spec.hours_per_day, p.spec.days_per_year)
@@ -41,7 +54,7 @@ def annual_electricity_kwh(p: Project) -> float:
     except Exception:  # noqa: BLE001 - estimate only
         return 0.0
     actual = nameplate * p.spec.utilization
-    return sum(m.specific_consumption * actual + m.fixed_annual_consumption
+    return sum((m.specific_consumption * actual + m.fixed_annual_consumption) * (unit_factor("Electricity", m.unit) or 1.0)
                for m in p.opex.materials if m.category == "Electricity")
 
 
@@ -133,7 +146,7 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
     if kwh > CRT_THRESHOLD_KWH:
         est = crt_estimate(location_id, p.spec.hours_per_day,
                            p.user_values.get("elec_crt_network_charge") or 0.0)
-        crt_note = (f"; 2026 bulk supply tariff ({est['system']}, {PATTERNS[est['pattern']][0].lower()}): "
+        crt_note = (f"; 2026 bulk supply tariff ({est['system']}, {pattern_label(est['pattern']).lower()}): "
                     f"{est['bst_omr_kwh'] * 1000:.2f} RO/MWh averaged over your operating hours")
         if ev is None and "elec_crt_network_charge" in p.user_values:
             ev, etag = est["crt_omr_kwh"], "estimate:crt_bst_plus_network"
@@ -149,18 +162,22 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
         path = f"opex.materials[{i}].price"
         if _user_set(p, path):
             continue
+        fct = unit_factor(m.category, m.unit)
         if m.category == "Electricity":
-            m.price = ev
+            m.price = ev * fct if (ev is not None and fct) else None
             p.provenance[path] = etag
         elif m.category == "Water":
-            m.price = wv
+            m.price = wv * fct if (wv is not None and fct) else None
             p.provenance[path] = wtag
         elif m.category == "Natural gas":
-            if gv is not None and m.unit.lower() == "mmbtu" and usd:
-                m.price = gv * usd
+            if gv is not None and fct and usd:
+                m.price = gv * usd * fct
                 p.provenance[path] = gtag
             else:
                 m.price = None
+        if m.category in UNIT_FACTORS and fct is None:
+            log(f"{m.name}: unit", None, m.unit, "unit_not_convertible", None,
+                f"Use one of {', '.join(UNIT_FACTORS[m.category])} for {m.category.lower()} so the tariff can be applied")
     if any(m.category == "Electricity" for m in p.opex.materials):
         note = (f"Estimated use {kwh/1000:,.0f} MWh/yr "
                 + ("≤ 100 MWh: flat non-residential tariff" if kwh <= CRT_THRESHOLD_KWH else
@@ -170,6 +187,6 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
         log("Water tariff", wv, (wprm or {}).get("unit", "OMR/m³"), wtag, wprm)
     if any(m.category == "Natural gas" for m in p.opex.materials):
         log("Natural gas price", gv, (gprm or {}).get("unit", "USD/MMBtu"), gtag, gprm,
-            "Gas lines must use MMBtu as unit" if gv is not None else
+            "Gas lines may use MMBtu, GJ, MWh or therm" if gv is not None else
             "Enter the price from your gas-supply offer")
     return p, report

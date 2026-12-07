@@ -53,15 +53,21 @@ Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report
    and reselling the product (NPV, incremental IRR, import parity price).
 11. **Methodology & validation**: formulas, the textbook validation (Sullivan et al. Example 5-1), the
    case studies and the test suite.
-12. **Equipment costs & 3D plant** (Step 1): the process is recognised (20 families: lime, minerals, methanol,
+12. **Equipment costs & 3D plant** (Step 1): the process is recognised (34 families: lime, minerals, cement, glass, green ammonia, methanol,
    ammonia, urea, sulfuric acid, fermentation, biodiesel, chlor-alkali, hydrogen, polymers, air separation,
    fertiliser, food, blending, refining…), its main equipment is listed with draft sizes, each item is costed
    with a published correlation (Seider et al. 2017 via BioSTEAM; formula, numbers, source and CEPCI shown), and
-   the plant is drawn as a rotatable 3D sketch (also on the dashboard *Process* tab). Items without a correlation
+   the plant is drawn as a rotatable isometric 3D process flow diagram with a pipe rack (also on the dashboard *Process* tab). Items without a correlation
    need your quotation; *Use these costs in the assessment* writes the list to CAPEX.
 13. **Electricity** (Project inputs → Location data): the OPWP 2026 bulk supply tariff by month and time band for
    the plant's system (MIS/DPS) and operating hours, with the seasonal chart; enter your CRT, or a network
-   charge to get a labelled estimate.
+   charge to get a labelled estimate. Any operating hours (1–24 h/day) are priced hour by hour; electricity
+   lines may be in kWh, MWh or GJ, gas lines in MMBtu, GJ, MWh or therm.
+14. **Environmental assessment** (Step 3): annual CO₂ (natural gas by the IPCC 2006 factor, process CO₂,
+   electricity with your grid factor), process emissions and wastes; stack concentrations compared with
+   MD 118/2004 limits, stack height with its minimum, and sea discharge with MD 159/2005; corrective measures
+   for every exceedance. Until you enter vendor design values, typical uncontrolled values (AI draft,
+   unverified) show whether abatement is needed.
 14. **Guides & help**: user guide, the Case D worked example, the 2026 tariff tables and the costing method.
 
 The interface follows the author's reference design (deep teal and sand, glass cards, fort artwork cropped from the
@@ -129,4 +135,5 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | P10 | AI-drafted inputs (Quick Start), block flow diagrams, offline AI assistant | Done |
 | P9 | Slides, technical report, package | Done |
 | P11 | Samples C/D, alternatives and diagnosis, PDF reading with OCR, six-tenths rule review | Done (Dec 2026) |
+| P13 | Sweep of all 47 Quick Start products (family-based drafting for products without a template), templates for green ammonia, ammonia, sulphuric acid, hydrogen, caustic soda; isometric 3D; electricity for any hours and units; Environmental Assessment page | Done (Dec 2026) |
 | P12 | Oman 2026 electricity tariffs (seasonal, time-of-use), equipment cost correlations with CEPCI, process recognition and typed equipment lists, 3D process sketch, new theme and homepage | Done (Dec 2026) |

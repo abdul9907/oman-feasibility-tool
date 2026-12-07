@@ -84,16 +84,31 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
         _row("Schedule", "Construction period", "spec.construction_years", s.construction_years, "years",
              bas(DRAFT), "Typical for the plant size"),
     ]
-    # equipment (six-tenths rule from the template's reference size)
-    for i, (nm, cost) in enumerate(T["equipment"]):
-        c = round(cost * scale ** 0.6, -3)
-        # keep the scaling basis: if the capacity is changed later, the engine rescales this item
-        # from the drafted size with the same exponent instead of leaving a stale cost
-        p.capex.equipment.append(EquipmentItem(nm, c, "USD", imported=True, ref_capacity=annual,
-                                               scaling_exponent=0.6))
-        rows.append(_row("Equipment (delivered cost)", nm, f"capex.equipment[{i}].cost", c, "USD", bas(DRAFT),
-                         f"{cost:,.0f} USD at {T['ref_capacity']:,.0f} {T['unit']}/yr, scaled by "
-                         f"(capacity ratio {scale:.2f})^0.6", list_key=f"capex.equipment[{i}]"))
+    family = None
+    if tid == "generic":
+        # no built-in template: use the recognised process family for steps, preset and a typed,
+        # correlation-costed equipment list (so each product gets its own process, not one generic plant)
+        from ..knowledge import equipment as eq
+        rec = eq.recognize(product, industry)
+        family = rec["family"]
+        F = eq.FAMILIES[family]
+        p.capex.factor_preset = "solid" if F.get("solid") else "fluid"
+        p.meta.technology = f"{F['name']} (process family recognised from the product name)"
+        warnings.append(f"No built-in template for '{product}': process steps and equipment were drafted from "
+                        f"the recognised process family '{F['name']}' ({rec['how']}). Materials and utilities "
+                        "are generic placeholders: replace them with your process data.")
+        rows += _family_equipment(p, eq, family, rec, bas)
+    else:
+        for i, (nm, cost) in enumerate(T["equipment"]):
+            # six-tenths rule from the template's reference size
+            c = round(cost * scale ** 0.6, -3)
+            # keep the scaling basis: if the capacity is changed later, the engine rescales this item
+            # from the drafted size with the same exponent instead of leaving a stale cost
+            p.capex.equipment.append(EquipmentItem(nm, c, "USD", imported=True, ref_capacity=annual,
+                                                   scaling_exponent=0.6))
+            rows.append(_row("Equipment (delivered cost)", nm, f"capex.equipment[{i}].cost", c, "USD", bas(DRAFT),
+                             f"{cost:,.0f} USD at {T['ref_capacity']:,.0f} {T['unit']}/yr, scaled by "
+                             f"(capacity ratio {scale:.2f})^0.6", list_key=f"capex.equipment[{i}]"))
     # materials and utilities
     for i, m in enumerate(T["materials"]):
         util = m["category"] in UTILITY_UNITS
@@ -154,12 +169,56 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     p.revenue.price = None
     # process description for the block flow diagram
     p.process = process_from_template(T, tid, label)
+    if family:
+        from ..knowledge.equipment import FAMILIES
+        p.process["steps"] = list(FAMILIES[family]["steps"])
+        p.process["family"] = family
+        p.process["source"] = f"process family '{FAMILIES[family]['name']}' (no built-in template)"
     # location
     if location_id:
         s.location_id = location_id
         s.compare_locations = [x for x in ["sohar_ic", "rusayl_ic", "sezad_duqm", "raysut_ic"] if x != location_id][:2]
     missing = missing_location_values(p, reg)
     return Draft(p, rows, tid, label, missing, warnings)
+
+
+GENERIC_ALLOWANCE_USD, GENERIC_ALLOWANCE_REF_T = 8_000_000, 50_000
+
+
+def _family_equipment(p: Project, eq, family: str, rec: dict, bas) -> list[dict]:
+    """Equipment rows for a product without a template: correlation costs where a published correlation
+    exists; otherwise a labelled placeholder (the generic template's allowance shared over the items)."""
+    from ..costing.equipment_list import STATUS_CORR, cost_items
+    from ..costing.cepci import DEFAULT_TARGET
+    t_yr = eq.annual_tonnes(p)
+    tph = eq.product_rate_tph(t_yr, p.spec.hours_per_day, p.spec.days_per_year)
+    items = eq.draft_equipment(family, tph)
+    costed = cost_items(items, DEFAULT_TARGET)
+    share = GENERIC_ALLOWANCE_USD * (max(t_yr, 1.0) / GENERIC_ALLOWANCE_REF_T) ** 0.6 / max(len(items), 1)
+    rows = []
+    for i, (it, r) in enumerate(zip(items, costed)):
+        q = r["quantity"]
+        if r["status"] == STATUS_CORR:
+            each = round(r["delivered_usd"] / q, -2)
+            status = f"Correlation:{r['correlation']}"
+            basis = f"{r['formula']}; {r['source']}. Size ({SIZE_NOTE}): {r['size_rule']}"
+        else:
+            each = round(share / q, -3)
+            status = PLACEHOLDER
+            basis = ("No published correlation for this item: generic placeholder (the generic template's "
+                     f"{GENERIC_ALLOWANCE_USD/1e6:g} M USD allowance at {GENERIC_ALLOWANCE_REF_T:,} t/yr, scaled ^0.6 "
+                     "and shared over the items). Replace it with a vendor quotation.")
+            it["placeholder_usd"] = each      # shown, never treated as a quotation
+        p.capex.equipment.append(EquipmentItem(it["name"], each, "USD", quantity=q, imported=True))
+        rows.append(_row("Equipment (delivered cost)", it["name"] + (f" (× {q}, cost per unit)" if q > 1 else ""),
+                         f"capex.equipment[{i}].cost", each, "USD", status, basis,
+                         list_key=f"capex.equipment[{i}]"))
+    p.equipment_design = dict(family=family, recognition=rec, tph=round(tph, 3), items=items,
+                              target_ce=DEFAULT_TARGET, applied=True)
+    return rows
+
+
+SIZE_NOTE = "AI draft – unverified size"
 
 
 def process_from_template(T: dict, tid: str, label: str = "built-in template") -> dict:
@@ -218,7 +277,22 @@ def apply_review(d: Draft, edited: list[dict], user_values: dict[str, float]) ->
             v = int(v)
         set_path(p, r["path"], v)
         changed = orig.get(r["path"]) is not None and abs(float(v) - float(orig[r["path"]])) > 1e-12
-        p.provenance[r["path"]] = "user_supplied" if changed else ("ai_draft_approved:" + r["status"])
+        if changed:
+            p.provenance[r["path"]] = "user_supplied"
+        elif r["status"].startswith("Correlation:"):
+            p.provenance[r["path"]] = "correlation:" + r["status"].split(":", 1)[1]
+        else:
+            p.provenance[r["path"]] = "ai_draft_approved:" + r["status"]
+    # keep a family equipment design in step with the reviewed equipment rows
+    items = (p.equipment_design or {}).get("items") or []
+    for r in edited:
+        mm = re.match(r"capex\.equipment\[(\d+)\]\.cost$", r["path"] or "")
+        if mm and int(mm.group(1)) < len(items):
+            it = items[int(mm.group(1))]
+            if r.get("list_key") in excluded:
+                it["include"] = False
+            elif p.provenance.get(r["path"]) == "user_supplied":
+                it["quote_usd"] = float(r["value"])
     p.capex.construction_profile = CONSTRUCTION_PROFILES.get(p.spec.construction_years,
                                                              [1 / p.spec.construction_years] * p.spec.construction_years)
     # remove excluded list items and renumber their provenance tags
