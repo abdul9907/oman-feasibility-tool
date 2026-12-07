@@ -99,6 +99,7 @@ div[class*="st-key-card"] {{background: rgba(255,255,255,.86); border: 1px solid
 button[kind="primary"], [data-testid="stBaseButton-primary"] {{background: linear-gradient(90deg, {TEAL}, {TEAL_2});
    border: none; box-shadow: 0 6px 16px rgba(17,97,92,.25); font-weight: 600;}}
 button[kind="primary"]:hover {{filter: brightness(1.06);}}
+button[kind="primary"]:disabled {{background: #D5E0DD; color: #5E716D; box-shadow: none;}}
 [data-testid="stBaseButton-secondary"] {{border-color: {TEAL}; color: {TEAL}; background: rgba(255,255,255,.85);
    font-weight: 600;}}
 [data-testid="stBaseButton-secondary"]:hover {{background: #E9F3F1; color: {TEAL}; border-color: {TEAL};}}

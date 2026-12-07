@@ -171,12 +171,13 @@ with tab_list:
     t = totals(rows)
     fx = p.fx_rates.get("USD")
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Costed by correlations", f"{t['correlation_usd'] / 1e6:,.2f} M USD",
-              omr(t["correlation_usd"] * fx) if fx else None, delta_color="off")
-    k2.metric("Your quotations", f"{t['quote_usd'] / 1e6:,.2f} M USD", omr(t["quote_usd"] * fx) if fx else None,
-              delta_color="off")
+    k1.metric("Costed by correlations", f"{t['correlation_usd'] / 1e6:,.2f} M USD")
+    k2.metric("Your quotations", f"{t['quote_usd'] / 1e6:,.2f} M USD")
     k3.metric("Items still needing a quotation", len(t["missing"]))
     k4.metric("Sizes outside a correlation's range", len(t["out_of_range"]))
+    if fx:
+        st.caption(f"Delivered cost ≈ {omr(t['correlation_usd'] * fx)} from correlations and "
+                   f"{omr(t['quote_usd'] * fx)} from quotations at {fx:g} OMR per USD.")
 
     show = pd.DataFrame([{"Equipment": r["name"], "Qty": r["quantity"], "Status": r["status"],
                           "Purchase USD/unit": None if r["usd_each"] is None else round(r["usd_each"]),
