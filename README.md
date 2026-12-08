@@ -119,7 +119,6 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | `tests/` | automated tests (see docs/VALIDATION.md) |
 | `validation/` | Independent recalculation and validation-report generator |
 | `docs/` | Requirements traceability, architecture, methodology, data sources, validation, screenshots |
-| `deliverables/` | Presentation (.pptx), technical report (.docx/.pdf), sample PDF report and Excel workbook |
 
 ## 7. Build status
 | Part | Content | Status |

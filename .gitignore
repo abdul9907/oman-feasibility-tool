@@ -6,3 +6,6 @@ data_store/
 *.sqlite
 .venv/
 data_store/
+
+# Course deliverables (slides, report) are kept out of the repository
+deliverables/

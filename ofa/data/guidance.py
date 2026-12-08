@@ -52,6 +52,14 @@ HOW_TO_OBTAIN: dict[str, tuple[str, str]] = {
                              "voltage and the tariff option (variable, fixed seasonal or fixed "
                              "non-seasonal). Give your expected annual MWh and peak load; convert "
                              "baisa/kWh to OMR/kWh (÷ 1000)."),
+    "elec_bst_2026": ("Nama Power & Water Procurement (OPWP)",
+                      "OPWP publishes the bulk supply tariff for the year (MIS and Dhofar tables by "
+                      "month and time band). It is the generation part of the CRT only: add the "
+                      "network and supply charge from your supplier."),
+    "elec_crt_network_charge": ("Nama Electricity Supply (or the zone's licensed supplier)",
+                                "Read the transmission, distribution and supply charges for your "
+                                "connection voltage from the current CRT statement of charges or "
+                                "your supply offer; convert baisa/kWh to OMR/kWh (÷ 1000)."),
     "water_commercial": ("Nama Water Services, or the zone water provider (e.g. Majis in Sohar)",
                          "Ask for the industrial or commercial water tariff and connection charge at "
                          "your plot; zone providers may price process water differently."),
