@@ -9,12 +9,16 @@ scenarios, sensitivity, a comparison of Omani locations, and a downloadable PDF 
 Excel workbook. Every Oman-specific value carries its source, retrieval date and status.
 
 ## 1. Install and run (Windows, macOS, Linux)
-Requires Python 3.10 or newer.
+**Without Python:** open the hosted web link, or on Windows unzip the portable download and double-click
+*Start Oman Feasibility Tool* (see `docs/DISTRIBUTION.md`; build the zip with
+`python packaging/build_windows_portable.py`).
+
+With Python 3.10 or newer:
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run Home.py              # opens http://localhost:8501
+streamlit run Home.py              # opens http://localhost:8501  (or: python launch.py)
 ```
 Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report from a fresh run:
 `python -m validation.make_report`. Independent recalculation of the case studies:
@@ -92,8 +96,8 @@ only. `secrets.toml` is git-ignored. The assistant reads results through read-on
 assumption it proposes needs your approval. The rest of the app works without a key.
 
 ## 4. Deploy (Streamlit Community Cloud)
-Push this folder to a GitHub repository, create an app at share.streamlit.io with main file
-`Home.py`, and add `ANTHROPIC_API_KEY` under the app's *Secrets* if you want the AI chat.
+Step-by-step in `docs/DISTRIBUTION.md`: the repository can stay private, the app is made public; main file
+`Home.py`, Python 3.12, and `ANTHROPIC_API_KEY` under the app's *Secrets* if you want the Claude chat.
 The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fresh deploy.
 
 ## 5. Known data gaps (supply your own value in Project Inputs → Location data)
@@ -118,6 +122,7 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | `ofa/documents/` | PDF text/OCR reading and candidate extraction with page numbers |
 | `tests/` | automated tests (see docs/VALIDATION.md) |
 | `validation/` | Independent recalculation and validation-report generator |
+| `launch.py`, `packaging/` | One-click start (picks a port, opens the browser) and the portable Windows build with pinned package versions |
 | `docs/` | Requirements traceability, architecture, methodology, data sources, validation, screenshots |
 
 ## 7. Build status
