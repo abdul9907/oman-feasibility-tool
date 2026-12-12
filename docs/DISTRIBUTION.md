@@ -11,19 +11,16 @@ Two ways, both from this repository. Neither changes the program or the database
 | Size | none | about 250 MB zip |
 
 ## 1. Web link (recommended for the class and the examiners)
-The repository can stay **private**; only the app is made public.
-1. Go to https://share.streamlit.io and sign in with GitHub (account `abdul9907`). Allow access to
-   private repositories when asked.
+The repository is public, so no GitHub access settings are needed.
+1. Go to https://share.streamlit.io and sign in with GitHub (account `abdul9907`). 
 2. *Create app* → *Deploy a public app from GitHub*: repository `abdul9907/oman-feasibility-tool`,
    branch `master`, main file `Home.py`. Under *Advanced settings* choose **Python 3.12** (the version the
    test suite and the Windows build use). Optional: under *Secrets* add `ANTHROPIC_API_KEY = "sk-ant-..."`
    for the Claude chat; without it the AI features run offline.
-3. Deploy (first build takes a few minutes). Then *Share* → set the app to **public** so anyone with the
-   link can open it without signing in (an app from a private repository starts private).
+3. Deploy (first build takes a few minutes). Under *Share*, check the app is **public** so anyone with the link can open it without signing in.
 4. Send the `https://<name>.streamlit.app` link.
 
-Notes: `requirements.txt` and `packages.txt` (system libraries for the optional OCR) are read by the
-platform. The Oman database is rebuilt from `ofa/data/seed/oman_parameters.json` on every start, so the
+Notes: `requirements.txt` (runtime packages only, no OCR) is read by the platform; no `packages.txt` is needed. The Oman database is rebuilt from `ofa/data/seed/oman_parameters.json` on every start, so the
 published data can never be lost; projects saved on the hosted app are not permanent and are visible to
 other users of the link, so users should download their project file from *Saved projects*. An app with no
 visitors goes to sleep and wakes on the next visit after a short wait.
@@ -41,8 +38,7 @@ uses only the Python in the folder (it ignores any other Python or Anaconda on t
 app on 127.0.0.1 only, picks a free port and opens the browser. OCR of scanned PDF pages is not included
 (it needs ~150 MB more); PDFs with a text layer are read as usual.
 
-Share the zip through OneDrive/Google Drive, or attach it to a GitHub release (a release of a private
-repository is only visible to its collaborators).
+Share the zip through OneDrive/Google Drive, or attach it to a GitHub release (releases of this public repository are visible to everyone).
 
 `launch.py` also works on macOS and Linux where Python and `requirements.txt` are installed:
 `python launch.py`. Mac users without Python should use the web link.

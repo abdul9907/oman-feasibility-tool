@@ -1,3 +1,4 @@
+# Runtime packages: everything the app needs (also what Streamlit Community Cloud installs)
 streamlit>=1.40
 pandas>=2.2
 numpy>=1.26
@@ -5,11 +6,8 @@ scipy>=1.11
 plotly>=5.22
 reportlab>=4.0
 openpyxl>=3.1
-matplotlib>=3.8     # static charts in the PDF report
-anthropic>=0.40      # optional: only needed for the AI assistant
-numpy-financial>=1.0 # tests only: independent cross-check of NPV/IRR/PMT
-pytest>=8.0          # tests only
+matplotlib>=3.8      # static charts in the PDF report
 pdfplumber>=0.11     # reading PDF documents (text layer)
 pypdf>=4.0           # lighter fallback PDF text reader if pdfplumber is missing
-pypdfium2>=4.0       # rendering scanned PDF pages for OCR
-rapidocr_onnxruntime>=1.2  # optional: OCR of scanned pages (large download; the tool works without it)
+pypdfium2>=4.0       # PDF fallback reader and page rendering
+anthropic>=0.40      # optional at run time: only used when an API key is set
