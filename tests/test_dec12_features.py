@@ -380,3 +380,48 @@ def test_inputs_page_locks_the_tax_holiday_set_by_zone_rules():
     assert not at.exception, [e.message for e in at.exception]
     box = [n for n in at.number_input if n.label == "Tax holiday (years)"][0]
     assert box.disabled and box.value == 15
+
+
+# ---- PDF reader fallbacks -------------------------------------------------------------------------
+
+def _block(monkeypatch, *names):
+    import builtins
+    real = builtins.__import__
+
+    def fake(name, *a, **k):
+        if name.split(".")[0] in names:
+            raise ImportError(f"No module named '{name}'")
+        return real(name, *a, **k)
+    monkeypatch.setattr(builtins, "__import__", fake)
+
+
+def _sample_pdf():
+    import pathlib
+    return pathlib.Path("/mnt/project-files/deliverables/Sample_Quotation_Case_D_Hydration_Plant.pdf")
+
+
+def _tiny_pdf():
+    from reportlab.pdfgen import canvas
+    import io
+    b = io.BytesIO()
+    c = canvas.Canvas(b)
+    c.drawString(72, 750, "Quotation Q-1 Currency: USD")
+    c.drawString(72, 730, "1 Mixer 1 50,000 50,000")
+    c.drawString(72, 710, "Total ex works 50,000")
+    c.save()
+    return b.getvalue()
+
+
+def test_pdf_falls_back_to_pypdf_without_pdfplumber(monkeypatch):
+    from ofa.documents import quotation as Qt
+    _block(monkeypatch, "pdfplumber")
+    q = Qt.parse(Qt.read_file(_tiny_pdf(), "t.pdf", use_ocr=False), "t.pdf")
+    assert [l.total for l in q.lines if l.kind == "item"] == [50000.0]
+
+
+def test_pdf_without_any_reader_gives_install_hint(monkeypatch):
+    from ofa.documents import pdf_extract as px
+    _block(monkeypatch, "pdfplumber", "pypdf", "pypdfium2")
+    with pytest.raises(px.PdfReaderMissing) as e:
+        px.read_pdf(_tiny_pdf(), use_ocr=False)
+    assert "pip install" in str(e.value)
