@@ -115,7 +115,7 @@ def _core(p: Project, price: Optional[float]) -> dict:
     saleable = actual * spec.saleable_yield
     esc_p = (1 + p.revenue.price_escalation) ** np.arange(N)
     esc_c = (1 + p.revenue.cost_escalation) ** np.arange(N)
-    ops = [operating_year(p, actual[i], saleable[i], price_used, capex.fci, esc_p[i], esc_c[i])
+    ops = [operating_year(p, actual[i], saleable[i], price_used, capex.fci, esc_p[i], esc_c[i], i + 1)
            for i in range(N)]
     steady = min(len(spec.ramp_up or []) + 1, N)          # 1-based
     s_ops = ops[steady - 1]
@@ -379,8 +379,20 @@ def evaluate(project: Project, compute_msp: bool = True) -> Results:
         "Σ consumption × unit price", sy, sops["variable"], "Costs proportional to output.")
     add("opex_total", "Annual operating cost", srow.opex, "OMR/year",
         "Fixed + variable operating costs (cash, excl. depreciation and interest)", sy, {}, "")
+    ebitda_s = srow.ebitda if has_price else None
+    avg_ebitda = float(oprows.ebitda.mean()) if has_price else None
+    add("ebitda", "EBITDA (earnings before interest, tax, depreciation and amortisation)", ebitda_s,
+        "OMR/year", "EBITDA = revenue − cash operating costs (fixed + variable)", sy,
+        {"Revenue": srow.revenue if has_price else None, "Operating costs": srow.opex},
+        "Cash earnings from operations before financing, tax and non-cash depreciation; a positive EBITDA "
+        "means the plant covers its running costs.")
+    add("ebitda_margin", "EBITDA margin", (ebitda_s / srow.revenue) if (has_price and srow.revenue > 0) else None,
+        "fraction", "EBITDA margin = EBITDA / revenue", sy, {"EBITDA": ebitda_s, "Revenue": srow.revenue},
+        "Share of each rial of sales left after paying operating costs.")
+    add("avg_ebitda", "Average annual EBITDA", avg_ebitda, "OMR/year", "Σ EBITDA / N",
+        "Over all operating years (includes ramp-up years)", {}, "")
     add("net_profit", "Annual net profit", srow.net_profit if has_price else None, "OMR/year",
-        "(Revenue − OPEX − depreciation − interest) − corporate tax", sy,
+        "(EBITDA − depreciation − interest) − corporate tax", sy,
         {"EBITDA": srow.ebitda, "Depreciation": srow.depreciation, "Interest": srow.interest,
          "Tax": srow.corporate_tax}, "Accounting (levered) profit after tax.")
     add("avg_net_profit", "Average annual net profit", avg_np if has_price else None, "OMR/year",

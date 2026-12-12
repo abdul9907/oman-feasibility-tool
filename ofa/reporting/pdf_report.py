@@ -168,7 +168,8 @@ def build_pdf(b: ReportBundle) -> bytes:
                         ["Unit production cost", f"{num(v('unit_cost'))} OMR/{u}", "Discounted payback",
                          "n/a" if v("discounted_payback") is None else f"{v('discounted_payback'):.1f} yr"],
                         ["Minimum selling price", f"{num(v('msp'))} OMR/{u}", "Break-even capacity",
-                         pct(v("breakeven_fraction")) + " of nameplate"]],
+                         pct(v("breakeven_fraction")) + " of nameplate"],
+                        ["EBITDA", omr(v("ebitda"), "OMR/yr"), "EBITDA margin", pct(v("ebitda_margin"))]],
                        [4.2 * cm, 4.2 * cm, 4.2 * cm, 4.2 * cm]))
     for k in ("Result", "Key drivers"):
         for line in b.insights.get(k, []):

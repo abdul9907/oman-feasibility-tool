@@ -1,0 +1,2 @@
+-r requirements.txt
+rapidocr_onnxruntime>=1.2   # optional: OCR of scanned PDF pages (large download; on Linux it needs libgl1 and libglib2.0-0)

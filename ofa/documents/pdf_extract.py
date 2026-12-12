@@ -110,23 +110,64 @@ def _ocr_image(img) -> str:
     return "\n".join(lines)
 
 
+class PdfReaderMissing(ImportError):
+    """No PDF text reader is installed."""
+
+
+INSTALL_HINT = "pip install pdfplumber pypdf"
+
+
+def _text_pages(data: bytes, max_pages: int) -> list[str]:
+    """Text layer of each page: pdfplumber if installed, otherwise pypdf, otherwise pypdfium2."""
+    try:
+        import pdfplumber
+    except ImportError:
+        pdfplumber = None
+    if pdfplumber is not None:
+        with pdfplumber.open(io.BytesIO(data)) as pdf:
+            return [p.extract_text() or "" for p in pdf.pages[:max_pages]]
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        PdfReader = None
+    if PdfReader is not None:
+        reader = PdfReader(io.BytesIO(data))
+        out = []
+        for p in reader.pages[:max_pages]:
+            try:
+                t = p.extract_text(extraction_mode="layout") or ""   # keeps a table row on one line
+            except TypeError:
+                t = p.extract_text() or ""
+            lines = (re.sub(r"[ \t]+", " ", ln).strip() for ln in t.splitlines())
+            out.append("\n".join(ln for ln in lines if ln))
+        return out
+    try:
+        import pypdfium2 as pdfium
+    except ImportError:
+        raise PdfReaderMissing(
+            "No PDF reader is installed in this Python environment. Run: " + INSTALL_HINT
+            + " (then restart the app). Excel, CSV, Word and text files can be read without it.") from None
+    doc = pdfium.PdfDocument(data)
+    try:
+        return [doc[i].get_textpage().get_text_range() or "" for i in range(min(len(doc), max_pages))]
+    finally:
+        doc.close()
+
+
 def read_pdf(data: bytes, use_ocr: bool = True, max_pages: int = 60) -> list[PageText]:
     """Text of each page (1-based page numbers), OCR for pages without a text layer."""
-    import pdfplumber
     out = []
-    with pdfplumber.open(io.BytesIO(data)) as pdf:
-        for i, page in enumerate(pdf.pages[:max_pages]):
-            txt = page.extract_text() or ""
-            if len(txt.strip()) >= MIN_TEXT_CHARS:
-                out.append(PageText(i + 1, txt, "text layer"))
-            elif use_ocr and ocr_available():
-                import pypdfium2 as pdfium
-                doc = pdfium.PdfDocument(data)
-                img = doc[i].render(scale=2.5).to_pil()
-                out.append(PageText(i + 1, _ocr_image(img), "OCR"))
-                doc.close()
-            else:
-                out.append(PageText(i + 1, txt, "no text (OCR not available)" if use_ocr else "no text"))
+    for i, txt in enumerate(_text_pages(data, max_pages)):
+        if len(txt.strip()) >= MIN_TEXT_CHARS:
+            out.append(PageText(i + 1, txt, "text layer"))
+        elif use_ocr and ocr_available():
+            import pypdfium2 as pdfium
+            doc = pdfium.PdfDocument(data)
+            img = doc[i].render(scale=2.5).to_pil()
+            out.append(PageText(i + 1, _ocr_image(img), "OCR"))
+            doc.close()
+        else:
+            out.append(PageText(i + 1, txt, "no text (OCR not available)" if use_ocr else "no text"))
     return out
 
 # ------------------------------------------------------------------------------------------- patterns

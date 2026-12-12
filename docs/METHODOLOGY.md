@@ -91,6 +91,18 @@ a recognised unit are listed, with their page and line. Nothing enters the calcu
 imported values are tagged `document:<file> p.<page>` and appear in the assumptions register of the report.
 GJ are converted to MMBtu with 1 GJ = 0.947817 MMBtu and hectares to m² with 1 ha = 10,000 m².
 
+### 3c-bis. Vendor quotations (Upload quotation page)
+
+`ofa/documents/quotation.py` reads PDF (text or OCR), Excel, CSV, Word (.docx) and text files. It finds the currency
+(stated, column header, or the most frequent one), the date, the Incoterm and the supplier, then each line with a
+description and a price. Specification numbers (kW, t/h, m³, bar, mm …) are removed first. Three amounts with
+qty × unit price = total (±1 %) are read as such; one amount is the line price (with `2 x`, `qty 2` or `each`
+setting the quantity). Sub-total/total lines are used only to check that the items add up; freight, erection and
+commissioning are listed as extras and are not ticked by default (the Peters factors already cover them). Items are
+matched to the cost lines and the typed equipment list by word overlap with synonyms. Approved prices replace the
+matched costs (several items for one line are added together), optionally × 1.10 freight for EXW/FCA/FAS/FOB
+prices and × CEPCI(target)/CEPCI(quote year) escalation; each is tagged `document:<file> p.<page> (quotation)`.
+
 ### 3d. Main-equipment costs from published correlations (Equipment costs & 3D plant page)
 
 Purchase cost of each item = correlation cost at its CEPCI basis × (CEPCI target ÷ CEPCI basis); delivered cost =
@@ -176,6 +188,7 @@ non-deductible (conservative simplification).
 | NPV (project) | Σ CF_t (1 + r)^−t, unlevered CF, project discount rate r |
 | NPV (equity) | Σ CFE_t (1 + k_e)^−t, levered CF, cost of equity k_e |
 | IRR | root of NPV(r) = 0 found by scanning −95 %…1000 % for sign changes and refining each bracket with Brent's method. No sign change → "no IRR"; more than one root → all roots reported and the headline IRR withheld (decide on NPV) |
+| EBITDA | revenue − cash operating cost (fixed + variable), steady-state year; also the EBITDA margin (EBITDA ÷ revenue) and the average over all operating years. Shown on the dashboard, in scenarios, the PDF summary and the Excel indicator sheet |
 | ROI | average annual net profit ÷ TCI |
 | Simple payback | years after start-up (EOY c) until cumulative project CF (all outflows up to start-up form the opening balance) ≥ 0, linearly interpolated; also reported from EOY 0 and as the whole EOY at which the balance turns positive (textbook θ, Sullivan Eq. 5-9) |
 | Discounted payback | same with CF discounted to EOY 0 (textbook θ′, Eq. 5-10) |
@@ -185,6 +198,22 @@ non-deductible (conservative simplification).
 | Break-even capacity | Q_BE = (fixed OPEX + depreciation) ÷ (unit revenue − unit variable cost), steady-state year, linear cost-volume-profit model; reported as saleable quantity and % of nameplate; cash break-even excludes depreciation |
 
 "Steady-state year" = first operating year after the ramp-up.
+
+## 5a. Free-zone tax holiday and rent (zone rules)
+
+For SEZAD, Sohar, Salalah and Al Mazunah the holiday is set by `ofa/data/zone_rules.py` once the user enters the
+zone licence / lease date and the planned Omanisation percentage; the input is then read-only.
+
+| Licence date | Rule | Holiday |
+|---|---|---|
+| before 13 Apr 2025 (RD 38/2025 in force) | Sohar Freezone Rules (MD 35/2016, Art. 18-19, 24) | 10 y at ≥ 15 % Omanisation, 15 y at ≥ 25 %, 20 y at ≥ 35 %, 25 y at ≥ 50 % |
+| before 13 Apr 2025 | Salalah / Al Mazunah (RD 56/2002), Duqm (RD 119/2011) | 30 y if the zone's minimum Omanisation is met |
+| from 13 Apr 2025 | Law of SEZs and Free Zones (RD 38/2025) and Executive Regulation (OPAZ Decision 81/2026) | 10 y from the start of activity if the zone minimum is met and the sector is not excluded; + up to 2 × 10 y for activities of a special nature (Art. 41), only as many as the user expects to be approved |
+
+Strategic enterprises (≥ OMR 10 M, Art. 37-39) may be exempted from land rent for up to 10 years: the user enters
+the rent-free years, and the land rental is zero in those operating years. All percentages and periods are database
+parameters (category *Zone rules*) and can be changed by a database update file. The holiday is capped at the
+operating life. Without a licence date and Omanisation the older behaviour (claim the incentive) is kept.
 
 ## 6a. Environmental screening (Environmental assessment page)
 * CO₂ from natural gas = MMBtu × 1.055056 GJ/MMBtu × 56.1 kg/GJ (IPCC 2006 Vol. 2 Table 2.2 default), minus carbon

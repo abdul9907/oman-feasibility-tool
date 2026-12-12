@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from ofa.data import electricity as elec
+from ofa.data import zone_rules
 from ofa.data.apply import annual_electricity_kwh
 from ofa.defaults import DEFAULT_ASSUMPTIONS
 from ofa.models import (CAPEX_FACTOR_PRESETS, CAPEX_FACTOR_REFERENCE, ByProduct, CostLine,
@@ -18,11 +19,13 @@ p = p0.copy()
 changed: set[str] = set()
 
 
-def nin(label, path, fmt="%.4f", minv=None, maxv=None, step=None, help=None, col=st, integer=False):
+def nin(label, path, fmt="%.4f", minv=None, maxv=None, step=None, help=None, col=st, integer=False,
+        disabled=False):
     cur = get_path(p, path)
     val = None if cur is None else (int(cur) if integer else float(cur))
     v = col.number_input(label, min_value=minv, max_value=maxv, value=val, step=step,
-                         format=None if integer else fmt, help=help, key=f"in_{path}")
+                         format=None if integer else fmt, help=help, key=f"in_{path}" + ("_locked" if disabled else ""),
+                         disabled=disabled)
     if v != val:
         set_path(p, path, v)
         changed.add(path)
@@ -43,6 +46,8 @@ def prov(path):
         return f'<span class="badge b-usr">From document</span> <small>{t.split(":", 1)[1]}</small>'
     if t == "default":
         return '<span class="badge b-old">Default assumption</span>'
+    if t.startswith("rule:"):
+        return '<span class="badge b-ver">Set by zone rules</span>'
     if t.startswith("incentive"):
         return '<span class="badge b-sec">Incentive claimed</span>'
     return ""
@@ -303,7 +308,12 @@ with tabs[4]:
         nin(label, path, "%.4f", 0.0, 1.0, col=c1)
         c2.markdown("<br>" + prov(path), unsafe_allow_html=True)
     c1, c2, c3, c4 = st.columns(4)
-    nin("Tax holiday (years)", "tax.tax_holiday_years", minv=0, maxv=60, integer=True, col=c1)
+    locked = zone_rules.is_locked(p)
+    nin("Tax holiday (years)", "tax.tax_holiday_years", minv=0, maxv=60, integer=True, col=c1, disabled=locked,
+        help="Set by the free-zone rules from your licence date and Omanisation (Location data tab); it cannot "
+             "be typed over." if locked else None)
+    if locked:
+        c1.markdown(prov("tax.tax_holiday_years"), unsafe_allow_html=True)
     nin("Loss carry-forward (years)", "tax.loss_carryforward_years", minv=0, maxv=99, integer=True, col=c2)
     nin("Recoverable share of input VAT", "tax.vat_recoverable_share", "%.2f", 0.0, 1.0, col=c3)
     nin("VAT refund lag (years)", "tax.vat_refund_lag_years", minv=0, maxv=5, integer=True, col=c4)
@@ -388,12 +398,84 @@ with tabs[5]:
             else:
                 p.user_values[prm["id"]] = v
             changed.add("user_values")
-    st.markdown("**Incentives you expect to qualify for**")
     loc = reg.location(p.spec.location_id) if p.spec.location_id else None
+    ev = None
+    if zone_rules.has_rules(loc):
+        st.markdown(f"**Free-zone terms: tax holiday and land rent ({loc['name']})**")
+        st.caption("The corporate tax holiday in a free zone or SEZ depends on when the zone licence is signed and "
+                   "on the share of Omani staff. Enter both: the tool then applies the holiday you are entitled to "
+                   "and locks it. Rules and percentages come from the Oman database (Zone rules), so an updated "
+                   "database changes the result.")
+        zt = dict(p.zone_terms or {})
+        c1, c2, c3 = st.columns(3)
+        import datetime as _dt
+        d0 = zone_rules._date(zt.get("licence_date"))
+        has_d = c1.checkbox("I know the licence / lease date", d0 is not None, key="zt_hasd")
+        dv = c1.date_input("Zone licence / lease agreement date (signed or expected)",
+                           d0 or _dt.date.today(), disabled=not has_d, key="zt_date")
+        zt["licence_date"] = dv.isoformat() if has_d else None
+        om = c2.number_input("Planned Omanisation (% of staff who are Omani)", 0.0, 100.0,
+                             None if zt.get("omanisation_pct") is None else float(zt["omanisation_pct"]),
+                             step=1.0, key="zt_om")
+        zt["omanisation_pct"] = om
+        zt["excluded_sector"] = c3.checkbox("Activity is in an excluded sector (bank, insurance, telecom, "
+                                            "construction, land/sea transport)", bool(zt.get("excluded_sector")),
+                                            key="zt_exc")
+        sa = c3.selectbox("Activity of a special nature (Art. 41; allows extensions)",
+                          ["(none)"] + zone_rules.SPECIAL_ACTIVITIES,
+                          index=(zone_rules.SPECIAL_ACTIVITIES.index(zt["special_activity"]) + 1)
+                          if zt.get("special_activity") in zone_rules.SPECIAL_ACTIVITIES else 0, key="zt_sa")
+        zt["special_activity"] = "" if sa == "(none)" else sa
+        pre = zone_rules.evaluate(loc, {**zt, "extensions_assumed": 0}, reg, p.spec.lifetime_years)
+        c1, c2, c3 = st.columns(3)
+        if pre.get("extensions_allowed"):
+            zt["extensions_assumed"] = c1.number_input(
+                "Extensions you expect to be approved", 0, pre["extensions_allowed"],
+                int(zt.get("extensions_assumed") or 0), key="zt_ext",
+                help="Extensions are granted on application; the initial period is fixed by the rules.")
+        else:
+            zt["extensions_assumed"] = 0
+        zt["strategic"] = c2.checkbox("Strategic enterprise (≥ OMR 10 million, approval expected)",
+                                      bool(zt.get("strategic")), key="zt_str",
+                                      help="Executive Regulation Art. 37-39: the Council of Ministers may waive land "
+                                           "rent for up to 10 years and Omanisation for up to 4 years.")
+        rmax = int((reg.get("fz_strategic_rent_exemption_years") or {}).get("value") or 10)
+        zt["rent_free_years"] = c3.number_input("Rent-free operating years", 0, rmax,
+                                                int(zt.get("rent_free_years") or 0), disabled=not zt["strategic"],
+                                                key="zt_rf")
+        res, _err = results()
+        tci = res.value("tci") if res is not None else None
+        smin = (reg.get("fz_strategic_min_investment") or {}).get("value")
+        if zt["strategic"] and tci is not None and smin and tci < smin:
+            st.warning(f"Total investment {tci:,.0f} OMR is below the OMR {smin:,.0f} strategic threshold; the "
+                       "rent exemption needs a Board waiver.")
+        if zt != (p.zone_terms or {}):
+            p.zone_terms = zt
+            changed.add("zone_terms")
+        ev = zone_rules.evaluate(loc, zt, reg, p.spec.lifetime_years)
+        if ev["status"] == "decided":
+            (st.success if ev["years"] else st.error)(
+                f"Tax holiday: **{ev['years']} years**" + (f" (fixed by the rules: {ev['locked_years']}; "
+                f"extensions you assume: {ev['extensions_used']})" if ev.get("extensions_used") else "")
+                + f" · {ev['regime']}")
+            for line in ev["lines"]:
+                st.markdown(f"- {line}")
+            for u in ev["sources"]:
+                st.caption(f"Source: {u}")
+        else:
+            st.info(ev["lines"][0])
+    st.markdown("**Incentives you expect to qualify for**")
     if loc:
         claimed = set(p.incentives_claimed.get(loc["id"], []))
         new = []
         for inc in loc["incentives"]:
+            by_rules = ev is not None and ev["applies"] and inc["kind"] == "tax_holiday"
+            if by_rules:
+                st.checkbox(f"{inc['name']}: decided by the zone rules above ({ev['years']} years)",
+                            ev["years"] > 0, disabled=True, key=f"cl_{inc['id']}_rule")
+                if inc["id"] in claimed:
+                    new.append(inc["id"])
+                continue
             if st.checkbox(f"{inc['name']} ({inc['value']} {inc['unit']})", inc["id"] in claimed,
                            help=inc["conditions"], key=f"cl_{inc['id']}"):
                 new.append(inc["id"])

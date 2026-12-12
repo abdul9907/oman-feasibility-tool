@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "retrieved": "2026-12-04",
+  "retrieved": "2026-12-12",
   "base_currency": "OMR",
   "parameters": [
     {
@@ -450,8 +450,8 @@
       "source_url": "https://opaz.gov.om/en/zones/sohar-free-zone",
       "date_retrieved": "2026-12-04",
       "effective": "",
-      "conditions": "Allocated via usufruct agreement.",
-      "limitations": "UNAVAILABLE: no published rate found; obtain a quotation.",
+      "conditions": "Allocated via a usufruct / lease agreement with the zone operator. Strategic enterprises (≥ OMR 10 million) may be exempted from rent for up to 10 years (Executive Regulation, Art. 39).",
+      "limitations": "UNAVAILABLE: no rate published by the operator or OPAZ. A developer's article (sandan.om, 2025) quotes 0.25-0.50 OMR/m²/yr citing an OPAZ circular whose number it does not give; not used. Obtain a quotation.",
       "status": "unavailable",
       "secondary_sources": [],
       "engine_key": null
@@ -468,8 +468,8 @@
       "source_url": "https://opaz.gov.om/en/zones/salalah-free-zone",
       "date_retrieved": "2026-12-04",
       "effective": "",
-      "conditions": "",
-      "limitations": "UNAVAILABLE: no published rate found.",
+      "conditions": "Allocated via a usufruct / lease agreement with the zone operator. Strategic enterprises (≥ OMR 10 million) may be exempted from rent for up to 10 years (Executive Regulation, Art. 39).",
+      "limitations": "UNAVAILABLE: the operator quotes per plot on request (leases up to 30 years, renewable); obtain a quotation.",
       "status": "unavailable",
       "secondary_sources": [],
       "engine_key": null
@@ -486,7 +486,7 @@
       "source_url": "https://opaz.gov.om/en/zones/al-mazunah-free-zone",
       "date_retrieved": "2026-12-04",
       "effective": "",
-      "conditions": "",
+      "conditions": "Allocated via a usufruct / lease agreement with the zone operator. Strategic enterprises (≥ OMR 10 million) may be exempted from rent for up to 10 years (Executive Regulation, Art. 39).",
       "limitations": "UNAVAILABLE: no published rate found.",
       "status": "unavailable",
       "secondary_sources": [],
@@ -508,6 +508,265 @@
       "limitations": "Superseded: national non-residential tariffs were reset by APSR from 2025. Shown for reference only, not used.",
       "status": "outdated",
       "secondary_sources": [],
+      "engine_key": null
+    },
+    {
+      "id": "fz_tax_exemption_base_years",
+      "name": "Free zones & SEZs: income-tax exemption, initial period (new law)",
+      "value": 10,
+      "unit": "years",
+      "currency": "",
+      "location": "free_zones",
+      "category": "Zone rules",
+      "source_org": "KPMG Oman (summary of Royal Decree 38/2025 and OPAZ Decision 81/2026)",
+      "source_url": "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html",
+      "date_retrieved": "2026-12-12",
+      "effective": "2025-04-13",
+      "conditions": "Law of Special Economic Zones and Free Zones (RD 38/2025, in force 13 Apr 2025); Executive Regulation (OPAZ Decision 81/2026, in force 21 Sep 2026). Exemption granted by decision of the Minister of Finance through the one-stop shop, counted from the date the activity starts. Banks, insurers, telecom, construction and land/maritime transport companies are excluded. Applies to SEZAD, Sohar, Salalah and Al Mazunah.",
+      "limitations": "Professional summaries of the law and regulation; read the Official Gazette text before relying on it.",
+      "status": "verified_secondary",
+      "secondary_sources": [
+        "https://kpmg.com/om/en/insights/2025/06/oman-issues-law-for-special-economic-zones-and-free-zones.html",
+        "https://www.pwc.com/m1/en/tax/documents/2026/oman-sez-executive-regulation-tax.pdf"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "fz_tax_exemption_extension_years",
+      "name": "Free zones & SEZs: length of each exemption extension (new law)",
+      "value": 10,
+      "unit": "years",
+      "currency": "",
+      "location": "free_zones",
+      "category": "Zone rules",
+      "source_org": "KPMG Oman / PwC Middle East",
+      "source_url": "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html",
+      "date_retrieved": "2026-12-12",
+      "effective": "2026-09-21",
+      "conditions": "Up to two further extensions of this length (30 years in total) for activities of a special nature listed in Art. 41 of the Executive Regulation, on application and approval.",
+      "limitations": "Extensions are discretionary: the tool applies them only if you say you expect the approval.",
+      "status": "verified_secondary",
+      "secondary_sources": [
+        "https://www.pwc.com/m1/en/tax/documents/2026/oman-sez-executive-regulation-tax.pdf",
+        "https://www.omanobserver.om/article/1197990/business/economy/tax-exemptions-for-industries-in-oman-zones"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "fz_tax_exemption_max_extensions",
+      "name": "Free zones & SEZs: maximum number of exemption extensions (new law)",
+      "value": 2,
+      "unit": "extensions",
+      "currency": "",
+      "location": "free_zones",
+      "category": "Zone rules",
+      "source_org": "KPMG Oman / PwC Middle East",
+      "source_url": "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html",
+      "date_retrieved": "2026-12-12",
+      "effective": "2026-09-21",
+      "conditions": "10 + 2 × 10 = 30 years at most.",
+      "limitations": "As above.",
+      "status": "verified_secondary",
+      "secondary_sources": [
+        "https://www.pwc.com/m1/en/tax/documents/2026/oman-sez-executive-regulation-tax.pdf"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "fz_strategic_min_investment",
+      "name": "Strategic enterprise: minimum investment",
+      "value": 10000000,
+      "unit": "OMR",
+      "currency": "",
+      "location": "free_zones",
+      "category": "Zone rules",
+      "source_org": "Oman Observer (Art. 37-39 of the Executive Regulation, OPAZ Decision 81/2026)",
+      "source_url": "https://www.omanobserver.om/article/1197990/business/economy/tax-exemptions-for-industries-in-oman-zones",
+      "date_retrieved": "2026-12-12",
+      "effective": "2026-09-21",
+      "conditions": "Investment of at least OMR 10 million within national plans, plus at least one of: technology transfer, local content, self-sufficiency/economic security, export growth. The OPAZ Board may waive the threshold.",
+      "limitations": "Strategic status and its benefits are granted case by case by the Council of Ministers; not automatic.",
+      "status": "verified_secondary",
+      "secondary_sources": [
+        "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html",
+        "https://www.pwc.com/m1/en/tax/documents/2026/oman-sez-executive-regulation-tax.pdf"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "fz_strategic_rent_exemption_years",
+      "name": "Strategic enterprise: land lease / usufruct exemption, maximum",
+      "value": 10,
+      "unit": "years",
+      "currency": "",
+      "location": "free_zones",
+      "category": "Zone rules",
+      "source_org": "Oman Observer (Art. 39 of the Executive Regulation)",
+      "source_url": "https://www.omanobserver.om/article/1197990/business/economy/tax-exemptions-for-industries-in-oman-zones",
+      "date_retrieved": "2026-12-12",
+      "effective": "2026-09-21",
+      "conditions": "Exemption from land and property rent or usufruct consideration for up to this many years from the start of actual operation (Council of Ministers decision on the OPAZ Board's proposal).",
+      "limitations": "Discretionary: enter the number of rent-free years only if you expect the approval.",
+      "status": "verified_secondary",
+      "secondary_sources": [
+        "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html",
+        "https://www.pwc.com/m1/en/tax/documents/2026/oman-sez-executive-regulation-tax.pdf"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "fz_strategic_omanisation_exemption_years",
+      "name": "Strategic enterprise: exemption from Omanisation percentages, maximum",
+      "value": 4,
+      "unit": "years",
+      "currency": "",
+      "location": "free_zones",
+      "category": "Zone rules",
+      "source_org": "Oman Observer (Art. 39 of the Executive Regulation)",
+      "source_url": "https://www.omanobserver.om/article/1197990/business/economy/tax-exemptions-for-industries-in-oman-zones",
+      "date_retrieved": "2026-12-12",
+      "effective": "2026-09-21",
+      "conditions": "Exception from the prescribed Omanisation percentages for up to this many years from actual operation.",
+      "limitations": "Discretionary (Council of Ministers).",
+      "status": "verified_secondary",
+      "secondary_sources": [
+        "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "omanisation_min_sohar_fz",
+      "name": "Sohar Freezone: Omanisation for the 10-year tax exemption",
+      "value": 15,
+      "unit": "%",
+      "currency": "",
+      "location": "sohar_fz",
+      "category": "Zone rules",
+      "source_org": "SOHAR Port and Freezone (Rules & Regulations, Ministerial Decision 35/2016, Art. 18(e), 24)",
+      "source_url": "https://soharportandfreezone.om/wp-content/uploads/2025/04/SOHAR-Freezone-Rules-Regulations_English.pdf",
+      "date_retrieved": "2026-12-12",
+      "effective": "",
+      "conditions": "Not less than 15 % Omanisation in years 1-10 of the exemption.",
+      "limitations": "Operator's own published rules (2016). The new law (RD 38/2025) keeps incentives already granted; for new licences the new law's 10-year period applies.",
+      "status": "verified",
+      "secondary_sources": [
+        "https://cms.law/en/omn/legal-updates/cms-guide-to-oman-s-economic-and-free-zones"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "omanisation_sohar_fz_ext1",
+      "name": "Sohar Freezone: Omanisation to extend the exemption to 15 years",
+      "value": 25,
+      "unit": "%",
+      "currency": "",
+      "location": "sohar_fz",
+      "category": "Zone rules",
+      "source_org": "SOHAR Port and Freezone (MD 35/2016, Art. 19, 24)",
+      "source_url": "https://soharportandfreezone.om/wp-content/uploads/2025/04/SOHAR-Freezone-Rules-Regulations_English.pdf",
+      "date_retrieved": "2026-12-12",
+      "effective": "",
+      "conditions": "Five more years (years 11-15) if Omanisation is at least 25 %.",
+      "limitations": "Licences under the pre-2025 regime.",
+      "status": "verified",
+      "secondary_sources": [],
+      "engine_key": null
+    },
+    {
+      "id": "omanisation_sohar_fz_ext2",
+      "name": "Sohar Freezone: Omanisation to extend the exemption to 20 years",
+      "value": 35,
+      "unit": "%",
+      "currency": "",
+      "location": "sohar_fz",
+      "category": "Zone rules",
+      "source_org": "SOHAR Port and Freezone (MD 35/2016, Art. 19, 24)",
+      "source_url": "https://soharportandfreezone.om/wp-content/uploads/2025/04/SOHAR-Freezone-Rules-Regulations_English.pdf",
+      "date_retrieved": "2026-12-12",
+      "effective": "",
+      "conditions": "Five more years (years 16-20) if Omanisation is at least 35 %.",
+      "limitations": "Licences under the pre-2025 regime.",
+      "status": "verified",
+      "secondary_sources": [],
+      "engine_key": null
+    },
+    {
+      "id": "omanisation_sohar_fz_ext3",
+      "name": "Sohar Freezone: Omanisation to extend the exemption to 25 years",
+      "value": 50,
+      "unit": "%",
+      "currency": "",
+      "location": "sohar_fz",
+      "category": "Zone rules",
+      "source_org": "SOHAR Port and Freezone (MD 35/2016, Art. 19, 24)",
+      "source_url": "https://soharportandfreezone.om/wp-content/uploads/2025/04/SOHAR-Freezone-Rules-Regulations_English.pdf",
+      "date_retrieved": "2026-12-12",
+      "effective": "",
+      "conditions": "Five more years (years 21-25) if Omanisation is at least 50 %. A year below the required level loses the exemption for that year and its losses cannot be carried forward (Art. 24).",
+      "limitations": "Licences under the pre-2025 regime.",
+      "status": "verified",
+      "secondary_sources": [],
+      "engine_key": null
+    },
+    {
+      "id": "omanisation_min_salalah_fz",
+      "name": "Salalah Free Zone: minimum Omanisation",
+      "value": 20,
+      "unit": "%",
+      "currency": "",
+      "location": "salalah_fz",
+      "category": "Zone rules",
+      "source_org": "Salalah Free Zone Company (operator FAQ)",
+      "source_url": "https://sfzco.com/faq",
+      "date_retrieved": "2026-12-12",
+      "effective": "",
+      "conditions": "Required Omanisation in the zone (operator states about 20 %).",
+      "limitations": "A law-firm note (BSA) quotes 10 %; the operator's figure is used. Confirm with the zone.",
+      "status": "verified",
+      "secondary_sources": [
+        "https://kkmp.legal/img/53ec8677f0-note-on-freezones-and-special-economic-zones-in-oman-bsa-oman.pdf",
+        "https://cms.law/en/omn/legal-updates/cms-guide-to-oman-s-economic-and-free-zones"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "omanisation_min_mazunah_fz",
+      "name": "Al Mazunah Free Zone: minimum Omanisation",
+      "value": 20,
+      "unit": "%",
+      "currency": "",
+      "location": "mazunah_fz",
+      "category": "Zone rules",
+      "source_org": "OPAZ (Al Mazunah Free Zone page)",
+      "source_url": "https://opaz.gov.om/en/zones/al-mazunah-free-zone",
+      "date_retrieved": "2026-12-12",
+      "effective": "",
+      "conditions": "Omanisation percentage for the operating company: 20 %.",
+      "limitations": "Confirm with the zone.",
+      "status": "verified",
+      "secondary_sources": [
+        "https://kkmp.legal/img/53ec8677f0-note-on-freezones-and-special-economic-zones-in-oman-bsa-oman.pdf"
+      ],
+      "engine_key": null
+    },
+    {
+      "id": "omanisation_min_sezad",
+      "name": "SEZ at Duqm: minimum Omanisation",
+      "value": 25,
+      "unit": "%",
+      "currency": "",
+      "location": "sezad_duqm",
+      "category": "Zone rules",
+      "source_org": "CMS (guide to Oman's economic and free zones, 2019)",
+      "source_url": "https://cms.law/en/omn/legal-updates/cms-guide-to-oman-s-economic-and-free-zones",
+      "date_retrieved": "2026-12-12",
+      "effective": "",
+      "conditions": "Relaxed Omanisation rate in the SEZ: 25 %.",
+      "limitations": "Law-firm guides (2019); confirm with SEZAD / OPAZ.",
+      "status": "verified_secondary",
+      "secondary_sources": [
+        "https://kkmp.legal/img/53ec8677f0-note-on-freezones-and-special-economic-zones-in-oman-bsa-oman.pdf"
+      ],
       "engine_key": null
     }
   ],
@@ -544,7 +803,19 @@
           "date_retrieved": "2026-12-04"
         }
       ],
-      "land_param": "land_sezad_heavy"
+      "land_param": "land_sezad_heavy",
+      "zone_rules": {
+        "regime_cutoff": "2025-04-13",
+        "new_law": "Law of Special Economic Zones and Free Zones (Royal Decree 38/2025) and its Executive Regulation (OPAZ Decision 81/2026)",
+        "new_law_url": "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html",
+        "omanisation_param": "omanisation_min_sezad",
+        "legacy": {
+          "kind": "flat",
+          "years": 30,
+          "basis": "Duqm SEZ law (RD 119/2011): up to 30 years, renewable",
+          "url": "https://cms.law/en/omn/legal-updates/cms-guide-to-oman-s-economic-and-free-zones"
+        }
+      }
     },
     {
       "id": "sohar_fz",
@@ -578,7 +849,36 @@
           "date_retrieved": "2026-12-04"
         }
       ],
-      "land_param": null
+      "land_param": null,
+      "zone_rules": {
+        "regime_cutoff": "2025-04-13",
+        "new_law": "Law of Special Economic Zones and Free Zones (Royal Decree 38/2025) and its Executive Regulation (OPAZ Decision 81/2026)",
+        "new_law_url": "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html",
+        "omanisation_param": "omanisation_min_sohar_fz",
+        "legacy": {
+          "kind": "tiers",
+          "basis": "Sohar Freezone Rules & Regulations (Ministerial Decision 35/2016), Art. 18-19 and 24",
+          "url": "https://soharportandfreezone.om/wp-content/uploads/2025/04/SOHAR-Freezone-Rules-Regulations_English.pdf",
+          "tiers": [
+            [
+              "omanisation_min_sohar_fz",
+              10
+            ],
+            [
+              "omanisation_sohar_fz_ext1",
+              15
+            ],
+            [
+              "omanisation_sohar_fz_ext2",
+              20
+            ],
+            [
+              "omanisation_sohar_fz_ext3",
+              25
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "salalah_fz",
@@ -612,7 +912,19 @@
           "date_retrieved": "2026-12-04"
         }
       ],
-      "land_param": null
+      "land_param": null,
+      "zone_rules": {
+        "regime_cutoff": "2025-04-13",
+        "new_law": "Law of Special Economic Zones and Free Zones (Royal Decree 38/2025) and its Executive Regulation (OPAZ Decision 81/2026)",
+        "new_law_url": "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html",
+        "omanisation_param": "omanisation_min_salalah_fz",
+        "legacy": {
+          "kind": "flat",
+          "years": 30,
+          "basis": "Free Zones Law (RD 56/2002) as applied in Salalah Free Zone (RD 62/2006): up to 30 years, reviewed every 10 years",
+          "url": "https://sfzco.com/faq"
+        }
+      }
     },
     {
       "id": "mazunah_fz",
@@ -646,7 +958,19 @@
           "date_retrieved": "2026-12-04"
         }
       ],
-      "land_param": null
+      "land_param": null,
+      "zone_rules": {
+        "regime_cutoff": "2025-04-13",
+        "new_law": "Law of Special Economic Zones and Free Zones (Royal Decree 38/2025) and its Executive Regulation (OPAZ Decision 81/2026)",
+        "new_law_url": "https://kpmg.com/om/en/insights/2026/10/oman-issues-executive-regulations-for-special-economic-zones-and-free-zone.html",
+        "omanisation_param": "omanisation_min_mazunah_fz",
+        "legacy": {
+          "kind": "flat",
+          "years": 30,
+          "basis": "Free Zones Law (RD 56/2002), Al Mazunah Free Zone: 30 years",
+          "url": "https://opaz.gov.om/en/zones/al-mazunah-free-zone"
+        }
+      }
     },
     {
       "id": "sohar_ic",

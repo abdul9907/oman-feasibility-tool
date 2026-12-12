@@ -86,7 +86,7 @@ div[class*="st-key-card"] h4 {{font-size: 1.15rem; padding-top: .2rem;}}
 .kpi {{padding: .8rem 1rem; min-height: 98px; margin-bottom: .6rem;}}
 [data-testid="stMetric"] {{padding: .7rem .95rem;}}
 .kpi .l {{font-size: .72rem; color: {MUTED}; text-transform: uppercase; letter-spacing: .05em; font-weight: 600;}}
-.kpi .v {{font-size: 1.4rem; font-weight: 750; color: {TEAL}; margin-top: .15rem;}}
+.kpi .v {{font-size: 1.25rem; font-weight: 750; color: {TEAL}; margin-top: .15rem;}}
 .kpi .s {{font-size: .76rem; color: {MUTED};}}
 [data-testid="stVerticalBlockBorderWrapper"], div[class*="st-key-card"] {{border-radius: 18px;}}
 div[class*="st-key-card"] {{background: rgba(255,255,255,.86); border: 1px solid #E2ECE9; padding: 1rem 1.1rem;

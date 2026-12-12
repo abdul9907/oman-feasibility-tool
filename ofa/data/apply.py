@@ -12,6 +12,7 @@ from __future__ import annotations
 from ..models import Project
 from ..units import OperatingSchedule, rate_to_annual
 from .electricity import crt_estimate, pattern_label
+from . import zone_rules
 from .registry import STATUS_LABEL, Registry
 
 CRT_THRESHOLD_KWH = 100_000      # APSR: non-residential > 100 MWh/yr use the Cost Reflective Tariff
@@ -100,9 +101,14 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
     loc = reg.location(location_id) if location_id else None
 
     # --- incentives ----------------------------------------------------------------------
+    zone_rules.clear(p)
+    ev = zone_rules.evaluate(loc, p.zone_terms, reg, p.spec.lifetime_years) if loc else None
+    by_rules = bool(ev and ev["applies"])
     if loc:
         claimed = set(p.incentives_claimed.get(location_id, []))
         for inc in loc.get("incentives", []):
+            if by_rules and inc["kind"] == "tax_holiday":
+                continue                       # decided by the zone rules below, not by a claim
             applied = inc["id"] in claimed
             if applied and inc["kind"] == "tax_holiday":
                 p.tax.tax_holiday_years = int(min(inc["value"], p.spec.lifetime_years))
@@ -120,6 +126,22 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
         if not claimed:
             p.tax.tax_holiday_years = 0 if not _user_set(p, "tax.tax_holiday_years") \
                 else p.tax.tax_holiday_years
+        if by_rules:
+            zone_rules.apply(p, loc, reg)
+            report.append({"item": "Corporate tax holiday (zone rules, set automatically)",
+                           "value": p.tax.tax_holiday_years, "unit": "years",
+                           "status": "Set by the zone's rules from your licence date and Omanisation",
+                           "source": ev["regime"], "url": (ev["sources"] or [""])[0],
+                           "note": " ".join(ev["lines"])})
+            if ev["rent_free_years"]:
+                report.append({"item": "Land rent exemption (strategic enterprise)", "value": ev["rent_free_years"],
+                               "unit": "years", "status": "Applied (you expect the approval)",
+                               "source": "Executive Regulation (OPAZ Decision 81/2026), Art. 39",
+                               "url": "", "note": "Council of Ministers decision; not automatic."})
+        elif ev and ev["status"] == "incomplete":
+            report.append({"item": "Corporate tax holiday (zone rules)", "value": None, "unit": "years",
+                           "status": "Waiting for licence date and Omanisation", "source": "", "url": "",
+                           "note": ev["lines"][0]})
 
     # --- land rental ---------------------------------------------------------------------
     if loc and not _user_set(p, "opex.land_rent_omr_m2_yr"):

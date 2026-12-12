@@ -108,6 +108,25 @@ def evap(kg_per_t):
     return f
 
 
+def slurry_reactor(res_h, solids_frac, kw_per_m3=0.5, pressure=1.0):
+    """Agitated vessel for a slurry: volume = product solids rate ÷ solids mass fraction ÷ slurry density × time."""
+    def f(c):
+        v = max(c["tph"] / solids_frac / 1.1 * res_h, 1.0)
+        d = _clamp((4 * v / (math.pi * 1.5)) ** (1 / 3), 0.8, 6.0)
+        return ({"diameter": round(d, 2), "height": round(1.5 * d, 1), "pressure": pressure,
+                 "agitator_kw": round(max(kw_per_m3 * v, 1.0), 1)},
+                f"{res_h} h residence of a {solids_frac:.0%} solids slurry (1.1 t/m³), height = 1.5 × diameter, "
+                f"agitator {kw_per_m3} kW/m³, {pressure} barg")
+    return f
+
+
+def slurry_tank(hours, solids_frac):
+    def f(c):
+        v = max(c["tph"] / solids_frac / 1.1 * hours, 1.0)
+        return {"volume": round(v, 1)}, f"{hours} h of a {solids_frac:.0%} solids slurry (1.1 t/m³)"
+    return f
+
+
 def fixed(rule="typical unit size for screening", **params):
     def f(c):
         return dict(params), rule
@@ -327,6 +346,35 @@ FAMILIES: dict[str, dict] = {
               fixed("typical bullet size; number of bullets depends on the buffer time you need",
                     diameter=2.5, length=12.0, pressure=50.0), 4, 3),
             E("Cooling tower", "cooling_tower", None, none, 1),
+        ]),
+    "pcc_marble": dict(
+        name="Precipitated calcium carbonate from marble waste (calcination, slaking, carbonation)", rho=1.0,
+        bulk=0.8, solid=True,
+        keywords=["precipitated calcium carbonate", "pcc", "marble waste", "marble powder", "marble sludge",
+                  "carbonation"],
+        steps=["Marble waste receiving, drying & screening", "Calcination (kiln / flash calciner)",
+               "Slaking (milk of lime)", "Carbonation with kiln CO₂", "Filtration & drying",
+               "Classification, silos & bagging"],
+        equipment=[
+            E("Marble powder feed hopper & screw", "conveyor", "screw_feeder", solids("flow", 1.2, "", 12), 0),
+            E("Feed dryer (rotary)", "dryer", None, none, 0, note="Dries the wet marble sludge: vendor quote"),
+            E("Vibrating screen (grit removal)", "screen", "vibrating_screen", solids("area", 0.4, "m²", 2), 0),
+            E("Rotary kiln / flash calciner with burners", "kiln", None, none, 1,
+              note="Main cost item: fine marble powder needs a flash calciner or a kiln with pelletising"),
+            E("Kiln gas bag filter & CO₂ gas cooler", "filter", None, none, 1),
+            E("CO₂ gas blower", "compressor", "compressor_screw", power(35, lo=15), 3,
+              note="Sends cleaned kiln gas (CO₂) to the carbonators"),
+            E("Slaker", "reactor", "reactor_agitated", slurry_reactor(0.5, 0.15, 0.5, 1.0), 2),
+            E("Milk-of-lime tank", "tank", "mix_tank", slurry_tank(1.0, 0.15), 2),
+            E("Carbonation reactors", "reactor", "reactor_agitated", slurry_reactor(1.5, 0.15, 0.8, 1.0), 3, 2),
+            E("Slurry transfer pump", "pump", "pump_centrifugal", pump(7.0, 30), 3,
+              note="Flow = 15 % solids slurry ≈ 7 m³ per t of PCC"),
+            E("Filter press", "filter", None, none, 4),
+            E("Flash / spray dryer", "dryer", "spray_dryer", evap(820), 4,
+              note="≈ 0.82 t water per t PCC from a 55 % solids filter cake"),
+            E("Air classifier", "other", None, none, 5),
+            E("Product silos", "silo", None, none, 5, 2),
+            E("Bagging line", "packaging", None, none, 5),
         ]),
     "minerals": dict(
         name="Mineral processing (crushing, grinding, classifying)", rho=1.0, bulk=1.4, solid=True,
@@ -690,7 +738,7 @@ FAMILIES: dict[str, dict] = {
 # built-in Quick Start templates -> family
 TEMPLATE_FAMILY = {"ammonia": "ammonia", "green_ammonia": "green_ammonia", "sulphuric_acid": "sulfuric_acid", "hydrogen": "hydrogen",
                    "caustic_soda": "chlor_alkali", "quicklime": "lime_calcination", "hydrated_lime": "lime_hydration", "bottled_water": "bottling",
-                   "methanol": "syngas_methanol", "urea": "urea", "hdpe_pipe": "polymer_processing",
+                   "calcium_carbonate_marble": "pcc_marble", "methanol": "syngas_methanol", "urea": "urea", "hdpe_pipe": "polymer_processing",
                    "air_separation": "air_separation"}
 
 _SOLID_HINTS = ["powder", "granul", "pellet", "mineral", "cement", "crush", "bag", "solid", "flake", "brick", "block"]

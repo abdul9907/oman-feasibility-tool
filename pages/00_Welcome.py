@@ -150,7 +150,10 @@ TOOLS = [("Economic Assessment", "calculate", "pages/3_Results_Dashboard.py"),
          ("AI Assistant", "smart_toy", "pages/7_AI_Assistant.py"),
          ("Equipment & 3D Plant", "precision_manufacturing", "pages/14_Equipment_and_3D.py"),
          ("Make vs Trade", "compare_arrows", "pages/13_Improve_and_Alternatives.py"),
-         ("Download Report", "description", "pages/8_Report.py")]
+         ("Download Report", "description", "pages/8_Report.py"),
+         ("Upload Quotation", "request_quote", "pages/17_Upload_Quotation.py"),
+         ("Update Oman Data", "cloud_upload", "pages/10_Data_Sources.py"),
+         ("Environmental Check", "eco", "pages/16_Environmental_Assessment.py")]
 with c2, st.container(key="card_tools"):
     st.markdown("#### :material/apps: Core Tools")
     for row in range(0, len(TOOLS), 3):

@@ -117,7 +117,7 @@ def answer(question: str, p: Project, r: Results, reg: Registry) -> str:
     for term, text in GLOSSARY.items():
         if term.lower() in q or (term.lower().split()[0] in q and len(term) > 4):
             key = {"NPV": "npv", "IRR": "irr", "MSP": "msp", "payback": "payback", "break-even": "breakeven_fraction",
-                   "CAPEX": "tci", "OPEX": "opex_total"}.get(term)
+                   "CAPEX": "tci", "OPEX": "opex_total", "EBITDA": "ebitda"}.get(term)
             ind = r.indicators.get(key) if key else None
             val = ""
             if ind is not None and ind.value is not None:

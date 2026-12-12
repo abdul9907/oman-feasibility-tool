@@ -141,6 +141,7 @@ class OpexInputs:
     insurance_pct_fci: float = 0.0
     land_area_m2: float = 0.0
     land_rent_omr_m2_yr: Optional[float] = None
+    land_rent_free_years: int = 0          # first operating years without land rent (e.g. zone exemption)
     logistics_per_unit: float = 0.0        # OMR per base unit of saleable product (variable)
     logistics_fixed: float = 0.0           # OMR/year
     overhead_pct_labour_maint: float = 0.0 # plant overhead as fraction of labour + maintenance
@@ -259,6 +260,10 @@ class Project:
     # environmental screening settings (see ofa.environment): grid_factor, design concentrations, stack height,
     # discharge_to_sea, effluent values, wastes
     environment: dict = field(default_factory=dict)
+    # free-zone / SEZ terms that decide the tax holiday and rent exemption (see ofa.data.zone_rules):
+    # licence_date "YYYY-MM-DD", omanisation_pct (0-100), excluded_sector bool, special_activity str,
+    # extensions_assumed 0-2, strategic bool, rent_free_years int
+    zone_terms: dict = field(default_factory=dict)
 
     # -- serialisation --------------------------------------------------------------------
     def to_dict(self) -> dict:
