@@ -9,3 +9,6 @@ data_store/
 
 # Course deliverables (slides, report) are kept out of the repository
 deliverables/
+
+# Portable Windows build output
+dist/
