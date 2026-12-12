@@ -1,19 +1,19 @@
 [theme]
 base = "light"
-primaryColor = "#1F4E6B"
-backgroundColor = "#EEF1F3"
-secondaryBackgroundColor = "#E3E8EC"
-textColor = "#1B252E"
-linkColor = "#2F6E93"
+primaryColor = "#11615C"
+backgroundColor = "#F3F8F8"
+secondaryBackgroundColor = "#E9F1EF"
+textColor = "#17322F"
+linkColor = "#0F6B5C"
 font = "sans serif"
-baseRadius = "0.4rem"
-buttonRadius = "0.45rem"
-borderColor = "#D3DAE0"
+baseRadius = "0.75rem"
+buttonRadius = "full"
+borderColor = "#DCE7E4"
 showSidebarBorder = false
-chartCategoricalColors = ["#1F4E6B", "#E39B12", "#5B8DB0", "#8796A3", "#B5654A", "#3D6F8F", "#D9B77E"]
+chartCategoricalColors = ["#11615C", "#C8873A", "#3F7CAC", "#7FA7A0", "#B5654A", "#6D8F89", "#D9B77E"]
 
 [theme.sidebar]
-backgroundColor = "#E7EBEE"
+backgroundColor = "#F4F1F2"
 secondaryBackgroundColor = "#FFFFFF"
 
 [server]

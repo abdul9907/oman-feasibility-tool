@@ -15,49 +15,47 @@ sidebar_summary()
 T = theme
 st.markdown(f"""
 <style>
-.st-key-hero {{position: relative; border-radius: 10px; padding: 2.3rem 2.6rem 2.1rem 2.6rem; min-height: 340px;
-  background: linear-gradient(90deg, #F3F5F6 0%, #F3F5F6 38%, rgba(243,245,246,.92) 46%, rgba(243,245,246,.3) 60%,
-  rgba(243,245,246,0) 70%), url("{T.data_uri('hero')}") right bottom / auto 100% no-repeat, #E4EBF0;
-  box-shadow: 0 10px 28px rgba(27,37,46,.10); border: 1px solid #D3DAE0; border-left: 6px solid {T.ACCENT};
-  margin-bottom: 1.2rem;}}
-.hero-title {{font-size: 2.45rem; line-height: 1.12; font-weight: 800; color: {T.INK}; margin: .2rem 0 .7rem 0;
-  max-width: 560px; letter-spacing: -.015em;}}
-.hero-title .g {{color: {T.PRIMARY};}}
-.hero-sub {{font-size: 1.12rem; color: #3E4C57; margin: 0; max-width: 540px;}}
-.hero-rule {{width: 150px; height: 7px; border-radius: 1px; margin: .9rem 0 1.3rem 0;
-  background: repeating-linear-gradient(-45deg, {T.ACCENT} 0 9px, {T.INK} 9px 18px);}}
-.hero-kicker {{font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  color: {T.PRIMARY_2};}}
+.st-key-hero {{position: relative; border-radius: 24px; padding: 2.3rem 2.6rem 2.1rem 2.6rem; min-height: 340px;
+  background: linear-gradient(90deg, #F2F7F7 0%, #F2F7F7 40%, rgba(242,247,247,.9) 47%, rgba(242,247,247,.35) 60%,
+  rgba(242,247,247,0) 72%), url("{T.data_uri('hero_plant.jpg')}") right center / auto 100% no-repeat, #F2F7F7;
+  box-shadow: 0 14px 36px rgba(17,97,92,.10); border: 1px solid rgba(255,255,255,.7); margin-bottom: 1.2rem;}}
+.hero-title {{font-size: 2.65rem; line-height: 1.12; font-weight: 800; color: {T.INK}; margin: .2rem 0 .7rem 0;
+  max-width: 640px; letter-spacing: -.015em;}}
+.hero-title .g {{color: {T.TEAL};}}
+.hero-sub {{font-size: 1.18rem; color: #3E5551; margin: 0;}}
+.hero-rule {{width: 140px; height: 3px; border-radius: 3px; margin: .9rem 0 1.3rem 0;
+  background: linear-gradient(90deg, {T.SAND}, rgba(201,163,106,0));}}
+.oman-pill {{float: right; background: rgba(255,255,255,.85); border-radius: 999px; padding: .3rem .8rem;
+  font-weight: 600; color: {T.INK}; box-shadow: 0 4px 12px rgba(0,0,0,.08); font-size: .9rem;}}
 .st-key-hero [data-testid="stBaseButton-primary"], .st-key-hero [data-testid="stBaseButton-secondary"] {{
-  padding: .65rem 1.3rem; font-size: 1rem; border-radius: 6px;}}
+  padding: .65rem 1.3rem; font-size: 1rem; border-radius: 999px;}}
 .cardhead {{display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem;}}
 .cardhead h4 {{margin: 0; padding: 0; color: {T.INK}; font-size: 1.15rem; font-weight: 700;}}
 .proj-name {{font-weight: 700; color: {T.INK}; font-size: .98rem; margin-bottom: .15rem;}}
 .proj-sub {{color: {T.MUTED}; font-size: .82rem; margin-top: .2rem;}}
-.st-key-card_projects [data-testid="stImage"] img {{border-radius: 6px;}}
-.st-key-card_tools [data-testid="stBaseButton-secondary"] {{height: 92px; border-radius: 8px; border: 1px solid #D3DAE0;
-  background: linear-gradient(180deg, #FFFFFF, #F1F4F6); box-shadow: 0 3px 8px rgba(27,37,46,.06); color: {T.INK};}}
-.st-key-card_tools [data-testid="stBaseButton-secondary"]:hover {{border-color: {T.ACCENT};}}
+.st-key-card_projects [data-testid="stImage"] img {{border-radius: 12px;}}
+.st-key-card_tools [data-testid="stBaseButton-secondary"] {{height: 92px; border-radius: 16px; border: 1px solid #E2ECE9;
+  background: linear-gradient(180deg, #FFFFFF, #F4F9F8); box-shadow: 0 4px 12px rgba(17,97,92,.06); color: {T.INK};}}
 .st-key-card_tools button span[data-has-shortcut] {{display: flex; flex-direction: column; align-items: center;
   gap: .3rem;}}
-.st-key-card_tools button [data-testid="stIconMaterial"] {{font-size: 1.9rem; color: {T.PRIMARY};}}
+.st-key-card_tools button [data-testid="stIconMaterial"] {{font-size: 1.9rem; color: {T.TEAL};}}
 .st-key-card_tools button [data-testid="stMarkdownContainer"] {{white-space: normal; overflow: visible;
   text-overflow: clip; text-align: center;}}
 .st-key-card_tools button {{padding: .35rem .25rem;}}
 .st-key-card_tools button p {{font-size: .8rem; line-height: 1.2; font-weight: 600; white-space: normal;
   word-break: keep-all; overflow-wrap: normal; hyphens: none;}}
 .st-key-card_learn [data-testid="stBaseButton-tertiary"] {{
-  width: 100%; justify-content: flex-start; padding: .55rem .7rem; border-radius: 6px; color: {T.INK};
-  border-bottom: 1px solid #E6EBEF;}}
+  width: 100%; justify-content: flex-start; padding: .55rem .7rem; border-radius: 12px; color: {T.INK};
+  border-bottom: 1px solid #EEF2F1;}}
 .st-key-card_learn button > div {{width: 100%; justify-content: flex-start;}}
-.st-key-card_learn [data-testid="stBaseButton-tertiary"]:hover {{background: #E8EEF2;}}
-.st-key-card_learn [data-testid="stBaseButton-tertiary"] [data-testid="stIconMaterial"] {{color: {T.PRIMARY};
+.st-key-card_learn [data-testid="stBaseButton-tertiary"]:hover {{background: #EEF6F4;}}
+.st-key-card_learn [data-testid="stBaseButton-tertiary"] [data-testid="stIconMaterial"] {{color: {T.TEAL};
   font-size: 1.35rem; margin-right: .5rem;}}
 .st-key-card_learn [data-testid="stBaseButton-tertiary"]::after {{content: "›"; margin-left: auto; font-size: 1.3rem;
   color: {T.MUTED};}}
-.st-key-features {{background: #FFFFFF; border-radius: 10px; border: 1px solid #D3DAE0;
-  padding: 1rem 1.4rem; box-shadow: 0 6px 18px rgba(27,37,46,.06); margin-top: 1.1rem;}}
-.st-key-features span[role="img"] {{font-size: 2.1rem !important; color: {T.PRIMARY}; vertical-align: middle;
+.st-key-features {{background: rgba(255,255,255,.82); border-radius: 18px; border: 1px solid #E2ECE9;
+  padding: 1rem 1.4rem; box-shadow: 0 10px 28px rgba(17,97,92,.06); margin-top: 1.1rem;}}
+.st-key-features span[role="img"] {{font-size: 2.1rem !important; color: {T.TEAL}; vertical-align: middle;
   margin-right: .5rem;}}
 .st-key-features p {{font-size: .98rem; color: {T.INK}; margin: 0; display: flex; align-items: center; gap: .7rem;
   line-height: 1.3;}}
@@ -75,7 +73,7 @@ def _start_new():
 # ---------------------------------------------------------------------------------------------- hero
 with st.container(key="hero"):
     st.markdown(
-        '<div class="hero-kicker">Techno-economic screening · process industries</div>'
+        '<div class="oman-pill">🇴🇲 Oman</div>'
         '<div class="hero-title">Screen an industrial project idea <span class="g">for Oman</span></div>'
         '<p class="hero-sub">A screening-level techno-economic assessment. Results are preliminary estimates '
         'to be confirmed with quotations and official tariffs.</p><div class="hero-rule"></div>',
