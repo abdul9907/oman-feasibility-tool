@@ -1,4 +1,4 @@
-"""Visual theme: industrial (steel blue, graphite, safety amber) on light concrete with a faint blueprint grid.
+"""Visual theme: industrial (steel blue, graphite, safety amber) on a plain light background.
 
 Colours live in ``.streamlit/config.toml`` (Streamlit theme) and here (CSS for cards, sidebar, hero). The artwork is
 vector drawing generated in ``ofa/ui/art.py`` (process plant skyline); ``ofa/ui/assets`` holds only the two
@@ -41,11 +41,7 @@ def css() -> str:
     return f"""
 <style>
 /* ---------- canvas ---------- */
-.stApp {{background-color: {CANVAS};
-   background-image: linear-gradient(rgba(31,78,107,.045) 1px, transparent 1px),
-     linear-gradient(90deg, rgba(31,78,107,.045) 1px, transparent 1px),
-     linear-gradient(180deg, #E9EEF1 0%, #F2F3F2 100%);
-   background-size: 28px 28px, 28px 28px, 100% 100%;}}
+.stApp {{background: {CANVAS};}}
 [data-testid="stMainBlockContainer"] {{padding-top: 1.8rem; max-width: 1280px;}}
 [data-testid="stHeader"] {{background: transparent;}}
 h1, h2, h3, h4 {{color: {INK}; letter-spacing: -.01em;}}

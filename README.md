@@ -83,7 +83,7 @@ Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report
    marble waste powder* (precipitated calcium carbonate by calcination, slaking and carbonation, with its sources);
    it is not offered in the product lists and is not a stored case.
 
-The interface uses an industrial theme (steel blue, graphite and safety amber on a light blueprint grid; the plant
+The interface uses an industrial theme (steel blue, graphite and safety amber on a plain light background; the plant
 skyline is vector art drawn in `ofa/ui/art.py`; colours in `.streamlit/config.toml` and `ofa/ui/theme.py`).
 
 Cash flows use the end-of-year convention: EOY 0 = project start, construction spending at EOY 1…c,

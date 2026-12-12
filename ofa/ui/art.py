@@ -42,7 +42,7 @@ def _rack(x0, x1, y, fill):
 
 
 def plant(width=800, height=455, base=380, seed=7, sky=True, lights=True, shrink=1.0) -> str:
-    """The skyline SVG (string). ``sky`` adds the gradient and blueprint grid behind it."""
+    """The skyline SVG (string). ``sky`` adds the plain sky gradient behind it."""
     rnd = random.Random(seed)
     s = [f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {width} {height}' width='{width}' height='{height}' "
          "preserveAspectRatio='xMaxYMid slice'>",
@@ -53,12 +53,9 @@ def plant(width=800, height=455, base=380, seed=7, sky=True, lights=True, shrink
          "<stop offset='.45' stop-color='#C9D6DF'/><stop offset='1' stop-color='#6F8A9D'/></linearGradient>"
          "<linearGradient id='steel2' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#4F6F86'/>"
          "<stop offset='.5' stop-color='#8FA8BA'/><stop offset='1' stop-color='#46657B'/></linearGradient>"
-         "<pattern id='grid' width='28' height='28' patternUnits='userSpaceOnUse'>"
-         "<path d='M28 0H0V28' fill='none' stroke='#1F4E6B' stroke-opacity='.07' stroke-width='1'/></pattern>"
          "</defs>"]
     if sky:
-        s.append(f"<rect width='{width}' height='{height}' fill='url(#sky)'/>"
-                 f"<rect width='{width}' height='{height}' fill='url(#grid)'/>")
+        s.append(f"<rect width='{width}' height='{height}' fill='url(#sky)'/>")
     k = shrink
     s.append(f"<g transform='translate({width * (1 - k):.1f} {base * (1 - k):.1f}) scale({k})'>")
     # far layer: pale silhouettes
