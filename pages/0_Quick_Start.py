@@ -67,8 +67,14 @@ if d is None:
 st.divider()
 st.subheader(f"Draft for: {d.project.meta.product} · {d.project.spec.capacity_value:,.0f} {d.project.spec.capacity_unit}")
 st.caption(f"Source: {d.template_label}. Technology: {d.project.meta.technology}.")
+refs = [w.split(": ", 1)[1] for w in d.warnings if w.startswith("Reference data for this process: ")]
 for w in d.warnings:
-    st.warning(w)
+    if not w.startswith("Reference data for this process: "):
+        st.warning(w)
+if refs:
+    with st.expander("📚 Reference data for this process (sources)", expanded=True):
+        for x in refs:
+            st.markdown(f"- {x}")
 left, right = st.columns([1, 1.25], gap="large")
 with left:
     st.markdown("**Block flow diagram (draft)**")

@@ -84,6 +84,6 @@ def apply_lever(project: Project, lever: str, change: float) -> Project:
 def metrics(r) -> dict:
     return {"NPV (OMR)": r.value("npv"), "IRR": r.value("irr"), "ROI": r.value("roi"),
             "Payback (yr)": r.value("payback"), "Avg net profit (OMR/yr)": r.value("avg_net_profit"),
-            "Annual net profit (OMR/yr)": r.value("net_profit"),
+            "Annual net profit (OMR/yr)": r.value("net_profit"), "EBITDA (OMR/yr)": r.value("ebitda"),
             "Unit cost (OMR/unit)": r.value("unit_cost"), "MSP (OMR/unit)": r.value("msp"),
             "TCI (OMR)": r.value("tci"), "Annual OPEX (OMR/yr)": r.value("opex_total")}

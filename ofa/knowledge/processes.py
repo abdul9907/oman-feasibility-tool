@@ -335,6 +335,61 @@ TEMPLATES: dict[str, dict] = {
                ("Administration", 8, 800)],
         land_m2=60_000, logistics=8.0, pct_revenue=0.0),
 
+    # Course case (CHPE5412): typed by the user, not offered in the product lists and not a stored case study.
+    "calcium_carbonate_marble": dict(
+        product="Precipitated calcium carbonate (PCC) from marble waste powder", unit="t",
+        aliases=["calcium carbonate production from marble waste powder", "calcium carbonate from marble waste powder",
+                 "calcium carbonate from marble waste", "calcium carbonate from marble", "caco3 from marble waste",
+                 "precipitated calcium carbonate", "pcc", "marble waste", "marble waste powder", "marble powder",
+                 "marble sludge", "calcium carbonate", "caco3"],
+        exclude=["ground calcium carbonate", "gcc"],
+        technology="Calcination of marble waste powder, slaking to milk of lime and carbonation with the kiln's own "
+                   "CO₂ (PCC route); filtration, drying and classification",
+        preset="solid", hours=24, days=330, lifetime=20, construction_years=2,
+        reaction="CaCO₃ (marble) → CaO + CO₂ (≈ 900-1000 °C) ; CaO + H₂O → Ca(OH)₂ ; "
+                 "Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O",
+        steps=["Marble waste receiving, drying & screening", "Calcination (kiln / flash calciner)",
+               "Slaking (milk of lime)", "Carbonation with kiln CO₂", "Filtration & drying",
+               "Classification, silos & bagging"],
+        materials=[
+            mat("Marble waste powder (dry basis, delivered)", "Raw materials", "t", round(1 / 0.95 / 0.90, 4), STOICH,
+                "1 t CaCO₃ per t PCC (same molecule) ÷ 0.95 CaCO₃ in the waste ÷ 0.90 overall calcium recovery; "
+                "0.95 and 0.90 are draft assumptions (published marble-waste analyses report 95-99.5 % CaCO₃)",
+                3.0, PLACEHOLDER, step=0),
+            mat("Natural gas (calcination + drying)", "Natural gas", "MMBtu", 5.9, DRAFT,
+                "≈ 2.8 GJ calcination (4.5 GJ/t CaO × 0.62 t CaO) + 0.9 GJ drying the wet feed (20 % moisture) + "
+                "2.5 GJ drying the filter cake (55 % solids) ≈ 6.2 GJ/t", step=1),
+            mat("Electricity", "Electricity", "kWh", 180, DRAFT,
+                "Kiln fans, CO₂ blower, agitators, filter press, dryer fan, classifier and conveying", step=3),
+            mat("Water (slaking and slurry make-up)", "Water", "m3", 1.5, DRAFT,
+                "Slaking water returns in carbonation; make-up covers cake moisture, dryer and wash losses", step=2),
+        ],
+        emissions=[("CO₂ from calcination not taken up in carbonation (minimum, full uptake)",
+                    round(M["CO2"] / M["CaCO3"] * (1 / 0.90 - 1), 3), "t/t", STOICH),
+                   ("Grit and insoluble residue (landfill or filler use)", 0.17, "t/t", DRAFT)],
+        byproducts=[], ref_capacity=33_000,
+        equipment=[("Marble waste receiving, dryer & screening", 1_200_000),
+                   ("Rotary kiln / flash calciner with gas cleaning", 6_000_000),
+                   ("Slaker and milk-of-lime system", 900_000),
+                   ("Carbonation reactors with CO₂ blower", 2_200_000),
+                   ("Filter press & flash dryer", 1_800_000),
+                   ("Classifier, product silos & bagging", 1_100_000)],
+        staff=[("Management & engineers", 6, 1800), ("Operators & maintenance", 30, 600),
+               ("Laboratory & quality control", 4, 900), ("Administration & sales", 6, 700)],
+        land_m2=25_000, logistics=5.0, pct_revenue=0.0,
+        references=[
+            "Raw material: Oman generates an estimated 5-6 million tonnes of marble waste a year (Oman Observer, "
+            "3 Mar 2025, research presented at Oman Climate Week; https://www.omanobserver.om/article/1167140).",
+            "Market prices (not used as your price; get offtake quotes): ChemAnalyst quarterly averages Q3 2026, "
+            "calcium carbonate industrial grade FOB Spain 294 USD/t, GCC industrial FOB Malaysia 86 USD/t, food "
+            "grade FOB US Gulf 721 USD/t (https://chemanalyst.com/Pricing-data/calcium-carbonate-1158). PCC "
+            "normally sells above ground calcium carbonate.",
+            "Process: lime-kiln carbonation route (calcination ≈ 900-1000 °C, slaking 30-50 °C, carbonation "
+            "≈ 45 °C) as summarised in the METU MSc thesis 'Production of precipitated calcium carbonate from "
+            "marble' (https://etd.lib.metu.edu.tr/upload/12616347/index.pdf), which reports marble waste of "
+            "≥ 99.5 % CaCO₃.",
+        ]),
+
     "generic": dict(
         product="Manufactured product", unit="t", aliases=[],
         technology="Generic process (no built-in template for this product)", preset="solid_fluid",

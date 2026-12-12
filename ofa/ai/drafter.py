@@ -68,6 +68,10 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     if base != T["unit"]:
         warnings.append(f"The template is per {T['unit']} of product but your capacity is in {base}; "
                         "check every consumption figure.")
+    for ref in T.get("references", []):
+        warnings.append("Reference data for this process: " + ref)
+    if T.get("references"):
+        p.notes["process_references"] = "\n".join(T["references"])
     scale = annual / T["ref_capacity"]
     if not 0.1 <= scale <= 10:
         warnings.append(f"Your capacity is {scale:.1f}× the template's reference size; the 0.6-power "

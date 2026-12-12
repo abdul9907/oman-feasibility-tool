@@ -72,6 +72,8 @@ class Registry:
         self.con.executescript(_SCHEMA)
         if self.con.execute("SELECT COUNT(*) FROM parameters").fetchone()[0] == 0:
             self.load_seed(seed)
+        else:
+            self.sync_seed(seed)
 
     # -- loading / export ----------------------------------------------------------------
     def load_seed(self, seed: Path = SEED) -> None:
@@ -85,6 +87,51 @@ class Registry:
             for loc in data["locations"]:
                 self.con.execute("INSERT INTO locations VALUES (?, ?)",
                                  (loc["id"], json.dumps(loc, ensure_ascii=False)))
+
+    def sync_seed(self, seed: Path = SEED) -> int:
+        """Add parameters, locations and location fields that a newer shipped seed has and this working copy
+        lacks (e.g. after an app update). Values already in the database, including the user's edits, are kept.
+        Returns the number of records added or extended."""
+        try:
+            data = json.loads(Path(seed).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return 0
+        n = 0
+        with self.con:
+            have = {r[0] for r in self.con.execute("SELECT id FROM parameters")}
+            for p in data["parameters"]:
+                if p["id"] not in have:
+                    check_integrity(p)
+                    self._insert(p)
+                    n += 1
+            for loc in data["locations"]:
+                cur = self.location(loc["id"])
+                if cur is None:
+                    self.con.execute("INSERT INTO locations VALUES (?, ?)",
+                                     (loc["id"], json.dumps(loc, ensure_ascii=False)))
+                    n += 1
+                elif any(k not in cur for k in loc):
+                    merged = {**loc, **cur}
+                    self.con.execute("UPDATE locations SET data = ? WHERE id = ?",
+                                     (json.dumps(merged, ensure_ascii=False), loc["id"]))
+                    n += 1
+        return n
+
+    def update_location(self, lid: str, changes: dict, note: str = "") -> dict:
+        """Change top-level fields of a location record (e.g. an incentive list); logged."""
+        cur = self.location(lid)
+        if cur is None:
+            raise KeyError(lid)
+        new = {**cur, **changes}
+        ts = _dt.datetime.now().isoformat(timespec="seconds")
+        with self.con:
+            for k, v in changes.items():
+                if cur.get(k) != v:
+                    self.con.execute("INSERT INTO change_log VALUES (?,?,?,?,?,?)",
+                                     (ts, f"location:{lid}", k, json.dumps(cur.get(k), ensure_ascii=False),
+                                      json.dumps(v, ensure_ascii=False), note))
+            self.con.execute("UPDATE locations SET data = ? WHERE id = ?", (json.dumps(new, ensure_ascii=False), lid))
+        return new
 
     def _insert(self, p: dict) -> None:
         row = {k: p.get(k) for k in FIELDS}

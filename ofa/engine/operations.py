@@ -39,7 +39,7 @@ def _material_multiplier(project: Project, line) -> float:
 
 
 def operating_year(project: Project, actual: float, saleable: float, price: float,
-                   fci: float, esc_price: float, esc_cost: float) -> dict:
+                   fci: float, esc_price: float, esc_cost: float, year: int = 1) -> dict:
     """Return revenue and cost breakdown for one operating year."""
     o, r = project.opex, project.revenue
     rev_main = saleable * price * esc_price
@@ -68,7 +68,8 @@ def operating_year(project: Project, actual: float, saleable: float, price: floa
     if o.land_area_m2 > 0:
         if o.land_rent_omr_m2_yr is None:
             raise InputError("Land rental rate (OMR/m²/year) missing for the selected location")
-        fix["Land rental"] = o.land_area_m2 * o.land_rent_omr_m2_yr * esc_cost
+        if year > (o.land_rent_free_years or 0):
+            fix["Land rental"] = o.land_area_m2 * o.land_rent_omr_m2_yr * esc_cost
     fix["Plant overheads"] = o.overhead_pct_labour_maint * (labour + maint)
     fix["Logistics (fixed)"] = o.logistics_fixed * esc_cost
     fix["Other fixed"] += sum(c.annual_cost for c in o.other_fixed) * esc_cost

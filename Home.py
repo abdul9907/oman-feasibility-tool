@@ -19,6 +19,7 @@ nav = st.navigation({
                                     P("2_Project_Inputs.py", "Review and edit inputs", "edit_note"),
                                     P("14_Equipment_and_3D.py", "Equipment costs & 3D plant",
                                       "precision_manufacturing"),
+                                    P("17_Upload_Quotation.py", "Upload quotation", "request_quote"),
                                     P("12_Upload_Template.py", "Upload template or PDF", "upload_file")],
     "Step 2 · Results": [P("3_Results_Dashboard.py", "Results dashboard", "dashboard")],
     "Step 3 · Test the decision": [P("4_Scenarios.py", "Scenario analysis", "trending_up"),

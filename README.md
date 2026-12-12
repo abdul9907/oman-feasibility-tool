@@ -68,10 +68,23 @@ Run the tests: `python -m pytest` (about 30 s). Regenerate the validation report
    MD 118/2004 limits, stack height with its minimum, and sea discharge with MD 159/2005; corrective measures
    for every exceedance. Until you enter vendor design values, typical uncontrolled values (AI draft,
    unverified) show whether abatement is needed.
-14. **Guides & help**: user guide, the Case D worked example, the 2026 tariff tables and the costing method.
+15. **Guides & help**: user guide, the Case D worked example, the 2026 tariff tables and the costing method.
+16. **Upload quotation** (Step 1): upload a vendor quotation (PDF, Excel, CSV, Word or text). Currency, date,
+   Incoterm and every priced line are read; each item is matched to your equipment; after you check the table the
+   prices replace the old costs (freight for FOB/EXW prices and CEPCI escalation optional), tagged with file and page.
+17. **Update the Oman database from a file** (Oman database → *Update from a file*): download the update workbook,
+   type the new figures and their source, upload it (or a CSV/JSON, or the PDF of a circular, whose known values
+   are listed for you to tick). Every change is checked and logged, and the open assessment recalculates.
+18. **Free-zone tax holiday** (Project inputs → Location data, free zones and Duqm): enter the licence date and
+   the planned Omanisation; the holiday is set by the zone's rules and cannot be typed over (see METHODOLOGY 5a).
+   Strategic enterprises can enter rent-free years.
+19. **EBITDA** is reported with its margin and life average among the indicators.
+20. Products typed by hand are recognised from the knowledge base, including *Calcium carbonate production from
+   marble waste powder* (precipitated calcium carbonate by calcination, slaking and carbonation, with its sources);
+   it is not offered in the product lists and is not a stored case.
 
-The interface follows the author's reference design (deep teal and sand, glass cards, fort artwork cropped from the
-reference image; colours in `.streamlit/config.toml` and `ofa/ui/theme.py`).
+The interface uses an industrial theme (steel blue, graphite and safety amber on a light blueprint grid; the plant
+skyline is vector art drawn in `ofa/ui/art.py`; colours in `.streamlit/config.toml` and `ofa/ui/theme.py`).
 
 Cash flows use the end-of-year convention: EOY 0 = project start, construction spending at EOY 1…c,
 operation at EOY c+1…c+N, terminal flows at EOY c+N; NPV is the present worth at EOY 0. Textbook
@@ -100,7 +113,7 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 - Electricity Cost Reflective Tariff for users above 100 MWh/yr (Nama Electricity Supply 2026 PDF; link stored). The
   published OPWP 2026 bulk tariff is built in; the network and supply part is the missing piece
 - Industrial natural-gas price (set by allocation agreement with the Ministry of Energy and Minerals)
-- Land lease rates for Sohar, Salalah and Al Mazunah free zones
+- Land lease rates for Sohar, Salalah and Al Mazunah free zones (not published; the operators quote per plot)
 - SEZAD land and seasonal electricity figures are official but dated (2019 page): confirm before use
 
 ## 6. Project layout
@@ -108,14 +121,14 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 |---|---|
 | `Home.py`, `pages/` | Streamlit user interface: `Home.py` holds the step-by-step navigation (Start → Step 1 define → Step 2 results → Step 3 test → Step 4 report → Reference) and applies the theme; 17 pages |
 | `ofa/engine/` | Deterministic calculation engine (CAPEX, operations, tax, financing, cash flow, indicators) |
-| `ofa/data/` | Oman database (SQLite + JSON seed), location application, source listing |
+| `ofa/data/` | Oman database (SQLite + JSON seed), location application, free-zone rules (`zone_rules.py`), update files (`updates.py`), source listing |
 | `ofa/analysis/` | Scenarios, sensitivity, location comparison |
 | `ofa/ai/` | Input drafter, offline assistant, Claude assistant with read-only tools, insights |
 | `ofa/knowledge/` | Process knowledge base (templates with labelled values) and process-family recognition with typed equipment lists (`equipment.py`) |
 | `ofa/costing/` | Equipment purchase-cost correlations and CEPCI |
 | `ofa/reporting/` | PDF report, Excel export, block flow diagrams |
 | `samples/` | Cases A–D (`build_samples.py` regenerates them; `wizard_answers.py` holds Case D's wizard answers) |
-| `ofa/documents/` | PDF text/OCR reading and candidate extraction with page numbers |
+| `ofa/documents/` | PDF text/OCR reading and candidate extraction with page numbers; vendor quotation reader (`quotation.py`) |
 | `tests/` | automated tests (see docs/VALIDATION.md) |
 | `validation/` | Independent recalculation and validation-report generator |
 | `docs/` | Requirements traceability, architecture, methodology, data sources, validation, screenshots |

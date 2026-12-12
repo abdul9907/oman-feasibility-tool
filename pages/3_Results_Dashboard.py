@@ -27,6 +27,8 @@ cards = [
     ("Annual revenue", omr(I["revenue"].value) + "/yr", f"steady-state year {r.steady_year}"),
     ("Annual operating cost", omr(I["opex_total"].value) + "/yr",
      f"fixed {omr(I['opex_fixed'].value)} · variable {omr(I['opex_variable'].value)}"),
+    ("EBITDA", omr(I["ebitda"].value) + "/yr", f"margin {pct(I['ebitda_margin'].value)} · "
+     f"life average {omr(I['avg_ebitda'].value)}/yr"),
     ("Annual net profit", omr(I["net_profit"].value) + "/yr", "after interest and tax"),
     ("Unit production cost", f"{num(I['unit_cost'].value, 2)} OMR/{u}",
      f"cash cost {num(I['unit_cash_cost'].value, 2)}"),
@@ -40,10 +42,12 @@ cards = [
     ("Break-even capacity", pct(I["breakeven_fraction"].value) + " of nameplate",
      f"{num(I['breakeven_quantity'].value)} {u}/yr saleable"),
     ("Equity NPV / IRR", omr(I["npv_equity"].value), f"equity IRR {pct(I['irr_equity'].value)}"),
+    ("Annual worth (project)", omr(I["aw"].value) + "/yr", "NPV spread over the project life"),
+    ("Cash break-even", pct(I["cash_breakeven_fraction"].value) + " of nameplate", "covers cash costs only"),
 ]
-for row in range(0, len(cards), 4):
-    cols = st.columns(4)
-    for c, (l, v, s) in zip(cols, cards[row:row + 4]):
+for row in range(0, len(cards), 5):
+    cols = st.columns(5)
+    for c, (l, v, s) in zip(cols, cards[row:row + 5]):
         c.markdown(kpi(l, v, s), unsafe_allow_html=True)
 
 npv = I["npv"].value

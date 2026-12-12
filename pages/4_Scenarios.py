@@ -40,6 +40,7 @@ for c, name in zip(cols, order):
         c.metric("NPV", omr(r.value("npv")))
         c.metric("IRR", pct(r.value("irr")))
         c.metric("ROI", pct(r.value("roi")))
+        c.metric("EBITDA", omr(r.value("ebitda")) + "/yr")
         pb = r.value("payback")
         c.metric("Payback", "beyond lifetime" if pb is None else f"{pb:.1f} yr")
 

@@ -57,6 +57,7 @@ GLOSSARY = {
     "discount rate": "The minimum annual return the investor requires; future cash is worth less than cash today at this rate.",
     "NPV": "Net present value: all future cash flows converted to today's money at the discount rate, minus the investment. Positive = earns more than required.",
     "IRR": "Internal rate of return: the discount rate at which NPV is exactly zero.",
+    "EBITDA": "Earnings before interest, tax, depreciation and amortisation: revenue minus cash operating costs. It shows whether the plant covers its running costs before financing and tax.",
     "MSP": "Minimum selling price: the product price at which NPV is exactly zero.",
     "payback": "How many years after start-up the cumulative cash flow becomes positive.",
     "break-even": "The production level at which revenue just covers all costs, including depreciation.",

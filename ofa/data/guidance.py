@@ -79,6 +79,31 @@ HOW_TO_OBTAIN: dict[str, tuple[str, str]] = {
     "land_sohar_fz": ("OPAZ / Sohar Freezone", "Request a land-lease quotation for your plot area."),
     "land_salalah_fz": ("OPAZ / Salalah Free Zone", "Request a land-lease quotation for your plot area."),
     "land_mazunah_fz": ("OPAZ / Al Mazunah Free Zone", "Request a land-lease quotation for your plot area."),
+    "fz_tax_exemption_base_years": ("OPAZ one-stop shop / Tax Authority",
+                                    "Read the Law of Special Economic Zones and Free Zones (RD 38/2025) and its "
+                                    "Executive Regulation (OPAZ Decision 81/2026) in the Official Gazette; ask "
+                                    "the one-stop shop which period applies to your licence."),
+    "fz_tax_exemption_extension_years": ("OPAZ one-stop shop / Ministry of Finance",
+                                         "Ask whether your activity is of a special nature (Art. 41) and the "
+                                         "conditions for an extension."),
+    "fz_tax_exemption_max_extensions": ("OPAZ one-stop shop", "As above."),
+    "fz_strategic_min_investment": ("OPAZ (Board of Directors)",
+                                    "Ask whether the project can be classed as a strategic enterprise "
+                                    "(Executive Regulation Art. 37) and which benefits the Board would propose."),
+    "fz_strategic_rent_exemption_years": ("OPAZ (Board) / Council of Ministers",
+                                          "Ask for the land-rent exemption period that could be proposed."),
+    "fz_strategic_omanisation_exemption_years": ("OPAZ (Board) / Council of Ministers",
+                                                 "Ask for the Omanisation exception period that could be proposed."),
+    "omanisation_min_sohar_fz": ("SOHAR Port and Freezone (one-stop shop)",
+                                 "Confirm the Omanisation percentages in the current Freezone Rules & "
+                                 "Regulations and how they apply to new licences under the 2025 law."),
+    "omanisation_sohar_fz_ext1": ("SOHAR Port and Freezone", "As above (25 % tier)."),
+    "omanisation_sohar_fz_ext2": ("SOHAR Port and Freezone", "As above (35 % tier)."),
+    "omanisation_sohar_fz_ext3": ("SOHAR Port and Freezone", "As above (50 % tier)."),
+    "omanisation_min_salalah_fz": ("Salalah Free Zone Company", "Ask for the required Omanisation percentage in "
+                                   "writing (sources quote 10 % and 20 %)."),
+    "omanisation_min_mazunah_fz": ("OPAZ / Al Mazunah Free Zone", "Confirm the required Omanisation percentage."),
+    "omanisation_min_sezad": ("SEZAD / OPAZ", "Confirm the Omanisation percentage required in the Duqm SEZ."),
     "elec_sezad_industrial_2019": ("SEZAD / the Duqm electricity supplier",
                                    "The published 2019 rate is dated; ask for the current tariff."),
 }
