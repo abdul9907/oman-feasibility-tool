@@ -2,6 +2,10 @@
 import pandas as pd
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.defaults import GLOSSARY, INDUSTRIES
 from ofa.wizard import RAMP_OPTIONS, project_from_answers
 from ofa.ui.state import page, registry, set_project

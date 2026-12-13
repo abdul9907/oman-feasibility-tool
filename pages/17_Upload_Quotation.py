@@ -4,6 +4,10 @@ import hashlib
 import pandas as pd
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.costing.cepci import CEPCI, DEFAULT_TARGET, LATEST_YEAR
 from ofa.documents import pdf_extract as px
 from ofa.documents import quotation as Q

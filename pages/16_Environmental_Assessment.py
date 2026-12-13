@@ -2,6 +2,10 @@
 import pandas as pd
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.environment import assessment as ea
 from ofa.environment.regulations import AMBIENT, SOURCES, STACK_MIN_M
 from ofa.ui.state import next_steps, page, require_project, set_project

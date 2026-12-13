@@ -1,6 +1,10 @@
 """One-at-a-time sensitivity (spider plot) and tornado diagram."""
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.analysis import sensitivity
 from ofa.analysis.levers import LEVERS
 from ofa.ui import charts
