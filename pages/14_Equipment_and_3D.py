@@ -2,6 +2,10 @@
 import pandas as pd
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.costing import cepci
 from ofa.costing.correlations import CORRELATIONS, DELIVERY_FACTOR, QUOTE_ONLY_KINDS, catalogue
 from ofa.costing.equipment_list import STATUS_CORR, apply_to_project, cepci_label, cost_items, totals

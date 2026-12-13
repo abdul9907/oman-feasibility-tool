@@ -2,6 +2,10 @@
 import pandas as pd
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.analysis import scenarios
 from ofa.analysis.levers import LEVERS
 from ofa.ui import charts

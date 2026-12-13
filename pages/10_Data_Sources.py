@@ -4,6 +4,10 @@ import datetime as dt
 import pandas as pd
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.data import updates as upd
 from ofa.data.guidance import BASIS_EXPLAINED, how_to_obtain
 from ofa.data.registry import STATUS_LABEL, DataIntegrityError

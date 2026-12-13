@@ -3,6 +3,10 @@ import datetime as dt
 
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.ai.assistant import Assistant, configured_key, configured_model
 from ofa.ai.insights import interpret
 from ofa.ai.offline import SUGGESTIONS

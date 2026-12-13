@@ -6,6 +6,10 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.engine.cashflow import evaluate
 from ofa.storage.projects import list_samples, load
 from ofa.ui import charts

@@ -4,6 +4,10 @@ from datetime import date
 
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.reporting.bundle import build
 from ofa.reporting.excel_export import build_xlsx
 from ofa.reporting.pdf_report import build_pdf

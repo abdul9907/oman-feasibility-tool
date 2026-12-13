@@ -4,8 +4,12 @@ Run with:  streamlit run Home.py
 """
 import streamlit as st
 
-from ofa import APP_NAME
-from ofa.ui import theme
+from ofa import freshness
+
+freshness.refresh_if_changed()   # after an in-place update, never mix new pages with old modules
+
+from ofa import APP_NAME  # noqa: E402
+from ofa.ui import theme  # noqa: E402
 
 st.set_page_config(page_title=APP_NAME, page_icon="🏭", layout="wide")
 theme.apply()

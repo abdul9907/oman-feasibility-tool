@@ -2,6 +2,10 @@
 import pandas as pd
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.ai.assistant import configured_key
 from ofa.ai.drafter import CLAUDE_DRAFT, apply_review, claude_template, draft_project
 from ofa.data.guidance import how_to_obtain

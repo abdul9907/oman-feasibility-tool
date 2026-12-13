@@ -6,6 +6,10 @@ import json
 
 import plotly.express as px
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.analysis import alternatives as alt
 from ofa.analysis import gap, trading
 from ofa.data.apply import apply_location

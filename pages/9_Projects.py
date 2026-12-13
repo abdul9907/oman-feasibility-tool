@@ -1,6 +1,10 @@
 """Save, reopen, upload/download assessments, and open the sample case studies."""
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.models import Project
 from ofa.storage import projects as store
 from ofa.ui.state import get_project, page, set_project

@@ -4,6 +4,10 @@ Shown as the Home page by the navigation in Home.py.
 """
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa import APP_NAME, __version__
 from ofa.storage import projects as store
 from ofa.ui import theme

@@ -3,6 +3,10 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.costing import cepci
 from ofa.costing.correlations import CORRELATIONS
 from ofa.data import electricity as elec

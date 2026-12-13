@@ -2,6 +2,10 @@
 import pandas as pd
 import streamlit as st
 
+from ofa import freshness
+
+freshness.refresh_if_changed()   # never run a new page with modules from before an update
+
 from ofa.ai.drafter import process_for
 from ofa.reporting import bfd
 from ofa.reporting.assumptions import register, unverified_count
