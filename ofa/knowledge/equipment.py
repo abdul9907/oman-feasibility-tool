@@ -707,6 +707,50 @@ FAMILIES: dict[str, dict] = {
             E("Product storage (passivated)", "tank", "mix_tank", tank(0.3), 5, 2),
             E("Hydrogen supply (electrolyser or purchase)", "electrolyser", None, none, 0),
         ]),
+    # Pesticide and other dry formulations (CropLife codes WDG/WG, WP, DF, SG...). Route drafted: wet bead
+    # milling of a ~55 % solids slurry + spray granulation; an extrusion route also exists (less drying).
+    "agro_dry_formulation": dict(
+        name="Dry formulation: water-dispersible granules / wettable powders (pesticides, sulfur)", rho=1.1,
+        bulk=0.6, solid=True,
+        keywords=["wdg", "water dispersible granules", "water-dispersible granules", "dispersible granule",
+                  "wettable powder", "wettable sulfur", "wettable sulphur", "dry flowable", "fungicide",
+                  "insecticide", "herbicide", "pesticide", "acaricide", "agrochemical", "crop protection"],
+        steps=["Raw material receiving & dosing", "Slurry premixing", "Wet milling (bead mills)",
+               "Spray granulation / drying", "Screening", "Packing & storage"],
+        utilities=[("Electricity", 250.0, "kWh", "Bead milling, drying fans, packing (screening estimate)"),
+                   ("Water", 1.2, "m3", "Slurry water (about 0.82 t/t) + cleaning"),
+                   ("Natural gas", 3.5, "MMBtu", "About 0.82 t water evaporated per t × ~4 MJ/kg")],
+        equipment=[
+            E("Dosing screw feeders", "conveyor", "screw_feeder", solids("flow", 1.0, "", 2), 0, 3),
+            E("Slurry premix tanks", "tank", "mix_tank", slurry_tank(2, 0.55), 1, 2),
+            E("Horizontal bead mills (N₂-inerted)", "crusher", None, none, 2,
+              note="Main cost item: get a mill vendor quote"),
+            E("Milled slurry holding tanks", "tank", "mix_tank", slurry_tank(8, 0.55), 2, 2),
+            E("Spray dryer / granulator", "dryer", "spray_dryer", evap(818), 3),
+            E("Drying-air heater", "furnace", "fired_heater", power(910, "duty", 100), 3),
+            E("Bag filter, explosion venting, N₂ inerting", "filter", None, none, 3),
+            E("Product screens", "screen", "vibrating_screen", solids("area", 2.4, "m²", 1), 4, 2),
+            E("Bagging line", "packaging", None, none, 5),
+        ]),
+    # Liquid pesticide formulations (SC, EC, SL, EW, OD...): dissolving / emulsifying, wet milling for SC.
+    "agro_liquid_formulation": dict(
+        name="Liquid formulation: SC / EC / SL concentrates (pesticides)", rho=1.05, bulk=1.0, solid=False,
+        keywords=["emulsifiable concentrate", "suspension concentrate", "soluble concentrate", "soluble liquid",
+                  "oil dispersion", "suspo-emulsion", "micro-emulsion", "capsule suspension"],
+        steps=["Raw material receiving & storage", "Dissolving / premixing", "Wet milling (SC only)",
+               "Emulsifying & blending", "Filtration & QC", "Filling & packing"],
+        utilities=[("Electricity", 60.0, "kWh", "Mixing, milling, filling (screening estimate)"),
+                   ("Water", 0.6, "m3", "Process and cleaning water")],
+        equipment=[
+            E("Solvent / active ingredient tanks", "tank", "tank_cone_roof", tank(10, "raw materials"), 0, 2),
+            E("Transfer pumps", "pump", "pump_centrifugal", pump(1.2, 25), 0, 3),
+            E("Premix / dissolving vessels", "reactor", "reactor_agitated", reactor(2, 0.5, 0), 1, 2),
+            E("Bead mill (suspension concentrates)", "crusher", None, none, 2),
+            E("Blending vessels", "reactor", "reactor_agitated", reactor(2, 0.4, 0), 3, 2),
+            E("Cartridge filters", "filter", None, none, 4),
+            E("Finished product tanks", "tank", "mix_tank", tank(0.5), 4, 2),
+            E("Filling & packing line (bottles, drums)", "packaging", None, none, 5),
+        ]),
     "generic_fluid": dict(
         name="Generic liquid / gas chemical process", rho=1.0, bulk=1.0, solid=False, keywords=[],
         steps=["Raw material receiving", "Preparation", "Reaction", "Separation", "Purification", "Storage"],
@@ -749,13 +793,22 @@ def _text(*parts) -> str:
 
 
 def recognize(product: str = "", industry: str = "", technology: str = "", description: str = "") -> dict:
-    """Return {family, name, how, matched, score, alternatives} for the described process."""
+    """Return {family, name, how, matched, score, alternatives, form} for the described process.
+
+    Order of evidence: a built-in template; then keywords (product name 2, technology/description 1,
+    industry 0.5); a formulation code in the product name (WDG, WP, SC, EC...) adds 3 to the matching
+    formulation family. The product's physical form (``forms.product_form``) then removes families of the
+    wrong phase when they rest only on the industry name, so an industry word cannot turn a granule plant
+    into a liquid one (a family named in the product text stays: milk powder is still dairy). A match that
+    rests only on the industry name is reported as weak."""
+    from ofa.knowledge.forms import product_form
     from ofa.knowledge.processes import find_template
+    form = product_form(product, technology, description)
     tid, _ = find_template(product, industry)
     if tid in TEMPLATE_FAMILY:
         fid = TEMPLATE_FAMILY[tid]
         return dict(family=fid, name=FAMILIES[fid]["name"], how=f"built-in template '{tid}'", matched=[product],
-                    score=10.0, alternatives=[])
+                    score=10.0, alternatives=[], form=form)
     prod = _text(product)
     detail = _text(technology, description)
     ind = _text(industry)
@@ -765,20 +818,41 @@ def recognize(product: str = "", industry: str = "", technology: str = "", descr
     scores = []
     for fid, F in FAMILIES.items():
         hits = [k for k in F["keywords"] if hit(k, prod) or hit(k, detail) or hit(k, ind)]
+        s = sum((2.0 if hit(k, prod) else 1.0 if hit(k, detail) else 0.5) + 0.15 * len(k.split()) for k in hits)
+        strong = any(hit(k, prod) or hit(k, detail) for k in hits)
+        if form["code"] and fid == ("agro_dry_formulation" if form["phase"] == "solid" else "agro_liquid_formulation"):
+            s, strong = s + 3.0, True
+            hits = [form["code"]] + hits
         if not hits:
             continue
-        # the product name counts most, then technology/description, the industry name least
-        s = sum((2.0 if hit(k, prod) else 1.0 if hit(k, detail) else 0.5) + 0.15 * len(k.split()) for k in hits)
-        scores.append((s, fid, hits))
+        scores.append((s, fid, hits, strong))
+    if form["phase"]:
+        want = form["phase"] == "solid"
+        # a family named in the product or technology text keeps its place (milk powder is still a dairy
+        # process); one found only through the industry name, or beaten by a formulation code, does not
+        def keep(x):
+            return bool(FAMILIES[x[1]].get("solid")) == want or (x[3] and not form["code"])
+        dropped = [x[1] for x in scores if not keep(x)]
+        scores = [x for x in scores if keep(x)]
+    else:
+        dropped = []
     scores.sort(key=lambda x: -x[0])
+    form_note = f"; product form: {form['phase']} ({', '.join(form['evidence'])})" if form["phase"] else ""
     if scores:
-        s, fid, hits = scores[0]
-        return dict(family=fid, name=FAMILIES[fid]["name"], how="keyword match", matched=hits, score=round(s, 2),
-                    alternatives=[f for _, f, _ in scores[1:4]])
+        s, fid, hits, strong = scores[0]
+        how = "keyword match" if strong else "industry name only (weak match: check it)"
+        return dict(family=fid, name=FAMILIES[fid]["name"], how=how + form_note, matched=hits, score=round(s, 2),
+                    alternatives=[f for _, f, _, _ in scores[1:4]], form=form)
     text = _text(product, industry, technology, description)
-    fid = "generic_solid" if any(h in text for h in _SOLID_HINTS) else "generic_fluid"
-    return dict(family=fid, name=FAMILIES[fid]["name"], how="no keyword matched: generic fallback", matched=[],
-                score=0.0, alternatives=[])
+    if form["phase"]:
+        fid = "generic_solid" if form["phase"] == "solid" else "generic_fluid"
+    else:
+        fid = "generic_solid" if any(h in text for h in _SOLID_HINTS) else "generic_fluid"
+    how = "no keyword matched: generic fallback" + form_note
+    if dropped:
+        how += f" (keyword families of the wrong phase set aside: {', '.join(FAMILIES[f]['name'] for f in dropped[:2])})"
+    return dict(family=fid, name=FAMILIES[fid]["name"], how=how, matched=[], score=0.0,
+                alternatives=[], form=form)
 
 
 def product_rate_tph(capacity_t_per_year: float, hours_per_day: float = 24, days_per_year: float = 330) -> float:

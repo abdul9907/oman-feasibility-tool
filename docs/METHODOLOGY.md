@@ -122,7 +122,9 @@ tanks, 8 other units). Items with no correlation (kilns, electrolysers, packagin
 granulators, cooling towers, boilers) get no cost until the user enters a quotation, and the page refuses to write
 the list to the assessment while such a gap remains.
 
-**Sizes are drafts.** The process family is recognised by keyword rules (20 families, 2 generic fallbacks); each item
+**Products the knowledge base does not know.** `ofa/knowledge/forms.py` reads the product's physical form from its name: CropLife formulation codes (WDG, WP, SC, EC, SL ...) and form words (granules, powder, liquid, emulsion ...). A formulation code adds 3 to the matching formulation family; families found only through the industry name that have the wrong phase are set aside, and an industry-only match is reported as weak. Quick Start shows the recognised family with a picker, and an optional recipe ("sulfur 80 %, kaolin 10 % @ 40") replaces the drafted raw materials: % of product ÷ (1 − 1 % process loss), or kg / t per t as typed; untyped prices stay labelled placeholders. The industry name is optional.
+
+**Sizes are drafts.** The process family is recognised by keyword rules (35 families, 2 generic fallbacks); each item
 is sized from the product rate (nameplate t/yr ÷ operating h/yr) with the rule written next to it (e.g. 15 days of
 storage, 0.45·√(t/h) column diameter) and labelled *AI draft – unverified size*. Claude may propose a list instead;
 its JSON is validated against the database (unknown correlations are dropped to quotation items, negative or missing

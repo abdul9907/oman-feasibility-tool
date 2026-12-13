@@ -65,7 +65,7 @@ if s == "Industry":
     options_custom("Industry", list(INDUSTRIES), "industry", number=False,
                    custom_label="Other (type it)", horizontal=False)
     if not W.get("industry"):
-        missing = "Choose or type an industry"
+        W["industry"] = "Other"   # optional: the product name drives recognition
 
 elif s == "Product":
     st.subheader("● What product will the facility manufacture?")

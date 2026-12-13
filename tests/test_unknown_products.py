@@ -1,0 +1,122 @@
+"""Products the knowledge base does not know (typed by a user, industry "Other" or blank) still draft a
+process of the right kind and run to a finite result."""
+import math
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from ofa.ai.drafter import apply_review, draft_project
+from ofa.data.apply import apply_location
+from ofa.data.registry import Registry
+from ofa.engine.cashflow import evaluate
+from ofa.knowledge import equipment as eq
+from ofa.knowledge.forms import parse_recipe, product_form
+
+ROOT = Path(__file__).resolve().parents[1]
+USER = {"elec_cost_reflective": 0.03, "natural_gas_industrial": 3.0, "land_salalah_fz": 1.0}
+
+# (product, expected phase or None when the name does not say)
+UNKNOWN = [
+    ("Sulfur 80 WDG", "solid"), ("sulphur 80% wdg fungicide", "solid"), ("Mancozeb 80 WP", "solid"),
+    ("Thiamethoxam 25 WG", "solid"), ("Glyphosate 41% SL", "fluid"), ("Imidacloprid 200 SC", "fluid"),
+    ("Lambda-cyhalothrin 5 ec", "fluid"), ("Copper oxychloride 50 WP", "solid"),
+    ("Granular sulfur bentonite fertilizer", "solid"), ("Frankincense oil", "fluid"), ("Date vinegar", "fluid"),
+    ("Camel milk powder", "solid"), ("Fish meal", "solid"), ("Citric acid crystals", "solid"),
+    ("Activated carbon pellets", "solid"), ("Rose water", "fluid"), ("Liquid hand soap", "fluid"),
+    ("Washing powder", "solid"), ("Gypsum plaster powder", "solid"), ("Salt tablets", "solid"),
+    ("Biodiesel from used cooking oil", "fluid"), ("Insulation boards", "solid"), ("Wood pellets", "solid"),
+    ("Bitumen emulsion", "fluid"), ("Chocolate bars", "solid"), ("Tomato paste", None),
+    ("Halwa (Omani sweet)", None), ("Dried lime (loomi)", None), ("Solar-grade silicon", None),
+    ("Aluminium cans", None), ("Desalination membranes", None), ("Activated carbon", None),
+    ("Magnesium hydroxide", None), ("Calcium chloride flakes", "solid"), ("Seaweed extract", None),
+    ("Animal feed pellets", "solid"), ("Glass wool", None), ("Paper cups", None), ("Ice cream", None),
+    ("Zinc sulphate monohydrate", None),
+]
+INDUSTRIES = ["Other", "", "Chemicals and petrochemicals"]
+
+
+@pytest.fixture(scope="module")
+def reg():
+    return Registry(":memory:")
+
+
+def _approve(d):
+    return apply_review(d, [dict(r, include=True) for r in d.proposals],
+                        {m["id"]: USER.get(m["id"], 1.0) for m in d.missing})
+
+
+@pytest.mark.parametrize("prod,phase", UNKNOWN, ids=[u[0][:22] for u in UNKNOWN])
+@pytest.mark.parametrize("ind", INDUSTRIES, ids=["other", "blank", "chem"])
+def test_unknown_product_drafts_the_right_phase_and_converges(reg, ind, prod, phase):
+    d = draft_project(ind, prod, 15000, "t/year", "sohar_ic", reg)
+    fam = eq.design_for(d.project)["family"] if d.template_id == "generic" else None
+    rec = eq.recognize(prod, ind)
+    named = rec["how"].startswith("keyword match") and not rec["form"]["code"]
+    if phase and fam and not named:
+        # an industry word can no longer give a granule plant a liquid process (or the reverse)
+        assert bool(eq.FAMILIES[fam].get("solid")) == (phase == "solid"), (prod, ind, fam)
+    p = _approve(d)
+    p.revenue.price = None
+    q, _ = apply_location(p, reg, "sohar_ic")
+    r = evaluate(q)
+    for k in ("tci", "msp", "unit_cost"):
+        v = r.value(k)
+        assert v is not None and math.isfinite(v) and v > 0, (prod, ind, k, v)
+
+
+@pytest.mark.parametrize("ind", INDUSTRIES + ["Fertilizers", "Agrochemicals"])
+def test_formulation_codes_pick_the_formulation_family(ind):
+    assert eq.recognize("Sulfur 80 WDG", ind)["family"] == "agro_dry_formulation"
+    assert eq.recognize("Mancozeb 80 WP", ind)["family"] == "agro_dry_formulation"
+    assert eq.recognize("Imidacloprid 200 SC", ind)["family"] == "agro_liquid_formulation"
+
+
+def test_lower_case_words_are_not_read_as_codes():
+    assert product_form("Bottled water in sc packs")["code"] is None     # "sc" without a strength
+    assert product_form("Sulfur 80 wdg")["code"] == "WDG"
+    assert product_form("Glyphosate 41%sl")["code"] == "SL"
+
+
+def test_industry_only_match_is_flagged_weak():
+    assert "weak" in eq.recognize("Activated carbon", "Chemicals and petrochemicals")["how"]
+
+
+def test_recipe_parsing():
+    lines, notes = parse_recipe("sulfur 80 %, sodium lignosulfonate 7 % @ 300; kaolin 13 % @ 40")
+    assert [r["name"] for r in lines] == ["Sulfur", "Sodium lignosulfonate", "Kaolin"]
+    assert lines[0]["sc"] == pytest.approx(0.80 / 0.99, abs=1e-4) and lines[0]["price"] is None
+    assert lines[1]["price"] == 300
+    assert not notes
+    lines, _ = parse_recipe("limestone 1.8 t\ncoal 120 kg @ 45")
+    assert lines[0]["sc"] == 1.8 and lines[1]["sc"] == pytest.approx(0.12) and lines[1]["price"] == 45
+    lines, notes = parse_recipe("urea 30, water 20")
+    assert len(lines) == 2 and notes                       # unitless shares that do not add up to 100 %
+    assert parse_recipe("???")[0] == []
+
+
+def test_recipe_and_family_choice_reach_the_draft(reg):
+    d = draft_project("Other", "Sulfur 80 WDG", 15000, "t/year", "sohar_ic", reg,
+                      recipe="sulfur 81 % @ 185, sodium lignosulfonate 7 % @ 300, kaolin 12 %")
+    raw = [m for m in d.project.opex.materials if m.category == "Raw materials"]
+    assert [m.name for m in raw] == ["Sulfur", "Sodium lignosulfonate", "Kaolin"]
+    assert raw[0].price == 185 and raw[2].price == 100.0               # placeholder, labelled
+    assert {m.category for m in d.project.opex.materials} >= {"Electricity", "Natural gas", "Water"}
+    assert d.project.process["family"] == "agro_dry_formulation"
+    assert any(f["name"] == "Sulfur" for f in d.project.process["feeds"])
+    d2 = draft_project("Other", "Sulfur 80 WDG", 15000, "t/year", "sohar_ic", reg, family="minerals")
+    assert d2.project.process["family"] == "minerals"
+
+
+def test_quick_start_with_other_industry_and_typed_product_runs():
+    at = AppTest.from_file(str(ROOT / "pages" / "0_Quick_Start.py"), default_timeout=120)
+    at.run()
+    at.selectbox(key="qs_ind").set_value("Other (type it)").run()
+    at.text_input(key="qs_prod_txt").set_value("Sulfur 80 WDG").run()
+    assert at.selectbox(key="qs_family").value == "agro_dry_formulation"
+    at.text_area(key="qs_recipe").set_value("sulfur 81 % @ 185, kaolin 19 % @ 40").run()
+    at.number_input(key="qs_cap").set_value(15000.0).run()
+    at.selectbox(key="qs_unit").set_value("t/year").run()
+    [b for b in at.button if b.label == "Draft my assessment"][0].click().run()
+    assert not at.exception, [e.message for e in at.exception]
+    assert at.session_state["qs_draft"].project.process["family"] == "agro_dry_formulation"
