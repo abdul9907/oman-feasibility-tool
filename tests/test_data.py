@@ -111,7 +111,8 @@ def test_large_consumer_needs_crt(reg):
     p = _project()
     p.opex.materials[0].specific_consumption = 500        # 500 MWh/yr > 100 MWh
     q, _ = apply_location(p, reg, "sezad_duqm")
-    assert q.opex.materials[0].price is None              # CRT unavailable: not guessed
+    assert q.opex.materials[0].price == pytest.approx(0.025)   # CRT unavailable: labelled initial estimate
+    assert q.provenance["opex.materials[0].price"] == "estimate:crt_initial"
     p.user_values["elec_cost_reflective"] = 0.03
     q, _ = apply_location(p, reg, "sezad_duqm")
     assert q.opex.materials[0].price == 0.03

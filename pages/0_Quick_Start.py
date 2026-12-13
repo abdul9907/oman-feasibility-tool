@@ -21,7 +21,8 @@ c1, c2 = st.columns(2)
 other = "Other (type it)"
 industry = c1.selectbox("1 ● Industry", list(INDUSTRIES) + [other], key="qs_ind")
 if industry == other:
-    industry = c1.text_input("Industry name", key="qs_ind_txt")
+    # an industry name is optional: the product name drives the draft
+    industry = c1.text_input("Industry name (optional)", key="qs_ind_txt") or "Other"
 prods = INDUSTRIES.get(industry, [])
 product = c2.selectbox("2 ● Product", prods + [other], key="qs_prod") if prods else other
 if product == other:
@@ -39,6 +40,24 @@ cap = c3.number_input("3 ● Production capacity", min_value=0.0, value=600.0, s
 unit = c4.selectbox("Unit", CAPACITY_UNITS, index=CAPACITY_UNITS.index("t/day"), key="qs_unit")
 locs = {l["id"]: l["name"] for l in reg.locations()}
 loc = c5.selectbox("4 ● Location in Oman", list(locs), format_func=locs.get, key="qs_loc")
+fam_choice = None
+if product and tid == "generic":
+    from ofa.knowledge import equipment as eq
+    rec = eq.recognize(product, industry or "")
+    fams = [f for f in eq.FAMILIES]
+    with st.container(border=True):
+        weak = "weak" in rec["how"] or rec["family"].startswith("generic")
+        st.markdown(f"**Recognised as:** {rec['name']}  \n<small>How: {rec['how']}</small>", unsafe_allow_html=True)
+        if weak:
+            st.warning("The recognition is weak for this product: check the process family below.")
+        fam_choice = st.selectbox("Process family (change it if the recognition is wrong)", fams,
+                                  index=fams.index(rec["family"]), format_func=lambda f: eq.FAMILIES[f]["name"],
+                                  key="qs_family")
+recipe = st.text_area(
+    "Recipe or main raw materials per tonne of product (optional)", key="qs_recipe", height=80,
+    placeholder="e.g. sulfur 80 %, sodium lignosulfonate 7 % @ 300, kaolin 13 % @ 40   or   limestone 1.8 t; coal 120 kg",
+    help="One ingredient per comma or line: name, amount and unit (% of product, kg or t per t of product). "
+         "Add '@ price' for a delivered price in OMR/t; prices left out stay labelled placeholders.")
 use_claude = bool(key) and tid == "generic" and st.checkbox(
     "Ask Claude to draft a process for this product (uses your API key; result is labelled as an unverified AI draft)")
 
@@ -51,7 +70,8 @@ if st.button("Draft my assessment", type="primary", disabled=not (industry and p
             except Exception as e:  # noqa: BLE001 - fall back to the offline draft
                 st.warning(f"Claude's draft could not be used ({e}); using the offline generic template.")
     try:
-        st.session_state["qs_draft"] = draft_project(industry, product, cap, unit, loc, reg, template=template)
+        st.session_state["qs_draft"] = draft_project(industry, product, cap, unit, loc, reg, template=template,
+                                                     family=fam_choice, recipe=recipe or "")
     except Exception as e:  # noqa: BLE001
         st.error(f"Could not draft this project: {e}")
 try:
@@ -104,11 +124,15 @@ edited = st.data_editor(view[["include", "group", "item", "value", "unit", "stat
 
 uv = {}
 if d.missing:
-    st.markdown("**Oman values not published: enter yours** (the tool never guesses these)")
+    st.markdown("**Oman values not published as an official figure.** Where the tool can build an initial "
+                "estimate from published figures it is filled in and labelled; change it to your own value "
+                "whenever you have one.")
     cols = st.columns(len(d.missing))
     for c, m in zip(cols, d.missing):
-        uv[m["id"]] = c.number_input(f"{m['name']} ({m['unit']})", min_value=0.0, value=None, format="%.4f",
-                                     key=f"qs_uv_{m['id']}", help=m["conditions"])
+        uv[m["id"]] = c.number_input(f"{m['name']} ({m['unit']})", min_value=0.0, value=m.get("estimate"),
+                                     format="%.4f", key=f"qs_uv_{m['id']}", help=m["conditions"])
+        if m.get("estimate") is not None:
+            c.caption(m["estimate_basis"])
         prm = reg.get(m["id"])
         if prm:
             h = how_to_obtain(prm)
@@ -125,6 +149,9 @@ if st.button("Approve draft and calculate", type="primary"):
     for r, (_, e) in zip(recs, edited.iterrows()):
         r["value"] = None if pd.isna(e["value"]) else float(e["value"]) if r["path"] else None
         r["include"] = bool(e["include"])
+    # an untouched estimate stays tagged as an estimate (applied by the location step), not as the user's value
+    uv = {k: v for k, v in uv.items()
+          if not any(m["id"] == k and m.get("estimate") is not None and v == m["estimate"] for m in d.missing)}
     try:
         p = apply_review(d, recs, uv)
     except ValueError as e:

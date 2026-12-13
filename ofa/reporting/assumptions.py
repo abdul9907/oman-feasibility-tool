@@ -32,6 +32,14 @@ def _basis(tag: str | None, reg: Registry) -> tuple[str, str, str, str]:
     if tag.startswith("document:"):
         src, _, pg = tag.split(":", 1)[1].rpartition(" p.")
         return "From an uploaded document, checked and approved by the user", src, f"page {pg}", ""
+    if tag == "estimate:crt_initial":
+        return ("Initial estimate from published tariffs (higher of OPWP 2026 bulk tariff and the 25 baisa/kWh "
+                "non-residential tariff); the real CRT is higher. Replace with your Nama CRT rate",
+                "OPWP BST 2026; APSR non-residential tariff", "2026-12-07", "https://omanpwp.om/public/BST/MISen.html")
+    if tag.startswith("estimate:gas"):
+        from ofa.data.estimates import gas_estimate
+        g = gas_estimate()
+        return (g["basis"], "Gulf News / Reuters (2012, 2014)", "2026-12-13", g["url"])
     if tag.startswith("estimate:crt"):
         return ("Estimate: OPWP 2026 bulk supply tariff for your operating hours (published) + your network and "
                 "supply charge", "OPWP Bulk Supply Tariff 2026", "2026-12-07", "https://omanpwp.om/public/BST/MISen.html")

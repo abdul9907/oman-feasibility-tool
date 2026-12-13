@@ -21,6 +21,7 @@ from ..models import CAPEX_FACTOR_PRESETS, ByProduct, EquipmentItem, MaterialLin
 from ..units import OperatingSchedule, rate_to_annual
 
 CLAUDE_DRAFT = "AI (Claude) draft – unverified"
+USER_RECIPE = "Your recipe"
 SOURCED = "Oman database (sourced)"
 UTILITY_UNITS = {"Electricity": "kWh", "Natural gas": "MMBtu", "Water": "m3"}
 CONSTRUCTION_PROFILES = {1: [1.0], 2: [0.4, 0.6], 3: [0.2, 0.4, 0.4], 4: [0.1, 0.3, 0.4, 0.2]}
@@ -43,7 +44,10 @@ def _row(group, item, path, value, unit, status, basis, list_key=None, editable=
 
 def draft_project(industry: str, product: str, capacity_value: float, capacity_unit: str,
                   location_id: Optional[str], reg: Registry, name: Optional[str] = None,
-                  template: Optional[dict] = None) -> Draft:
+                  template: Optional[dict] = None, family: Optional[str] = None, recipe: str = "") -> Draft:
+    """Draft a full project. ``family`` overrides the recognised process family of a product without a
+    template (the "Recognised as" picker on Quick Start). ``recipe`` ("sulfur 80 %, kaolin 10 % @ 40")
+    replaces the drafted raw materials with the user's own, per tonne of product."""
     if template is not None:
         tid, T, label = "claude", template, CLAUDE_DRAFT
     else:
@@ -51,6 +55,32 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
         label = "built-in template" if tid != "generic" else "generic template (product not in the knowledge base)"
     bas = (lambda b: CLAUDE_DRAFT if template is not None else b)
     warnings = []
+    rec = None
+    if tid == "generic":
+        from ..knowledge import equipment as eq
+        rec = eq.recognize(product, industry)
+        if family and family in eq.FAMILIES and family != rec["family"]:
+            rec = dict(rec, family=family, name=eq.FAMILIES[family]["name"], how="chosen by the user")
+        F = eq.FAMILIES[rec["family"]]
+        if F.get("utilities"):
+            # the family's own utility figures replace the generic template's
+            mats = [m for m in T["materials"] if m["category"] not in UTILITY_UNITS]
+            mats += [dict(name=n, category=n, unit=u, sc=v, basis=DRAFT, note=note, price=0.0, price_basis=None,
+                          imported=False, step=2) for n, v, u, note in F["utilities"]]
+            T = dict(T, materials=mats)
+    if recipe and recipe.strip():
+        from ..knowledge.forms import parse_recipe
+        lines, notes = parse_recipe(recipe)
+        warnings += notes
+        if lines:
+            utils = [m for m in T["materials"] if m["category"] in UTILITY_UNITS]
+            raw = [dict(name=r["name"], category="Raw materials", unit="t", sc=r["sc"], basis=USER_RECIPE,
+                        note=r["basis"], price=r["price"] if r["price"] is not None else 100.0,
+                        price_basis=USER_RECIPE if r["price"] is not None else PLACEHOLDER, imported=False, step=0)
+                   for r in lines]
+            T = dict(T, materials=raw + utils)
+            warnings.append(f"Raw materials taken from your recipe ({len(raw)} lines, per {T['unit']} of product). "
+                            "Prices you did not type are placeholders: replace them with quotations.")
     p = new_project(name or f"{product} plant")
     p.meta.industry, p.meta.product = industry, product
     p.meta.technology = T["technology"]
@@ -92,15 +122,16 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     if tid == "generic":
         # no built-in template: use the recognised process family for steps, preset and a typed,
         # correlation-costed equipment list (so each product gets its own process, not one generic plant)
-        from ..knowledge import equipment as eq
-        rec = eq.recognize(product, industry)
         family = rec["family"]
         F = eq.FAMILIES[family]
         p.capex.factor_preset = "solid" if F.get("solid") else "fluid"
         p.meta.technology = f"{F['name']} (process family recognised from the product name)"
+        what = ("Utilities are the family's screening figures" if F.get("utilities") else
+                "Utilities are generic placeholders")
+        what += "; raw materials come from your recipe." if recipe and recipe.strip() else \
+            "; raw materials are a generic placeholder: add a recipe or replace them with your process data."
         warnings.append(f"No built-in template for '{product}': process steps and equipment were drafted from "
-                        f"the recognised process family '{F['name']}' ({rec['how']}). Materials and utilities "
-                        "are generic placeholders: replace them with your process data.")
+                        f"the process family '{F['name']}' ({rec['how']}). {what}")
         rows += _family_equipment(p, eq, family, rec, bas)
     else:
         for i, (nm, cost) in enumerate(T["equipment"]):
@@ -257,8 +288,17 @@ def missing_location_values(p: Project, reg: Registry) -> list[dict]:
         if prm and prm["status"] in ("unavailable", "outdated") and pid not in p.user_values:
             if prm["status"] == "outdated" and prm.get("value") is not None:
                 continue
+            est = None
+            if pid == "elec_cost_reflective":
+                from ..data.estimates import crt_initial
+                est = crt_initial(p.spec.location_id, p.spec.hours_per_day,
+                                  (reg.get("elec_nonresidential_flat") or {}).get("value"))
+            elif pid == "natural_gas_industrial":
+                from ..data.estimates import gas_estimate
+                est = gas_estimate()
             res.append(dict(id=pid, name=prm["name"], unit=prm["unit"], url=prm.get("source_url") or "",
-                            org=prm.get("source_org") or "", conditions=prm.get("conditions") or ""))
+                            org=prm.get("source_org") or "", conditions=prm.get("conditions") or "",
+                            estimate=est["value"] if est else None, estimate_basis=est["basis"] if est else ""))
     return res
 
 

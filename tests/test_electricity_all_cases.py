@@ -52,7 +52,7 @@ def test_small_consumer_uses_flat_tariff_and_large_consumer_needs_crt(reg):
     assert q.opex.materials[0].price == pytest.approx(0.025)
     big = _plant(100, 100)
     q, rep = apply_location(big, reg, "sohar_ic")
-    assert q.opex.materials[0].price is None                         # CRT not in the database
+    assert q.provenance["opex.materials[0].price"] == "estimate:crt_initial"   # CRT not in the database
     big.user_values["elec_crt_network_charge"] = 0.010
     q, rep = apply_location(big, reg, "sohar_ic")
     assert q.provenance["opex.materials[0].price"] == "estimate:crt_bst_plus_network"
