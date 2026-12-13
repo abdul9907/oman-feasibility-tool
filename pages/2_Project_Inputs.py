@@ -38,8 +38,12 @@ def prov(path):
         return badge(prm["status"]) + f" <small>{prm['source_org']}</small>" if prm else ""
     if t == "user_supplied" or t.startswith("user_value:"):
         return badge("user_supplied")
-    if t.startswith("estimate:"):
+    if t == "estimate:crt_bst_plus_network":
         return '<span class="badge b-old">Estimate</span> <small>bulk tariff + your network charge</small>'
+    if t == "estimate:crt_initial":
+        return '<span class="badge b-old">Estimate</span> <small>from published tariffs: enter your CRT</small>'
+    if t.startswith("estimate:gas"):
+        return '<span class="badge b-old">Estimate</span> <small>2015 gas price + 3 %/yr: enter your offer</small>'
     if t.startswith("correlation:"):
         return f'<span class="badge b-sec">Cost correlation</span> <small>{t.split(":", 1)[1]}</small>'
     if t.startswith("document:"):
@@ -379,6 +383,9 @@ with tabs[5]:
                             f"{est['network_omr_kwh']:.4f} (your network/supply charge) = "
                             f"**{est['crt_omr_kwh']:.4f} OMR/kWh**.")
                 else:
+                    from ofa.data.estimates import crt_initial
+                    ini = crt_initial(p.spec.location_id, p.spec.hours_per_day)
+                    st.info(f"Using an initial estimate of **{ini['value']:.4f} OMR/kWh**. {ini['basis']}")
                     st.warning("The network and supply part is not published in a form the tool could retrieve. "
                                "Enter either your full CRT rate (*Electricity, Cost Reflective Tariff*) or the "
                                "*transmission, distribution and supply charges* below; the bulk tariff alone "

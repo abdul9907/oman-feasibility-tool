@@ -124,6 +124,8 @@ the list to the assessment while such a gap remains.
 
 **Products the knowledge base does not know.** `ofa/knowledge/forms.py` reads the product's physical form from its name: CropLife formulation codes (WDG, WP, SC, EC, SL ...) and form words (granules, powder, liquid, emulsion ...). A formulation code adds 3 to the matching formulation family; families found only through the industry name that have the wrong phase are set aside, and an industry-only match is reported as weak. Quick Start shows the recognised family with a picker, and an optional recipe ("sulfur 80 %, kaolin 10 % @ 40") replaces the drafted raw materials: % of product ÷ (1 − 1 % process loss), or kg / t per t as typed; untyped prices stay labelled placeholders. The industry name is optional.
 
+**Initial estimates for unpublished Oman prices.** When the official figure cannot be read (`ofa/data/estimates.py`), the tool starts from an estimate built only from published figures, tagged *Estimate* with its basis, and the user's value always replaces it. CRT (> 100 MWh/yr): the higher of the OPWP 2026 bulk supply tariff for the plant's hours and the 25 baisa/kWh non-residential tariff; the real CRT adds network and supply charges, so this is a low starting point. Industrial gas: 3.00 USD/MMBtu from 1 Jan 2015 (Gulf News / Reuters) × 1.03 per year (increase reported by Raysut Cement) = 4.15 USD/MMBtu for 2026.
+
 **Sizes are drafts.** The process family is recognised by keyword rules (35 families, 2 generic fallbacks); each item
 is sized from the product rate (nameplate t/yr ÷ operating h/yr) with the rule written next to it (e.g. 15 days of
 storage, 0.45·√(t/h) column diameter) and labelled *AI draft – unverified size*. Claude may propose a list instead;

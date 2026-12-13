@@ -288,8 +288,17 @@ def missing_location_values(p: Project, reg: Registry) -> list[dict]:
         if prm and prm["status"] in ("unavailable", "outdated") and pid not in p.user_values:
             if prm["status"] == "outdated" and prm.get("value") is not None:
                 continue
+            est = None
+            if pid == "elec_cost_reflective":
+                from ..data.estimates import crt_initial
+                est = crt_initial(p.spec.location_id, p.spec.hours_per_day,
+                                  (reg.get("elec_nonresidential_flat") or {}).get("value"))
+            elif pid == "natural_gas_industrial":
+                from ..data.estimates import gas_estimate
+                est = gas_estimate()
             res.append(dict(id=pid, name=prm["name"], unit=prm["unit"], url=prm.get("source_url") or "",
-                            org=prm.get("source_org") or "", conditions=prm.get("conditions") or ""))
+                            org=prm.get("source_org") or "", conditions=prm.get("conditions") or "",
+                            estimate=est["value"] if est else None, estimate_basis=est["basis"] if est else ""))
     return res
 
 

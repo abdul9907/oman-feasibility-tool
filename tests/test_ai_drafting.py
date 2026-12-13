@@ -67,14 +67,17 @@ def test_draft_runs_through_engine_and_needs_no_price(case, reg):
     assert bfd.png(p.process)[:4] == b"\x89PNG"
 
 
-def test_unavailable_oman_values_are_requested_not_guessed(reg):
+def test_unavailable_oman_values_are_requested_with_a_labelled_estimate(reg):
     d = draft_project("x", "Limestone / lime", 600, "t/day", "sezad_duqm", reg)
     assert {m["id"] for m in d.missing} == {"elec_cost_reflective", "natural_gas_industrial"}
-    from ofa.models import InputError
+    # each is offered with an initial estimate built from published figures, and its basis
+    assert all(m["estimate"] and m["estimate_basis"].startswith("Estimate") for m in d.missing)
     p = d.project.copy()
     p.revenue.price = 55.0
-    with pytest.raises(InputError):
-        evaluate(apply_location(p, reg, "sezad_duqm")[0])
+    q = apply_location(p, reg, "sezad_duqm")[0]
+    tags = {t for k, t in q.provenance.items() if k.startswith("opex.materials")}
+    assert {"estimate:crt_initial", "estimate:gas_2015_escalated"} <= tags
+    assert evaluate(q).value("npv") is not None
 
 
 def test_offline_draft_of_case_a_reproduces_the_case_study(reg):

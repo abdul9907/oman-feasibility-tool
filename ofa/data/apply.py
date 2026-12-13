@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from ..models import Project
 from ..units import OperatingSchedule, rate_to_annual
+from .estimates import crt_initial, gas_estimate
 from .electricity import crt_estimate, pattern_label
 from . import zone_rules
 from .registry import STATUS_LABEL, Registry
@@ -65,8 +66,10 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
     report: list[dict] = []
 
     def log(item, value, unit, tag, prm=None, note=""):
-        if tag.startswith("estimate"):
+        if tag == "estimate:crt_bst_plus_network":
             status = "Estimate: published 2026 bulk tariff + your network charge"
+        elif tag.startswith("estimate"):
+            status = "Estimate from published figures: replace with your value"
         elif prm and not tag.startswith("user"):
             status = STATUS_LABEL.get(prm["status"], tag)
         else:
@@ -175,10 +178,17 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
             crt_note += (f" + network/supply charge {est['network_omr_kwh'] * 1000:.2f} RO/MWh (yours) = "
                          f"{ev * 1000:.2f} RO/MWh estimated CRT")
         elif ev is None:
-            crt_note += (". Enter your CRT rate, or the network and supply charge to add to this bulk tariff "
-                         "(Location data tab)")
+            flat = (reg.get("elec_nonresidential_flat") or {}).get("value")
+            ini = crt_initial(location_id, p.spec.hours_per_day, flat)
+            ev, etag = ini["value"], "estimate:crt_initial"
+            crt_note += (". " + ini["basis"] + " Enter your CRT rate, or the network and supply charge to add to "
+                         "the bulk tariff (Location data tab)")
     wv, wprm, wtag = _value(reg, p, "water_commercial")
     gv, gprm, gtag = _value(reg, p, "natural_gas_industrial")
+    gas_note = ""
+    if gv is None:
+        g = gas_estimate()
+        gv, gtag, gas_note = g["value"], "estimate:gas_2015_escalated", g["basis"]
     usd = p.fx_rates.get("USD")
     for i, m in enumerate(p.opex.materials):
         path = f"opex.materials[{i}].price"
@@ -209,6 +219,5 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
         log("Water tariff", wv, (wprm or {}).get("unit", "OMR/m³"), wtag, wprm)
     if any(m.category == "Natural gas" for m in p.opex.materials):
         log("Natural gas price", gv, (gprm or {}).get("unit", "USD/MMBtu"), gtag, gprm,
-            "Gas lines may use MMBtu, GJ, MWh or therm" if gv is not None else
-            "Enter the price from your gas-supply offer")
+            (gas_note + " " if gas_note else "") + "Gas lines may use MMBtu, GJ, MWh or therm")
     return p, report

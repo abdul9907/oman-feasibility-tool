@@ -124,11 +124,15 @@ edited = st.data_editor(view[["include", "group", "item", "value", "unit", "stat
 
 uv = {}
 if d.missing:
-    st.markdown("**Oman values not published: enter yours** (the tool never guesses these)")
+    st.markdown("**Oman values not published as an official figure.** Where the tool can build an initial "
+                "estimate from published figures it is filled in and labelled; change it to your own value "
+                "whenever you have one.")
     cols = st.columns(len(d.missing))
     for c, m in zip(cols, d.missing):
-        uv[m["id"]] = c.number_input(f"{m['name']} ({m['unit']})", min_value=0.0, value=None, format="%.4f",
-                                     key=f"qs_uv_{m['id']}", help=m["conditions"])
+        uv[m["id"]] = c.number_input(f"{m['name']} ({m['unit']})", min_value=0.0, value=m.get("estimate"),
+                                     format="%.4f", key=f"qs_uv_{m['id']}", help=m["conditions"])
+        if m.get("estimate") is not None:
+            c.caption(m["estimate_basis"])
         prm = reg.get(m["id"])
         if prm:
             h = how_to_obtain(prm)
@@ -145,6 +149,9 @@ if st.button("Approve draft and calculate", type="primary"):
     for r, (_, e) in zip(recs, edited.iterrows()):
         r["value"] = None if pd.isna(e["value"]) else float(e["value"]) if r["path"] else None
         r["include"] = bool(e["include"])
+    # an untouched estimate stays tagged as an estimate (applied by the location step), not as the user's value
+    uv = {k: v for k, v in uv.items()
+          if not any(m["id"] == k and m.get("estimate") is not None and v == m["estimate"] for m in d.missing)}
     try:
         p = apply_review(d, recs, uv)
     except ValueError as e:

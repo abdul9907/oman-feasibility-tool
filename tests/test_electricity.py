@@ -38,7 +38,9 @@ def test_crt_needs_user_input_and_estimate_is_labelled():
     p.user_values.pop("elec_cost_reflective")
     i = next(i for i, m in enumerate(p.opex.materials) if m.category == "Electricity")
     q, _ = apply_location(p, reg, "sohar_ic")
-    assert q.opex.materials[i].price is None              # bulk tariff alone is never used as the CRT
+    # bulk tariff alone is never used as the CRT: the initial estimate is the higher of it and 25 baisa/kWh
+    assert q.opex.materials[i].price == pytest.approx(0.025)
+    assert q.provenance[f"opex.materials[{i}].price"] == "estimate:crt_initial"
     p.user_values["elec_crt_network_charge"] = 0.010
     q, rep = apply_location(p, reg, "sohar_ic")
     assert q.opex.materials[i].price == pytest.approx(elec.profile("MIS").annual_omr_kwh + 0.010)

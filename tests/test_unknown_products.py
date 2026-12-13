@@ -120,3 +120,22 @@ def test_quick_start_with_other_industry_and_typed_product_runs():
     [b for b in at.button if b.label == "Draft my assessment"][0].click().run()
     assert not at.exception, [e.message for e in at.exception]
     assert at.session_state["qs_draft"].project.process["family"] == "agro_dry_formulation"
+
+
+def test_tariff_estimates_are_labelled_and_overridable(reg):
+    from ofa.data.estimates import crt_initial, gas_estimate
+    g = gas_estimate(2026)
+    assert g["value"] == pytest.approx(3.0 * 1.03 ** 11, abs=0.01) and "Estimate" in g["basis"]
+    assert crt_initial("sohar_ic", 24)["value"] >= 0.025
+    d = draft_project("Other", "Sulfur 80 WDG", 15000, "t/year", "sohar_ic", reg)
+    q, rep = apply_location(_approve_untouched(d), reg, "sohar_ic")
+    gas = next(i for i, m in enumerate(q.opex.materials) if m.category == "Natural gas")
+    assert q.provenance[f"opex.materials[{gas}].price"] == "estimate:gas_2015_escalated"
+    assert any(r["status"].startswith("Estimate") for r in rep if r["item"] == "Natural gas price")
+    q.user_values["natural_gas_industrial"] = 5.0                       # the user's value wins
+    q, _ = apply_location(q, reg, "sohar_ic")
+    assert q.provenance[f"opex.materials[{gas}].price"] == "user_value:natural_gas_industrial"
+
+
+def _approve_untouched(d):
+    return apply_review(d, [dict(r, include=True) for r in d.proposals], {})
