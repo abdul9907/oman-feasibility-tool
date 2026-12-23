@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from ..models import InputError, Project
 
-VARIABLE_ORDER = ["Raw materials", "Electricity", "Water", "Natural gas", "Other utilities",
+VARIABLE_ORDER = ["Raw materials", "Electricity", "Water", "Natural gas", "LPG", "Other utilities",
                   "Packaging", "Logistics (variable)", "Sales & royalties", "Other variable"]
 FIXED_ORDER = ["Manpower", "Maintenance", "Insurance", "Land rental", "Plant overheads",
                "Logistics (fixed)", "Utilities (fixed)", "Other fixed"]

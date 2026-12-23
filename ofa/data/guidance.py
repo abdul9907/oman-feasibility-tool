@@ -70,6 +70,15 @@ HOW_TO_OBTAIN: dict[str, tuple[str, str]] = {
                                "Industrial gas is allocated by agreement. Submit a gas-allocation "
                                "request with annual and peak demand; use the price in the offer "
                                "(USD/MMBtu)."),
+    "lpg_industrial": ("Licensed LPG distributors in Oman",
+                       "Ask for a delivered bulk price in OMR/t for your monthly tonnage, and whether storage "
+                       "vessels and the vaporiser are included."),
+    "lpg_cp_propane": ("Saudi Aramco contract price (monthly)", "Read the month's propane price (USD/t) from a trade "
+                       "publication; it is an export reference, not an Oman tariff."),
+    "lpg_cp_butane": ("Saudi Aramco contract price (monthly)", "As above, butane."),
+    "lpg_filler_2017": ("Ministry of Energy and Minerals", "Ask whether the 2017 price to cylinder-filling companies "
+                        "still applies and whether factories can buy at it."),
+    "lpg_delivery": ("Licensed LPG distributors in Oman", "Ask for the delivery charge per tonne to your site."),
     "land_sezad_heavy": ("SEZAD (Duqm)", "Ask the zone for the current land lease rate for your "
                          "land-use class and plot size; the published figure is dated."),
     "land_sezad_medium": ("SEZAD (Duqm)", "As above, medium-industry class."),

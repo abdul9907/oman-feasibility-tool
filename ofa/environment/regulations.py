@@ -44,8 +44,62 @@ SOURCES = {
         title="2006 IPCC Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy, Ch. 2, Table 2.2: "
               "default CO₂ emission factor for natural gas 56,100 kg/TJ",
         url="https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf",
-        alt_url="", status="International default factor", note=""),
+        alt_url="", status="International default factor",
+        note="Also used for LPG: 63,100 kg/TJ and 47.3 TJ/Gg (IPCC 2006, Tables 2.2 and 1.2)."),
+    "PWP_2025": dict(
+        title="Nama Power and Water Procurement, 7-Year Statement 2025-2031 (issue 19), section 2.4, p. 25: "
+              "0.386 t CO₂/MWh for power generation in 2024",
+        url="https://www.omanpwp.om/storage/files/1/7-year-statement/69e47d33d1c1d.pdf", alt_url="",
+        status="Official source",
+        note="Generation only: network losses are not included. The company projects 0.253 t/MWh by 2031 as "
+             "renewable power grows."),
+    "MD48_2017": dict(
+        title="Ministerial Decision 48/2017, Regulations for Organizing Environmental Permitting (Art. 3 and Annex 1)",
+        url="https://faolex.fao.org/docs/pdf/oma130995E.pdf", alt_url="",
+        status="Sourced (unofficial English translation)",
+        note="Category A needs an environmental impact assessment (EIA) study; category B needs the application "
+             "form only, if the site is in an industrial estate, free zone or industrial port. A permit is valid "
+             "for up to three years."),
+    "OPAZ17_2021": dict(
+        title="OPAZ Decision 17/2021, Controls Regulating Environmental Permits in Special Economic Zones and Free "
+              "Zones (18 March 2021)",
+        url="https://opaz.gov.om/upload/files/en-regulations-for-the-regulation-of-issuance-of-environmental-permits.pdf",
+        alt_url="", status="Sourced (official English text)",
+        note="First category: environmental and social impact assessment (ESIA). Second: environmental management "
+             "plan. Third: general conditions. The zone can ask for an ESIA for any project it judges high risk."),
 }
+
+GRID_TCO2_PER_MWH = 0.386        # PWP 7-Year Statement 2025-2031, p. 25 (generation, 2024)
+
+# MD 48/2017 Annex 1: activities found in the published lists, by process family -> (category, wording in the Annex).
+# A family that is not listed here gets no category: the tool then says so instead of guessing.
+MD48_CATEGORY = {
+    "cement": ("A", "Manufacture of all kinds of cements"),
+    "concrete": ("A", "Manufacture of other articles of concrete or cement"),
+    "urea": ("A", "Manufacture of urea"), "ammonia": ("A", "Manufacture of nitrogenous fertilizers"),
+    "green_ammonia": ("A", "Manufacture of nitrogenous fertilizers"),
+    "ammonium_sulphate": ("A", "Manufacture of nitrogenous fertilizers"),
+    "sulfuric_acid": ("A", "Manufacture of inorganic acids except nitric acid"),
+    "syngas_methanol": ("A", "Manufacture of basic organic chemicals"),
+    "refining_distillation": ("A", "Refineries and fuel production"),
+    "air_separation": ("A", "Manufacture of industrial gases"), "hydrogen": ("A", "Manufacture of industrial gases"),
+    "co2_recovery": ("A", "Manufacture of industrial gases"),
+    "agro_dry_formulation": ("A", "Manufacture of fungicides and herbicides"),
+    "agro_liquid_formulation": ("A", "Manufacture of insecticides, fungicides and herbicides"),
+    "chlor_alkali": ("A", "Manufacture of alkalis"),
+    "pharma_solid": ("A", "Manufacture of pharmaceuticals for human use"),
+    "sterile_liquids": ("A", "Manufacture of pharmaceuticals for human use"),
+    "metals": ("A", "Iron and steel production, non-ferrous smelting and casting"),
+    "lime_calcination": ("B", "Manufacture of quicklime, slaked lime and hydraulic lime"),
+    "lime_hydration": ("B", "Manufacture of quicklime, slaked lime and hydraulic lime"),
+    "bottling": ("B", "Production and bottling of mineral water"),
+    "polymer_processing": ("B", "Manufacture of plastic products"),
+}
+# OPAZ Decision 17/2021 Appendix 1, first category: "oil refineries and chemical/petrochemical industries"
+OPAZ_FIRST = {"urea", "ammonia", "green_ammonia", "ammonium_sulphate", "sulfuric_acid", "syngas_methanol",
+              "refining_distillation", "chlor_alkali", "hydrogen_peroxide", "agro_dry_formulation",
+              "agro_liquid_formulation", "biodiesel"}
+OPAZ_ZONES = {"sezad_duqm", "sohar_fz", "salalah_fz", "mazunah_fz"}
 
 # MD 118/2004 Annex, maximum allowable emission limits at the stack, g/m³ (stored as mg/m³ = g/m³ × 1000)
 # category -> [(pollutant key, label, limit mg/m³, note)]

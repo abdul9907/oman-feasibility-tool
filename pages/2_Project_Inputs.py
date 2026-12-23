@@ -8,7 +8,7 @@ from ofa import freshness
 freshness.refresh_if_changed()   # never run a new page with modules from before an update
 
 from ofa.data import electricity as elec
-from ofa.data import zone_rules
+from ofa.data import lpg, zone_rules
 from ofa.data.apply import annual_electricity_kwh
 from ofa.defaults import DEFAULT_ASSUMPTIONS
 from ofa.models import (CAPEX_FACTOR_PRESETS, CAPEX_FACTOR_REFERENCE, ByProduct, CostLine,
@@ -48,6 +48,8 @@ def prov(path):
         return '<span class="badge b-old">Estimate</span> <small>from published tariffs: enter your CRT</small>'
     if t.startswith("estimate:gas"):
         return '<span class="badge b-old">Estimate</span> <small>2015 gas price + 3 %/yr: enter your offer</small>'
+    if t.startswith("estimate:lpg"):
+        return '<span class="badge b-old">Estimate</span> <small>LPG reference price: enter your quotation</small>'
     if t.startswith("correlation:"):
         return f'<span class="badge b-sec">Cost correlation</span> <small>{t.split(":", 1)[1]}</small>'
     if t.startswith("document:"):
@@ -211,7 +213,7 @@ with tabs[2]:
     st.markdown("**Variable inputs: materials and utilities** (consumption per unit of product × "
                 "price). Electricity, water and gas prices come from the location data unless "
                 "you edit them.")
-    cats = ["Raw materials", "Electricity", "Water", "Natural gas", "Other utilities", "Packaging",
+    cats = ["Raw materials", "Electricity", "Water", "Natural gas", "LPG", "Other utilities", "Packaging",
             "Other variable"]
     mt = pd.DataFrame([vars(m) for m in p.opex.materials] or [vars(MaterialLine("", 0, "t", 0))])
     mt = st.data_editor(mt, num_rows="dynamic", use_container_width=True, key="mt", column_config={
@@ -395,7 +397,8 @@ with tabs[5]:
                                "*transmission, distribution and supply charges* below; the bulk tariff alone "
                                "would understate the cost.")
     need = [prm for prm in reg.parameters() if prm["status"] in ("unavailable", "outdated")
-            and prm["location"] in ("oman", "madayn", p.spec.location_id, *p.spec.compare_locations)]
+            and prm["location"] in ("oman", "madayn", p.spec.location_id, *p.spec.compare_locations)
+            and (prm["category"] != "LPG" or (lpg.uses(p, "LPG") and prm["status"] == "unavailable"))]
     for prm in need:
         c1, c2 = st.columns([2, 1])
         c1.markdown(f"{badge(prm['status'])} **{prm['name']}** ({prm['unit']})<br><small>{prm['limitations']}</small>",

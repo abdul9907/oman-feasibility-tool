@@ -208,10 +208,17 @@ elif s == "Utilities":
     c1, c2, c3 = st.columns(3)
     W["elec"] = c1.number_input(f"Electricity (kWh/{base_unit})", 0.0, value=float(W.get("elec", 0.0)))
     W["water"] = c2.number_input(f"Water (m³/{base_unit})", 0.0, value=float(W.get("water", 0.0)))
-    W["gas"] = c3.number_input(f"Natural gas (MMBtu/{base_unit})", 0.0, value=float(W.get("gas", 0.0)))
+    W["gas"] = c3.number_input(f"Fuel heat (MMBtu/{base_unit})", 0.0, value=float(W.get("gas", 0.0)))
     if W["gas"] > 0:
-        st.warning("No public industrial gas price was found for Oman: you will be asked to enter "
-                   "the price from your gas-supply offer.")
+        W["fuel"] = st.radio("Which fuel supplies this heat?", ["Natural gas", "LPG"], horizontal=True,
+                             index=["Natural gas", "LPG"].index(W.get("fuel", "Natural gas")))
+        if W["fuel"] == "LPG":
+            st.info("LPG replaces the gas at equal heat (44.8 MMBtu per tonne). Oman publishes no LPG tariff for "
+                    "factories: the tool starts from the Aramco contract price as a labelled estimate, and you can "
+                    "enter a supplier's price on the *Fuel: gas or LPG* page.")
+        else:
+            st.info("Oman publishes no industrial gas tariff: the tool starts from a labelled estimate, and you can "
+                    "enter the price from your gas-supply offer under *Location data*.")
 
 elif s == "Manpower":
     st.subheader("○ How many people will the plant employ?")
@@ -322,6 +329,9 @@ elif s == "Review":
                "on the Project Overview page, where everything can be edited.")
     if st.button("Create assessment and calculate", type="primary"):
         p = project_from_answers(W)
+        if W.get("fuel") == "LPG" and W.get("gas", 0) > 0:
+            from ofa.data import lpg
+            p = lpg.to_lpg(p, registry())[0]
         set_project(p)
         st.session_state["wiz_step"] = 0
         st.switch_page("pages/3_Results_Dashboard.py")

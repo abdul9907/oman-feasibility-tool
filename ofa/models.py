@@ -112,7 +112,7 @@ class MaterialLine:
     price: float                           # OMR per material unit (ex-VAT, CIF if imported)
     imported: bool = False
     duty_exempt: bool = False
-    category: str = "Raw materials"        # Raw materials | Electricity | Water | Natural gas |
+    category: str = "Raw materials"        # Raw materials | Electricity | Water | Natural gas | LPG |
                                            # Other utilities | Packaging | Other variable
     fixed_annual_consumption: float = 0.0  # consumption independent of output (fixed cost)
 
@@ -264,6 +264,10 @@ class Project:
     # licence_date "YYYY-MM-DD", omanisation_pct (0-100), excluded_sector bool, special_activity str,
     # extensions_assumed 0-2, strategic bool, rent_free_years int
     zone_terms: dict = field(default_factory=dict)
+    # fuel choice (see ofa.data.lpg): choice "Natural gas" | "LPG", lpg_basis, storage_days
+    fuel: dict = field(default_factory=dict)
+    # published references found for a typed product (see ofa.research): {"product", "retrieved", "sources": [...]}
+    research: dict = field(default_factory=dict)
 
     # -- serialisation --------------------------------------------------------------------
     def to_dict(self) -> dict:

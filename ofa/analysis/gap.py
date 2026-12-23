@@ -19,7 +19,7 @@ from scipy.optimize import brentq
 
 from ..engine import evaluate
 from ..models import InputError, Project
-from .levers import LEVERS, apply_lever
+from .levers import LEVERS, apply_lever, with_fuels
 
 GAP_LEVERS = ["selling_price", "capex", "raw_material_price", "utilization", "electricity_price",
               "gas_price", "labour_cost", "fixed_opex"]
@@ -62,7 +62,7 @@ def required_change(p: Project, lever: str) -> dict:
 
 
 def gap_table(p: Project, levers: list[str] | None = None) -> pd.DataFrame:
-    rows = [required_change(p, lv) for lv in (levers or GAP_LEVERS)]
+    rows = [required_change(p, lv) for lv in (levers or with_fuels(p, GAP_LEVERS))]
     df = pd.DataFrame(rows)
     df["abs_change"] = df.change.abs()
     return df.sort_values("abs_change", na_position="last").drop(columns="abs_change")

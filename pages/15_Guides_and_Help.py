@@ -25,7 +25,7 @@ sec = st.segmented_control("Section", list(SECTIONS), format_func=SECTIONS.get,
 
 if sec == "guide":
     st.markdown("""
-**1 · Define the project.** *New assessment (quick start)* asks four questions (industry, product, capacity,
+**1 · Define the project.** *New assessment (quick start)* asks five questions (fuel, industry, product, capacity,
 location). The assistant drafts every other input from the process knowledge base, each row labelled with its basis
 (stoichiometric, draft, placeholder or sourced Oman data); you approve the table. The *Detailed setup wizard*
 asks the 16 questions one by one instead. *Upload template or PDF* reads an Excel template or quotation PDFs

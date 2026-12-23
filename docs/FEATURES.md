@@ -3,7 +3,7 @@
 Detailed feature list, AI settings, data gaps and code layout of the Oman Industrial Feasibility Assistant. For installing and running the tool see the [README](../README.md).
 
 ## 1. Using the tool
-1. **Home → Start new assessment (Quick Start)**: answer four questions (industry, product, capacity,
+1. **Home → Start new assessment (Quick Start)**: answer five questions (fuel, industry, product, capacity,
    location). The AI assistant drafts every other input (process steps, raw materials and utilities,
    equipment, staffing, site, financing) plus a block flow diagram. Each value shows its status
    (stoichiometric, Oman database, AI draft – unverified, or placeholder price). Edit or untick anything,
@@ -17,7 +17,9 @@ Detailed feature list, AI settings, data gaps and code layout of the Oman Indust
 4. **Scenarios / Sensitivity / Location Comparison**: what-if analysis.
 5. **AI Assistant**: automatic insights and a chat that works offline (answers built from the
    engine results); with an API key, Claude answers open-ended questions.
-6. **Report**: download the PDF report and the Excel workbook.
+6. **Report**: download the PDF report, the Excel workbook (with charts and an NPV check formula) and an editable
+   PowerPoint deck. **Fuel: gas or LPG** (Step 1) switches the fuel and compares both; **Evidence & price search** (Step 2)
+   shows what supports the result and looks up prices in trade statistics.
 7. **Projects**: save, reopen, download or upload assessments; open the four sample projects (A quicklime,
    B bottled water, C integrated hydrated lime: initially infeasible with five alternatives, D hydrated lime
    from purchased quicklime: feasible, built from the wizard answers in `samples/wizard_answers.py`).
@@ -46,7 +48,7 @@ Detailed feature list, AI settings, data gaps and code layout of the Oman Indust
    charge to get a labelled estimate. Any operating hours (1–24 h/day) are priced hour by hour; electricity
    lines may be in kWh, MWh or GJ, gas lines in MMBtu, GJ, MWh or therm.
 14. **Environmental assessment** (Step 3): annual CO₂ (natural gas by the IPCC 2006 factor, process CO₂,
-   electricity with your grid factor), process emissions and wastes; stack concentrations compared with
+   electricity with the published 2024 Oman grid factor or your own), process emissions and wastes; stack concentrations compared with
    MD 118/2004 limits, stack height with its minimum, and sea discharge with MD 159/2005; corrective measures
    for every exceedance. Until you enter vendor design values, typical uncontrolled values (AI draft,
    unverified) show whether abatement is needed.

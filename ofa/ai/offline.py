@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 
 from ..analysis import locations, scenarios, sensitivity
-from ..analysis.levers import LEVERS
+from ..analysis.levers import LEVERS, with_fuels
 from ..data.registry import Registry
 from ..defaults import GLOSSARY
 from ..engine.cashflow import Results
@@ -68,6 +68,7 @@ def answer(question: str, p: Project, r: Results, reg: Registry) -> str:
     if re.search(r"driv|sensitiv|tornado|most|influen", q):
         lev = [k for k in ["selling_price", "utilization", "capex", "raw_material_price", "electricity_price",
                            "gas_price", "labour_cost"] if k in LEVERS]
+        lev = with_fuels(p, lev)
         if p.revenue.price is None:
             lev = [k for k in lev if k != "selling_price"]
             df, base = sensitivity.tornado(p, lev, 0.2, metric="msp")

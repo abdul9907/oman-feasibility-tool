@@ -7,6 +7,7 @@ from ofa import freshness
 freshness.refresh_if_changed()   # never run a new page with modules from before an update
 
 from ofa.ai.drafter import process_for
+from ofa.analysis.evidence import assess
 from ofa.reporting import bfd
 from ofa.reporting.assumptions import register, unverified_count
 from ofa.reporting.cashflow_statement import long_table, statement
@@ -55,9 +56,14 @@ for row in range(0, len(cards), 5):
         c.markdown(kpi(l, v, s), unsafe_allow_html=True)
 
 npv = I["npv"].value
-if npv is not None:
+ev = assess(p, r)
+if npv is not None and ev.positive is None:
+    st.warning(f"**{ev.verdict}** Open *Evidence & price search* to see what to replace and to look up prices.")
+elif npv is not None:
     verdict = ("**Preliminary verdict: economically attractive at these assumptions** (NPV > 0)."
                if npv > 0 else "**Preliminary verdict: not attractive at these assumptions** (NPV < 0).")
+    if ev.npv_low_cost is not None:
+        verdict = f"**Preliminary verdict:** {ev.verdict}"
     st.info(verdict + " This is a screening-level estimate; see the sensitivity and scenario pages "
             "before drawing conclusions.")
 

@@ -25,6 +25,7 @@ from ..data.registry import STATUS_LABEL  # noqa: E402
 from ..models import CAPEX_FACTOR_REFERENCE  # noqa: E402
 from ..ai.drafter import process_for  # noqa: E402
 from . import bfd  # noqa: E402
+from ..analysis.evidence import recommendation  # noqa: E402
 from .bundle import ReportBundle  # noqa: E402
 from .assumptions import register  # noqa: E402
 from .cashflow_statement import COMPONENT_COLOR, COMPONENTS, long_table  # noqa: E402
@@ -152,12 +153,8 @@ def build_pdf(b: ReportBundle) -> bytes:
 
     # ---- 1 Executive summary
     npv = v("npv")
-    verdict = ("The project appears economically attractive at the stated assumptions (positive NPV)."
-               if npv and npv > 0 else
-               "The project does not earn the required return at the stated assumptions."
-               if npv is not None else
-               "No selling price was given; the minimum selling price indicates the price the product "
-               "must achieve.")
+    ev = b.evidence
+    verdict = ev.verdict
     story += [P("1. Executive summary", H1), P(verdict, B), Spacer(1, 4)]
     story.append(table([["Indicator", "Value", "Indicator", "Value"],
                         ["Total capital investment", omr(v("tci")), "NPV (project)", omr(npv)],
@@ -226,6 +223,12 @@ def build_pdf(b: ReportBundle) -> bytes:
                          x.Source, x.Date] for x in areg.itertuples()],
                        [3.4 * cm, 1.6 * cm, 1.9 * cm, 3.6 * cm, 4.2 * cm, 2.1 * cm], font=6.5))
     story.append(Spacer(1, 4))
+    story.append(P("How well supported the costs are (share of annual cost, investment spread over the project life): "
+                   + "; ".join(f"{k.lower()} {x:.0%}" for k, x in ev.shares.items()) + f". Evidence grade: <b>{ev.grade}</b>.", B))
+    if ev.to_replace:
+        story.append(P("Placeholders that matter most: " + "; ".join(
+            f"{escape(x['item'])} ({x['share']:.0%})" for x in ev.to_replace) + ".", B))
+    story.append(Spacer(1, 4))
     mats = [["Input", "Category", "Consumption per unit product", "Price (OMR/unit)", "Provenance"]]
     for i, m in enumerate(p.opex.materials):
         mats.append([m.name, m.category, f"{m.specific_consumption:g} {m.unit}",
@@ -269,6 +272,18 @@ def build_pdf(b: ReportBundle) -> bytes:
     rows.append(["Total", "", f"{total_opex:,.0f}", num(total_opex / row.saleable_production, 3), "100 %"])
     story.append(table(rows, [5.5 * cm, 2 * cm, 3 * cm, 3 * cm, 2.5 * cm]))
     story.append(fig_img(_hbar(r.opex_breakdown, "OPEX breakdown", "OMR/yr"), 15 * cm))
+
+    if b.fuel_table is not None:
+        story.append(P("Natural gas against LPG", H2))
+        ft = b.fuel_table
+        story.append(table([["Fuel case", "Price (OMR/MMBtu)", "Fuel cost (OMR/yr)", "TCI (OMR)", "MSP (OMR/" + u + ")",
+                             "NPV (OMR)"]] +
+                           [[x["Fuel"], num(x["Price (OMR/MMBtu)"]), num(x.get("Fuel cost (OMR/yr)"), 0),
+                             num(x.get("TCI (OMR)"), 0), num(x.get("MSP (OMR/unit)")), num(x.get("NPV (OMR)"), 0)]
+                            for x in ft.astype(object).where(ft.notna(), None).to_dict("records")], font=7.5))
+        story.append(P("Same heat in both cases; the LPG case includes storage vessels and a vaporiser allowance. Oman "
+                       "publishes no industrial LPG tariff, so unless a quotation was entered the LPG price is a Gulf "
+                       "export reference.", SM))
 
     # ---- 8 Revenue
     story += [P("8. Revenue estimation", H1),
@@ -377,7 +392,7 @@ def build_pdf(b: ReportBundle) -> bytes:
                                for val in st_[k]])
     story.append(Spacer(1, 4))
     story.append(table(rows))
-    if "NPV (OMR)" in st_:
+    if "NPV (OMR)" in st_ and st_["NPV (OMR)"].notna().all():
         fig, ax = _ax("NPV by scenario", "OMR")
         ax.bar(list(st_.index), st_["NPV (OMR)"], color=[SERIES[2], SERIES[0], SERIES[1]])
         story.append(fig_img(fig, 12 * cm))
@@ -416,6 +431,28 @@ def build_pdf(b: ReportBundle) -> bytes:
                                for x in lt[c]])
         story.append(table(rows, font=7))
 
+    # ---- Environmental screening
+    E_ = b.env
+    pm = E_["permit"]
+    story += [P("Environmental screening", H1),
+              P(f"CO₂: {E_['co2_direct']:,.0f} t/yr direct and {E_['co2_indirect']:,.0f} t/yr from purchased electricity"
+                + (f", {E_['co2_per_unit']:,.3g} t per {E_['base_unit']} of product" if E_["co2_per_unit"] else "")
+                + f". Permit route: <b>{pm['category']}</b> ({pm['authority']}). {pm['basis']}. To submit: {pm['submit']}.", B)]
+    if E_["air"]:
+        story.append(table([["Pollutant", "Expected (mg/m³)", "Limit (mg/m³)", "Before control", "With typical control"]] +
+                           [[x["pollutant"], "n/a" if x["value_mg_m3"] is None else f"{x['value_mg_m3']:,.0f}", f"{x['limit_mg_m3']:,.0f}", x["status"],
+                             "" if x["value_after"] is None else f"{x['value_after']:,.0f}: {x['after_status'].lower()}"]
+                            for x in E_["air"]], [5 * cm, 2.8 * cm, 2.6 * cm, 3 * cm, 3.8 * cm], font=7))
+        story.append(Spacer(1, 4))
+    story.append(table([["Aspect", "Before", "Mitigation", "After"]] +
+                       [[x["aspect"], f"{x['band']} ({x['score']})", x["mitigation"],
+                         f"{x['residual_band']} ({x['residual']})"] for x in E_["register"]],
+                       [4.6 * cm, 2 * cm, 8.4 * cm, 2 * cm], font=7))
+    for t in E_["gaps"]:
+        story.append(P("• Not known yet: " + escape(t), SM))
+    story.append(P("Scores are likelihood × severity (1 to 25), a screening judgement and not an EIA. Limits: "
+                   + "; ".join(sorted({x["title"] for x in E_["sources"].values()})) + ".", SM))
+
     # ---- 16 Risks
     story += [P("16. Project risks and uncertainties", H1)]
     for line in b.insights.get("Risks", []):
@@ -439,9 +476,7 @@ def build_pdf(b: ReportBundle) -> bytes:
     # ---- 18 Conclusion
     story += [P("18. Conclusion and preliminary investment recommendation", H1)]
     if npv is not None:
-        rec = ("Proceed to a detailed feasibility study, prioritising the information listed below." if npv > 0 else
-               "Do not proceed on the current assumptions; revisit the main cost drivers, price and scale, or the location.")
-        story.append(P(f"{verdict} <b>Preliminary recommendation:</b> {rec}", B))
+        story.append(P(f"{verdict} <b>Preliminary recommendation:</b> {recommendation(ev)}", B))
     story.append(P("Before a detailed study, obtain:", B))
     for line in b.insights.get("Before a detailed study, obtain", []):
         story.append(P("• " + line, B))
