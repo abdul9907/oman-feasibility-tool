@@ -2,7 +2,7 @@
 
 Source of every coefficient: Seider, W. D.; Lewin, D. R.; Seader, J. D.; Widagdo, S.; Gani, R.; Ng, K. M. (2017).
 *Product and Process Design Principles*, 4th ed., Wiley, chapter 16 (cost accounting and capital cost estimation),
-as implemented and cited in the open-source, peer-reviewed BioSTEAM package (v2.56.1, MIT licence; Cortes-Pena et
+as implemented and cited in the open-source, peer-reviewed BioSTEAM package (v2.56.1, UIUC/NCSA open source licence; Cortes-Pena et
 al., ACS Sustainable Chem. Eng. 2020, 8, 3302). The file and function given for each entry can be opened to check
 the numbers. Units inside each correlation are the textbook's (ft², gpm, ft, hp, lb, gal); the user enters SI units
 and the conversion is shown.

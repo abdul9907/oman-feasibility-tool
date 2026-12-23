@@ -91,7 +91,7 @@ with tab_db:
     count = {b: sum(c.basis == b for c in CORRELATIONS.values()) for b in ("published", "screening", "factor")}
     st.markdown(f"**{len(CORRELATIONS)} types of equipment, in three groups that the tool never mixes:**\n\n"
                 f"- **{count['published']} with a published cost equation.** Sources: Seider, Lewin, Seader, Widagdo, Gani & Ng (2017), "
-                "*Product and Process Design Principles*, 4th ed., Wiley, chapter 16, as coded in BioSTEAM 2.56.1 (MIT licence, "
+                "*Product and Process Design Principles*, 4th ed., Wiley, chapter 16, as coded in BioSTEAM 2.56.1 (Illinois/NCSA open source licence, "
                 "[github.com/BioSTEAMDevelopmentGroup/biosteam](https://github.com/BioSTEAMDevelopmentGroup/biosteam)), and the equations "
                 "collected in OpenPyTEA (MIT licence, [github.com/pbtamarona/OpenPyTEA](https://github.com/pbtamarona/OpenPyTEA)). "
                 "The 'Check in' column names the file, so every number can be traced.\n"
