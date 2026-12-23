@@ -23,12 +23,12 @@ Bitumen emulsion | bitumen | 40 | bitumen:.6,cationic:.006,hcl:.002 | 12,.25,.4 
 Biodiesel (used cooking oil); biodiesel, fame | biodiesel | 50 | uco:1.03,methanol:.11,naoh:.006,h2so4:.01 | 45,1.8,.4 | 382600@1150 | rx=C57H104O6 + 3 CH3OH -> 3 C19H36O2 + C3H8O3;by=crude glycerine:.1@250
 Fuel ethanol (grain); bioethanol, fuel ethanol | ethanol_ferm | 80 | corn:3.1,culture:.0006,h2so4:.01 | 300,14,8 | 220720@800 | rx=C6H12O6 -> 2 C2H5OH + 2 CO2;by=distillers dried grains:.95@230
 Ethanol from date by-products; date ethanol | ethanol_ferm | 15 | datew:4.4,culture:.0008,h2so4:.02 | 280,12,10 | 220710@850 | rx=C6H12O6 -> 2 C2H5OH + 2 CO2;by=animal feed residue:.9@90
-Gas-to-liquids synthetic fuels; gtl, synthetic fuel | gas_to_liquid | 500 | ng:1.75,catal:.0002 | 60,4,3 | 271019@900 | rx=CO + 2 H2 -> CH2 + H2O;feedgas;co2=1
+Gas-to-liquids synthetic fuels; gtl, synthetic fuel | gas_to_liquid | 500 | ng:1.75,catal:.0002 | 60,4,3 | 271019@900 | rx=CO + 2 H2 -> CH2 + H2O;rawgas;co2=1
 E-methanol (green methanol); green methanol, e-methanol | green_fuel | 100 | h2:.19,co2:1.4,catal:.00005 | 700,0,2 | 290511@950 | rx=CO2 + 3 H2 -> CH3OH + H2O;x=.5
-LPG recovery from natural gas; lpg extraction, natural gas liquids, ngl | gas_processing | 300 | ng:1.12 | 90,2.5,.3 | 271112@560 | feedgas
+LPG recovery from natural gas; lpg extraction, natural gas liquids, ngl | gas_processing | 300 | ng:1.12 | 90,2.5,.3 | 271112@560 | rawgas
 LPG cylinder filling plant; lpg bottling, cooking gas cylinders | lpg_bottling | 30 | lpg:1.005 | 12,0,.05 | 271113@720 |
-Liquefied natural gas (small scale); lng, small scale lng | lng | 100 | ng:1.05 | 480,.5,.3 | 271111@600 | feedgas
-Compressed natural gas station supply; cng | lng | 30 | ng:1.01 | 180,0,.05 | 271121@420 | x=.35;feedgas
+Liquefied natural gas (small scale); lng, small scale lng | lng | 100 | ng:1.05 | 480,.5,.3 | 271111@600 | rawgas
+Compressed natural gas station supply; cng | lng | 30 | ng:1.01 | 180,0,.05 | 271121@420 | x=.35;rawgas
 Sulphur recovery from acid gas (Claus); claus sulphur, sulphur recovery | sulfuric_acid | 100 | acidgas:1.12,catal:.0001 | 60,.5,1 | 250300@185 | rx=2 H2S + O2 -> 2 S + 2 H2O;by=steam:2@12;x=.9
 Refuse-derived and waste plastic pyrolysis oil; pyrolysis oil, plastic to fuel | tyre_recycle | 15 | plw:1.35 | 250,2,.3 | 271019@600 | by=carbon residue:.12@60
 Biomass pellets (palm fronds); wood pellets, biomass pellets | wood_pellet | 30 | palmres:1.25 | 130,1,.05 | 440131@190 | B
@@ -41,7 +41,7 @@ Oxygen and nitrogen (air separation); oxygen / nitrogen (air separation), oxygen
 Argon; liquid argon | air_separation | 10 | actc:.00001 | 1200,0,3 | 280421@420 | x=1.8;by=liquid nitrogen and oxygen:3@60
 Nitrogen (PSA generation) | cylinder_gas | 40 | actc:.00005 | 350,0,.5 | 280430@110 | x=1.2
 Medical oxygen (cylinders and liquid); medical oxygen | cylinder_gas | 10 | o2:1.05 | 180,0,.3 | 280440@320 |
-Hydrogen (steam reforming); blue hydrogen, steam reforming hydrogen, grey hydrogen | hydrogen | 50 | ng:2.8,catal:.0003 | 600,45,10 | 280410@2100 | rx=CH4 + 2 H2O -> CO2 + 4 H2;feedgas
+Hydrogen (steam reforming); blue hydrogen, steam reforming hydrogen, grey hydrogen | hydrogen | 50 | ng:2.8,catal:.0003 | 600,45,10 | 280410@2100 | rx=CH4 + 2 H2O -> CO2 + 4 H2
 Green hydrogen (water electrolysis); green hydrogen, electrolytic hydrogen | hydrogen_elec | 20 | koh:.002 | 54000,0,12 | 280410@5200 | rx=2 H2O -> 2 H2 + O2;by=oxygen:7.5@20
 Green hydrogen derivatives (e-ammonia, e-methanol); green hydrogen derivatives | green_ammonia | 100 | catal:.00004 | 10400,0,1.8 | 281410@680 | rx=N2 + 3 H2 -> 2 NH3
 Carbon dioxide (food grade, liquid); carbon dioxide, co2, liquid co2 | co2_recovery | 50 | mea:.0015,actc:.0003 | 180,2.6,1.5 | 281121@120 |
@@ -49,7 +49,7 @@ Dry ice | co2_recovery | 15 | co2:1.6 | 220,0,.3 | 281121@330 | x=1.1;solid;bulk
 Helium recovery and purification; helium|air_separation|.5|ng:60|15000,0,20|280429@42000|x=4;by=nitrogen:30@40;rawgas
 Nitrous oxide (medical); nitrous oxide | absorb_solution | 1 | an_n:1.95,naoh:.02 | 500,3,5 | 281129@2300 | rx=NH4NO3 -> N2O + 2 H2O;x=1.6
 Mixed and calibration gases; specialty gases, welding gas mixtures | cylinder_gas | 5 | n2:.6,co2:.2,o2:.22 | 250,0,.2 | 280429@650 |
-Synthesis gas and carbon monoxide; carbon monoxide, syngas | hydrogen | 50 | ng:.72 | 300,9,3 | 281129@380 | rx=CH4 + H2O -> CO + 3 H2;by=hydrogen:.2@1300;feedgas;x=.65
+Synthesis gas and carbon monoxide; carbon monoxide, syngas | hydrogen | 50 | ng:.72 | 300,9,3 | 281129@380 | rx=CH4 + H2O -> CO + 3 H2;by=hydrogen:.2@1300;x=.65
 Compressed air and nitrogen for industry (pipeline)|air_separation|100|actc:.00001|140,0,.1|280430@85
 Refrigerant blending and cylinder filling; refrigerant filling | cylinder_gas | 3 | r134:1.01 | 60,0,.05 | 290345@6900 |
 Ozone-safe fire-fighting gases and extinguisher filling; fire extinguisher, fire extinguishers|cylinder_gas|2|co2:.35,map:.2,crc:.55,brass:0.08|250,.5,.3|842410@3200|x=1.4

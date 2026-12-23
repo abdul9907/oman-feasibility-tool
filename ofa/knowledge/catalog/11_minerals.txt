@@ -8,7 +8,7 @@ Dolomitic lime and dead-burned dolomite; dolime, burnt dolomite | lime_calcinati
 Limestone aggregate for export; limestone export, crushed limestone|aggregate|1500|limestone_m:1.03|4,0,.05|251710@16
 Ground calcium carbonate (GCC); ground calcium carbonate, gcc, calcium carbonate, limestone powder | mineral_grinding | 80 | limestone:1.03 | 55,.08,0 | 283650@95 | J
 Ultrafine and coated calcium carbonate; coated calcium carbonate, ultrafine calcium carbonate | ultrafine_gcc | 50 | marble:1.03,stearic:.01 | 160,.15,0 | 283650@170 | B
-Precipitated calcium carbonate from marble waste; marble pcc, calcium carbonate from marble | pcc_marble | 50 | marble:1.78 | 115,6.5,3 | 283650@330 | rx=CaCO3 -> CaO + CO2;co2=0
+Precipitated calcium carbonate from marble waste; marble pcc, calcium carbonate from marble | pcc_marble | 50 | marble:1.15 | 115,6.5,3 | 283650@330 | rx=CaCO3 -> CaO + CO2 ; CaO + H2O -> Ca(OH)2 ; Ca(OH)2 + CO2 -> CaCO3 + H2O;co2=0
 Silica sand processing; silica sand processing, silica sand, glass sand | silica_sand | 300 | silica_l:1.25 | 18,.35,.6 | 250510@48 |
 Silica flour and frac sand; silica flour, frac sand, proppant | silica_sand | 150 | silica_l:1.35 | 45,.4,.7 | 250510@85 | J
 Quartz powder for engineered stone; quartz powder | mineral_grinding | 60 | quartzite:1.05 | 90,.05,.05 | 250610@120 | B

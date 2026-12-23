@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 
+from .knowledge import catalog
 from .models import CAPEX_FACTOR_REFERENCE, Project
 
 PETERS = "Peters, Timmerhaus & West (2003), Plant Design and Economics for Chemical Engineers, 5th ed."
@@ -29,23 +30,8 @@ DEFAULT_ASSUMPTIONS = {
     "spec.days_per_year": (330, "330 operating days/yr is a common continuous-plant assumption (≈ 90 % on-stream); the wizard asks you to confirm."),
 }
 
-INDUSTRIES = {
-    "Chemicals and petrochemicals": ["Methanol", "Ammonia", "Green ammonia", "Sulphuric acid", "Caustic soda / chlorine",
-                                     "Hydrogen peroxide", "Surfactants / detergents", "Paints and coatings"],
-    "Food and beverage": ["Bottled drinking water", "Dairy products", "Date processing / date syrup",
-                          "Edible oil refining", "Fish processing", "Juice and soft drinks", "Bakery products"],
-    "Pharmaceuticals": ["Generic tablets", "IV fluids", "Medical disposables", "Nutraceuticals"],
-    "Metals and minerals": ["Aluminium products", "Steel rebar", "Copper cathode", "Gypsum", "Limestone / lime",
-                            "Silica sand processing"],
-    "Plastics and polymers": ["PET preforms and bottles", "HDPE pipes", "Plastic film / bags",
-                              "Polypropylene products", "Recycled PET flakes"],
-    "Building materials": ["Cement", "Ready-mix concrete", "Concrete blocks", "Ceramic tiles", "Glass",
-                           "Gypsum board"],
-    "Fertilizers": ["Urea", "NPK blends", "Ammonium sulphate", "Organic fertilizer / compost"],
-    "Industrial gases": ["Oxygen / nitrogen (air separation)", "Carbon dioxide", "Hydrogen", "Argon"],
-    "Other manufacturing industries": ["Green hydrogen derivatives", "Solar panel assembly", "Batteries",
-                                       "Textiles", "Paper and packaging"],
-}
+# industry -> product names: every process of the catalogue
+INDUSTRIES = {industry: [p.name for p in ps] for industry, ps in catalog.by_industry().items()}
 
 GLOSSARY = {
     "capacity utilization": "Actual output as a share of nameplate capacity. Plants rarely run at 100 % because of maintenance, demand and start-up.",

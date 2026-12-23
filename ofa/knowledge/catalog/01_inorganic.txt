@@ -9,7 +9,7 @@ Hydrofluoric acid (anhydrous); hydrofluoric acid, hydrogen fluoride | hf_kiln | 
 Aluminium fluoride; alf3 | hf_kiln | 20 | fluorspar:1.5,h2so4:1.9,alohyd:1.04 | 220,6,5 | 282612@1400 | rx=6 HF + 2 Al(OH)3 -> 2 AlF3 + 6 H2O;solid
 Synthetic cryolite|inorg_precip|10|hf:.6,alohyd:.4,soda:.8|180,5,8|282630@1500
 Sodium fluoride | inorg_precip | 5 | hf:.5,soda:1.28 | 150,4,6 | 282619@1400 | rx=2 HF + Na2CO3 -> 2 NaF + H2O + CO2
-Boric acid | crystal_salt | 30 | borax:1.6,h2so4:.82 | 120,4,6 | 281000@850 | rx=Na2B4O7 + H2SO4 + 5 H2O -> 4 H3BO3 + Na2SO4
+Boric acid | crystal_salt | 30 | borax:1.6,h2so4:.42 | 120,4,6 | 281000@850 | rx=Na2B4O7 + H2SO4 + 5 H2O -> 4 H3BO3 + Na2SO4
 Caustic soda and chlorine (chlor-alkali); caustic soda / chlorine, caustic soda, sodium hydroxide, naoh, chlor-alkali | chlor_alkali | 100 | salt:1.55,naoh:.02,h2so4:.02 | 2350,1.8,6 | 281511@430 | rx=2 NaCl + 2 H2O -> 2 NaOH + Cl2 + H2;by=chlorine:.886@200;by=hydrogen:.025@1000
 Chlorine (liquid) | chlor_alkali | 90 | salt:1.75,naoh:.02,h2so4:.02 | 2650,1.5,6 | 280110@320 | by=caustic soda:1.13@350;by=hydrogen:.028@1000;rx=2 NaCl + 2 H2O -> 2 NaOH + Cl2 + H2
 Potassium hydroxide; caustic potash | chlor_alkali | 40 | potash:1.36,h2so4:.02 | 1900,2,5 | 281520@950 | rx=2 KCl + 2 H2O -> 2 KOH + Cl2 + H2;by=chlorine:.63@200
@@ -84,9 +84,9 @@ Hydrazine hydrate | batch_chem | 10 | urea:.98,cl2:1.5,naoh:2.6 | 600,20,20 | 28
 Bromine|bromine|10|cl2:.55,h2so4:.12,bittern:450|1500,12,20|280130@3000|rx=2 NaBr + Cl2 -> 2 NaCl + Br2
 Hydrobromic acid and bromides | crystal_salt | 8 | br2:.55,naoh:.32 | 120,3,3 | 282751@2600 |
 Iodine derivatives (potassium iodide) | crystal_salt | .5 | i2:.79,koh:.36 | 200,4,5 | 282760@57000 | rx=KOH + HI -> KI + H2O
-Table and industrial salt (solar); salt, table salt, sea salt, industrial salt|solar_salt|200|seawater:45|35,.4,.4|250100@75|J;note=needs about 20 m² of ponds per t/yr; a coastal concession is usual because industrial-estate rent is too high for ponds
+Table and industrial salt (solar); salt, table salt, sea salt, industrial salt|solar_salt|200|seawater:45|35,.4,.4|250100@75|J;note=needs about 20 m² of ponds per t/yr, so a coastal concession is usual (industrial-estate rent is too high for ponds)
 Refined iodised salt; iodised salt|salt_refine|60|salt:1.08,i2:.00004|90,1.2,1.5|250100@140|U;pk=.12
-Precipitated calcium carbonate (from limestone); pcc from limestone | pcc_marble | 60 | limestone:1.75 | 110,6.5,3 | 283650@330 | rx=CaCO3 -> CaO + CO2;co2=0
+Precipitated calcium carbonate (from limestone); pcc from limestone | pcc_marble | 60 | limestone:1.15 | 110,6.5,3 | 283650@330 | rx=CaCO3 -> CaO + CO2 ; CaO + H2O -> Ca(OH)2 ; Ca(OH)2 + CO2 -> CaCO3 + H2O;co2=0
 Calcium formate | crystal_salt | 15 | formic:.75,hlime:.59 | 60,2,1 | 291512@620 | rx=Ca(OH)2 + 2 HCOOH -> Ca(HCOO)2 + 2 H2O
 Sulphur (granulated from liquid); sulphur granulation | fertilizer_granulation | 300 | sulphur:1.005 | 18,.1,.4 | 250300@210 | x=.45
 Silicon carbide | fe_alloy | 20 | silica:1.75,petcoke:1.2 | 7500,1,3 | 284920@1300 | rx=SiO2 + 3 C -> SiC + 2 CO;co2=2.2

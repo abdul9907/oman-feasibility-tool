@@ -1,6 +1,6 @@
 # industry: Fertilizers
 Urea; urea fertilizer | urea | 1000 | nh3:.57,co2:.74 | 60,2.6,3.5 | 310210@380 | rx=2 NH3 + CO2 -> CO(NH2)2 + H2O;integrated
-Ammonia; anhydrous ammonia | ammonia | 660 | ng:.47,catal:.00004 | 60,14,3 | 281410@430 | rx=N2 + 3 H2 -> 2 NH3;feedgas
+Ammonia; anhydrous ammonia | ammonia | 660 | ng:.47,catal:.00004 | 60,14,3 | 281410@430 | rx=N2 + 3 H2 -> 2 NH3
 Green ammonia; renewable ammonia | green_ammonia | 330 | catal:.00004 | 10200,0,1.8 | 281410@650 | rx=N2 + 3 H2 -> 2 NH3
 NPK compound fertilizer (granulated); npk blends, npk, compound fertilizer | fertilizer_granulation | 200 | urea:.2,dap:.33,potash:.25,as_:.2,bentonite:.05 | 40,.6,.4 | 310520@470 | B
 NPK bulk blends; blended fertilizer | bulk_blend | 60 | urea:.25,dap:.33,potash:.25,as_:.18 | 10,0,.05 | 310520@460 | B

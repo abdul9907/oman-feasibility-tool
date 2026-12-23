@@ -71,7 +71,7 @@ GROUPS: dict[str, dict] = {
     "liquid_blending": dict(route="liquid_blend", solid=False, words="detergent, soap, shampoo, lubricant, lube, "
         "paint, coating, adhesive, blending, formulation, cosmetic, disinfectant, liquid fertilizer, surfactant"),
     "food_processing": dict(route="dry_mix_food", solid=False, words="milk, dairy, yogurt, cheese, edible oil, "
-        "oil refining, date paste, date syrup, food, sugar, flour, powder, tomato, fish, honey, camel, bakery, bread, "
+        "oil refining, date paste, date syrup, food, sugar, flour, tomato, fish, honey, bakery, bread, "
         "biscuit"),
     "refining_distillation": dict(route="liq_rxn_distill", solid=False, words="refinery, refining, distillation, "
         "solvent, naphtha, diesel, kerosene, condensate, base oil, petrochemical, benzene, xylene, re-refining, used oil"),
@@ -116,33 +116,33 @@ def group_of(family: str) -> str:
     return r.env if r else family
 
 
-def _nearest(text: str, group: Optional[str] = None, solid: Optional[bool] = None) -> Optional[catalog.Process]:
-    """The catalogue process sharing most words with the text, within a group and product phase when given."""
+def _nearest(text: str, group: Optional[str] = None, solid: Optional[bool] = None) -> tuple[Optional[catalog.Process], float]:
+    """(the catalogue process sharing most words with the text, its score), within a group and product phase when given."""
     for score, p in catalog.scored(text):
         r = routes()[p.route]
-        if score < 0.3:
-            return None
+        if score < 0.4:
+            break
         if (group is None or r.env == group) and (solid is None or r.solid == solid):
-            return p
-    return None
+            return p, score
+    return None, 0.0
 
 
 def recognize(product: str = "", industry: str = "", technology: str = "", description: str = "") -> dict:
-    """Return {family, name, group, process, how, matched, score, alternatives, form} for the described process.
+    """Return {family, name, group, process, how, matched, score, sure, alternatives, form} for the described process.
 
     Order of evidence: a process of the library; then keywords (product name 2, technology/description 1, industry 0.5),
     where a formulation code in the product name (WDG, WP, SC, EC...) adds 3 to the matching formulation group. The
     product's physical form (``forms.product_form``) then removes groups of the wrong phase when they rest only on the
     industry name, so an industry word cannot turn a granule plant into a liquid one. Inside the group the closest library
     process gives the route. ``process`` is that library process (None for the generic fallback). A match that rests only
-    on the industry name is reported as weak."""
+    on the industry name is reported as weak. ``sure`` is False when the user should check the process."""
     from ofa.knowledge.forms import product_form
     from ofa.knowledge.processes import find_template
     form = product_form(product, technology, description)
 
-    def result(fid, how, matched, score, alternatives=(), process=None):
+    def result(fid, how, matched, score, alternatives=(), process=None, sure=True):
         return dict(family=fid, name=FAMILIES[fid]["name"], group=group_of(fid), process=process, how=how, matched=list(matched),
-                    score=round(score, 2), alternatives=[a for a in dict.fromkeys(alternatives) if a != fid][:3], form=form)
+                    score=round(score, 2), sure=sure, alternatives=[a for a in dict.fromkeys(alternatives) if a != fid][:3], form=form)
     tid, T = find_template(product, industry)
     if tid != "generic":
         return result(T["route"], "process of the library", [T["product"]], 10.0, process=T["process_id"])
@@ -175,26 +175,26 @@ def recognize(product: str = "", industry: str = "", technology: str = "", descr
     words = _text(product, technology, description)
     if scores and scores[0][3]:
         s, gid, hits, _ = scores[0]
-        near = _nearest(words, gid, solid) or _nearest(words, gid)
+        near = _nearest(words, gid, solid)[0] or _nearest(words, gid)[0]
         fid = near.route if near and not form["code"] else GROUPS[gid]["route"]
         rep = near if near and near.route == fid else plant.representatives().get(fid)
         return result(fid, "keyword match" + note, hits, s, [GROUPS[g]["route"] for _, g, _, _ in scores[1:4]], rep and rep.id)
-    near = _nearest(words, None, solid)
+    near, close = _nearest(words, None, solid)
     if near:
         return result(near.route, f"closest process of the library: {near.name}" + note, [near.name], 1.0,
-                      [GROUPS[g]["route"] for _, g, _, _ in scores[:3]], near.id)
+                      [GROUPS[g]["route"] for _, g, _, _ in scores[:3]], near.id, sure=close >= 0.6)
     if scores:
         s, gid, hits, _ = scores[0]
         fid = GROUPS[gid]["route"]
         rep = plant.representatives().get(fid)
         return result(fid, "industry name only (weak match: check it)" + note, hits, s,
-                      [GROUPS[g]["route"] for _, g, _, _ in scores[1:4]], rep and rep.id)
+                      [GROUPS[g]["route"] for _, g, _, _ in scores[1:4]], rep and rep.id, sure=False)
     if solid is None:
         solid = any(h in _text(product, industry, technology, description) for h in _SOLID_HINTS)
     how = "no keyword matched: generic fallback" + note
     if dropped:
         how += f" (keyword groups of the wrong phase set aside: {', '.join(FAMILIES[GROUPS[g]['route']]['name'] for g in dropped[:2])})"
-    return result("generic_solid" if solid else "generic_fluid", how, [], 0.0)
+    return result("generic_solid" if solid else "generic_fluid", how, [], 0.0, sure=False)
 
 
 def product_rate_tph(capacity_t_per_year: float, hours_per_day: float = 24, days_per_year: float = 330) -> float:

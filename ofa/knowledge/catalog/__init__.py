@@ -15,6 +15,7 @@ UN Comtrade (see :mod:`ofa.data.trade_prices`); the USD/t written here is the fa
 """
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -97,9 +98,13 @@ def _parse(ln: str, industry: str) -> Process:
     p = Process(slug(name), name, [a.lower() for a in aliases if a], industry, parts[1], float(parts[2]), raws, kwh, mm, w,
                 "" if hs == "-" else hs, float(usd))
     flags = []
+    options: list = []
     for o in (x.strip() for x in parts[6].split(";")):
-        if not o:
-            continue
+        if "->" in o and "=" not in o:          # a further reaction step of the same ``rx=``
+            options[-1] += " ; " + o
+        elif o:
+            options.append(o)
+    for o in options:
         if o in PACKAGING:
             p.packs += o
         elif "=" not in o:
@@ -110,7 +115,7 @@ def _parse(ln: str, industry: str) -> Process:
         else:
             k, v = o.split("=", 1)
             if k == "rx":
-                p.rx = [r.strip() for r in v.split(" ; ")] if " ; " in v else [v.strip()]
+                p.rx = [r.strip() for r in v.split(" ; ")]
             elif k == "by":
                 n, _, r = v.rpartition(":")
                 t, u = r.split("@")
@@ -194,19 +199,36 @@ def find(product: str) -> Process | None:
     return match(product)[0]
 
 
+@lru_cache(maxsize=1)
+def _rarity() -> dict:
+    """word -> how much it tells processes apart (log of processes per process that uses it)."""
+    n: dict = {}
+    for p in processes().values():
+        for w in {_sing(w) for a in [p.name] + p.aliases for w in norm(a).split()}:
+            n[w] = n.get(w, 0) + 1
+    return {w: math.log(len(processes()) / k) for w, k in n.items()}
+
+
 def scored(text: str) -> list:
-    """[(score 0-1, process)] by words shared with the name and the aliases, best first."""
-    words = {_sing(w) for w in norm(text).split() if len(w) > 2 and not w.isdigit()}
-    if not words:
+    """[(score 0-1, process)] by words shared with the name and the aliases, best first. A rare word counts more than a
+    common one ("sodium"), a word the library never uses counts against the match, and the last word of the typed name
+    (the thing itself: "quinoa flour") counts half as much again."""
+    q = [_sing(w) for w in norm(text).split() if len(w) > 2 and not w.isdigit()]
+    if not q:
         return []
+    rare = _rarity()
+    unseen = math.log(2 * len(processes()))
+    want = {w: rare.get(w, unseen) * (1.5 if w == q[-1] else 1.0) for w in q}
+    total = sum(want.values()) or 1.0
     out = []
     for p in processes().values():
         best = 0.0
         for a in [p.name] + p.aliases:
             aw = {_sing(w) for w in norm(a).split()}
-            hit = sum(len(w) for w in words & aw)
-            if hit:
-                best = max(best, 0.7 * hit / sum(map(len, words)) + 0.3 * hit / max(sum(map(len, aw)), 1))
+            both = want.keys() & aw
+            if both:
+                best = max(best, 0.7 * sum(want[w] for w in both) / total
+                           + 0.3 * sum(rare[w] for w in both) / max(sum(rare[w] for w in aw), 0.1))
         if best:
             out.append((best, p))
     out.sort(key=lambda t: (-t[0], t[1].name))
@@ -223,3 +245,13 @@ def by_industry() -> dict:
     for p in processes().values():
         out.setdefault(p.industry, []).append(p)
     return out
+
+
+def typical_capacity(p: Process) -> tuple[float, str]:
+    """Usual plant size as a capacity the user can start from: t/day, or t/year for small plants."""
+    from ..routes import routes
+    t_year = p.kty * 1000
+    per_day = t_year / routes()[p.route].days
+    if per_day >= 20:
+        return float(f"{per_day:.2g}"), "t/day"
+    return float(f"{t_year:.3g}"), "t/year"

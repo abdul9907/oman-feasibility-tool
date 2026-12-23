@@ -331,7 +331,7 @@ def reference_price(T: dict) -> Optional[dict]:
     ref = plant.product_price(q)
     if T["unit"] == "unit":
         ref = dict(ref, omr=float(f"{ref['omr'] * (T.get('per_unit') or {}).get('t', 0.0005):.3g}"))
-    return dict(ref, unit=T["unit"])
+    return dict(ref, unit=T["unit"], tag="ai_draft_approved:" + ref["status"])
 
 
 def _route_equipment(p: Project, T: dict, rec: Optional[dict], annual: float) -> list[dict]:

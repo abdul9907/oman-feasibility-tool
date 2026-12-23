@@ -1,5 +1,5 @@
 # industry: Chemicals and petrochemicals
-Methanol; methyl alcohol | syngas_methanol | 1000 | ng:.6 | 60,14,2.5 | 290511@330 | rx=CH4 + H2O -> CO + 3 H2 ; CO + 2 H2 -> CH3OH;feedgas
+Methanol; methyl alcohol | syngas_methanol | 1000 | ng:.6 | 60,14,2.5 | 290511@330 | rx=CH4 + H2O -> CO + 3 H2 ; CO + 2 H2 -> CH3OH
 Dimethyl ether; dme | liq_rxn_distill | 200 | methanol:1.42 | 40,1.8,1 | 290919@620 | rx=2 CH3OH -> CH3OCH3 + H2O;rho=.67
 Formaldehyde (37 % formalin); formaldehyde, formalin|gas_ox|60|methanol:.44|60,0,1.5|291211@340|rx=2 CH3OH + O2 -> 2 HCHO + 2 H2O;x=.55;by=steam:.5@12
 Paraformaldehyde | gas_ox | 20 | methanol:1.2 | 250,6,2 | 291260@780 |
@@ -16,7 +16,7 @@ Methylamines | gas_cat_distill | 40 | methanol:1.4,nh3:.4 | 180,9,4 | 292111@130
 Dimethylformamide; dmf | liq_rxn_distill | 40 | methylamine:.64,ng:.42 | 150,5,3 | 292419@850 | rx=(CH3)2NH + CO -> HCON(CH3)2
 Dimethyl carbonate; dmc | liq_rxn_distill | 60 | methanol:.74,co2:.55,po:.7 | 180,9,3 | 292023@800 | by=propylene glycol:.82@850;rx=2 CH3OH + CO2 -> (CH3O)2CO + H2O
 MTBE (fuel ether); mtbe | liq_rxn_distill | 300 | isobutylene:.65,methanol:.37 | 25,1.8,1 | 290919@800 | rx=C4H8 + CH3OH -> C5H12O;rho=.74
-Ethylene (steam cracking); ethylene, ethylene cracker | steam_cracker | 1000 | ethane:1.24 | 90,16,3 | 290121@880 | rx=C2H6 -> C2H4 + H2;by=hydrogen-rich fuel gas:.12@350;feedgas
+Ethylene (steam cracking); ethylene, ethylene cracker | steam_cracker | 1000 | ethane:1.24 | 90,16,3 | 290121@880 | rx=C2H6 -> C2H4 + H2;by=hydrogen-rich fuel gas:.12@350
 Propylene (propane dehydrogenation); propylene, pdh | gas_cat_distill | 450 | lpg:1.2,catal:.00005 | 90,9,3 | 290122@850 | rx=C3H8 -> C3H6 + H2;x=1.6;rho=.52;by=hydrogen:.035@1000
 Butadiene | gas_cat_distill | 100 | butene:1.25,catal:.0001 | 250,12,4 | 290124@1150 | rx=2 C4H8 + O2 -> 2 C4H6 + 2 H2O;rho=.62;x=1.2
 Isobutylene | gas_cat_distill | 100 | lpg:1.25,catal:.0001 | 200,9,3 | 290123@950 | rx=C4H10 -> C4H8 + H2;rho=.6
@@ -65,13 +65,13 @@ n-Butanol (oxo alcohols); butanol, oxo alcohols | liq_rxn_distill | 100 | propyl
 Acrylic acid | gas_ox | 100 | propylene:.7,catal:.0002 | 250,3,4 | 291611@1300 | rx=2 C3H6 + 3 O2 -> 2 C3H4O2 + 2 H2O;x=1.1
 Butyl acrylate and acrylic esters; acrylates | liq_rxn_distill | 80 | acrylic:.6,butanol:.62 | 60,3,2 | 291612@1450 | rx=C3H4O2 + C4H10O -> C7H12O2 + H2O
 Acrylonitrile | gas_ox | 100 | propylene:1.05,nh3:.48,catal:.0003 | 200,0,5 | 292610@1450 | rx=2 C3H6 + 2 NH3 + 3 O2 -> 2 C3H3N + 6 H2O;x=1.3;by=steam:3@12
-Methyl methacrylate; mma | liq_rxn_distill | 80 | isobutylene:.72,methanol:.35 | 250,9,4 | 291614@1750 | rx=C4H8 + CH3OH + 2 O2 -> C5H8O2 + 3 H2O;x=1.8
+Methyl methacrylate; mma | liq_rxn_distill | 80 | isobutylene:.72,methanol:.35 | 250,9,4 | 291614@1750 | rx=2 C4H8 + 2 CH3OH + 3 O2 -> 2 C5H8O2 + 4 H2O;x=1.8
 Acetaldehyde | gas_ox | 50 | ethylene:.67 | 100,3,3 | 291212@1150 | rx=2 C2H4 + O2 -> 2 C2H4O;rho=.78;x=.8
 Ethanol (synthetic, hydration) | liq_rxn_distill | 100 | ethylene:.63 | 80,7,2 | 220710@850 | rx=C2H4 + H2O -> C2H6O;x=1.2
 Pentaerythritol | crystal_salt | 25 | formalin:4.0,acetald:.42,naoh:.36 | 300,14,8 | 290542@1900 | x=1.4
 Trimethylolpropane and neopentyl glycol | crystal_salt | 20 | formalin:2.6,butanol:.75,naoh:.35 | 300,12,8 | 290541@1950 | x=1.5
 Ethylene dichloride; edc|chlorination|200|ethylene:.29,cl2:.725|30,1,2|290315@420|rx=C2H4 + Cl2 -> C2H4Cl2;x=.6
-Vinyl chloride monomer; vcm | chlorination | 250 | ethylene:.47,cl2:.6,o2:.14 | 120,4.5,4 | 290321@720 | rx=C2H4 + Cl2 -> C2H3Cl + HCl;x=1.2
+Vinyl chloride monomer; vcm | chlorination | 250 | ethylene:.47,cl2:.6,o2:.14 | 120,4.5,4 | 290321@720 | rx=4 C2H4 + 2 Cl2 + O2 -> 4 C2H3Cl + 2 H2O;x=1.2
 Epichlorohydrin | chlorination | 60 | glycerine:1.1,hcl_g:.86,naoh:.47 | 120,8,8 | 291030@1350 | rx=C3H8O3 + 2 HCl -> C3H6Cl2O + 2 H2O
 Chloromethanes (methylene chloride and chloroform); methylene chloride, chloroform | chlorination | 80 | methanol:.42,cl2:1.35 | 200,5,4 | 290312@520 | by=hydrochloric acid:.35@60
 Perchloroethylene and trichloroethylene | chlorination | 40 | edc:.75,cl2:1.05 | 250,8,4 | 290323@850 | by=hydrochloric acid:.4@60
