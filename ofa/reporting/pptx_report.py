@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import io
 
+from PIL import Image
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -216,7 +217,6 @@ def build_pptx(b: ReportBundle) -> bytes:
                 ["Location", place], ["Technology", _short(p.meta.technology or "Not specified", 90)]],
             LEFT, 1.6, 5.3, [2, 3.4], 13, 0.46, first_left=9)
     try:
-        from PIL import Image
         data = bfd.png(process_for(p), dpi=170)
         iw, ih = Image.open(io.BytesIO(data)).size
         k = min(6.5 / iw, 5.0 / ih)
@@ -225,7 +225,26 @@ def build_pptx(b: ReportBundle) -> bytes:
     except ValueError:
         d.text(s, 6.4, 1.7, 6, 1, "No process steps recorded for this project.", 14, GREY)
 
-    # 4 evidence
+    # 4 plant and main equipment
+    picture = b.plant.image()
+    if picture:
+        s = d.slide(f"Plant: {_short(b.plant.name[:1].lower() + b.plant.name[1:], 80)}")
+        iw, ih = Image.open(io.BytesIO(picture)).size
+        k = min(7.4 / iw, 4.7 / ih)
+        pic = s.shapes.add_picture(io.BytesIO(picture), Inches(LEFT), Inches(1.55), Inches(iw * k), Inches(ih * k))
+        pic._element.nvPicPr.cNvPr.set("descr", "Preliminary three-dimensional layout of the plant with numbered machines")
+        d.text(s, LEFT, 6.4, 7.4, 0.5, "Machines at their listed size, numbered as in the equipment list of the PDF and Excel reports. "
+               "The arrangement is indicative.", 12, GREY)
+        costed = sorted((x for x in b.plant.table.to_dict("records") if x["Delivered cost (OMR)"] == x["Delivered cost (OMR)"]
+                         and x["Delivered cost (OMR)"]), key=lambda x: -x["Delivered cost (OMR)"])[:9]
+        tb = d.table(s, [["No.", "Largest equipment costs", "Size of one", "OMR"]] +
+                     [[x["No."], _short(f"{x['Equipment']} ×{x['Number']}" if x["Number"] > 1 else x["Equipment"], 44),
+                       x["Size of one"], f"{x['Delivered cost (OMR)']:,.0f}"] for x in costed], 8.2, 1.6, 4.53, [0.5, 2.6, 1.35, 1.05], 11, 0.46,
+                     first_left=3)
+        for i in range(1, len(costed) + 1):
+            tb.cell(i, 0).text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT
+
+    # 5 evidence
     s = d.slide(f"Evidence behind the inputs: {ev.grade.lower()}")
     d.table(s, [["Evidence behind the annual cost", "Share"]] + [[c, f"{ev.shares[c]:.0%}"] for c in CLASSES],
             LEFT, 1.6, 4.3, [3, 1], 14, 0.44)
@@ -254,7 +273,7 @@ def build_pptx(b: ReportBundle) -> bytes:
         ch.value_axis.visible = False
         ch.value_axis.has_major_gridlines = False
         return items
-    # 5 costs
+    # 6 costs
     cap = {k: x for k, x in r.capex.categories.items() if x}
     opx = {k: x for k, x in r.opex_breakdown.items() if x}
     s = d.slide(f"Costs: {_omr(v('tci'))} to build, {_omr(v('opex_total'), 'OMR/yr')} to run")
@@ -263,7 +282,7 @@ def build_pptx(b: ReportBundle) -> bytes:
     bars(s, cap, "OMR", LEFT, 5.9)
     bars(s, opx, "OMR/yr", 6.85, 5.9)
 
-    # 6 cash flow (without a price there is no revenue, and the curve would mislead)
+    # 7 cash flow (without a price there is no revenue, and the curve would mislead)
     if npv is not None:
         pb = v("payback")
         s = d.slide(f"Investment is recovered {pb:.1f} years after start-up" if pb is not None else
@@ -278,7 +297,7 @@ def build_pptx(b: ReportBundle) -> bytes:
         ax.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(12)
         ax.axis_title.text_frame.paragraphs[0].runs[0].font.bold = False
 
-    # 7 scenarios and sensitivity
+    # 8 scenarios and sensitivity
     if not b.tornado.empty:
         tor = b.tornado.head(8)
         s = d.slide(f"NPV is most sensitive to {tor.iloc[0].parameter.lower()}")
@@ -296,7 +315,7 @@ def build_pptx(b: ReportBundle) -> bytes:
         lines = [f"{k.replace('_', ' ')}: {a:+.0%} / {c:+.0%}" for k, (a, c) in b.scenario_variations.items()]
         d.text(s, 8.4, 4.0, 4.33, 2.8, ["Optimistic / pessimistic changes"] + lines[:9], 12, GREY)
 
-    # 8 locations
+    # 9 locations
     if b.location_table is not None:
         lt = b.location_table
         s = d.slide("Location comparison")
@@ -316,7 +335,7 @@ def build_pptx(b: ReportBundle) -> bytes:
                 LEFT, 1.6, WIDTH, [2.2] + [2] * len(lt4), 13, 0.42)
         d.text(s, LEFT, 5.75, WIDTH, 1.1, _short(b.location_text, 420), 13)
 
-    # 9 fuel
+    # 10 fuel
     if b.fuel_table is not None:
         recs = b.fuel_table.to_dict("records")
         s = d.slide(f"{'LPG' if recs[0]['Use unit'] == 't' else 'Natural gas'} costs "
@@ -330,7 +349,7 @@ def build_pptx(b: ReportBundle) -> bytes:
         d.table(s, rows, LEFT, 1.6, WIDTH, [2.4, 1.8, 1.8, 1.8, 1.8], 14, 0.46)
         d.text(s, LEFT, 2.5 + 0.46 * len(rows), WIDTH, 3, b.fuel_basis, 14, bullet=True)
 
-    # 10 environment
+    # 11 environment
     pm = E["permit"]
     s = d.slide(f"Environment: {E['co2_t_yr']:,.0f} t CO₂ per year, permit route: {pm['category'][:1].lower() + pm['category'][1:]}")
     top = sorted(E["register"], key=lambda x: -x["score"])[:7]
@@ -343,7 +362,7 @@ def build_pptx(b: ReportBundle) -> bytes:
         f"{len(over)} of {len(E['air'])} air limits exceeded before treatment." if E["air"] else "No air limits matched this process.",
         _short(f"Permit: {pm['submit']}.", 170)] + [_short("Not known yet: " + t, 130) for t in E["gaps"][:2]], 13, bullet=True)
 
-    # 11 risks and next steps
+    # 12 risks and next steps
     s = d.slide("Risks and what to obtain next")
     d.text(s, LEFT, 1.5, 5.8, 0.4, "Risks", 16, TEAL, True)
     d.text(s, LEFT, 2.0, 5.8, 4.8, [_short(x, 150) for x in b.insights.get("Risks", [])[:6]], 14, bullet=True)
@@ -351,7 +370,7 @@ def build_pptx(b: ReportBundle) -> bytes:
     d.text(s, 6.9, 2.0, 5.8, 4.8, [_short(x, 150) for x in b.insights.get("Before a detailed study, obtain", [])[:6]], 14,
            bullet=True)
 
-    # 12 sources
+    # 13 sources
     s = d.slide("Main sources and limits of this assessment")
     seen, rows = set(), [["Input", "Source", "Date"]]
     for x in areg.itertuples():

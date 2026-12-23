@@ -253,7 +253,7 @@ def add_storage(p: Project, days: float = STORAGE_DAYS) -> dict | None:
         p.provenance[f"capex.equipment[{i}].cost"] = f"correlation:{r['correlation']}"
         p.notes[f"capex.equipment[{i}].cost"] = f"{r['formula']}. {r['source']}. Size: {it['size_basis']} ({it['size_rule']})."
         if (p.equipment_design or {}).get("items"):
-            p.equipment_design["items"].append(dict(it))
+            p.equipment_design["items"].append(dict(it, complete=True))
     d["cost_usd"] = sum(e.cost * e.quantity for e in p.capex.equipment if e.name in (STORAGE_NAME, VAPORISER_NAME))
     p.fuel = dict(p.fuel or {}, storage_days=days)
     return d

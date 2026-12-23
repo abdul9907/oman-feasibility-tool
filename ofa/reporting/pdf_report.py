@@ -100,6 +100,13 @@ def fig_img(fig, width=16 * cm):
     return img
 
 
+def _ticks(axis):
+    """Thousands separators, in millions (M) once the numbers would run into each other."""
+    axis.set_major_locator(matplotlib.ticker.MaxNLocator(7))
+    big = max(abs(v) for v in axis.get_view_interval()) >= 1e7
+    axis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v / 1e6:,.6g} M" if big and v else f"{v:,.0f}"))
+
+
 def _ax(title, ylabel=""):
     fig, ax = plt.subplots(figsize=(8, 3.4))
     ax.set_title(title, loc="left", fontsize=11)
@@ -118,7 +125,7 @@ def _hbar(data: dict, title, unit):
     ax.set_title(title, loc="left", fontsize=11)
     ax.set_xlabel(unit)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    _ticks(ax.xaxis)
     return fig
 
 
@@ -185,6 +192,15 @@ def build_pdf(b: ReportBundle) -> bytes:
                                   "Screening-level diagram, not a process design.", SM)])]
     except ValueError:
         pass
+    for view, title, more in (("site", "preliminary plant layout", " Machines are drawn at their listed size and carry the numbers of the "
+                               "equipment table in section 6. The arrangement is indicative, not a plot plan."),
+                              ("process", "the process area alone", "")):
+        picture = b.plant.image(view=view)
+        if picture:
+            img = Image(io.BytesIO(picture))
+            k = min(16.6 * cm / img.imageWidth, 9.5 * cm / img.imageHeight)
+            img.drawWidth, img.drawHeight = k * img.imageWidth, k * img.imageHeight
+            story.append(KeepTogether([img, P(f"Figure: {title}, {escape(b.plant.name)}.{more}", SM)]))
     story += [P("3. Project specifications", H1)]
     row = df[df.operating_year == r.steady_year].iloc[0]
     story.append(table([["Item", "Value"], ["Industry", p.meta.industry], ["Product", p.meta.product],
@@ -259,6 +275,18 @@ def build_pdf(b: ReportBundle) -> bytes:
     story.append(P(f"Recoverable input VAT on CAPEX ({omr(r.capex.vat_recoverable)}) is a timing item "
                    "and is excluded from TCI; non-recoverable VAT and customs duty are capitalised.", SM))
     story.append(fig_img(_hbar(cap, "CAPEX breakdown", "OMR"), 15 * cm))
+    if len(b.plant.table):
+        t = b.plant.table
+        story += [P("Main equipment", H2), P(b.plant.note, B),
+                  table([["No.", "Equipment", "Size of one", "Number", "Delivered cost, OMR", "Cost basis"]] +
+                        [[x["No."], x["Equipment"], x["Size of one"], x["Number"],
+                          "" if x["Delivered cost (OMR)"] is None or x["Delivered cost (OMR)"] != x["Delivered cost (OMR)"]
+                          else f"{x['Delivered cost (OMR)']:,.0f}", x["Cost basis"]] for x in t.to_dict("records")],
+                        [1 * cm, 5.9 * cm, 3 * cm, 1.5 * cm, 2.6 * cm, 3.4 * cm], font=7.5),
+                  P("Published equation: Seider et al. (2017) as coded in BioSTEAM, or OpenPyTEA, ±25-40 %. Screening estimate: written "
+                    "for this tool because no open equation was found, about ±50 %; replace it with a vendor quotation. Inside the plant "
+                    "factors: utilities and civil items that the cost factors already hold. The Excel workbook gives the source and the "
+                    "sizing rule of every machine.", SM)]
 
     # ---- 7 OPEX
     story += [P(f"7. Operating cost (OPEX) breakdown, steady-state year {r.steady_year}", H1)]

@@ -18,6 +18,7 @@ from ..data.registry import Registry
 from ..engine import Results, evaluate
 from ..environment import assessment as ea
 from ..models import Project
+from .plant import PlantSection, section
 
 
 @dataclass
@@ -40,6 +41,7 @@ class ReportBundle:
     fuel_basis: list = field(default_factory=list)      # where each fuel price comes from
     fuel_table: Optional[pd.DataFrame] = None           # price, use and cost of the fuel the plant burns
     env: dict = field(default_factory=dict)            # environmental summary, impact register, CO2 options
+    plant: Optional[PlantSection] = None                # main equipment with sizes and cost basis, and the plant picture
 
 
 def build(project: Project, registry: Registry, scenario_vars: dict | None = None,
@@ -69,4 +71,4 @@ def build(project: Project, registry: Registry, scenario_vars: dict | None = Non
     return ReportBundle(project, r, registry, dt.datetime.now().strftime("%d %B %Y, %H:%M"),
                         loc_report, stable, svars, tor, base, swing, ltab, ltext,
                         interpret(project, r, registry), evidence=evidence.assess(project, r), env=env,
-                        fuel_table=fuel, fuel_basis=lpg.price_basis(project, registry))
+                        fuel_table=fuel, fuel_basis=lpg.price_basis(project, registry), plant=section(project, r.capex.pec))

@@ -58,7 +58,8 @@ def cost_items(items: list[dict], target_ce: float = DEFAULT_TARGET) -> list[dic
                        source=f"No published correlation in the database for "
                               f"'{QUOTE_ONLY_KINDS.get(row['kind'], row['kind'])}': enter a vendor quotation")
         rows.append(row)
-    listed = sum(r["delivered_usd"] or 0 for r in rows if r["include"])
+    # units priced complete with their own pumps and piping (LPG storage) get no share for small equipment
+    listed = sum(r["delivered_usd"] or 0 for r, it in zip(rows, items) if r["include"] and not it.get("complete"))
     for r in rows:
         if r["status"] == STATUS_ALLOWANCE:
             cost = r["allowance"] * listed

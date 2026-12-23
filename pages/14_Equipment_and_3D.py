@@ -77,6 +77,8 @@ def df_to_items(df, old):
                     note=o.get("note", ""), quote_usd=_num(r.get("Quote USD/unit")))
         if share:
             item["allowance"] = share
+        if o.get("complete"):
+            item["complete"] = True
         items.append(item)
     return items
 

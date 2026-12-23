@@ -9,6 +9,7 @@ import pandas as pd
 from openpyxl import Workbook
 from openpyxl.chart import BarChart, LineChart, Reference
 from openpyxl.chart.series import SeriesLabel
+from openpyxl.drawing.image import Image as Picture
 from openpyxl.styles import Alignment, Border, PatternFill, Side
 from openpyxl.styles import Font as _Font
 from openpyxl.utils import get_column_letter
@@ -153,6 +154,23 @@ def _style_axes(ch, xt, yt, fmt="#,##0"):
     ch.height, ch.width = 7.5, 13.2
 
 
+def _picture(wb, after, b: ReportBundle):
+    """The plant layout on a sheet of its own, next to the equipment list that holds the numbers."""
+    data = b.plant.image()
+    if not data:
+        return
+    ws = wb.create_sheet("Plant layout", wb.index(after) + 1)
+    ws.sheet_view.showGridLines = False
+    ws["A1"] = f"Preliminary plant layout: {b.plant.name}"
+    ws["A1"].font = Font(bold=True, size=14)
+    ws["A2"] = ("Machines are drawn at their listed size; the numbers are those of the Equipment sheet. The arrangement is indicative, "
+                "not a plot plan.")
+    img = Picture(io.BytesIO(data))
+    k = 1050 / img.width
+    img.width, img.height = 1050, round(img.height * k)
+    ws.add_image(img, "A4")
+
+
 def build_xlsx(b: ReportBundle) -> bytes:
     p, r = b.project, b.results
     wb = Workbook()
@@ -171,6 +189,9 @@ def build_xlsx(b: ReportBundle) -> bytes:
                                         columns=["Cost item", "Annual cost (OMR/yr)", "Share", "Evidence"]))
     _sheet(wb, "CAPEX", pd.DataFrame(list(r.capex.categories.items()) + [("TCI", r.capex.tci)],
                                       columns=["category", "OMR"]))
+    if len(b.plant.table):
+        wq = _sheet(wb, "Equipment", b.plant.table, widths={"Equipment": 40, "Source": 60, "How sized": 50}, wrap=("Source", "How sized"))
+        _picture(wb, wq, b)
     opex = [(k, "variable", v) for k, v in r.variable_breakdown.items() if v] + \
            [(k, "fixed", v) for k, v in r.fixed_breakdown.items() if v]
     opex.sort(key=lambda x: -x[2])
