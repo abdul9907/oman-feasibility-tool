@@ -8,13 +8,19 @@ import json
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.chart import BarChart, LineChart, Reference
-from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.chart.series import SeriesLabel
+from openpyxl.styles import Alignment, Border, PatternFill, Side
+from openpyxl.styles import Font as _Font
 from openpyxl.utils import get_column_letter
 
 from ..analysis.evidence import CLASSES, recommendation
 from .assumptions import register
 from .bundle import ReportBundle
 from .cashflow_statement import statement
+
+def Font(**kw):
+    return _Font(name="Calibri", **{"size": 11, **kw})
+
 
 HDR = PatternFill("solid", fgColor="0F5C6E")
 BAND = PatternFill("solid", fgColor="EAF2F1")
@@ -143,7 +149,7 @@ def _style_axes(ch, xt, yt, fmt="#,##0"):
     ch.x_axis.delete = ch.y_axis.delete = False
     ch.y_axis.number_format = fmt
     ch.x_axis.tickLblPos = "low"
-    ch.height, ch.width = 7.5, 15.5
+    ch.height, ch.width = 7.5, 13.2
 
 
 def build_xlsx(b: ReportBundle) -> bytes:
@@ -190,8 +196,10 @@ def build_xlsx(b: ReportBundle) -> bytes:
         tc = list(b.tornado.columns)
         ch = BarChart()
         ch.type, ch.title, ch.gapWidth = "bar", f"NPV when each input changes by ±{b.tornado_swing:.0%}", 60
-        for name, colr in (("low_value", "C8873A"), ("high_value", "11615C")):
+        for name, label, colr in (("low_value", f"−{b.tornado_swing:.0%}", "C8873A"),
+                                  ("high_value", f"+{b.tornado_swing:.0%}", "11615C")):
             ch.add_data(Reference(wt, min_col=tc.index(name) + 1, min_row=1, max_row=len(b.tornado) + 1), titles_from_data=True)
+            ch.series[-1].tx = SeriesLabel(v=label)
             ch.series[-1].graphicalProperties.solidFill = colr
         ch.set_categories(Reference(wt, min_col=tc.index("parameter") + 1, min_row=2, max_row=len(b.tornado) + 1))
         _style_axes(ch, None, "OMR")
@@ -223,10 +231,12 @@ def build_xlsx(b: ReportBundle) -> bytes:
     # charts on the summary, drawn from the sheets behind them
     lc = LineChart()
     lc.title = "Cumulative project cash flow (OMR)"
-    for name, colr in (("cumulative_project_cf", "11615C"), ("cumulative_discounted_project_cf", "C8873A")):
+    for name, label, colr in (("cumulative_project_cf", "Cumulative", "11615C"),
+                              ("cumulative_discounted_project_cf", "Cumulative, discounted", "C8873A")):
         if name in cols:
             lc.add_data(Reference(ws, min_col=cols.index(name) + 1, min_row=1, max_row=n), titles_from_data=True)
             s = lc.series[-1]
+            s.tx = SeriesLabel(v=label)
             s.graphicalProperties.line.solidFill, s.graphicalProperties.line.width, s.smooth = colr, 24000, False
     lc.set_categories(Reference(ws, min_col=cols.index("year") + 1, min_row=2, max_row=n))
     _style_axes(lc, "End of year", None)
