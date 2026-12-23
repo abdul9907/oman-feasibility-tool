@@ -1,0 +1,317 @@
+@poly_gas|Olefin polymerisation (gas phase or slurry loop) and pelletising|solid_fluid rho=.95 bulk=.55 solid=1 env=syngas_methanol staff=350:18/70/14 land=350:150000 build=3 life=25 inv=330@350 util=power,cooling,boiler,flare,nitrogen
+> Monomer supply & purification|Catalyst feeding|Polymerisation|Degassing & recovery|Extrusion & pelletising|Storage & packing
+0 Monomer storage spheres: sphere P*14 x2
+0 Purification beds: reactor_fix P*0.5 x3
+1 Catalyst preparation vessel: reactor_ss P*0.1
+2 Fluidised-bed polymerisation reactor: reactor_fluid P*7
+2 Cycle gas compressor: comp_centr P*75
+2 Cycle gas cooler: hx P*45
+3 Purge bin: silo P*6
+3 Vent recovery compressor: comp_recip P*16
+4 Pelletising extruder: extr_big P*1.02
+4 Pellet dryer and screen: screen P*0.25
+5 Pneumatic conveying: pneumatic P*1
+5 Pellet silos: silo SD*3 x4
+5 Bagging and palletising: bagging P*1
+5 Product warehouse: warehouse SD*20
+@poly_susp|Suspension polymerisation (PVC, EPS) and drying|solid_fluid rho=1.1 bulk=.55 solid=1 env=syngas_methanol staff=150:12/56/10 land=150:80000 build=2 life=25 inv=150@150 util=power,cooling,boiler,chiller,effluent
+> Monomer storage|Batch polymerisation|Stripping|Dewatering|Drying|Storage & packing
+0 Monomer storage bullets: bullet P*20 x3
+0 Demineralised water tank: tank_cs P*30
+1 Polymerisation reactors: reactor_ss V*3 x3
+1 Refrigerated cooling: refrig P*60
+2 Blowdown vessel: vessel_ss V*3
+2 Monomer stripping column: column_ss P*2
+2 Vent gas recovery compressor: comp_recip P*10
+3 Slurry tank: vat_wood P*8
+3 Decanter centrifuges: decanter P*1.1
+4 Fluid-bed dryer: dryer_fb P*300
+4 Dust bag filter: bagfilter P*3500
+5 Powder silos: silo SD*4 x3
+5 Bagging line: bagging P*1
+@poly_cond|Melt polycondensation (PET, polyamide, polyester)|solid_fluid rho=1.35 bulk=.8 solid=1 env=syngas_methanol staff=200:12/56/10 land=200:60000 build=2 life=25 inv=170@200 util=power,cooling,oilheat,nitrogen,effluent
+> Raw material storage|Paste mixing|Esterification|Polycondensation|Pelletising & solid-state finishing|Storage & packing
+0 Powder raw-material silos: silo FD*3 x3
+0 Glycol / diamine tanks: tank_ss VD*5 x2
+1 Paste mixing vessel: reactor_ss V*1
+2 Esterification reactors: reactor_ss V*2.2 x2
+2 Glycol recovery column: column_ss P*1.5
+3 Polycondensation reactors under vacuum: reactor_ss V*1.6 x3
+3 Vacuum system: vacuum P*20
+3 Hot-oil heater: oil_heater P*250
+4 Melt filter and strand pelletiser: extr_big P*0.5
+4 Crystalliser / solid-state reactor: silo P*14
+4 Nitrogen fluid-bed preheater: dryer_fb P*40
+5 Chip silos: silo SD*4 x3
+5 Bagging line: bagging P*1
+@poly_emul|Emulsion polymerisation (latex, binders)|fluid rho=1.05 env=syngas_methanol staff=30:6/28/8 land=30:18000 build=1 inv=20@30 util=power,cooling,boiler,effluent
+> Monomer storage|Pre-emulsion|Polymerisation|Stripping & cooling|Filtration|Storage & filling
+0 Monomer storage tanks: tank_ss VD*5 x3
+0 Demineralised water unit: ro_pack P*0.8
+1 Pre-emulsion vessel: tank_day V*3
+2 Jacketed reactors: reactor_ss V*4 x3
+2 Reactor condensers: hx_ss P*8 x3
+3 Post-reaction / stripping vessel: reactor_ss V*3 x2
+4 Product filters: filter_cart P*8
+4 Transfer pumps: pump V*3 x3
+5 Product storage tanks: tank_ss VD*6 x4
+5 Drum and IBC filling: fill_drum P*0.8
+@resin_batch|Batch resin cooking (alkyd, formaldehyde, epoxy, polyol, unsaturated polyester)|fluid rho=1.05 env=syngas_methanol staff=20:6/28/8 land=20:15000 build=1 inv=15@20 util=power,cooling,oilheat,nitrogen,effluent
+> Raw material storage|Weighing & charging|Resin reaction|Thinning & adjustment|Filtration|Storage & filling
+0 Liquid raw-material tanks: tank_ss VD*5 x3
+0 Bag and drum store: warehouse FD*20
+1 Weigh vessels and bag tipping: bagdump F*0.5
+2 Resin reactors: reactor_ss V*10 x2
+2 Overhead condenser and separator: hx_ss P*10 x2
+2 Thermal-oil heater: oil_heater P*350
+3 Thinning tanks: tank_day V*10 x2
+3 Thinning coolers: hx_ss P*8
+4 Plate / bag filters: filter_cart P*10
+4 Vent thermal oxidiser: oxidiser P*800
+5 Resin storage tanks: tank_ss VD*5 x4
+5 Drum filling line: fill_drum P*0.7
+@rubber_syn|Solution / emulsion synthetic rubber|solid_fluid rho=.93 bulk=.5 solid=1 env=syngas_methanol staff=80:12/60/10 land=80:80000 build=3 life=25 inv=200@80 util=power,cooling,boiler,chiller,flare,effluent
+> Monomer & solvent storage|Drying & purification|Polymerisation|Steam stripping|Dewatering & drying|Baling & storage
+0 Monomer spheres: sphere P*25 x2
+0 Solvent tanks: tank_float P*80 x2
+1 Purification columns: column P*5 x2
+1 Dryer beds: reactor_fix P*0.6 x2
+2 Polymerisation reactors in series: reactor_ss P*6 x4
+2 Refrigeration plant: refrig P*120
+3 Steam strippers: reactor_ss P*8 x2
+3 Solvent recovery column: column P*8
+4 Dewatering screens: screen P*0.5
+4 Expeller and expander dryers: screwpress P*1.05
+5 Balers: baler P*1
+5 Bale warehouse: warehouse SD*20
+@refinery_crude|Crude oil / condensate distillation|fluid rho=.82 env=refining_distillation staff=1500:18/80/16 land=1500:250000 build=2 life=25 inv=260@1500 util=power,cooling,boiler,flare,effluent
+> Crude storage|Desalting & preheat|Atmospheric distillation|Vacuum distillation|Product treating|Product storage & dispatch
+0 Crude oil tanks: tank_float VD*12 x3
+0 Crude charge pumps: pump V*1.2 x2
+1 Desalter: settler V*0.35
+1 Preheat exchanger train: hx P*8 x8
+2 Crude charge heater: fired_heater P*190
+2 Atmospheric column: column P*1.6
+2 Overhead condensers: hx_air P*12
+2 Side strippers: column P*0.25
+3 Vacuum heater: fired_heater P*60
+3 Vacuum column: column P*1.2
+3 Vacuum system: vacuum P*3
+4 Treating vessels: reactor_fix P*0.12 x2
+5 Product tanks: tank_float VD*5 x5
+5 Loading pumps and bays: pump V*3 x2
+@refinery_conv|Hydroprocessing and conversion of oil fractions|fluid rho=.83 env=refining_distillation staff=1500:25/110/20 land=1500:160000 build=3 life=25 inv=700@1500 util=power,cooling,boiler,flare,nitrogen,effluent
+> Feed storage|Feed heating & hydrogen|Catalytic reaction|Separation|Fractionation|Storage & dispatch
+0 Feed tanks: tank_float VD*8 x2
+0 High-pressure charge pumps: pump_hp P*8 x2
+1 Charge heater: fired_heater P*140
+1 Make-up hydrogen compressors: comp_recip P*40 x2
+2 High-pressure reactors: reactor_hp P*0.8 x2
+2 Feed / effluent exchangers: hx_ss P*7 x4
+3 High-pressure separator: drum_hp P*0.2
+3 Recycle gas compressor: comp_centr P*14
+3 Amine treating columns: column_hp P*0.25 x2
+4 Product stripper: column P*0.5
+4 Fractionator: column P*1.3
+4 Air coolers: hx_air P*12
+5 Product tanks: tank_float VD*6 x4
+5 Loading pumps: pump V*3 x2
+@hydrogen|Hydrogen by steam methane reforming with PSA|fluid rho=.03 env=hydrogen staff=50:10/40/8 land=50:30000 build=2 life=25 inv=160@50 util=power,cooling,water,flare,nitrogen
+> Desulphurisation|Steam reforming|Heat recovery|Shift conversion|Pressure-swing adsorption|Compression & dispatch
+0 Feed gas compressor: comp_centr P*170
+0 Desulphuriser vessels: reactor_fix P*2.5 x2
+1 Steam reformer furnace: reformer H*0.75
+2 Waste-heat boiler: boiler_wh P*4000
+2 Process gas coolers: hx P*120 x2
+3 High-temperature shift converter: reactor_fix P*6
+3 Condensate separator: drum P*2
+4 PSA adsorber vessels: drum P*5 x6
+4 Tail-gas drum: drum P*12
+5 Hydrogen compressor: comp_recip P*500
+5 Hydrogen buffer vessels: bullet P*14 x2
+@hydrogen_elec|Hydrogen by water electrolysis|fluid rho=.03 env=hydrogen staff=10:5/20/5 land=10:30000 build=2 life=20 inv=190@10 util=power,cooling,water,nitrogen
+> Water treatment|Rectification|Electrolysis|Gas separation|Purification & drying|Compression & dispatch
+0 Reverse osmosis and polishing: ro_pack P*12
+0 Demineralised water tank: tank_ss P*120
+1 Transformers and rectifiers: rectifier P*55000
+2 Electrolyser stacks: electrolyser P*1000
+2 Stack coolers: hx_plate P*250
+3 Gas / water separators: drum P*3 x2
+4 Deoxidiser and dryer vessels: drum P*1.5 x3
+5 Hydrogen compressors: comp_recip P*1200 x2
+5 Hydrogen storage bullets: bullet P*60 x2
+5 Trailer filling bays: fill_cyl P*1
+@air_separation|Air separation (cryogenic oxygen, nitrogen, argon)|fluid rho=1.1 env=air_separation staff=300:6/26/6 land=300:25000 build=2 life=25 inv=65@300 util=power,cooling
+> Air filtration & compression|Pre-purification|Main heat exchange & expansion|Cryogenic distillation|Product compression|Liquid storage & filling
+0 Air intake filter: bagfilter P*2600
+0 Main air compressor: comp_centr P*230
+1 Direct-contact cooler: absorber P*1
+1 Molecular-sieve vessels: drum P*1.1 x2
+2 Turbo-expander: comp_centr P*12
+3 Cold box with columns: coldbox P*1
+4 Product compressors: comp_centr P*50
+5 Liquid oxygen tank: cryo_tank VD*1.5
+5 Liquid nitrogen tank: cryo_tank VD*1.5
+5 Liquid argon tank: cryo_tank VD*0.1
+5 Tanker and cylinder filling: fill_cyl P*0.1
+@gas_processing|Gas treating and LPG / NGL recovery|fluid rho=.55 env=refining_distillation staff=300:12/50/10 land=300:80000 build=2 life=25 inv=190@300 util=power,cooling,flare,nitrogen
+> Inlet separation|Amine sweetening|Dehydration|Cryogenic expansion|Fractionation|Storage & export
+0 Slug catcher and inlet separator: drum_hp P*0.4
+0 Inlet gas compressor: comp_centr P*110
+1 Amine absorber: column_hp P*1
+1 Amine regenerator: column P*1
+2 Molecular-sieve dryers: reactor_fix P*0.4 x3
+2 Regeneration gas heater: fired_heater P*30
+3 Turbo-expander and cold box: coldbox P*0.6
+3 Demethaniser: column_hp P*1.6
+4 Depropaniser and debutaniser: column_hp P*1.2 x2
+4 Reboilers and condensers: hx P*18 x4
+5 LPG storage spheres: sphere VD*3 x3
+5 Loading pumps and bays: pump V*4 x2
+@lng|Small-scale LNG liquefaction|fluid rho=.45 env=refining_distillation staff=100:8/36/8 land=100:50000 build=2 life=25 inv=130@100 util=power,cooling,flare,nitrogen
+> Gas receiving & metering|Acid-gas removal|Dehydration & mercury removal|Refrigeration & liquefaction|LNG storage|Loading
+0 Inlet separator: drum P*0.8
+1 Amine absorber: column_hp P*1.2
+1 Amine regenerator: column P*1.2
+2 Molecular-sieve dryers: reactor_fix P*0.6 x2
+3 Mixed-refrigerant compressors: comp_centr P*420
+3 Liquefaction cold box: coldbox P*1
+3 Refrigerant air coolers: hx_air P*160
+4 LNG storage tank: refrig_tank VD*8
+4 Boil-off gas compressor: comp_screw P*8
+5 Truck loading pumps: pump V*3 x2
+@co2_recovery|Carbon dioxide recovery, liquefaction or dry ice|fluid rho=1.05 env=air_separation staff=50:5/20/5 land=50:12000 build=1 inv=16@50 util=power,cooling,boiler
+> Gas cooling & washing|Absorption & stripping|Compression|Drying & purification|Liquefaction|Storage & filling
+0 Flue-gas cooler and washer: absorber P*6
+0 Gas blower: blower P*45
+1 Amine absorber: absorber P*12
+1 Stripper: column_ss P*4
+1 Reboiler and exchangers: hx_ss P*25 x2
+2 CO₂ compressor: comp_screw P*110
+3 Dryer and carbon filter vessels: drum P*0.6 x3
+4 Ammonia refrigeration unit: refrig P*90
+4 CO₂ condenser: hx_ss P*20
+5 Liquid CO₂ storage tanks: bullet VD*3 x2
+5 Cylinder and tanker filling: fill_cyl P*0.5
+@cylinder_gas|Gas bottling and mixing (cylinders)|fluid rho=1 env=air_separation staff=10:3/18/8 land=10:9000 build=1 inv=4.5@10 hours=16 util=power,cooling
+> Liquid gas receiving|Vaporising|Mixing & analysis|Compression|Cylinder filling & testing|Cylinder store
+0 Cryogenic storage tanks: cryo_tank VD*4 x2
+1 Cryogenic pumps: pump_hp P*12 x2
+1 Ambient vaporisers: hx_air P*30
+2 Gas mixing panel: doser P*1
+3 Compressor: comp_screw P*20
+4 Filling manifolds: fill_cyl P*1 x2
+4 Cylinder testing station: test_bay P*0.5
+5 Cylinder store: warehouse PD*8
+@lpg_bottling|LPG storage and cylinder filling|fluid rho=.54 env=refining_distillation staff=30:4/36/10 land=30:16000 build=1 inv=8@30 hours=16 util=power,air
+> LPG unloading|Pressure storage|Pumping|Cylinder filling|Inspection & testing|Cylinder dispatch
+0 Unloading compressor: comp_screw P*6
+1 LPG storage bullets: bullet VD*5 x3
+2 Filling pumps: pump V*3 x2
+3 Filling carousel: fill_drum P*1.2
+3 Leak test and capping: test_bay P*0.5
+4 Cylinder washing and painting: paint_line P*0.15
+5 Cylinder yard: yard PD*10
+@bitumen|Bitumen oxidation, modification and emulsions|fluid rho=1.02 env=refining_distillation staff=60:5/26/6 land=60:18000 build=1 inv=16@60 util=power,oilheat
+> Feed storage|Heating|Air blowing / modification|Off-gas incineration|Emulsifying|Storage & loading
+0 Heated bitumen feed tanks: tank_cs VD*8 x2
+1 Bitumen heater: oil_heater P*70
+2 Oxidation / modification reactor: vessel_ss V*3
+2 Air blower: blower P*12
+2 High-shear mill: mill_bead P*0.2
+3 Off-gas incinerator: oxidiser P*350
+4 Emulsion mixing tanks: tank_day V*2 x2
+5 Product tanks: tank_cs VD*5 x3
+5 Loading pumps and drum filling: fill_drum P*0.5
+@lube_blend|Lubricant blending and filling|fluid rho=.88 env=liquid_blending staff=30:6/36/10 land=30:18000 build=1 inv=13@30 hours=16 pct=.04 util=power,oilheat,air
+> Base-oil storage|Additive dosing|Blending|Filtration & testing|Filling & capping|Finished-goods store
+0 Base-oil storage tanks: tank_cs VD*12 x5
+0 Transfer pumps: pump V*3 x4
+1 Additive tanks and dosing: doser P*0.5
+2 Heated blending kettles: tank_day V*5 x4
+2 Thermal-oil heater: oil_heater P*60
+3 Product filters: filter_cart P*8
+3 Finished-oil tanks: tank_cs VD*3 x5
+4 Bottle and pail filling line: fill_bottle P*0.5
+4 Drum filling line: fill_drum P*0.5
+5 Case packer and palletiser: packer P*0.7
+5 Finished-goods warehouse: warehouse VD*30
+@grease|Grease cooking and packing|solid_fluid rho=.9 env=liquid_blending staff=6:4/20/6 land=6:9000 build=1 inv=6@6 hours=16 pct=.04 util=power,oilheat,air
+> Oil & soap raw materials|Saponification|Cooking|Milling & deaeration|Filling|Finished-goods store
+0 Base-oil tanks: tank_cs VD*15 x3
+1 Pressure saponification reactor: reactor P*3
+2 Finishing kettles: reactor V*6 x2
+2 Thermal-oil heater: oil_heater P*350
+3 Homogeniser mill: homogen P*1.1
+3 Deaerator: vessel_ss P*0.6
+4 Cartridge, pail and drum filling: fill_drum P*1.2
+5 Finished-goods warehouse: warehouse VD*30
+@used_oil|Used oil re-refining|fluid rho=.88 env=refining_distillation staff=30:5/26/6 land=30:16000 build=1 inv=18@30 util=power,cooling,oilheat,effluent
+> Collection & storage|Dehydration|Vacuum distillation|Finishing|Product blending|Storage & dispatch
+0 Used-oil tanks: tank_cs VD*12 x3
+0 Feed filter: filter_cart P*8
+1 Dehydration flash column: column P*1
+2 Thin-film evaporators: evap_wiped P*3 x2
+2 Vacuum system: vacuum P*50
+2 Thermal-oil heater: oil_heater P*380
+3 Hydrofinishing / clay reactor: reactor_fix P*0.8
+3 Clay filter: filterpress P*8
+4 Blending tank: tank_day V*4
+5 Base-oil product tanks: tank_cs VD*8 x3
+@biodiesel|Biodiesel by transesterification|fluid rho=.88 env=biodiesel staff=50:6/28/6 land=50:18000 build=1 inv=22@50 util=power,cooling,boiler,effluent
+> Oil storage & pretreatment|Transesterification|Phase separation|Washing & drying|Glycerine & methanol recovery|Storage & dispatch
+0 Oil storage tanks: tank_cs VD*10 x2
+0 Oil pretreatment (degumming, acid removal): bleacher P*1
+1 Methanol tank: tank_cs P*20
+1 Stirred reactors: reactor_ss V*1.2 x2
+2 Glycerine settlers: settler V*1.5 x2
+3 Water-wash column: column_ss P*0.8
+3 Vacuum dryer: vessel_ss P*0.4
+4 Methanol recovery column: column_ss P*0.9
+4 Glycerine evaporator: evaporator P*1.2
+5 Biodiesel tanks: tank_cs VD*10 x2
+5 Loading pumps: pump V*4
+@ethanol_ferm|Fermentation and distillation (ethanol, organic acids, solvents)|fluid rho=.8 env=refining_distillation staff=80:8/40/8 land=80:50000 build=2 inv=85@80 util=power,cooling,boiler,effluent
+> Feedstock receiving & milling|Cooking & saccharification|Fermentation|Distillation|Dehydration|Storage & dispatch
+0 Feedstock silos: silo FD*5 x3
+0 Hammer mill: hammer F*1.1
+1 Slurry and liquefaction tanks: vat_wood P*12 x2
+1 Jet cooker and coolers: hx_ss P*18 x2
+2 Fermentation tanks: fermenter_big P*130 x4
+2 CO₂ scrubber: scrubber P*700
+3 Beer column: column_ss P*5
+3 Rectifier column: column_ss P*3.5
+3 Reboilers and condensers: hx_ss P*22 x3
+4 Molecular-sieve dehydration: drum P*1.2 x3
+4 Stillage decanters: decanter P*1.2
+4 Residue dryer: dryer_rot P*8
+5 Product tanks: tank_float VD*12 x2
+5 Loading pumps: pump V*4
+@gas_to_liquid|Synthesis gas and Fischer-Tropsch / dimethyl ether synthesis|fluid rho=.75 env=syngas_methanol staff=500:25/110/20 land=500:200000 build=3 life=25 inv=950@500 util=power,cooling,water,flare,nitrogen,effluent
+> Gas treating|Syngas generation|Heat recovery & compression|Catalytic synthesis|Product upgrading|Storage & export
+0 Desulphuriser vessels: reactor_fix P*1 x2
+1 Air separation cold box: coldbox P*1.2
+1 Reformer: reformer H*0.5
+2 Waste-heat boiler: boiler_wh P*4500
+2 Syngas compressor: comp_centr P*300
+3 Multitubular synthesis reactors: reactor_mt P*2.5 x2
+3 Product separators: drum_hp P*0.6 x2
+4 Hydrocracking reactor: reactor_hp P*0.4
+4 Product fractionator: column P*3
+4 Condensers: hx_air P*30
+5 Product tanks: tank_float VD*8 x3
+5 Loading pumps: pump V*4 x2
+@green_fuel|Synthetic fuels from hydrogen and carbon dioxide|fluid rho=.79 env=syngas_methanol staff=100:14/56/10 land=100:60000 build=2 life=25 inv=170@100 util=power,cooling,water,flare,nitrogen
+> CO₂ & hydrogen receiving|Compression|Catalytic synthesis|Separation & recycle|Distillation|Storage & export
+0 Hydrogen buffer vessels: bullet P*8 x2
+0 Liquid CO₂ tanks: bullet P*20 x2
+1 CO₂ compressor: comp_centr P*150
+1 Hydrogen compressor: comp_recip P*230
+2 Synthesis converter: reactor_hp P*1.2
+2 Loop feed / effluent exchangers: hx P*60 x2
+2 Recycle compressor: comp_centr P*40
+3 Crude product separators: drum_hp P*0.4 x2
+4 Refining column: column P*7
+4 Reboiler and condensers: hx P*45 x3
+5 Product tanks: tank_float VD*12 x2
+5 Export pumps: pump V*4 x2

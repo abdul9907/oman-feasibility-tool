@@ -21,6 +21,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
+from . import equipment_types
 from .cepci import DEFAULT_TARGET
 
 SEIDER = ("Seider et al. (2017) Product and Process Design Principles, 4th ed., ch. 16; "
@@ -52,6 +53,9 @@ class Correlation:
     size_range: Optional[tuple] = None   # (min, max) of the correlation's size variable, its units
     size_unit: str = ""
     notes: str = ""
+    basis: str = "published"        # published | screening | factor (inside the plant factors, no cost of its own)
+    dims: str = ""                  # overall dimensions for the 3D layout, see equipment_types
+    unit_range: Optional[tuple] = None   # smallest and largest single unit, in the first parameter's unit
 
 
 def _hx(c0, c1, c2):
@@ -250,7 +254,9 @@ _C = [
                 [("area", "Settling area", "m²", 200.0)], _power_law(2720, 0.58, M2_TO_FT2, "ft²", "A"), 567, SEIDER,
                 "biosteam/units/_clarifier.py", None, "ft²", ""),
 ]
-CORRELATIONS: dict[str, Correlation] = {c.id: c for c in _C}
+_BASE = {c.id: c for c in _C}
+TYPES: list = equipment_types.build(Correlation, _vertical, _horizontal, _column, _BASE)
+CORRELATIONS: dict[str, Correlation] = {**_BASE, **{c.id: c for c in TYPES}}
 
 # Equipment kinds the 3D sketch can draw but for which no published correlation is in the database.
 QUOTE_ONLY_KINDS = {
@@ -311,4 +317,4 @@ def catalogue():
              "Valid range": ("—" if not c.size_range else
                              f"{c.size_range[0] or '…'} – {c.size_range[1] or '…'} {c.size_unit}"),
              "Cost basis": f"CE {c.base_ce:g}", "Source": c.source, "Check in": c.where, "Notes": c.notes}
-            for c in _C]
+            for c in CORRELATIONS.values() if c.basis != "factor"]

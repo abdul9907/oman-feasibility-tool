@@ -1,0 +1,29 @@
+# industry: Textiles, leather and garments
+Textiles (cotton yarn); textiles, cotton yarn, yarn, spinning mill, yarn spinning | textiles | 8 | cotton:1.18 | 3300,0,1 | 520524@3400 | X
+Polyester and blended yarn; polyester yarn, blended yarn | textiles | 10 | psf:.75,cotton:.35 | 2900,0,1 | 550953@2500 | X
+Woven cotton fabric; woven fabric, cotton fabric, fabric, weaving | fabric | 6 | yarnc:1.08,starch:.05,dyes:.012,naoh:.08,soda:.1 | 3000,38,90 | 520932@7800 | P
+Knitted fabric; knitted fabric, knitting | fabric | 5 | yarnc:1.07,dyes:.02,h2o2:.05,salt:.5 | 2200,35,80 | 600622@8200 | P;x=.85
+Polyester fabric and curtains; polyester fabric, curtains | fabric | 8 | yarnp:1.06,dyes:.02 | 2500,28,60 | 540752@5600 | P
+Denim fabric; denim | fabric | 10 | yarnc:1.06,dyes:.03,naoh:.05,starch:.07 | 2500,30,60 | 520942@6300 | P
+Towels and terry products; towels | fabric | 5 | yarnc:1.1,dyes:.01,h2o2:.06 | 3000,38,90 | 630260@7900 | X
+Bed linen and home textiles; bed linen, bed sheets | garments | 3 | fabricc:1.08 | 900,3,1 | 630231@10800 | X;pk=3
+Garments and uniforms; garments, clothing, uniforms, t-shirts, readymade garments | garments | 1.5 | fabricc:1.15,fasten:.01,label:.01 | 1600,6,3 | 620342@21500 | X;pk=6
+Knitwear and underwear; knitwear, underwear, socks | garments | 1.5 | yarnc:1.15,label:.01 | 2500,8,5 | 610910@19500 | X;pk=6
+Dishdasha and traditional clothing; dishdasha, abaya, traditional clothing | garments | .5 | fabricp:.7,fabricc:.45,label:.01 | 1500,5,3 | 620312@27500 | X;pk=8
+Protective workwear and safety vests; workwear, safety clothing | garments | 1.5 | fabricc:.75,fabricp:.4,fasten:.02 | 1400,5,2 | 621133@19000 | X;pk=5
+Technical and coated fabrics (tarpaulin, tents); tarpaulin, tents, coated fabric, canvas | carpet | 8 | yarnp:.4,pvc:.4,dop_:.22 | 900,3,1 | 630612@4100 | P;x=.8
+Nonwoven fabric; nonwoven fabric, nonwoven, spunbond | nonwoven_line | 15 | pp:1.03,masterb:.01 | 1100,0,.5 | 560312@2700 | P
+Geotextiles; geotextile, geotextiles | nonwoven_line | 15 | pp:.9,psf:.12,masterb:.01 | 800,.5,.2 | 560314@2300 | P;x=.85
+Filter bags and industrial filters; filter bags, air filters, oil filters | hygiene_conv | 2 | nonw:.55,crc:.4,adh:.03,fasten:.03 | 1200,.5,.2 | 842139@15500 | X
+Polyester staple fibre (from chips or flakes); polyester staple fibre, psf | fibre | 40 | petflk:1.06 | 500,3,2 | 550320@1200 | P;x=.85
+Polyester filament yarn; polyester filament yarn, poy, dty | fibre | 40 | pet_chip:1.02 | 1400,1.5,2 | 540233@1700 | X;x=1.1
+Polypropylene fibre for concrete and carpets | fibre | 8 | pp:1.03,masterb:.02 | 1000,0,1 | 550340@2100 | X
+Carpets and rugs; carpets, carpet, rugs | carpet | 10 | pp:.42,sbr:.12,limestone:.42,jute:.08 | 700,4,1 | 570320@2300 | P
+Artificial grass; artificial grass, artificial turf | carpet | 10 | ldpe:.42,sbr:.12,limestone:.36,fabcoat:.06,masterb:.04 | 700,3.5,.5 | 570333@2300 | P
+Leather tanning; leather, tannery, finished leather | leather | 2 | hides:4.4,cr2o3:.08,salt:.3,hlime:.2,dyes:.04 | 4500,28,140 | 410799@14500 | by=splits and trimmings:.4@500
+Leather goods and bags; leather goods, handbags, bags | footwear | .3 | leather_:1.15,fabricp:.15,hardware:.12 | 2500,1,1 | 420221@46000 | X;pk=6
+Footwear and safety shoes; footwear, shoes, safety shoes, sandals | footwear | 1 | leather_:.24,purr:.45,sbr:.15,fabricp:.12,nr:.1 | 2400,1.5,1 | 640399@17500 | X;pk=5
+Wool and goat-hair handicraft weaving | carpet | .3 | wool:1.2,dyes:.02 | 1200,5,20 | 570110@21000 | X
+Threads, zips and trimmings; sewing thread, zippers | textiles | 2 | yarnp:.95,dyes:.02,brass:.05 | 3500,9,20 | 540110@6900 | X
+Mattress and pillow covers and quilts; pillows, quilts, blankets | garments | 2 | psf:.65,fabricp:.36 | 700,1,.3 | 940440@4900 | X;pk=2.5
+Medical textiles and compression garments | garments | .3 | yarnp:.85,yarnc:.25,latex:.05 | 3000,6,3 | 611510@36000 | X;pk=8

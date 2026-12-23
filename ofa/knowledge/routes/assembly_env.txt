@@ -1,0 +1,232 @@
+@assembly|Light product assembly (appliances, tools, instruments)|solid bulk=.2 solid=1 env=assembly staff=5:10/90/16 land=5:15000 build=1 inv=9@5 hours=16 pct=.05 logi=30 util=power,air
+> Component store|Sheet-metal parts|Moulded parts|Surface finishing|Final assembly|Testing, packing & store
+0 Component warehouse: warehouse FD*45
+1 Sheet cutting and pressing line: sheet_line P*0.4
+2 Injection moulding machines: imm P*0.2
+2 Moulds and press tools: moulds P*0.3
+3 Powder-coating line: paint_line P*0.5
+4 Assembly lines: asm_line P*1
+5 Functional test bay: test_bay P*1
+5 Packing: packer P*1
+5 Finished-goods warehouse: warehouse PD*90
+@cooling_app|Air conditioners, refrigerators and heat exchangers|solid bulk=.2 solid=1 env=assembly staff=10:14/130/18 land=10:25000 build=1 inv=22@10 hours=16 pct=.05 logi=30 util=power,air,water
+> Component store|Sheet-metal parts|Coil making & brazing|Cabinet foaming / coating|Assembly & refrigerant charge|Testing & store
+0 Component warehouse: warehouse FD*40
+1 Sheet cutting and pressing line: sheet_line P*0.6
+2 Coil bending, fin press and brazing: tube_mill =0.6
+2 Leak test: test_bay P*0.3
+3 Cabinet foaming station: foam_line P*0.1
+3 Powder-coating line: paint_line P*0.6
+4 Assembly lines: asm_line P*1
+4 Refrigerant charging unit: fill_cyl =0.05
+5 Performance test rooms: test_bay P*1
+5 Packing: packer P*1
+5 Finished-goods warehouse: warehouse PD*90
+@solar_panel|Solar photovoltaic modules|solid bulk=.5 solid=1 env=assembly staff=25:16/120/18 land=25:28000 build=1 inv=32@25 pct=.03 logi=20 util=power,air,cooling
+> Cell & glass store|Cell testing & stringing|Lay-up|Lamination|Framing & junction box|Flash test & store
+0 Glass, cell and frame store: warehouse FD*20
+1 Cell tester and stringers: stringer P*0.6
+2 Lay-up robots and glass washer: stringer P*0.3
+3 Laminators: laminator P*1
+3 Vacuum pumps: vacuum =200
+4 Framing and gluing line: asm_line P*1
+5 Flash and electroluminescence test: test_bay P*1
+5 Clean-room air handling: isolator =3000
+5 Packing: packer P*1
+5 Module warehouse: warehouse PD*30
+@battery_li|Lithium-ion cells and battery packs|solid bulk=.8 solid=1 env=assembly staff=10:45/260/35 land=10:70000 build=2 life=15 inv=190@10 pct=.03 logi=40 util=power,air,cooling,chiller,nitrogen
+> Material store|Electrode mixing|Coating & calendering|Cell assembly (dry room)|Electrolyte filling & formation|Pack assembly & store
+0 Active-material store: warehouse FD*20
+0 Solvent tank and recovery: tank_ss P*12 x2
+1 Planetary mixers: kneader P*0.8 x2
+2 Electrode coating and calendering line: electrode P*1
+2 Solvent recovery condenser: hx_ss P*60
+3 Cell assembly in dry room: cell_asm P*1
+3 Dry-room air handling: isolator P*2500
+4 Electrolyte filling: vial_line =200
+4 Formation and testing racks: formation P*1
+5 Pack assembly line: asm_line P*1
+5 Battery store: warehouse PD*20
+@battery_lead|Lead-acid batteries|solid bulk=1.5 solid=1 env=assembly staff=30:9/100/14 land=30:25000 build=1 inv=22@30 pct=.03 logi=12 util=power,air,cooling,water,effluent
+> Lead & component store|Oxide making|Grid casting & pasting|Curing|Assembly|Acid filling, charging & store
+0 Lead ingot store: warehouse FD*20
+1 Lead-oxide ball mill: ball_mill P*0.6
+1 Oxide silos: silo P*8 x2
+1 Lead-dust bag filter: bagfilter P*9000
+2 Grid casting and pasting line: plate_line P*0.9
+3 Curing chambers: dryer_tray P*60
+4 Plate enveloping and assembly line: asm_line P*0.8
+5 Acid dilution tanks: tank_frp P*4 x2
+5 Charging racks and rectifiers: formation P*0.1
+5 Battery warehouse: warehouse PD*15
+@cable|Electric cables and wires|solid bulk=1.2 solid=1 env=assembly staff=30:8/76/14 land=30:32000 build=1 inv=25@30 pct=.02 logi=10 util=power,air,cooling
+> Rod & compound store|Wire drawing|Stranding|Insulation extrusion|Armouring & sheathing|Testing & drum yard
+0 Copper / aluminium rod store: warehouse FD*15
+0 Compound silos: silo P*6 x3
+1 Wire drawing machines: wire_line P*0.7
+1 Annealer: heat_treat P*0.6
+2 Stranding machines: strander P*0.8
+3 Insulation extrusion lines: cable_line P*0.7
+4 Armouring and sheathing lines: strander P*0.5
+4 Sheathing extruder: cable_line P*0.4
+5 High-voltage test bay: test_bay P*1
+5 Cable-drum yard: yard PD*20
+@transformer|Transformers, motors and generators|solid bulk=1.5 solid=1 env=assembly staff=6:14/90/14 land=6:20000 build=1 inv=15@6 hours=16 pct=.03 logi=25 util=power,air,oilheat
+> Material store|Core cutting & stacking|Coil winding|Tank fabrication|Drying, assembly & oil filling|Testing & store
+0 Core steel and copper store: warehouse FD*30
+1 Core cutting and stacking line: core_cut P*0.6
+2 Coil winding machines: coil_wind P*0.4
+3 Tank welding and painting: weld_line P*0.4
+3 Paint line: paint_line P*0.4
+4 Vacuum drying oven: dryer_vac =100
+4 Transformer-oil treatment and tanks: tank_cs P*20 x2
+4 Assembly line with crane: asm_line P*1
+4 Overhead crane: crane =30
+5 High-voltage test bay: test_bay P*2
+5 Finished-goods yard: yard PD*40
+@switchgear|Switchboards, panels, lighting and electrical accessories|solid bulk=.25 solid=1 env=assembly staff=2:14/70/16 land=2:9000 build=1 inv=6@2 hours=10 pct=.05 logi=40 util=power,air
+> Component store|Sheet-metal parts|Powder coating|Moulded parts|Wiring & assembly|Testing & store
+0 Component warehouse: warehouse FD*60
+1 Punching and bending line: sheet_line P*0.7
+2 Powder-coating line: paint_line P*0.7
+3 Injection moulding machines: imm P*0.2
+4 Wiring and assembly line: asm_line P*1
+5 Electrical test bay: test_bay P*1
+5 Finished-goods warehouse: warehouse PD*90
+@electronics|Electronic boards, meters and devices|solid bulk=.2 solid=1 env=assembly staff=.3:18/90/18 land=.3:8000 build=1 inv=9@.3 hours=16 pct=.06 logi=150 util=power,air,chiller,nitrogen
+> Component store|Solder-paste printing|Component placement|Reflow soldering|Housing assembly|Testing & store
+0 Component store, climate controlled: cold_store =800
+1 Electronics (SMT) assembly lines: smt P*1
+2 Clean-room air handling: isolator =1200
+3 Fume extraction filter: carbon_bed =4000
+4 Housing moulding machines: imm P*0.4
+4 Final assembly line: asm_line P*0.8
+5 Automatic test stations: test_bay P*1
+5 Packing: packer =0.1
+5 Finished-goods warehouse: warehouse PD*150
+@vehicle|Vehicle, trailer, bus and boat assembly|solid bulk=.12 solid=1 env=assembly staff=10:30/260/30 land=10:90000 build=2 inv=34@10 hours=16 pct=.05 logi=60 util=power,air,water,effluent
+> Kit & part store|Body welding|Surface treatment & painting|Trim assembly|Chassis marriage|Test track & yard
+0 Kit and part warehouse: warehouse FD*20
+1 Robotic welding cells: robot_w P*1.2
+1 Welding stations: weld_line P*0.5
+2 Pre-treatment and paint shop: paint_line P*3
+2 Paint oven oxidiser: oxidiser =20000
+3 Trim assembly line: asm_line P*1.5
+4 Chassis assembly line with crane: asm_line P*1
+4 Overhead crane: crane =20
+5 End-of-line test bay: test_bay P*1.5
+5 Vehicle yard: yard PD*120
+@concrete_wind|Large composite and steel energy parts (blades, towers)|solid bulk=.15 solid=1 env=assembly staff=15:16/150/16 land=15:120000 build=1 inv=26@15 pct=.03 logi=50 util=power,air
+> Material store|Cutting & rolling|Moulding / welding|Curing|Finishing & painting|Product yard
+0 Material store: warehouse FD*20
+0 Overhead cranes: crane =60 x2
+1 Plate cutting and rolls: sheet_line P*1
+2 Welding stations: weld_line P*1
+2 Composite moulds and infusion: winder P*0.6
+2 Moulds: moulds P*2
+3 Curing ovens: heat_treat P*0.5
+4 Blasting and painting: shot_blast P*1
+4 Paint line: paint_line P*1
+5 Product yard: yard PD*200
+@desalination|Seawater desalination (reverse osmosis)|fluid rho=1 env=bottling staff=15000:8/36/8 land=15000:40000 build=2 life=25 inv=60@15000 util=power
+> Sea-water intake|Pre-treatment|Cartridge filtration|Reverse osmosis|Remineralisation|Storage & distribution
+0 Intake basin and screens: intake V*1
+0 Intake pumps: pump V*0.55 x4
+1 Dissolved-air flotation: daf V*2.3
+1 Media filters: sandfilter V*2.3
+2 Cartridge filters: filter_cart V*0.6
+3 High-pressure pumps and RO trains: ro_sea V*1
+4 Lime and CO₂ dosing: doser V*0.01
+4 Carbon dioxide tank: bullet_lp =30
+5 Product water tanks: tank_cs VD*0.15 x2
+5 Distribution pumps: pump V*0.55 x3
+@water_treat|Water and wastewater treatment|fluid rho=1 env=bottling staff=3000:5/24/5 land=3000:25000 build=2 life=25 inv=13@3000 util=power,water
+> Inlet screening|Primary treatment|Biological treatment|Clarification|Tertiary filtration|Reuse storage & sludge
+0 Inlet screens: screen =4
+0 Inlet pumps: pump V*0.55 x3
+1 Flotation unit: daf V*0.8
+2 Aeration basins with blowers: aer_basin V*8 x2
+3 Secondary clarifiers: clarifier V*0.9 x2
+4 Media and membrane filters: uf V*15
+4 Disinfection: doser =1
+5 Treated-water tank: tank_cs VD*0.25
+5 Sludge decanter: decanter V*0.012
+5 Sludge digester: digester V*2
+@biogas|Biogas, waste to energy gas and biomethane|fluid rho=.0012 env=hydrogen staff=5:4/18/4 land=5:28000 build=1 inv=9.5@5 util=power,flare,effluent
+> Waste receiving|Shredding & slurry|Anaerobic digestion|Gas cleaning|Upgrading / power|Digestate handling
+0 Waste receiving bunker: warehouse FD*3
+1 Shredder and mixer: shredder F*1.2
+1 Slurry tank: vat_wood F*8
+2 Anaerobic digesters: digester FD*12 x2
+3 Desulphurisation tower: absorber P*20
+3 Gas holder: gas_holder P*1200
+4 Gas upgrading compressor: comp_screw P*250
+4 Membrane / PSA skid: drum P*3 x3
+5 Digestate decanter: decanter F*1
+5 Digestate store: aer_basin FD*4
+@wte|Waste incineration and treatment (energy or hazardous waste)|solid bulk=.4 solid=1 env=metals staff=100:10/60/8 land=100:45000 build=3 life=25 inv=95@100 util=power,water,cooling
+> Waste bunker|Shredding & feeding|Combustion|Heat recovery & power|Flue-gas cleaning|Ash handling
+0 Waste bunker: warehouse FD*6
+0 Waste crane: crane P*3
+1 Shredder: shredder P*1.1
+2 Incinerator with flue-gas cleaning: incinerator P*1
+3 Waste-heat boiler: boiler_wh P*2400
+3 Steam turbine generator: turbine_st P*550
+4 Activated-carbon and lime dosing: doser P*0.05
+4 Bag filter: bagfilter P*6500
+5 Ash silo: silo PD*0.3
+@waste_sort|Sorting, baling and metal recovery from waste|solid bulk=.5 solid=1 env=minerals staff=60:4/56/7 land=60:25000 build=1 inv=9@60 hours=16 util=power,air
+> Tipping hall|Bag opening & screening|Sorting|Shredding|Metal separation|Baling & store
+0 Tipping hall: warehouse FD*3
+1 Trommel and conveyors: conveyor F*2.5 x3
+2 Waste sorting line: sort_line F*1
+2 Optical sorter: sorter F*0.5
+3 Shredder: shredder F*0.5
+4 Magnetic and eddy-current separators: magsep F*1
+4 Dust bag filter: bagfilter F*1200
+5 Balers: baler P*1
+5 Bale store: warehouse PD*8
+@ewaste|Dismantling and material recovery (batteries, electronics, cables, vehicles)|solid bulk=.8 solid=1 env=metals staff=15:6/44/8 land=15:16000 build=1 inv=11@15 hours=16 util=power,air,water,effluent
+> Receiving & weighing|Manual dismantling|Shredding|Separation|Metal recovery|Product store
+0 Receiving store: warehouse FD*10
+1 Dismantling line: dismantle F*1
+2 Shredder with dust filter: shredder F*0.8
+2 Bag filter: bagfilter P*8000
+3 Magnetic, eddy-current and density separators: gravity F*0.8
+4 Leaching / smelting unit: ind_furnace P*0.6
+4 Off-gas scrubber: scrubber P*4000
+5 Product store: warehouse PD*15
+@tyre_recycle|Tyre and rubber recycling (crumb, pyrolysis oil)|solid bulk=.5 solid=1 env=minerals staff=15:4/28/6 land=15:16000 build=1 inv=8@15 util=power,water,cooling,flare
+> Tyre yard|Shredding|Granulating & steel removal|Pyrolysis / fine grinding|Condensing & separation|Product storage
+0 Tyre yard: yard FD*25
+1 Shredder: shredder F*1.2
+2 Rubber granulators: cutter F*0.8 x2
+2 Magnetic separator: magsep F*1
+3 Pyrolysis reactor with condensers: pyrolyser F*0.8
+3 Off-gas burner: oxidiser P*1500
+4 Oil condensers and separator: hx P*20 x2
+4 Screens and dust filter: bagfilter P*4000
+5 Oil tanks: tank_cs P*25 x2
+5 Carbon / crumb bagging: bagging P*1
+@mushroom|Controlled-environment biological production (algae, mushrooms, hydroponics)|solid bulk=.3 solid=1 env=food_processing staff=2:6/50/8 land=2:30000 build=1 inv=8@2 pct=.05 logi=40 util=power,water,air,chiller
+> Substrate / nutrient store|Substrate preparation|Sterilising|Growing|Harvesting|Drying, packing & cold store
+0 Substrate store: warehouse FD*20
+1 Mixing and bagging: mix_paddle F*2
+2 Autoclave: retort F*0.8
+3 Growing rooms / ponds: cold_store PD*350
+3 Climate chillers: chiller P*1800
+4 Harvesting line: prep_line P*1.2
+5 Dryer: dryer_belt P*600
+5 Tray packing: fill_pouch P*1
+5 Chilled store: cold_store PD*15
+@algae|Microalgae and spirulina|solid_fluid rho=1 bulk=.5 solid=1 env=food_processing staff=.3:7/24/6 land=.3:120000 build=1 inv=9@.3 pct=.05 logi=60 util=power,water,air
+> Nutrient store|Culture preparation|Open-pond growth|Harvesting & filtration|Spray drying|Packing & store
+0 Nutrient store: warehouse FD*20
+0 Carbon dioxide tank: bullet =20
+1 Seed photobioreactors: incubator =10 x3
+2 Raceway ponds with paddle wheels: pond PD*28000
+2 Circulation pumps: pump =120 x3
+3 Vibrating screens and belt filter: filter_belt =6
+4 Spray dryer: dryer_spray P*3000
+5 Tablet and pouch packing: fill_pouch =0.05
+5 Product store: cold_store =200

@@ -1,0 +1,564 @@
+# id | name | screening price USD/t | HS code for the trade unit value (- = none) | L = usually sourced in Oman
+# --- minerals and ores
+limestone|Limestone|8|-|L
+marble|Marble blocks and chips|25|-|L
+marble_block|Marble rough blocks|160|251512|L
+granite_block|Granite rough blocks|180|251611|
+dolomite|Dolomite|14|-|L
+gypsum|Gypsum rock|14|-|L
+clay|Common clay|10|-|L
+kaolin|Kaolin|180|250700|
+bentonite|Bentonite|110|250810|
+bleach_earth|Activated bleaching earth|550|380290|
+silica|Silica sand|28|-|L
+sand|Construction sand|5|-|L
+gravel|Crushed aggregate|7|-|L
+quartzite|Quartzite lumps|45|-|L
+feldspar|Feldspar|75|252910|
+nepheline|Zircon opacifier|1800|261510|
+talc|Talc|320|252620|
+barite|Barite rock|140|251110|
+fluorspar|Fluorspar (acid grade)|420|252922|
+phosrock|Phosphate rock|130|251010|
+potash|Potassium chloride|330|310420|
+salt|Salt (industrial)|40|-|L
+seawater|Sea water / brine|0.05|-|L
+sulphur|Sulphur|185|250300|L
+chromite|Chromite ore|260|261000|L
+cu_ore|Copper ore (about 1.5 % Cu)|45|-|L
+cu_conc|Copper concentrate|2300|260300|
+mn_ore|Manganese ore|210|260200|
+fe_ore|Iron ore|105|260111|
+fe_pellet|Iron ore pellets|135|260112|L
+zn_conc|Zinc concentrate|1100|260800|
+pb_conc|Lead concentrate|1500|260700|
+bauxite|Bauxite|60|260600|
+alumina|Alumina|420|281820|
+alumina_cal|Calcined alumina|650|281820|
+ti_ore|Ilmenite / titanium ore|330|261400|
+rutile|Rutile|1300|261400|
+zircon|Zircon sand|1900|261510|
+au_ore|Gold ore (about 2 g/t)|35|-|L
+ni_ore|Nickel laterite ore|60|260400|
+magnesite|Magnesite|180|251910|
+magnesia|Magnesia, dead-burned|480|251990|
+perlite|Perlite ore|120|253010|
+diatomite|Diatomite|450|251200|
+basalt|Basalt rock|12|-|L
+graphite|Graphite|900|250410|
+mica|Mica|500|252520|
+asphalt_rock|Natural bitumen|600|271490|
+clinker|Cement clinker|42|252310|L
+slag|Granulated blast-furnace slag|32|261800|
+flyash|Fly ash|28|-|
+cement|Cement|58|252329|L
+wcement|White cement|170|252321|
+quicklime|Quicklime|95|252210|L
+hlime|Hydrated lime|110|252220|L
+# --- basic chemicals
+h2so4|Sulphuric acid|75|280700|L
+hcl|Hydrochloric acid (as 100 %)|320|280610|
+hno3|Nitric acid (as 100 %)|380|280800|
+h3po4|Phosphoric acid (as 85 %)|950|280920|
+hf|Hydrogen fluoride|1750|281111|
+h3bo3|Boric acid|800|281000|
+borax|Borax|620|284019|
+naoh|Caustic soda (as 100 %)|430|281511|L
+koh|Potassium hydroxide|950|281520|
+soda|Soda ash|290|283620|
+nahco3|Sodium bicarbonate|330|283630|
+nh3|Ammonia|430|281410|L
+cl2|Chlorine|300|280110|L
+br2|Bromine|3300|280130|
+i2|Iodine|62000|280120|
+h2|Hydrogen|2200|-|L
+o2|Oxygen|90|280440|L
+n2|Nitrogen|70|280430|L
+co2|Carbon dioxide|110|281121|L
+hcl_g|Hydrogen chloride (by-product)|120|280610|L
+h2o2|Hydrogen peroxide (50 %)|480|284700|
+nacl_p|Salt, purified|85|250100|
+na2so4|Sodium sulphate|130|283311|
+naclo|Sodium hypochlorite solution|180|282890|L
+na2so3|Sodium sulphite|450|283220|
+silicate|Sodium silicate|330|283919|
+stpp|Sodium tripolyphosphate|1200|283531|
+cacl2|Calcium chloride|230|282720|
+mgso4|Magnesium sulphate|180|283321|
+cuso4|Copper sulphate|2500|283325|
+znso4|Zinc sulphate|850|283329|
+feso4|Ferrous sulphate|130|283329|
+mnso4|Manganese sulphate|750|283329|
+alohyd|Aluminium hydroxide|480|281830|
+alsulf|Aluminium sulphate|260|283322|
+tio2|Titanium dioxide pigment|2700|320611|
+zno|Zinc oxide|2600|281700|
+pbo|Lead oxide|2500|282410|
+fe2o3|Iron oxide pigment|1200|282110|
+cr2o3|Chromium oxide|4500|281990|
+na2cr2o7|Sodium dichromate|1700|284130|
+carbonblack|Carbon black|1450|280300|
+actc|Activated carbon|2100|380210|
+naf|Sodium fluoride|1400|282619|
+cac2|Calcium carbide|850|284910|
+urea|Urea|380|310210|L
+an|Ammonium nitrate|330|310230|
+as_|Ammonium sulphate|190|310221|
+dap|Diammonium phosphate|650|310530|
+map|Monoammonium phosphate|650|310540|
+tsp|Triple superphosphate|480|310311|
+kno3|Potassium nitrate|1000|283421|
+k2so4|Potassium sulphate|620|310430|
+sno2|Tin|29000|800110|
+li2co3|Lithium carbonate|12500|283691|
+coso4|Cobalt sulphate|6500|283329|
+niso4|Nickel sulphate|3900|283324|
+nmc|Cathode active material (NMC / LFP)|14000|284190|
+sil_carb|Silicon carbide|1300|284920|
+glycine_|Phosphorus trichloride|1200|281213|
+p4|Yellow phosphorus|3600|280470|
+socl2|Thionyl chloride|450|281217|
+cs2|Carbon disulphide|700|281310|
+hcn|Sodium cyanide|2300|283711|
+# --- petrochemicals and fuels
+ng|Natural gas (feed)|210|-|L
+crude|Crude oil|550|270900|L
+condensate|Condensate|560|270900|L
+naphtha|Naphtha|620|271012|L
+gasoil|Gas oil / diesel|720|271019|L
+fueloil|Fuel oil|430|271019|L
+baseoil|Base oil|980|271019|
+wax|Paraffin wax|1300|271220|
+bitumen|Bitumen|430|271320|L
+petcoke|Petroleum coke, calcined|480|271312|L
+coke|Metallurgical coke|360|270400|
+coal|Coal|140|270112|
+pitch|Coal-tar pitch|850|270810|
+lpg|LPG (feed)|560|271119|L
+ethane|Ethane|260|-|L
+ethylene|Ethylene|880|290121|L
+propylene|Propylene|850|290122|L
+butene|Butenes|950|290123|
+butadiene|Butadiene|1150|290124|
+isobutylene|Isobutylene|950|290123|
+benzene|Benzene|900|290220|L
+toluene|Toluene|820|290230|L
+xylene|Mixed xylenes|850|290244|L
+px|Paraxylene|950|290243|L
+ox|Orthoxylene|1000|290241|
+styrene|Styrene|1100|290250|
+ebz|Ethylbenzene|950|290260|
+cumene|Cumene|950|290270|
+cyclohexane|Cyclohexane|1050|290211|
+naphthalene|Naphthalene|900|290290|
+hexane|Hexane|1100|290110|
+methanol|Methanol|330|290511|L
+ethanol|Ethanol|800|220710|
+ipa|Isopropanol|1000|290512|
+butanol|n-Butanol|1050|290513|
+ethexol|2-Ethylhexanol|1250|290516|
+fattyalc|Fatty alcohol|1700|290517|
+meg|Monoethylene glycol|520|290531|
+deg|Diethylene glycol|700|290941|
+mpg|Propylene glycol|1200|290532|
+glycerine|Glycerine|800|290545|
+penta|Pentaerythritol|1800|290542|
+sorbitol|Sorbitol|750|290544|
+phenol|Phenol|1100|290711|
+acetone|Acetone|850|291411|
+mek|Methyl ethyl ketone|1250|291412|
+mibk|Methyl isobutyl ketone|1500|291413|
+formalin|Formaldehyde (37 %)|280|291211|
+acetald|Acetaldehyde|1100|291212|
+aa|Acetic acid|520|291521|
+aah|Acetic anhydride|850|291524|
+vam|Vinyl acetate|950|291532|
+etac|Ethyl acetate|900|291531|
+buac|Butyl acetate|1150|291533|
+acrylic|Acrylic acid|1250|291611|
+ba|Butyl acrylate|1400|291612|
+mma|Methyl methacrylate|1700|291614|
+an_|Acrylonitrile|1350|292610|
+acrylamide|Acrylamide|1700|292419|
+ma|Maleic anhydride|1050|291714|
+pa_|Phthalic anhydride|1000|291735|
+pta|Purified terephthalic acid|750|291736|
+adipic|Adipic acid|1300|291712|
+dop_|Plasticiser (DOTP)|1250|291739|
+citric|Citric acid|800|291814|
+stearic|Stearic acid|1150|291570|
+fattyac|Fatty acids|1100|382319|
+benzoic|Benzoic acid|1200|291631|
+salicylic|Salicylic acid|2200|291821|
+oxalic|Oxalic acid|650|291711|
+formic|Formic acid|700|291511|
+eo|Ethylene oxide|1050|291010|
+po|Propylene oxide|1200|291020|
+ech|Epichlorohydrin|1250|291030|
+bpa|Bisphenol A|1300|290723|
+edc|Ethylene dichloride|330|290315|
+vcm|Vinyl chloride|680|290321|
+chloroform|Chloroform|500|290313|
+mcl|Methylene chloride|500|290312|
+aniline|Aniline|1350|292141|
+nitrobz|Nitrobenzene|1000|290420|
+mdi|MDI isocyanate|1900|390931|
+tdi|TDI isocyanate|2100|292910|
+polyol|Polyether polyol|1500|390729|
+melamine|Melamine|1150|293361|
+caprolactam|Caprolactam|1500|293371|
+hmda|Hexamethylenediamine|2300|292122|
+mea|Monoethanolamine|1300|292211|
+dea|Diethanolamine|1250|292212|
+tea|Triethanolamine|1400|292215|
+methylamine|Methylamines|1300|292111|
+ethylamine|Ethylamines|2200|292119|
+lab|Linear alkylbenzene|1500|381700|
+labsa|LABSA (96 %)|1500|340231|
+sles|SLES (70 %)|1250|340239|
+nonionic|Non-ionic surfactant|1700|340242|
+cationic|Cationic surfactant|2500|340241|
+betaine|Betaine surfactant|1300|340249|
+dms|Dimethyl sulphate|900|-|
+mercaptan|Mercaptans|3500|293090|
+silox|Silicones|3800|391000|
+cresol|Cresols|2100|290712|
+dcb|Chlorobenzene|1000|290391|
+phosgene_|Dimethyl carbonate|750|292023|
+hydrazine|Hydrazine hydrate|3500|282510|
+fluorogas|Refrigerant raw material (chlorinated)|900|290314|
+r134|Refrigerant gas|5500|290345|
+# --- polymers
+hdpe|HDPE|1150|390120|L
+ldpe|LDPE / LLDPE|1200|390110|L
+pp|Polypropylene|1150|390210|L
+pvc|PVC resin|850|390410|
+ps|Polystyrene|1450|390311|
+eps|Expandable polystyrene|1500|390311|
+abs|ABS|1750|390330|
+petr|PET bottle resin|1050|390761|L
+pet_chip|Polyester chips|1000|390769|
+pa6|Polyamide|2600|390810|
+pc_|Polycarbonate|2500|390740|
+pom|Polyacetal and engineering plastics|2500|390710|
+pmma|PMMA|2700|390610|
+epoxyr|Epoxy resin|2700|390730|
+upr|Unsaturated polyester resin|1900|390791|
+alkyd|Alkyd resin|1700|390750|
+acrylem|Acrylic emulsion binder|1250|390690|
+pvaem|PVA emulsion|1050|390512|
+pva|Polyvinyl alcohol|2100|390530|
+polyesterr|Powder-coating polyester resin|2100|390799|
+purr|Polyurethane resin|3200|390950|
+ufr|Urea-formaldehyde resin|550|390910|
+phr|Phenolic resin|1700|390940|
+saP|Superabsorbent polymer|1700|390690|
+cmc|Cellulose ether (HPMC / CMC)|3600|391239|
+nr|Natural rubber|1900|400122|
+latex|Natural rubber latex|1500|400110|
+sbr|Synthetic rubber (SBR / BR)|1800|400219|
+nbr|Nitrile latex / rubber|1700|400259|
+butylr|Butyl rubber|2400|400231|
+epdm|EPDM rubber|2300|400270|
+petw|PET bottle waste|330|391590|L
+plw|Plastic waste (PE / PP)|260|391510|L
+tyrew|Waste tyres|40|-|L
+masterb|Masterbatch and additives|2200|320649|
+hotmelt|Hot-melt adhesive|2800|350691|
+adh|Adhesives|2300|350691|
+gf|Glass fibre|1100|701911|
+# --- metals
+scrap|Steel scrap|390|720449|L
+dri|Direct reduced iron|400|720310|L
+pig|Pig iron|480|720110|
+billet|Steel billet|540|720711|L
+wrod|Steel wire rod|680|721391|L
+hrc|Hot-rolled coil|680|720837|
+crc|Cold-rolled coil|780|720917|
+giz|Galvanised sheet|900|721049|
+plate|Steel plate and sections|780|720852|
+sect|Steel sections|800|721633|
+rebar|Reinforcing bar|600|721420|L
+tinplate|Tinplate|1250|721012|
+ssteel|Stainless steel sheet|2700|721934|
+esteel|Electrical steel|2300|722511|
+castings|Iron and steel castings|2200|732599|
+femn|Ferro-manganese|1300|720211|
+fesi|Ferro-silicon|1500|720221|
+alin|Aluminium ingot|2550|760110|L
+albil|Aluminium billet|2700|760120|L
+alsc|Aluminium scrap|1750|760200|L
+alsh|Aluminium sheet and foil stock|3400|760612|
+alext|Aluminium profiles|3900|760421|L
+alrod|Aluminium wire rod|2900|760511|L
+cucath|Copper cathode|9300|740311|
+curod|Copper wire rod|9600|740811|L
+cusc|Copper scrap|7200|740400|
+brass|Brass and bronze|6800|740321|
+pbin|Lead ingot|2150|780110|
+pbsc|Lead scrap and used batteries|1100|780200|L
+znin|Zinc ingot|2800|790111|
+nick|Nickel|16500|750210|
+mgin|Magnesium|2900|810411|
+simet|Silicon metal|2300|280469|
+gold|Gold doré (per t)|75000000|-|
+silver|Silver (per t)|950000|-|
+tungsten|Tungsten carbide powder|42000|284990|
+fasten|Fasteners and small metal parts|3200|731815|
+bearings|Bearings|9500|848210|
+motors|Electric motors and drives|7500|850152|
+elec|Electronic components and boards|38000|853400|
+elecpart|Electrical components|14000|853690|
+compressor|Refrigeration compressors|5200|841430|
+glassf|Flat glass|480|700529|
+solarglass|Solar glass|600|700719|
+cullet|Glass cullet|60|700100|L
+solarcell|Solar cells|42000|854142|
+separator|Battery separator and foils|16000|392190|
+electrolyte|Battery electrolyte|6000|382499|
+alfoil|Aluminium foil|4300|760711|
+axles|Axles, wheels and suspension|3600|870850|
+ckd|Vehicle kits (CKD)|7800|870899|
+engine|Engines and power trains|9500|840820|
+# --- agriculture and food
+wheat|Wheat|300|100199|
+barley|Barley|270|100390|
+corn|Maize|260|100590|
+soy|Soybeans|480|120190|
+soymeal|Soybean meal|430|230400|
+rapeseed|Rapeseed|560|120510|
+sunseed|Sunflower seed|600|120600|
+sesame|Sesame seed|1800|120740|
+olives|Olives|650|070992|L
+paddy|Paddy / husked rice|480|100620|
+riceb|Bulk milled rice|650|100630|
+pulses|Pulses|800|071320|
+nuts|Nuts|4500|080212|
+peanuts|Groundnuts|1400|120242|
+flour|Wheat flour|420|110100|L
+semolina|Semolina|520|110311|L
+bran|Wheat bran|230|230230|L
+starch|Maize starch|520|110812|
+glucose|Glucose syrup|520|170230|
+rawsugar|Raw sugar|480|170114|
+sugar|Refined sugar|600|170199|L
+molasses|Molasses|190|170310|
+milk|Raw milk|620|040120|L
+smp|Skimmed-milk powder|2900|040210|
+wmp|Whole-milk powder|3900|040221|
+butteroil|Butter oil|6500|040590|
+whey|Whey powder|1100|040410|
+palm|Palm oil|1050|151190|
+palmst|Palm stearin and tallow|980|150290|
+soyoil|Crude soybean oil|1050|150710|
+sunoil|Crude sunflower oil|1100|151211|
+rapeoil|Crude rapeseed oil|1100|151411|
+cornoil|Crude maize oil|1150|151521|
+coconut|Coconut / palm-kernel oil|1500|151321|
+uco|Used cooking oil|850|151800|L
+cocoa|Cocoa mass and butter|9000|180310|
+coffee|Green coffee|4800|090111|
+teal|Bulk tea|2700|090240|
+spices|Whole spices|2700|090421|
+turmeric|Turmeric and ginger|1500|091030|
+dates|Raw dates|700|080410|L
+datew|Low-grade dates|300|-|L
+fish|Fresh fish (mixed)|1500|030389|L
+fishl|Small pelagic fish|350|-|L
+tuna|Tuna|1800|030342|L
+shrimp|Raw shrimp|5500|030617|L
+beef|Beef|4800|020230|
+chicken|Chicken meat|1700|020714|
+live|Live broiler chickens|1350|010594|L
+cattle|Live cattle and goats|2900|010410|L
+eggs|Shell eggs|1400|040721|L
+potato|Potatoes|280|070190|L
+veg|Fresh vegetables|450|070990|L
+tomato|Tomatoes|400|070200|L
+tompaste|Tomato paste|1150|200290|
+fruit|Fresh fruit|650|080450|L
+citrus|Citrus fruit|550|080510|L
+juicec|Juice concentrate|2600|200911|
+pome|Pomegranates and berries|1200|081090|L
+cabbage|Garlic and onions|700|070320|L
+honey|Bulk honey|3000|040900|
+cofpow|Coffee extract|11000|210111|
+flavour|Food flavours|14000|330210|
+emuls|Emulsifiers and stabilisers|3800|340213|
+culture|Starter cultures and enzymes|25000|350790|
+yeast|Yeast|1600|210210|
+vitamins|Vitamins|13000|293627|
+premix|Feed premix|1700|230990|
+lysine|Amino acids|1700|292241|
+fishmeal|Fish meal|1600|230120|
+beetp|Dried fodder|230|121490|
+gelatin|Gelatine|6500|350300|
+pectin|Pectin and gums|9000|130220|
+msg|Monosodium glutamate|1300|292242|
+hides|Raw hides|900|410150|L
+skins|Goat and sheep skins|1200|410221|L
+cotton|Raw cotton|1900|520100|
+malt|Malt|600|110710|
+hops|Hops|14000|121020|
+herbs|Dried medicinal herbs|2500|121190|L
+frank|Frankincense and resins|3000|130190|L
+roses|Rose petals and flowers|4000|-|L
+seaweed|Dried seaweed|900|121221|
+guarseed|Guar split|1300|130232|
+biowaste|Organic waste|1|-|L
+manure|Animal manure|15|-|L
+palmres|Palm fronds and wood waste|25|-|L
+wastep|Waste paper|190|470710|L
+msw|Mixed municipal waste|1|-|L
+ewaste|Electronic scrap|1500|854991|L
+elv|End-of-life vehicles|260|-|L
+usedoil|Used lubricating oil|280|-|L
+sludge|Industrial sludge|1|-|L
+# --- paper, textile, wood
+pulp|Bleached kraft pulp|780|470329|
+fluff|Fluff pulp|950|470321|
+kraft|Kraft paper|720|480411|
+fluting|Containerboard|560|480519|
+board|Coated board|950|481092|
+printp|Printing paper|950|480255|
+timber|Sawn timber|480|440710|
+panelb|Wood panels|520|441112|
+psf|Polyester staple fibre|1150|550320|
+viscose|Viscose fibre|1900|550410|
+yarnc|Cotton yarn|3100|520524|
+yarnp|Polyester yarn|1500|540233|
+fabricc|Cotton fabric|6500|520932|
+fabricp|Polyester fabric|4500|540752|
+nonw|Nonwoven fabric|2500|560312|
+fabcoat|Coated fabric|3500|590310|
+leather_|Finished leather|14000|410799|
+hardware|Furniture hardware|3900|830242|
+label|Labels and printed inserts|3800|482110|
+# --- specialities
+dyes|Dyes|5200|320416|
+pigorg|Organic pigments|7500|320417|
+addit|Paint additives|3300|381590|
+lubadd|Lubricant additives|3000|381121|
+fragr|Fragrance compound|16000|330290|
+catal|Catalysts|25000|381512|
+solvent|Hydrocarbon solvent|950|271012|
+detchem|Detergent enzymes and builders|3500|350790|
+biocide|Biocides|4500|380894|
+glypho|Technical herbicide|4300|293190|
+insect|Technical insecticide|14000|293339|
+fungic|Technical fungicide|7500|293329|
+mancoz|Mancozeb technical|3600|382499|
+disp|Dispersants and wetting agents|1800|340239|
+humic|Humic acid|650|310100|
+edta|Chelating agents|2400|292249|
+micro|Trace-element salts|2200|283329|
+api_g|Active ingredients, common generics|22000|294200|
+api_s|Active ingredients, speciality|95000|294190|
+paracet|Paracetamol|4500|292429|
+excip|Pharmaceutical excipients|3200|391231|
+lactose|Lactose|1500|170211|
+gelcap|Empty capsules|22000|960200|
+media|Culture media and buffers|9000|382100|
+resins_c|Chromatography resins and filters|60000|391400|
+needles|Needles and medical components|45000|901832|
+gauze|Cotton gauze stock|5500|520811|
+nh4cl|Ammonium chloride|250|282710|
+flux|Welding flux and electrodes coating|900|381090|
+fireadd|Fire-retardant chemicals|2100|381300|
+antisc|Phosphonates and polymers|2300|293149|
+pac_|Polyacrylamide|2400|390690|
+guar|Guar gum|1900|130232|
+xanthan|Xanthan gum|3600|391390|
+lignos|Lignosulphonate|520|380400|
+pce|Polycarboxylate plasticiser|1300|390690|
+bitemul|SBS modifier|2600|400299|
+mould|Special steels|2600|722860|
+spod|Spodumene concentrate (6 % Li₂O)|850|253090|
+phosrock_ore|Phosphate ore (low grade)|22|-|
+petcoke_g|Green petroleum coke|230|271311|
+acidgas|Acid gas (hydrogen sulphide, by-product)|5|-|L
+an_n|Ammonium nitrate, pure|380|310230|
+glassb|Glass beads|550|701820|
+pineoil|Pine oil|2400|380590|
+oliveo|Olive oil|5200|150990|
+silgel|Dental and abrasive silica|1300|281122|
+charp|Charcoal powder|450|440290|
+poolc|Chlorinated isocyanurates|1500|293369|
+cuox|Copper oxychloride technical|6200|282741|
+ipa_|Isopropylamine|1700|292119|
+h24d|2,4-D acid technical|2600|291899|
+atraz|Atrazine technical|3400|293369|
+clayg|Clay granules|140|250810|
+neem|Neem oil|3600|151590|
+api_ab|Antibiotic active ingredients|32000|294110|
+bioact|Biological drug substance (per t)|9000000|-|
+plasma|Human plasma (per t)|180000|300212|
+dicy|Dicyandiamide|1300|292620|
+nbrl|Nitrile latex (45 %)|850|400251|
+titan|Titanium bar|24000|810890|
+wheyl|Liquid whey|18|-|L
+wheyd|Demineralised whey and lactose|1800|040410|
+milkc|Raw camel milk|2100|-|L
+offal|Slaughter by-products|45|-|L
+vineg|Vinegar|420|220900|
+gumb|Gum base|4200|130190|
+fodder|Fresh and field-dried fodder|190|121490|L
+citrusw|Fruit peel and pulp|60|-|L
+abalone|Fresh abalone and sea cucumber|14000|-|L
+ssc|Stainless steel scrap|1300|720421|
+crfe|Ferrochrome|1350|720241|L
+sbconc|Antimony concentrate|5200|261710|
+rare|Rare-earth metals|48000|280530|
+rareconc|Rare-earth concentrate|3800|253090|
+chromite_l|Low-grade chromite ore|55|-|L
+mn_l|Low-grade manganese ore|45|-|L
+gypsum_m|Gypsum rock at own quarry face|4.5|-|L
+limestone_m|Limestone at own quarry face|3|-|L
+rock|Quarry rock at own quarry face|2.5|-|L
+silica_l|Raw silica sand|9|-|L
+barite_l|Barite ore|85|251110|
+benton_l|Raw bentonite clay|45|-|
+kaolin_l|Raw kaolin clay|28|-|L
+talc_l|Talc rock|110|252610|
+felds_l|Feldspar rock|35|-|
+diat_l|Raw diatomite|90|-|
+fluor_l|Fluorspar ore|60|-|
+feo_l|Low-grade iron ore|18|-|L
+quartzpw|Quartz powder and grit|140|250610|
+alpow|Aluminium powder|4300|760310|
+boardp|Gypsum-board liner paper|620|480525|
+vinylf|PVC film|2100|392043|
+frit|Glaze frit|900|320740|
+pvbf|PVB interlayer film|5200|392091|
+prep|Pre-painted steel sheet|1100|721070|
+bopetf|BOPP and polyester film|1950|392020|
+inkp|Printing ink|4600|321519|
+condensp|Blowing agent (pentane)|1300|290110|
+core|Core foam and plywood|1500|441233|
+steelc|Tyre steel cord|1700|731210|
+fabt|Tyre cord fabric|3300|590210|
+crumb|Rubber crumb|350|400400|L
+cfib|Carbon fibre|24000|681511|
+melpap|Melamine decor paper|2600|480591|
+veneer|Wood veneer|720|440890|
+logs|Imported logs|190|440320|
+petflk|Recycled PET flakes|760|391590|L
+jute|Backing cloth|1700|531010|
+wool|Wool|3900|510119|
+evaf|EVA encapsulant and back sheet|2500|392010|
+ribbon_|Copper ribbon|10500|740911|
+cufoil|Copper foil|12500|741011|
+licell|Lithium-ion cells|19000|850760|
+optf|Optical fibre|95000|900110|
+cutube|Copper tubes|11000|741110|
+grpp|Glass-fibre reinforced panels|2900|392190|
+axl|Axles, wheels and suspension sets|3600|871690|
+dispp|Display panels|26000|852410|
+reflf|Reflective film|14000|391990|
+cdw|Construction and demolition waste|1|-|L
+libw|Used lithium batteries|1500|854911|
+glassw|Mixed waste glass|18|-|L
+wastepr|Unsorted waste paper|105|-|L
+cablesc|Scrap copper cables|3300|740400|L
+spentsol|Spent solvents|60|-|L
+ucor|Collected used cooking oil|620|-|L

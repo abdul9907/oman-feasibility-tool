@@ -1,0 +1,36 @@
+# industry: Fertilizers
+Urea; urea fertilizer | urea | 1000 | nh3:.57,co2:.74 | 60,2.6,3.5 | 310210@380 | rx=2 NH3 + CO2 -> CO(NH2)2 + H2O;integrated
+Ammonia; anhydrous ammonia | ammonia | 660 | ng:.47,catal:.00004 | 60,14,3 | 281410@430 | rx=N2 + 3 H2 -> 2 NH3;feedgas
+Green ammonia; renewable ammonia | green_ammonia | 330 | catal:.00004 | 10200,0,1.8 | 281410@650 | rx=N2 + 3 H2 -> 2 NH3
+NPK compound fertilizer (granulated); npk blends, npk, compound fertilizer | fertilizer_granulation | 200 | urea:.2,dap:.33,potash:.25,as_:.2,bentonite:.05 | 40,.6,.4 | 310520@470 | B
+NPK bulk blends; blended fertilizer | bulk_blend | 60 | urea:.25,dap:.33,potash:.25,as_:.18 | 10,0,.05 | 310520@460 | B
+Diammonium phosphate; dap | fertilizer_granulation | 400 | nh3:.22,h3po4:.75,h2so4:.02 | 50,.4,.4 | 310530@680 | rx=2 NH3 + H3PO4 -> (NH4)2HPO4
+Monoammonium phosphate; map | fertilizer_granulation | 200 | nh3:.145,h3po4:.86 | 50,.4,.4 | 310540@690 | rx=NH3 + H3PO4 -> NH4H2PO4
+Single superphosphate; ssp | superphosphate | 100 | phosrock:.58,h2so4:.36 | 35,.4,.3 | 310319@210 | B
+Triple superphosphate; tsp | superphosphate | 150 | phosrock:.42,h3po4:.52 | 45,.6,.4 | 310311@480 | B
+Ammonium sulphate; ammonium sulfate | crystal_salt | 200 | nh3:.262,h2so4:.76 | 45,.6,1 | 310221@190 | rx=2 NH3 + H2SO4 -> (NH4)2SO4;B
+Ammonium nitrate and CAN (fertilizer grade); calcium ammonium nitrate, can fertilizer | fertilizer_granulation | 200 | nh3:.17,hno3:.63,limestone:.24 | 40,.3,.4 | 310240@300 | rx=NH3 + HNO3 -> NH4NO3
+UAN solution; urea ammonium nitrate | liquid_fertilizer | 150 | urea:.355,nh3:.095,hno3:.35 | 12,.1,.35 | 310280@280 |
+Potassium sulphate; sop, potassium sulphate | crystal_salt | 60 | potash:.86,h2so4:.57 | 90,3,1 | 310430@620 | rx=2 KCl + H2SO4 -> K2SO4 + 2 HCl;by=hydrochloric acid:.42@60;x=1.1
+Potassium nitrate | crystal_salt | 40 | potash:.76,hno3:.65,nh3:.02 | 120,4,3 | 283421@1000 | rx=KCl + HNO3 -> KNO3 + HCl;x=1.4
+Potassium chloride (from brine); potash | solar_salt | 100 | seawater:200 | 120,4,3 | 310420@330 | x=1.6
+Calcium nitrate fertilizer | fertilizer_granulation | 60 | limestone:.62,hno3:.78,nh3:.05 | 45,1,.4 | 310260@330 | B
+Calcium ammonium phosphate-sulphate (ammonium phosphate sulphate) | fertilizer_granulation | 100 | nh3:.2,h3po4:.33,h2so4:.36 | 45,.4,.4 | 310559@430 | B
+Sulphur-coated and controlled-release urea; slow release urea, coated urea | fertilizer_granulation | 60 | urea:.83,sulphur:.15,wax:.02 | 40,.3,.2 | 310290@480 | x=.8;B
+Sulphur bentonite fertilizer; sulphur bentonite, sulphur 90 | agro_dry_formulation | 60 | sulphur:.905,bentonite:.1 | 40,.1,.2 | 310290@320 | x=.55;B
+Water-soluble NPK fertilizer; soluble npk | bulk_blend | 20 | kno3:.4,map:.25,urea:.2,mgso4:.08,micro:.02 | 30,0,.1 | 310520@1050 | B
+Liquid NPK fertilizer; liquid fertilizer | liquid_fertilizer | 20 | urea:.14,h3po4:.12,koh:.09,micro:.01 | 12,0,.65 | 310559@520 | D
+Micronutrient and chelated fertilizers; micronutrients, trace elements, chelates | liquid_fertilizer | 8 | edta:.28,feso4:.18,znso4:.08,mnso4:.06 | 40,.5,.5 | 310590@1500 | B;x=1.4
+Humic acid and seaweed extract fertilizers; humic acid, seaweed fertilizer | liquid_fertilizer | 8 | humic:.25,koh:.06,seaweed:.05 | 40,.8,.75 | 310100@850 | D
+Amino-acid liquid fertilizer | liquid_fertilizer | 5 | soymeal:.3,h2so4:.12,koh:.1 | 60,1.5,.7 | 310100@1000 | D
+Magnesium sulphate fertilizer (kieserite) | crystal_salt | 40 | magnesite:.64,h2so4:.73 | 60,1.6,.6 | 283321@240 | B
+Gypsum soil conditioner; agricultural gypsum | mineral_grinding | 80 | gypsum:1.03 | 30,.1,0 | 252010@45 | J
+Organic fertilizer and compost; organic fertilizer / compost, compost, organic fertilizer | compost | 30 | biowaste:1.6,manure:.6 | 45,.2,.4 | 310100@110 | B
+Pelletised poultry manure fertilizer | compost | 20 | manure:1.8 | 90,1.6,.1 | 310100@140 | B
+Vermicompost and potting soil; potting soil, growing media | compost | 15 | biowaste:1.2,manure:.4,perlite:.03 | 30,.1,.4 | 310100@170 | U;x=.8
+Biochar soil improver; biochar | activated_carbon | 8 | palmres:3.6 | 180,1,1 | 440290@450 | x=.5
+Biofertilizer (microbial inoculants); biofertilizer | agro_dust | 3 | talc:.85,culture:.012,sugar:.03 | 180,.5,.5 | 310100@900 | U
+Phosphate rock beneficiation; phosphate concentrate | beneficiation | 300 | phosrock_ore:2.6 | 55,.5,1.5 | 251020@140 |
+Nitrophosphate fertilizer | fertilizer_granulation | 150 | phosrock:.38,hno3:.62,nh3:.13,potash:.17 | 60,.8,.6 | 310551@460 | x=1.3
+Ammonium polyphosphate solution | liquid_fertilizer | 40 | h3po4:.62,nh3:.12 | 15,.1,.25 | 310559@560 |
+Rock phosphate powder (direct application) | mineral_grinding | 60 | phosrock:1.03 | 40,.15,0 | 251020@165 | B

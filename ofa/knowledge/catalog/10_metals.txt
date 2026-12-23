@@ -1,0 +1,75 @@
+# industry: Metals and minerals
+Steel rebar (from scrap and DRI); steel rebar, rebar, reinforcing steel, steel bars, steel | eaf_steel | 500 | scrap:.55,dri:.58,quicklime:.05,femn:.012,graphite:.002 | 640,.9,1.2 | 721420@620 | co2=.1
+Steel billets; billets | eaf_steel | 500 | scrap:.55,dri:.58,quicklime:.05,femn:.01,graphite:.002 | 540,.15,1 | 720711@550 | x=.72
+Rebar and sections rolled from billets; rolling mill, steel sections | rolling_bar | 200 | billet:1.045 | 95,1.3,.6 | 721420@630 |
+Wire rod; wire rod | rolling_bar | 200 | billet:1.045 | 130,1.3,.6 | 721391@650 | x=1.15
+Direct reduced iron and HBI; dri, sponge iron, hbi | dri | 1500 | fe_pellet:1.42,ng:.2 | 110,2.5,1.5 | 720310@400 | rx=Fe2O3 + 3 CO -> 2 Fe + 3 CO2;co2=.4;feedgas
+Green steel (hydrogen-reduced iron); green steel, green iron | dri | 1500 | fe_pellet:1.42,h2:.055 | 200,1.2,1.2 | 720310@520 | rx=Fe2O3 + 3 H2 -> 2 Fe + 3 H2O
+Iron ore pellets; iron ore pelletizing | pellet_iron | 3000 | fe_ore:1.03,bentonite:.007,limestone:.02 | 45,.35,.1 | 260112@145 |
+Stainless steel long products; stainless steel | eaf_steel | 100 | ssc:.75,crfe:.22,nick:.02,quicklime:.08 | 1100,1.6,2 | 722211@3200 | x=1.4
+Cold-rolled and galvanised steel coil; galvanized steel, cold rolled coil, colour coated coil, prepainted steel | flat_steel | 200 | hrc:1.04,znin:.045,alkyd:.012,hcl:.01 | 170,1.5,1 | 721070@1100 | x=1.05
+Tinplate | flat_steel | 100 | hrc:1.06,sno2:.004,hcl:.012 | 280,1.6,1.8 | 721012@1250 | x=1.1
+Welded steel pipes and hollow sections; steel pipes, steel tubes, hollow sections | steel_tube | 60 | hrc:1.045,znin:.02 | 90,.3,.4 | 730661@980 |
+Line pipe with anti-corrosion coating; line pipe, oil and gas pipes | line_pipe | 150 | hrc:1.04,hdpe:.025,epoxyr:.004 | 110,.25,.4 | 730511@1300 |
+Seamless pipes and casing; seamless pipe, octg, casing and tubing | line_pipe | 100 | billet:1.14,mould:.004 | 220,2.2,1.2 | 730429@1650 | x=1.9
+Steel wire, mesh and nails; wire mesh, nails, steel wire, fencing | wire_products | 20 | wrod:1.04,znin:.012 | 140,.5,.4 | 731420@1150 |
+PC strand and wire ropes; pc strand, wire rope | wire_products | 20 | wrod:1.05 | 260,.6,.6 | 731210@1250 | x=1.3
+Bolts, nuts and fasteners; bolts, nuts, fasteners, screws | wire_products | 10 | wrod:1.18,znin:.02 | 420,1.4,.8 | 731815@2400 | X;x=1.5
+Springs and grating | wire_products | 5 | wrod:1.1,znin:.06 | 300,1.8,.5 | 732020@2500 | X;x=1.2
+Structural steel and pre-engineered buildings; structural steel, steel structures, pre engineered buildings, steel fabrication | steel_fab | 20 | plate:.8,sect:.27,epoxyr:.008,flux:.012 | 160,.1,.2 | 730890@1950 |
+Storage tanks and silos (steel fabrication); steel tanks, silos | steel_fab | 10 | plate:1.07,flux:.015,epoxyr:.01 | 180,.1,.3 | 730900@2500 |
+Pressure vessels and heat exchangers; pressure vessels, process equipment fabrication | steel_fab | 5 | plate:.85,ssteel:.2,castings:.06,flux:.02 | 420,.8,.6 | 841989@6500 | x=1.4
+Boilers and fired heaters | steel_fab | 4 | plate:.75,mould:.2,castings:.05,flux:.02,motors:.02 | 420,.8,.6 | 840212@6200 | x=1.4
+Metal doors, cabinets and shelving; steel doors, metal cabinets, shelving, steel furniture | sheet_metal | 5 | crc:1.06,polyesterr:.02,fasten:.03 | 300,1,.5 | 940320@2600 | X
+Air ducts and cable trays; cable tray, air ducts, hvac ducts | sheet_metal | 8 | giz:1.07,fasten:.02 | 120,.1,.1 | 730890@1800 | x=.8
+Kitchen and stainless steel equipment; stainless steel sinks, cookware, kitchen equipment | sheet_metal | 2 | ssteel:1.15,fasten:.02 | 650,.4,1 | 732393@6200 | X
+Solar mounting structures and highway guard rails; solar structures, guard rails | sheet_metal | 20 | giz:1.03,znin:.02,fasten:.03 | 110,.3,.1 | 730890@1500 | x=.7
+Metal cans and closures; metal cans, food cans, crown caps | can_making | 15 | tinplate:1.13,epoxyr:.015 | 420,1.6,.5 | 731021@2600 | X
+Aluminium beverage cans; aluminum cans, beverage cans | can_making | 15 | alsh:1.2,epoxyr:.03 | 1600,5,3 | 761290@6200 | X;x=2.2;by=aluminium scrap:.18@1600
+Steel drums; steel drums, drums | can_making | 15 | crc:1.09,epoxyr:.012 | 200,1,.3 | 731010@1700 | x=.7
+LPG cylinders and gas cylinders; gas cylinders | sheet_metal | 8 | hrc:1.18,brass:.012,flux:.015,znin:.008 | 420,1.6,.6 | 731100@2100 | x=1.2
+Hot-dip galvanising service; hot dip galvanizing, galvanizing | galvanizing | 30 | znin:.065,hcl:.02,nh4cl:.002 | 45,.9,.15 | 720521@190 | tolling;note=service price per tonne of customers' steel
+Primary aluminium; aluminium smelter, aluminum smelter, primary aluminum | al_smelter | 300 | alumina:1.93,petcoke:.36,pitch:.09,naf:.017 | 14200,2.6,1 | 760110@2550 | rx=2 Al2O3 + 3 C -> 4 Al + 3 CO2;co2=1.6
+Aluminium products (extruded profiles); aluminium products, aluminum profiles, aluminium extrusion, aluminium profiles | al_extrusion | 15 | albil:1.2,polyesterr:.025 | 850,3.2,3 | 760421@4100 | X;pk=.6;by=aluminium scrap:.17@1800
+Aluminium billets from scrap and primary metal; aluminium billet, secondary aluminium | secondary_al | 30 | alin:.4,alsc:.66,mgin:.006 | 160,3.4,1 | 760120@2700 |
+Aluminium sheet and coil; aluminium sheet, aluminum coil | al_rolling | 60 | alin:.75,alsc:.3 | 800,5,2 | 760612@3500 |
+Aluminium foil; aluminium foil, aluminum foil | al_rolling | 25 | alin:1.02,alsc:.2 | 1500,7,3 | 760711@4300 | x=1.2;by=aluminium scrap:.18@1700
+Aluminium wire rod and conductors; aluminium wire, overhead conductors, acsr | al_rolling | 30 | alin:1.03 | 350,2.6,1 | 760511@3000 | x=.75
+Aluminium windows, doors and facades; aluminium windows, curtain wall, facades | sheet_metal | 4 | alext:.55,glassf:.55,hardware:.04,epdm:.03 | 260,0,.2 | 761010@6400 | X
+Aluminium composite panels; acp, aluminium composite panel | panel | 15 | alsh:.28,ldpe:.4,talc:.32,adh:.02 | 320,.6,.3 | 760611@2300 | P
+Aluminium castings and wheels; aluminium casting, alloy wheels, die casting | foundry | 6 | albil:1.06,simet:.02 | 1500,7,3 | 761699@6200 | X;x=1.3
+Aluminium powder and paste | powder_metal | 5 | alin:1.04,stearic:.02 | 900,8,1 | 760310@4600 | D;x=.9
+Copper cathode (leach, SX-EW); copper cathode, copper, sx-ew | hydromet | 25 | cu_ore:85,h2so4:2.8,solvent:.01 | 3900,1,45 | 740311@9300 | rx=CuSO4 + H2O -> Cu + H2SO4 ;x=1.7
+Copper smelting and refining; copper smelter | cu_smelter | 150 | cu_conc:3.6,silica:.8,quicklime:.3 | 1200,8,20 | 740311@9300 | by=sulphuric acid:2.8@45;co2=.3
+Copper concentrate; copper mine concentrator | beneficiation | 100 | cu_ore:18 | 480,.6,14 | 260300@2300 |
+Copper rods and wires; copper rod, copper wire | al_rolling | 50 | cucath:1.004 | 130,1.8,1 | 740811@9750 | x=.45
+Copper and brass tubes and sheets; copper tubes, brass products | al_extrusion | 10 | cucath:.95,cusc:.12 | 900,3.5,3 | 741110@11200 | by=copper scrap:.06@7000
+Brass valves and fittings; brass fittings, valves, taps, faucets | machining | 3 | brass:1.32,castings:.05 | 1400,2,2 | 848180@15500 | X;by=brass turnings:.28@5400
+Lead refining and alloys (from used batteries); lead smelter, lead recycling, battery recycling | secondary_al | 20 | pbsc:1.42,soda:.04,scrap:.05,coke:.05 | 160,4.5,1.5 | 780110@2200 | co2=.2
+Zinc ingots; zinc smelter | hydromet | 60 | zn_conc:2.0,h2so4:.1,mnso4:.01 | 4000,2,15 | 790111@2900 | rx=ZnS + O2 -> Zn + SO2;by=sulphuric acid:1.6@45;x=1.7
+Zinc alloys and die-cast parts | foundry | 3 | znin:.97,alin:.045 | 900,3,1.5 | 790700@5800 | X
+Ferrochrome; ferrochrome, ferro chrome | fe_alloy | 60 | chromite:2.35,coke:.52,quartzite:.25,dolomite:.2 | 3700,.4,3 | 720241@1350 | co2=1.6;rx=Cr2O3 + 3 C -> 2 Cr + 3 CO
+Ferrosilicon; ferro silicon | fe_alloy | 50 | quartzite:1.85,coke:.95,scrap:.24,graphite:.05 | 8600,.4,4 | 720221@1550 | co2=2.7;rx=SiO2 + 2 C -> Si + 2 CO;x=1.15
+Ferromanganese and silicomanganese; ferro manganese, silicomanganese | fe_alloy | 60 | mn_ore:2.1,coke:.5,quartzite:.25 | 3300,.4,3 | 720230@1200 | co2=1.5
+Silicon metal; silicon metal | fe_alloy | 40 | quartzite:2.7,coke:1.0,palmres:1.2,graphite:.1 | 12000,.4,4 | 280469@2400 | co2=4;rx=SiO2 + 2 C -> Si + 2 CO;x=1.3
+Antimony, tin and specialty metal ingots; antimony | secondary_al | 10 | sbconc:2.1,coke:.25,soda:.08 | 300,9,2 | 811010@13000 | x=1.6;rx=2 Sb2S3 + 9 O2 -> 2 Sb2O3 + 6 SO2;co2=.6
+Magnesium metal | fe_alloy | 20 | dolomite:10.5,fesi:1.1,fluorspar:.15 | 1500,75,5 | 810411@3000 | x=1.6;rx=2 MgO + Si -> 2 Mg + SiO2;co2=5.2
+Gold and silver recovery (dore); gold, gold mining, gold refinery | gold | .002 | au_ore:560000,hcn:900,quicklime:1500,actc:60 | 22000000,1000,400000 | -@72000000 |
+Precious metal refining and jewellery; jewellery, jewelry, silver | jewellery | .01 | silver:1.01 | 60000,60,200 | 711311@1350000 | X
+Iron and steel castings (manhole covers, pump bodies); iron casting, foundry, castings, manhole covers | foundry | 8 | scrap:.6,pig:.5,fesi:.02,silica:.4 | 1300,1.8,2 | 732510@1750 |
+Steel grinding balls; grinding balls, grinding media | forging | 25 | billet:1.06 | 250,3.6,1 | 732591@1150 | x=.9
+Forged flanges and fittings; flanges, pipe fittings, forgings | forging | 8 | billet:1.32,mould:.06 | 700,8,2 | 730791@3300 | X;by=steel scrap:.25@330
+Valves and wellhead equipment; valves, wellheads, oilfield equipment | machining | 2 | castings:.75,mould:.35,ssteel:.06,fasten:.05 | 2200,2,3 | 848180@18500 | X
+Pumps; pumps, water pumps, submersible pumps | machining | 3 | castings:.6,ssteel:.15,motors:.28,bearings:.01 | 1500,1,2 | 841370@10800 | X
+Machined spare parts and tools; machine shop, spare parts, cnc machining, precision parts | machining | 1 | mould:1.35,ssteel:.1 | 3200,1.5,3 | 848790@14500 | X;by=steel turnings:.4@330
+Gears, shafts and bearings housings; gearbox | machining | 2 | castings:.5,mould:.65,bearings:.03 | 2300,2,2 | 848340@14200 | X
+Drill bits and carbide tools; drill bits | machining | .5 | tungsten:.25,mould:.9 | 5000,2,4 | 820719@42000 | X
+Welding electrodes and wires; welding electrodes, welding rods | powder_metal | 8 | wrod:.75,flux:.28,silicate:.06 | 380,1.8,.4 | 831110@2100 | X
+Metal powders and sintered parts; powder metallurgy, sintered parts | powder_metal | 3 | scrap:.7,cusc:.04,nick:.01,graphite:.006,pig:.35 | 2200,5,4 | 732690@7200 | X;x=1.2
+Permanent magnets | powder_metal | 1 | rare:.34,pig:.75 | 6000,2,6 | 850511@36000 | X;x=2.5
+Tungsten and hard-metal products | powder_metal | .3 | tungsten:1.02,coso4:.2 | 9000,3,10 | 820900@75000 | X;x=1.3
+Rare-earth and critical-mineral separation; rare earths | hydromet | 5 | rareconc:2.2,hcl:3,naoh:1.2 | 9000,40,60 | 284690@17500 | x=1.2
+Chromite ore concentrate; chromite, chrome ore, chromite concentrate | silica_sand | 100 | chromite_l:2.4 | 25,0,1.5 | 261000@290 |
+Manganese ore concentrate | silica_sand | 80 | mn_l:2.2 | 25,0,1.5 | 260200@215 |
+Nickel hydroxide precipitate; nickel | hydromet | 20 | ni_ore:75,h2so4:22,magnesia:1.2 | 3000,4,60 | 750120@13500 | x=2.4
+Vanadium and titanium slag | fe_alloy | 60 | ti_ore:1.9,coke:.15 | 2400,.4,2 | 262099@900 | co2=.5;x=1.1

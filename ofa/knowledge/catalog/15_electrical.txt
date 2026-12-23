@@ -1,0 +1,45 @@
+# industry: Electrical, electronics and machinery
+Solar panel assembly; solar panel assembly, solar panels, pv modules, solar modules, photovoltaic modules | solar_panel | 25 | solarglass:.66,solarcell:.045,alext:.16,evaf:.1,ribbon_:.012,elecpart:.008 | 420,0,.4 | 854143@4300 | P;note=about 19 kg per module of 400 W
+Batteries (lead-acid); batteries, lead acid batteries, car batteries, battery | battery_lead | 30 | pbin:.62,h2so4:.12,pp:.07,separator:.008,pbo:.06 | 420,2.5,1 | 850710@3000 | P
+Lithium-ion battery cells and packs; lithium batteries, lithium-ion batteries, battery cells, energy storage | battery_li | 10 | nmc:.36,graphite:.2,alfoil:.06,cufoil:.1,electrolyte:.14,separator:.03,alsh:.12,elec:.004 | 7000,12,3 | 850760@21500 | P
+Battery energy-storage container assembly | assembly | 8 | licell:.55,hrc:.2,elecpart:.06,elec:.008,compressor:.03,sect:.12 | 300,0,.1 | 850760@18500 | x=.8
+Electric cables; electric cables, cables, power cables, electrical cables, wires | cable | 30 | curod:.52,pvc:.28,ldpe:.1,wrod:.09,limestone:.05 | 420,0,.5 | 854460@7300 |
+Low-voltage building wires; building wires, house wires | cable | 12 | curod:.68,pvc:.24,dop_:.09 | 450,0,.4 | 854449@8900 | X
+Fibre-optic cables; fibre optic cable, fiber optic cable | cable | 4 | optf:.03,hdpe:.55,gf:.2,wrod:.22 | 900,0,.4 | 854470@6900 | P
+Copper busbars and enamelled winding wire; enamelled wire, busbars | cable | 8 | cucath:1.0,phr:.02 | 700,2,.4 | 854411@10900 | P;x=.7
+Distribution transformers; transformers, transformer | transformer | 6 | esteel:.35,curod:.12,alrod:.05,plate:.28,baseoil:.2,castings:.03 | 420,.8,.3 | 850421@6300 | P
+Electric motors and generators; electric motors, generators, motors | transformer | 4 | esteel:.42,curod:.13,castings:.4,bearings:.02 | 800,.6,.3 | 850152@9200 | X;x=1.1
+Diesel generator sets; generator sets, gensets | assembly | 6 | engine:.48,motors:.22,sect:.2,crc:.12,elecpart:.01 | 180,.2,.1 | 850213@11500 | P;x=.7
+Switchgear and distribution panels; switchgear, electrical panels, switchboards, distribution boards | switchgear | 2 | crc:.62,cucath:.1,elecpart:.32,polyesterr:.02 | 500,.6,.3 | 853710@16500 | X
+LED lighting; led lights, led lighting, lamps, lighting | switchgear | 1.5 | albil:.35,pc_:.25,elec:.05,elecpart:.12,crc:.28 | 1200,.4,.3 | 940511@13500 | X;pk=4
+Switches, sockets and wiring accessories; switches, sockets, wiring accessories | electronics | 1 | pc_:.62,brass:.3,elecpart:.08,fasten:.03 | 2000,0,.5 | 853690@15500 | X;x=.7
+Electricity, water and gas meters; smart meters, electricity meters, meters | electronics | .5 | elec:.12,pc_:.42,elecpart:.25,brass:.2 | 2200,0,.4 | 902830@34000 | X
+Printed circuit board assembly; pcb assembly, electronics, electronic boards | electronics | .1 | elec:.75,elecpart:.35 | 15000,0,2 | 853710@78000 | X
+Mobile devices and tablets assembly; phones, mobile phones, tablets (electronic), laptops | electronics | .1 | elec:1.6,alsh:.2,licell:.25 | 6000,0,1 | 851713@210000 | X;pk=15
+Televisions and displays; televisions, tv, displays | electronics | 3 | dispp:.42,elec:.03,abs:.35,crc:.25 | 700,0,.2 | 852872@19500 | X;pk=4;x=.8
+Security cameras and alarm systems | electronics | .1 | elec:.8,alsh:.3,pc_:.2 | 5000,0,1 | 852589@95000 | X;pk=10
+Solar inverters and power electronics; inverters | electronics | .5 | elec:.12,albil:.42,elecpart:.35,cucath:.1 | 1500,0,.3 | 850440@31000 | X
+Air conditioners; air conditioners, air conditioner, ac units, hvac | cooling_app | 10 | giz:.42,cutube:.12,alfoil:.1,compressor:.28,motors:.06,pp:.08,r134:.012,elec:.004 | 550,.8,.4 | 841510@7300 | X
+Refrigerators and freezers; refrigerators, freezers, fridge | cooling_app | 10 | prep:.45,ps:.2,polyol:.06,mdi:.07,compressor:.15,cutube:.03,glassf:.06 | 500,.7,.3 | 841810@4600 | X;pk=2
+Heat exchangers and radiators; heat exchangers, radiators | cooling_app | 5 | cutube:.25,alfoil:.4,crc:.35,brass:.03 | 700,1,.4 | 841950@10800 | X
+Cooling towers and air-handling units; cooling towers, air handling units | cooling_app | 5 | giz:.55,motors:.1,grpp:.15,cutube:.08,alfoil:.07,ldpe:.08 | 300,.3,.2 | 841869@8300 | P
+Water heaters and solar water heaters; water heaters, solar water heaters | cooling_app | 5 | crc:.6,frit:.03,polyol:.05,mdi:.05,cutube:.05,elecpart:.05,mgin:.004 | 500,2.4,.5 | 851610@4900 | X;pk=1.5
+Washing machines and home appliances; washing machines, home appliances, cookers, appliances | cooling_app | 8 | prep:.45,abs:.2,motors:.12,ssteel:.1,elec:.006,fasten:.03 | 450,.6,.3 | 845011@4700 | X;pk=2
+Gas cookers and burners; gas cookers, gas stove | sheet_metal | 4 | ssteel:.35,crc:.5,brass:.06,glassf:.1,elecpart:.02 | 350,1.6,.5 | 732111@4300 | X
+Elevators and escalators; elevators, lifts, escalators | assembly | 3 | sect:.5,ssteel:.15,motors:.12,castings:.2,elecpart:.04 | 400,.3,.2 | 842810@7900 | P
+Industrial fans and compressors; fans, compressors, blowers | assembly | 3 | crc:.45,castings:.25,motors:.28,bearings:.01 | 500,.5,.2 | 841459@8600 | X
+Machinery and conveyors (engineering workshop); machinery, conveyors, machine building | steel_fab | 3 | sect:.55,plate:.3,motors:.1,bearings:.02,elecpart:.02,sbr:.05 | 350,.1,.2 | 842833@7900 |
+Trucks, trailers and tanker bodies; trailers, trailer, tankers, truck bodies | vehicle | 6 | plate:.42,sect:.3,axl:.22,alsh:.06,epoxyr:.01 | 350,.3,.5 | 871639@4300 | x=.55
+Bus and vehicle assembly; bus assembly, vehicle assembly, car assembly, buses, cars | vehicle | 10 | ckd:.85,engine:.12,glassf:.04,epoxyr:.015 | 700,2,2 | 870210@16500 |
+Electric vehicles and golf carts; electric vehicles, ev, electric cars, golf carts | vehicle | 5 | ckd:.7,licell:.2,motors:.08,elec:.004 | 700,1.6,1.5 | 870380@21500 |
+Drones and small aircraft components; drones, uav | electronics | .01 | cfib:.4,elec:1.2,licell:.4,motors:.2 | 20000,0,3 | 880622@520000 | X
+Boats and marine vessels; boats, ships, shipbuilding, fibreglass boats | vehicle | 4 | upr:.3,gf:.25,alsh:.2,engine:.1,sect:.15,elecpart:.02 | 400,.2,.4 | 890399@18500 | x=.9
+Wind-turbine towers; wind towers, wind turbine | concrete_wind | 25 | plate:1.05,epoxyr:.02,flux:.02,castings:.05 | 260,.2,.2 | 730820@1900 |
+Wind-turbine blades; wind blades | concrete_wind | 12 | gf:.6,epoxyr:.35,core:.08,adh:.03 | 700,1,.3 | 850300@7200 |
+Electrolyser stack assembly; electrolyzer, electrolysers | assembly | 2 | ssteel:.6,nick:.05,titan:.03,epdm:.05,elecpart:.08,sect:.25 | 900,.2,1 | 854330@32000 | x=1.3
+Automotive parts (radiators, exhausts, brake pads); automotive parts, spare parts for cars, brake pads, car parts | assembly | 3 | crc:.55,castings:.3,phr:.05,barite:.1,sbr:.05 | 900,1.4,.6 | 870899@7600 | X
+Medical and laboratory furniture and instruments | assembly | 1 | ssteel:.6,abs:.2,elecpart:.1,glassf:.1,motors:.05 | 900,.2,.4 | 940290@15500 | X
+Irrigation systems and sprinklers; sprinklers, irrigation systems | assembly | 3 | alext:.35,pp:.4,brass:.08,castings:.15,elecpart:.02 | 700,.2,.3 | 842482@7800 | X
+Vending machines and kiosks | assembly | 1 | prep:.6,elec:.02,compressor:.08,glassf:.12,elecpart:.1 | 500,.3,.2 | 847629@15500 | X
+Fire-fighting and safety equipment; firefighting equipment, safety equipment | assembly | 2 | crc:.4,brass:.15,sbr:.15,fabricp:.12,castings:.2 | 600,.5,.3 | 842490@11500 | X
+Traffic signs and signboards; signboards, traffic signs | switchgear | 1 | alsh:.7,pc_:.1,reflf:.08,sect:.2 | 400,.3,.2 | 830810@8900 | X

@@ -1,0 +1,116 @@
+# industry: Food and beverage
+Bottled drinking water; bottled water, drinking water, mineral water | bottled_water | 100 | petr:.018,hdpe:.002,label:.0006 | 35,.0,1.5 | 220110@165 | pk=.12
+Water in returnable gallons (5 gallon); 5 gallon water, water cooler bottles | bottled_water | 60 | pc_:.0006,hdpe:.0006 | 18,.05,1.6 | 220110@75 | pk=0;x=.7
+Soft drinks (carbonated); soft drinks, carbonated drinks, cola | soft_drink | 80 | sugar:.095,co2:.012,flavour:.0015,petr:.03 | 60,.25,2.2 | 220210@430 | pk=.15
+Juice and soft drinks; juice and soft drinks, fruit drinks | soft_drink | 60 | sugar:.09,juicec:.02,co2:.006,flavour:.001,petr:.03 | 65,.3,2.3 | 220299@520 | pk=.15
+Fruit juices and nectars; juice, fruit juice | juice | 30 | juicec:.12,sugar:.05,flavour:.0005 | 90,.6,3 | 200989@900 | pk=.45
+Fresh pomegranate and citrus juice (not from concentrate); pomegranate juice, orange juice | juice | 10 | pome:.9,citrus:1.1 | 120,.7,3 | 200912@1750 | pk=.5
+Energy and sports drinks; energy drink | soft_drink | 40 | sugar:.11,co2:.008,vitamins:.0006,flavour:.002,citric:.006 | 70,.3,2.2 | 220210@850 | C
+Iced tea and coffee drinks | juice | 20 | teal:.004,sugar:.08,cofpow:.002,flavour:.001 | 90,.6,2.8 | 220299@750 | pk=.5
+Malt beverages and non-alcoholic beer; malt drink, malt beverage | brew_malt | 40 | malt:.13,hops:.0003,sugar:.04,co2:.006 | 110,1,4 | 220291@700 | pk=.65
+Coconut water and plant drinks (almond, oat); plant based milk, oat milk, almond milk | juice | 15 | nuts:.035,wheat:.08,sugar:.02,emuls:.002 | 130,.9,4 | 220299@1050 | pk=.45
+Dairy products (fresh milk and laban); dairy products, dairy, milk, laban, fresh milk | dairy_liquid | 50 | milk:1.02,culture:.0002 | 110,.7,2.5 | 040120@1050 | pk=.35
+Flavoured and UHT milk; uht milk, flavoured milk | dairy_liquid | 40 | milk:.96,sugar:.05,flavour:.001,emuls:.0005 | 130,.9,2.5 | 040299@1250 | pk=.45
+Recombined milk from powder; recombined milk | dairy_liquid | 40 | smp:.085,butteroil:.032 | 120,.8,3 | 040120@850 | pk=.35
+Yoghurt and labneh; yoghurt, yogurt, labneh | yoghurt | 20 | milk:1.15,smp:.02,culture:.0003 | 180,1.1,3 | 040320@1750 | pk=.8
+Desserts and custard | yoghurt | 8 | milk:.75,sugar:.12,starch:.04,flavour:.002 | 190,1.2,3 | 190190@2100 | pk=.8
+Cheese (white and processed); cheese, processed cheese, halloumi | cheese | 10 | milk:5.2,smp:.05,culture:.0006,salt:.02 | 500,3.5,8 | 040630@4600 | U;by=whey:4@15
+Mozzarella and pizza cheese; mozzarella | cheese | 12 | milk:9,culture:.0006,salt:.015 | 650,5,12 | 040610@6200 | U;pk=.7;by=whey:8@15
+Butter; butter | butter_ghee | 8 | butteroil:.82,culture:.0002 | 220,.6,2 | 040510@6900 | U;pk=.8
+Ghee and margarine; ghee, margarine, vegetable ghee, shortening | butter_ghee | 15 | palm:.86,soyoil:.1,emuls:.005,vitamins:.0001 | 150,.6,1 | 151710@1650 | C;pk=.6
+Milk powder; milk powder | milk_powder | 15 | milk:8.1 | 420,11,6 | 040221@4500 | U;pk=.5;x=1.1
+Whey powder and lactose | milk_powder | 15 | wheyl:16 | 450,13,5 | 040410@1250 | B
+Infant formula and cereal; infant formula, baby food | milk_powder | 8 | smp:.35,wheyd:.4,sunoil:.25,vitamins:.006 | 600,9,5 | 190110@11500 | C;pk=2;x=1.3
+Condensed and evaporated milk; evaporated milk, condensed milk | canning | 20 | smp:.2,palm:.08,sugar:.2,emuls:.002 | 130,1.6,2 | 040291@1500 | C;pk=.55
+Ice cream; ice cream, frozen dessert | ice_cream | 6 | smp:.1,sugar:.14,coconut:.1,emuls:.006,flavour:.003 | 650,1,4 | 210500@3400 | X;pk=3
+Camel milk products; camel milk | dairy_liquid | 3 | milkc:1.05,culture:.0003 | 250,1.5,4 | 040120@4600 | pk=.8
+Date processing / date syrup; date processing / date syrup, dates, date processing, packed dates | dates | 15 | dates:1.12 | 160,.5,2 | 080410@1750 | X;pk=2
+Date syrup (dibs); date syrup, date molasses | syrup_extract | 10 | datew:1.95 | 140,4,3 | 170290@1500 | L
+Date paste and date powder; date paste, date sugar | dates | 8 | datew:1.25 | 220,1.5,1.5 | 200799@1250 | X;pk=1.5
+Date bars and stuffed dates; energy bars, date bars | confectionery | 5 | dates:.75,nuts:.2,cocoa:.04 | 250,.4,.5 | 200899@5200 | U
+Date vinegar and natural vinegar; vinegar | brew_malt | 10 | datew:.35,sugar:.02 | 80,.6,3 | 220900@750 | L;x=.7
+Edible oil refining; edible oil refining, edible oil, cooking oil, vegetable oil, sunflower oil, palm oil refining | oil_refining | 100 | sunoil:.55,soyoil:.48,bleach_earth:.008,naoh:.004,actc:.001 | 45,.7,.6 | 151219@1450 | pk=.3
+Soybean crushing (oil and meal); soybean crushing, oilseed crushing, soybean oil | oil_crushing | 250 | soy:1.24,hexane:.001 | 38,1,.3 | 230400@440 | by=crude soybean oil:.235@1050
+Canola and sunflower seed crushing | oil_crushing | 200 | rapeseed:1.75,hexane:.0015 | 50,1.2,.3 | 230641@300 | by=crude oil:.72@1080
+Olive oil; olive oil, extra virgin olive oil | olive_press | 1 | olives:5.8 | 280,.9,3 | 150920@6500 | L;pk=2
+Sesame oil and tahina; tahini, tahina, sesame oil | roast_grind | 5 | sesame:1.06 | 220,1.6,1.5 | 200819@3200 | L
+Frying shortening and bakery fats | butter_ghee | 15 | palm:.95,palmst:.06 | 110,.5,.3 | 151790@1500 | X
+Fish processing (frozen fillets); fish processing, frozen fish, fish fillets, fish | fish_frozen | 15 | fish:1.75 | 480,.2,12 | 030489@4600 | X;pk=1.5
+Shrimp and lobster freezing; shrimp processing, frozen shrimp | fish_frozen | 5 | shrimp:1.35 | 550,.3,15 | 030617@8900 | X;pk=1.5
+Canned tuna and sardines; canned tuna, tuna canning, canned fish | canning | 15 | tuna:1.35,soyoil:.12,salt:.012 | 250,3,12 | 160414@5100 | C;pk=2.2
+Fish meal and fish oil; fish meal, fish oil | fish_meal | 12 | fishl:4.4 | 230,8,3 | 230120@1650 | B;by=fish oil:.2@2500
+Smoked and dried fish; dried fish | meat_products | 3 | fish:2.6,salt:.12 | 500,4,8 | 030559@7600 | U
+Surimi and breaded fish products; fish fingers | meat_products | 6 | fish:1.05,flour:.15,sunoil:.08,starch:.06 | 550,2,8 | 160420@4300 | X;pk=2
+Poultry processing (fresh and frozen chicken); poultry, chicken processing, poultry slaughterhouse | meat_poultry | 20 | live:1.38 | 260,.7,12 | 020712@2350 | U;by=offal for rendering:.2@60
+Red meat slaughter and cutting; slaughterhouse, abattoir, meat processing | meat_poultry | 8 | cattle:1.75 | 300,.9,10 | 020422@6300 | U;by=hides and offal:.25@350
+Burgers, sausages and nuggets; processed meat, burger, sausages, nuggets | meat_products | 10 | chicken:.6,beef:.18,flour:.12,sunoil:.06,spices:.01 | 600,2,6 | 160232@5200 | X;pk=2
+Rendering and animal by-product meal; rendering, meat meal | fish_meal | 12 | offal:3.6 | 200,7,2 | 230110@620 | B;by=animal fat:.5@800
+Eggs (graded and liquid); eggs, liquid egg, egg processing | eggs | 6 | eggs:1.18 | 160,.8,4 | 040819@2500 | X;pk=1.5
+Egg powder and mayonnaise base | milk_powder | 3 | eggs:4.6 | 900,14,8 | 040891@9500 | B;x=.9
+Bakery products (bread); bakery products, bread, bakery | bakery | 12 | flour:.68,sugar:.03,yeast:.012,sunoil:.02,salt:.012 | 180,1.6,.9 | 190590@1500 | U;pk=.45
+Arabic flat bread; flat bread, pita | bakery | 10 | flour:.76,yeast:.008,salt:.012,sugar:.01 | 150,1.9,.8 | 190590@1200 | U;pk=.3
+Biscuits and cookies; biscuits, cookies | biscuit | 12 | flour:.6,sugar:.24,palm:.17,smp:.01,flavour:.002 | 220,2.2,.4 | 190531@2300 | X;pk=2.5
+Cakes and croissants; cakes, croissant | biscuit | 8 | flour:.45,sugar:.25,palm:.18,eggs:.12,emuls:.008 | 260,2.3,.5 | 190590@3100 | X;pk=3
+Wafers and crackers | biscuit | 6 | flour:.55,sugar:.25,palm:.2,cocoa:.02 | 280,2.6,.6 | 190532@3500 | X;pk=3
+Frozen dough and pastry; frozen dough, samosa, spring roll pastry | frozen_fries | 6 | flour:.62,palm:.14,yeast:.01,sugar:.02 | 480,.6,1 | 190120@2100 | X;pk=1.5
+Pasta and macaroni; pasta, macaroni, spaghetti | pasta | 25 | semolina:1.03 | 170,1.4,.6 | 190219@1050 | U;pk=.4
+Instant noodles; noodles | pasta | 15 | flour:.86,palm:.17,spices:.03,flavour:.004 | 250,3,1.2 | 190230@2000 | U;pk=.8
+Flour milling; wheat flour, flour mill, flour | flour | 150 | wheat:1.3 | 75,.02,.08 | 110100@430 | B;by=bran:.27@210
+Semolina and bulgur; semolina, bulgur | flour | 60 | wheat:1.42 | 90,.3,.12 | 110311@560 | B;by=bran:.35@210
+Breakfast cereals and oats; breakfast cereal, corn flakes, oats | snack | 8 | corn:.75,sugar:.18,wheat:.25,vitamins:.001 | 450,4.5,.8 | 190410@2700 | X;pk=2.5
+Rice milling and packing; rice milling, rice | rice | 50 | paddy:1.12 | 45,.02,.03 | 100630@760 | B;by=bran and broken rice:.1@250
+Pulses and grain cleaning; lentils, chickpeas, pulses | rice | 20 | pulses:1.05 | 30,0,.02 | 071340@980 | B;x=.8
+Potato chips and snacks; potato chips, crisps, snacks, chips | snack | 8 | potato:3.7,sunoil:.36,spices:.02 | 450,6,4 | 200520@3900 | U;pk=1.6
+Extruded corn snacks and popcorn; puffs, popcorn | snack | 8 | corn:.75,sunoil:.27,spices:.03 | 380,2.5,.5 | 190410@2900 | U;pk=1.6
+Roasted nuts and seeds; roasted nuts, nuts | roast_grind | 5 | nuts:.55,peanuts:.52,salt:.015 | 280,2,.2 | 200819@5200 | U
+Peanut butter and nut spreads; peanut butter | roast_grind | 4 | peanuts:1.02,sugar:.06,palm:.03 | 300,1.8,.2 | 200811@2700 | L
+Frozen french fries; french fries, frozen potato | frozen_fries | 40 | potato:1.95,palm:.055 | 330,2.6,4 | 200410@1150 | X;pk=.8;by=peel and starch feed:.3@30
+Frozen vegetables and fruit; frozen vegetables, frozen fruit | frozen_fries | 15 | veg:1.45 | 400,1.1,6 | 071090@1250 | U;pk=.35
+Ready meals and prepared foods; ready meals, frozen meals | frozen_fries | 6 | chicken:.25,riceb:.25,veg:.4,sunoil:.05,spices:.02 | 650,2.2,6 | 210690@4200 | X;pk=3
+Hummus, falafel and chilled dips; hummus, falafel | sauce | 8 | pulses:.36,sesame:.12,sunoil:.08,citric:.004 | 170,1.2,2.5 | 200559@2300 | L
+Canned beans and vegetables; canned beans, foul medames, canned vegetables | canning | 20 | pulses:.42,tompaste:.03,salt:.01 | 110,2,3 | 200559@1100 | C;pk=.75
+Canned fruit | canning | 15 | fruit:.8,sugar:.12 | 110,1.8,4 | 200870@1400 | C;pk=.75
+Tomato paste and ketchup; tomato paste, ketchup | syrup_extract | 15 | tomato:5.8,salt:.01 | 130,5.2,4 | 200290@1300 | C;pk=.45
+Ketchup and table sauces; ketchup, tomato sauce, hot sauce, chilli sauce | sauce | 15 | tompaste:.3,sugar:.18,vineg:.12,salt:.025,spices:.005 | 90,.9,1.4 | 210320@1350 | L
+Mayonnaise and dressings; mayonnaise, salad dressing | sauce | 10 | soyoil:.65,eggs:.09,sugar:.03,vineg:.08,xanthan:.003 | 110,.3,1 | 210390@2100 | L
+Jams and fruit preserves; jam, marmalade | sauce | 6 | fruit:.5,sugar:.62,pectin:.005,citric:.004 | 130,2,1.2 | 200799@2100 | L
+Pickles and olives; pickles | sauce | 8 | veg:.95,salt:.08,vineg:.1 | 70,.8,3 | 200110@1350 | L;pk=.8
+Spices and seasoning blends; spices, spice grinding, curry powder | roast_grind | 5 | spices:.85,turmeric:.2 | 220,.3,.1 | 091099@4400 | U
+Turmeric, ginger and garlic powders; garlic powder, ginger powder | roast_grind | 3 | cabbage:4.6,turmeric:.1 | 450,9,3 | 071290@4900 | B
+Coffee roasting; coffee, roasted coffee | roast_grind | 5 | coffee:1.19 | 260,2,.05 | 090121@8800 | U;pk=1.3
+Instant coffee; soluble coffee | milk_powder | 4 | coffee:2.5 | 2600,38,25 | 210111@13500 | L;pk=2;x=1.2
+Tea blending and packing; tea, tea bags | roast_grind | 5 | teal:1.02 | 150,.1,.02 | 090230@5600 | X;pk=5
+Chocolate; chocolate, chocolate products | confectionery | 6 | cocoa:.32,sugar:.45,wmp:.18,emuls:.005 | 700,1,.5 | 180632@6900 | X;pk=3
+Sugar confectionery and halwa; candy, sweets, confectionery, omani halwa, halwa | confectionery | 6 | sugar:.62,glucose:.35,flavour:.004,gelatin:.02 | 320,3,.8 | 170490@2700 | X;pk=3
+Halva (sesame) and Turkish delight | confectionery | 4 | sesame:.55,sugar:.35,glucose:.15 | 280,2.4,.6 | 170490@3300 | X;pk=3
+Chewing gum | confectionery | 3 | sugar:.6,glucose:.18,gumb:.22,flavour:.012 | 450,1,.4 | 170410@4800 | X;pk=4
+Honey packing; honey | honey | 1 | honey:1.02 | 120,.4,.3 | 040900@5600 | L;pk=1.5
+Sugar refining; sugar, refined sugar, white sugar | sugar | 500 | rawsugar:1.035,quicklime:.004,actc:.0004 | 55,2.4,.8 | 170199@600 | B;by=molasses:.03@170
+Liquid sugar and invert syrup | liquid_blend | 30 | sugar:.69,citric:.0005 | 12,.4,.32 | 170290@620 | D;pk=.3
+Glucose syrup and maize starch; glucose syrup, starch, corn starch, maltodextrin | starch | 100 | corn:1.55,h2so4:.004,culture:.0005 | 230,4.5,2.5 | 170230@560 | by=corn gluten feed and oil:.42@260
+Wheat starch and gluten; wheat gluten | starch | 60 | flour:1.45 | 350,5.5,3 | 110811@600 | by=vital gluten:.16@1700;by=feed solids:.25@180
+Soy and pea protein isolate; protein isolate, pea protein | starch | 15 | soymeal:2.3,naoh:.03,hcl:.04 | 900,13,20 | 350400@3500 | by=fibre feed:1.1@180;x=1.4
+Salt (food grade, packed); food salt, cooking salt | solar_salt | 40 | salt:1.06,i2:.00004 | 60,.8,1 | 250100@180 | U;pk=.6
+Baker's yeast; yeast | yeast_ferment | 20 | molasses:4.2,nh3:.05,as_:.06,h2so4:.03 | 1900,9,40 | 210210@1900 | X;x=1.05
+Citric acid; citric acid | yeast_ferment | 30 | glucose:1.45,hlime:.6,h2so4:.75 | 1300,14,30 | 291814@1050 | B;x=1.0
+Monosodium glutamate and lysine; monosodium glutamate, lysine, amino acids | yeast_ferment | 30 | glucose:2.1,nh3:.28,naoh:.22,h2so4:.4 | 1700,18,35 | 292242@1450 | B
+Food enzymes and starter cultures; enzymes | yeast_ferment | 1 | glucose:6,soymeal:2,as_:.4 | 9000,60,120 | 350790@16500 | U
+Bouillon cubes and soup powder; bouillon, stock cubes, soup powder | dry_mix_food | 6 | salt:.5,msg:.15,starch:.12,palm:.14,spices:.05,flavour:.02 | 180,.4,.1 | 210410@3500 | X;pk=3
+Instant drink powders and custard powder; drink powder, custard powder | dry_mix_food | 6 | sugar:.86,citric:.05,flavour:.012,starch:.06 | 130,.1,.05 | 210690@2600 | U
+Baking powder and cake mixes; cake mix, baking powder | dry_mix_food | 6 | flour:.5,sugar:.3,nahco3:.08,starch:.1,emuls:.01 | 110,.1,.05 | 190120@2100 | X;pk=2.5
+Food colours, flavours and emulsifiers | dry_mix_food | 3 | emuls:.6,dyes:.04,flavour:.08,glucose:.3 | 250,.6,.2 | 330210@7600 | D
+Animal feed (poultry and livestock); animal feed, poultry feed, cattle feed, feed mill, feed | feed_mill | 100 | corn:.55,soymeal:.25,bran:.15,limestone:.03,premix:.02 | 45,.12,.06 | 230990@480 | B
+Fish and shrimp feed; fish feed, aquafeed | feed_mill | 20 | fishmeal:.25,soymeal:.35,wheat:.28,sunoil:.08,premix:.03 | 160,.9,.35 | 230990@1350 | B;x=1.5
+Pet food; pet food, dog food, cat food | feed_mill | 15 | chicken:.12,corn:.4,soymeal:.22,palmst:.06,premix:.03,bran:.15 | 190,1.3,.4 | 230910@2300 | U;pk=.7;x=1.7
+Mineral licks and premixes; feed premix, mineral blocks | feed_mill | 10 | salt:.35,limestone:.35,micro:.06,molasses:.15,vitamins:.008 | 40,.1,.02 | 230990@650 | B;x=.8
+Alfalfa and Rhodes grass bales and pellets; alfalfa, hay pellets, fodder | wood_pellet | 40 | fodder:1.08 | 90,.4,.02 | 121410@330 | B
+Block and tube ice; ice, ice factory | salt_ice | 30 | salt:.002 | 85,0,1.25 | 220190@45 | U;pk=.03
+Hydroponic vegetables and mushrooms; mushrooms, hydroponic vegetables | mushroom | 2 | wheat:.5,manure:1.2,gypsum:.08 | 1800,1.5,18 | 070951@3900 | X;pk=2
+Spirulina and microalgae; spirulina, algae, microalgae | algae | .3 | nahco3:1.2,urea:.35,co2:1.2,map:.05 | 8000,12,120 | 121221@14500 | U;pk=2
+Seaweed products (agar, carrageenan); agar, carrageenan, seaweed processing | syrup_extract | 2 | seaweed:4.2,koh:.3,hcl:.1 | 900,35,60 | 130231@13500 | B
+Pectin and dietary fibre from fruit waste; pectin | syrup_extract | 2 | citrusw:12,hcl:.3,ethanol:.5 | 1500,45,60 | 130220@10500 | B
+Guar gum and food thickeners; guar gum | mineral_grinding | 8 | guarseed:1.4 | 350,2,.8 | 130232@2000 | B;x=.7
+Aloe vera and natural extracts; aloe vera | syrup_extract | 2 | veg:9,citric:.01 | 500,14,12 | 130219@6800 | D
+Dried fruit, vegetables and lime; dried fruit, dried vegetables, dried lime | frozen_fries | 3 | fruit:4.5 | 350,9,6 | 081340@4600 | U;x=.7
+Frozen and dried sea cucumber and abalone; abalone, sea cucumber | fish_frozen | .3 | abalone:3.2,salt:.1 | 1500,6,30 | 030783@78000 | X
+Catering and central kitchen (chilled meals); central kitchen, catering | frozen_fries | 4 | chicken:.25,riceb:.25,veg:.45,sunoil:.05,spices:.02 | 500,2,8 | 210690@3900 | X;pk=2;x=.8
