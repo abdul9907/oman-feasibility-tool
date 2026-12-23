@@ -14,6 +14,7 @@ from openpyxl.styles import Font as _Font
 from openpyxl.utils import get_column_letter
 
 from ..analysis.evidence import CLASSES, recommendation
+from ..data import lpg
 from .assumptions import register
 from .bundle import ReportBundle
 from .cashflow_statement import statement
@@ -209,7 +210,7 @@ def build_xlsx(b: ReportBundle) -> bytes:
     if b.location_table is not None:
         _sheet(wb, "Locations", b.location_table)
     if b.fuel_table is not None:
-        _sheet(wb, "Gas or LPG", b.fuel_table)
+        _sheet(wb, "Fuel price", b.fuel_table)
     E = b.env
     pm = E["permit"]
     rows = [("CO₂, direct", E["co2_direct"], "t/yr"), ("CO₂, purchased electricity", E["co2_indirect"], "t/yr"),
@@ -226,7 +227,7 @@ def build_xlsx(b: ReportBundle) -> bytes:
         "Residual band": x["residual_band"], "Monitoring": x["monitoring"], "Why this score": x["rule"]}
         for x in E["register"]]), widths={"Mitigation": 50, "Monitoring": 45, "Why this score": 50},
         wrap=("Mitigation", "Monitoring", "Why this score", "Aspect"))
-    _sheet(wb, "Oman data sources", pd.DataFrame(b.registry.parameters()).drop(columns=["secondary_sources"]))
+    _sheet(wb, "Oman data sources", pd.DataFrame(lpg.relevant_parameters(b.project, b.registry)).drop(columns=["secondary_sources"]))
 
     # charts on the summary, drawn from the sheets behind them
     lc = LineChart()

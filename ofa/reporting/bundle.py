@@ -37,7 +37,8 @@ class ReportBundle:
     insights: dict
     notes: list = field(default_factory=list)
     evidence: Optional[evidence.Evidence] = None
-    fuel_table: Optional[pd.DataFrame] = None           # natural gas against LPG, when the plant burns one of them
+    fuel_basis: list = field(default_factory=list)      # where each fuel price comes from
+    fuel_table: Optional[pd.DataFrame] = None           # price, use and cost of the fuel the plant burns
     env: dict = field(default_factory=dict)            # environmental summary, impact register, CO2 options
 
 
@@ -61,13 +62,11 @@ def build(project: Project, registry: Registry, scenario_vars: dict | None = Non
     if len(ids) >= 2:
         ltab, _ = locations.compare(project, registry, ids)
         ltext = locations.recommendation(ltab).replace("**", "")
-    fuel = None
-    if (lpg.uses(project, "Natural gas") or lpg.uses(project, "LPG")) and project.spec.location_id:
-        fuel = lpg.compare(project, registry, (project.fuel or {}).get("storage_days") or 7)
+    fuel = lpg.fuel_summary(project, r)
     env = ea.summary(project)
     env["register"] = ea.impact_register(project, env)
     env["options"] = ea.reduction_options(project, summ=env)
     return ReportBundle(project, r, registry, dt.datetime.now().strftime("%d %B %Y, %H:%M"),
                         loc_report, stable, svars, tor, base, swing, ltab, ltext,
                         interpret(project, r, registry), evidence=evidence.assess(project, r), env=env,
-                        fuel_table=fuel)
+                        fuel_table=fuel, fuel_basis=lpg.price_basis(project, registry))

@@ -13,6 +13,7 @@ from ofa.data.apply import annual_electricity_kwh
 from ofa.defaults import DEFAULT_ASSUMPTIONS
 from ofa.models import (CAPEX_FACTOR_PRESETS, CAPEX_FACTOR_REFERENCE, ByProduct, CostLine,
                         EquipmentItem, MaterialLine, StaffLine, get_path, set_path)
+from ofa.ui.fuel import price_field
 from ofa.ui.state import badge, get_project, num, page, registry, require_project, results, set_project
 from ofa.units import CAPACITY_UNITS, OperatingSchedule, rate_to_annual
 
@@ -210,9 +211,42 @@ with tabs[1]:
 
 # ----------------------------------------------------------------------- OPEX
 with tabs[2]:
+    burnt = [m for m in p.opex.materials if m.category in lpg.FUEL_PRICES]
+    if burnt:
+        now = "LPG" if lpg.uses(p, "LPG") else "Natural gas"
+        can = now == "LPG" or any(not lpg.is_feedstock(m) for m in burnt)
+        f1, f2 = st.columns([1, 1.4])
+        pick = f1.radio("**Fuel for heat**", ["Natural gas", "LPG"], index=["Natural gas", "LPG"].index(now), horizontal=True,
+                        key=f"in_fuel_{now}", disabled=not can,
+                        help="LPG supplies the same heat; its storage tanks are added to the equipment.")
+        if not can:
+            f1.caption("Natural gas is a raw material in this process, so LPG cannot replace it.")
+        if pick != now:
+            q, msgs = lpg.to_lpg(p, registry())[:2] if pick == "LPG" else lpg.to_gas(p, registry())
+            st.session_state["fuel_notes"] = msgs
+            set_project(q)
+            st.rerun()
+        for msg in st.session_state.pop("fuel_notes", []):
+            f1.warning(msg)
+        # one price field per fuel that is really used: LPG only, unless part of the gas is a raw material
+        for fu in [x for x in ("LPG", "Natural gas") if lpg.uses(p, x)]:
+            pid0 = lpg.FUEL_PRICES[fu][0]
+            idx = [i for i, m in enumerate(p.opex.materials) if m.category == fu]
+            typed = [i for i in idx if p.provenance.get(f"opex.materials[{i}].price") == "user_supplied"]
+            cur = p.user_values.get(pid0)
+            if typed:
+                f2.caption(f"The {fu} price was typed in the table below, and that value is used.")
+                continue
+            _, own = price_field(f2, fu, registry(), key=f"in_{pid0}_{cur}", project=p, current=cur)
+            if own != cur:
+                if own is None:
+                    p.user_values.pop(pid0, None)
+                else:
+                    p.user_values[pid0] = own
+                changed.add("user_values")
     st.markdown("**Variable inputs: materials and utilities** (consumption per unit of product × "
-                "price). Electricity, water and gas prices come from the location data unless "
-                "you edit them.")
+                "price). Electricity and water prices come from the location data and the "
+                "fuel price from the field above, unless you edit them here.")
     cats = ["Raw materials", "Electricity", "Water", "Natural gas", "LPG", "Other utilities", "Packaging",
             "Other variable"]
     mt = pd.DataFrame([vars(m) for m in p.opex.materials] or [vars(MaterialLine("", 0, "t", 0))])
@@ -398,7 +432,9 @@ with tabs[5]:
                                "would understate the cost.")
     need = [prm for prm in reg.parameters() if prm["status"] in ("unavailable", "outdated")
             and prm["location"] in ("oman", "madayn", p.spec.location_id, *p.spec.compare_locations)
-            and (prm["category"] != "LPG" or (lpg.uses(p, "LPG") and prm["status"] == "unavailable"))]
+            and prm["category"] not in lpg.FUEL_PRICES]
+    if burnt:
+        st.caption("The fuel price is at the top of the OPEX tab.")
     for prm in need:
         c1, c2 = st.columns([2, 1])
         c1.markdown(f"{badge(prm['status'])} **{prm['name']}** ({prm['unit']})<br><small>{prm['limitations']}</small>",

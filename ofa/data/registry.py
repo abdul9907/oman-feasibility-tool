@@ -20,6 +20,7 @@ from typing import Optional
 SEED = Path(__file__).parent / "seed" / "oman_parameters.json"
 DEFAULT_DB = Path(__file__).resolve().parents[2] / "data_store" / "oman.sqlite"
 
+RETIRED = ("lpg_delivery",)          # records a former version shipped; removed unless the user filled them in
 STATUSES = ("verified", "verified_secondary", "outdated", "unavailable", "user_supplied")
 STATUS_LABEL = {
     "verified": "Official source",
@@ -98,6 +99,8 @@ class Registry:
             return 0
         n = 0
         with self.con:
+            for pid in RETIRED:
+                self.con.execute("DELETE FROM parameters WHERE id = ? AND value IS NULL", (pid,))
             have = {r[0] for r in self.con.execute("SELECT id FROM parameters")}
             for p in data["parameters"]:
                 if p["id"] not in have:

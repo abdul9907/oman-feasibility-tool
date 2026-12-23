@@ -86,8 +86,44 @@ def test_lpg_survives_the_template_round_trip(reg):
 
 
 def test_lpg_emits_more_co2_than_gas(reg):
-    t = lpg.compare(case("a", reg), reg).set_index("Fuel")["Fuel CO₂ (t/yr)"]
-    assert t["LPG"] / t["Natural gas"] == pytest.approx(63.1 / 56.1, rel=0.01)
+    p = case("a", reg)
+    gas, lp = (sum(x["amount"] for x in ea.fuel_co2(q)) for q in (p, lpg.to_lpg(p, reg)[0]))
+    assert lp / gas == pytest.approx(63.1 / 56.1, rel=0.01)
+
+
+@pytest.mark.parametrize("industry, product", [("Other", "Sulfur 80 WDG"), ("Lime and cement", "Quicklime")])
+def test_lpg_draft_shows_no_natural_gas(reg, industry, product):
+    d = draft_project(industry, product, 600, "t/day", "sezad_duqm", reg, fuel="LPG")
+    text = " ".join(f"{r['item']} {r['status']}" for r in d.proposals)
+    ids = {m["id"]: m for m in d.missing}
+    assert "LPG" in text and "Natural gas" not in text and "natural_gas_industrial" not in ids
+    assert ids["lpg_industrial"]["estimate"] == lpg.tariff("LPG", reg)["value"] == pytest.approx(292.22, abs=0.01)
+    assert lpg.STORAGE_NAME in text
+    # same plant and same result as switching a natural-gas project to LPG afterwards
+    rows = lambda x: [dict(r, include=True) for r in x.proposals]  # noqa: E731
+    own = {m["id"]: m["estimate"] or 1.0 for m in d.missing if m["id"] != "lpg_industrial"}
+    a = apply_location(apply_review(d, rows(d), own), reg, "sezad_duqm")[0]
+    g = draft_project(industry, product, 600, "t/day", "sezad_duqm", reg)
+    g = apply_location(apply_review(g, rows(g), own), reg, "sezad_duqm")[0]
+    b = lpg.to_lpg(g, reg)[0]
+    assert [e.name for e in a.capex.equipment] == [e.name for e in b.capex.equipment]
+    assert evaluate(a).value("msp") == pytest.approx(evaluate(b).value("msp"), rel=2e-3)
+
+
+def test_lpg_price_the_user_types_is_used(reg):
+    q = lpg.to_lpg(case("a", reg), reg)[0]
+    q.user_values["lpg_industrial"] = 180.0
+    q = apply_location(q, reg, q.spec.location_id)[0]
+    assert next(m.price for m in q.opex.materials if m.category == "LPG") == 180.0
+    t = lpg.fuel_summary(q, evaluate(q))
+    assert list(t["Price"]) == [180.0] and list(t["Price unit"]) == ["OMR/t"]
+    assert lpg.price_basis(q, reg) == ["LPG price: entered by the user."]
+
+
+def test_gas_that_is_a_raw_material_stays_gas(reg):
+    d = draft_project("Petrochemicals", "Methanol", 1000, "t/day", "sohar_ic", reg, fuel="LPG")
+    assert any("raw material" in w for w in d.warnings)
+    assert lpg.uses(d.project, "Natural gas")
 
 
 # ------------------------------------------------------------------ evidence
@@ -244,16 +280,38 @@ def test_environment_summary_and_register(reg):
 
 
 # ------------------------------------------------------------------ pages
-def test_quick_start_with_lpg_and_a_typed_product():
+def test_quick_start_shows_the_price_of_the_chosen_fuel_only():
     at = AppTest.from_file(str(ROOT / "pages" / "0_Quick_Start.py"), default_timeout=120).run()
     at.selectbox(key="qs_prod").select("Other (type it)").run()
     at.text_input(key="qs_prod_txt").set_value("Sulfur 80 WDG").run()
-    at.radio(key="qs_fuel").set_value("LPG").run()
+    assert "Natural gas price (USD/MMBtu)" in [n.label for n in at.number_input]
     next(b for b in at.button if b.label == "Draft my assessment").click().run()
+    at.radio(key="qs_fuel").set_value("LPG").run()                 # changed after drafting: the draft follows
     assert not at.exception
+    labels = [n.label for n in at.number_input]
+    assert "LPG price (OMR/t)" in labels and not any("atural gas" in x for x in labels)
+    assert at.number_input(key="qs_uv_lpg_industrial").value == pytest.approx(292.22, abs=0.01)
+    at.number_input(key="qs_uv_lpg_industrial").set_value(200.0).run()
     next(b for b in at.button if b.label.startswith("Approve")).click().run()
     p = at.session_state["project"]
-    assert lpg.uses(p, "LPG") and not lpg.uses(p, "Natural gas")
+    assert not lpg.uses(p, "Natural gas")
+    assert next(m.price for m in p.opex.materials if m.category == "LPG") == 200.0
+
+
+def test_project_inputs_switches_fuel_and_edits_its_price(reg):
+    at = AppTest.from_file(str(ROOT / "pages" / "2_Project_Inputs.py"), default_timeout=120)
+    at.session_state["project"] = case("a", reg)
+    at.run()
+    at.radio(key="in_fuel_Natural gas").set_value("LPG").run()
+    assert not at.exception and lpg.uses(at.session_state["project"], "LPG")
+    labels = [n.label for n in at.number_input]
+    assert "LPG price (OMR/t)" in labels and "Natural gas price (USD/MMBtu)" not in labels
+    next(n for n in at.number_input if n.label == "LPG price (OMR/t)").set_value(210.0).run()
+    p = at.session_state["project"]
+    assert next(m.price for m in p.opex.materials if m.category == "LPG") == 210.0
+    at.radio(key="in_fuel_LPG").set_value("Natural gas").run()
+    p = at.session_state["project"]
+    assert next(m.price for m in p.opex.materials if m.category == "Natural gas") == pytest.approx(3.0 * p.fx_rates["USD"])
 
 
 def test_price_page_says_so_when_the_source_is_down(monkeypatch, reg):
@@ -269,7 +327,7 @@ def test_price_page_says_so_when_the_source_is_down(monkeypatch, reg):
     assert at.session_state["project"].opex.materials[0].price == p.opex.materials[0].price
 
 
-@pytest.mark.parametrize("page", ["16_Environmental_Assessment.py", "18_Fuel_Gas_or_LPG.py", "3_Results_Dashboard.py",
+@pytest.mark.parametrize("page", ["16_Environmental_Assessment.py", "3_Results_Dashboard.py",
                                   "8_Report.py", "19_Evidence_and_Prices.py", "2_Project_Inputs.py", "5_Sensitivity.py"])
 @pytest.mark.parametrize("kind", ["typed", "typed_lpg"])
 def test_pages_with_a_typed_project(page, kind, reg):
@@ -299,3 +357,24 @@ def test_implausibly_high_irr_on_estimates_gets_no_verdict(reg):
             p.provenance[f"opex.materials[{i}].price"] = "trade:250300:M:Oman:2025:2026-12-23"
     e = evidence.assess(p, evaluate(p))
     assert e.shares["Placeholder"] <= evidence.WEAK_SHARE and e.positive is None and "too good" in e.verdict
+
+
+def test_wizard_uses_the_price_of_the_chosen_fuel():
+    from samples.wizard_answers import CASE_D_ANSWERS
+    at = AppTest.from_file(str(ROOT / "pages" / "1_Setup_Wizard.py"), default_timeout=120)
+    at.session_state["wiz"] = dict(CASE_D_ANSWERS, gas=0.5)
+    at.session_state["wiz_step"] = 10
+    at.run()
+    next(r for r in at.radio if r.label.startswith("Which fuel")).set_value("LPG").run()
+    labels = [n.label for n in at.number_input]
+    assert "LPG price (OMR/t)" in labels and "Natural gas price (USD/MMBtu)" not in labels
+    next(n for n in at.number_input if n.label == "LPG price (OMR/t)").set_value(220.0).run()
+    at.session_state["wiz_step"] = 16
+    at.run()
+    b = next(b for b in at.button if b.label.startswith("Create"))
+    try:
+        b.click().run()
+    except Exception:  # noqa: BLE001 - the page switch is not available when the page runs on its own
+        pass
+    p = at.session_state["project"]
+    assert next(m.price for m in p.opex.materials if m.category == "LPG") == 220.0 and not lpg.uses(p, "Natural gas")

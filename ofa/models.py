@@ -264,7 +264,7 @@ class Project:
     # licence_date "YYYY-MM-DD", omanisation_pct (0-100), excluded_sector bool, special_activity str,
     # extensions_assumed 0-2, strategic bool, rent_free_years int
     zone_terms: dict = field(default_factory=dict)
-    # fuel choice (see ofa.data.lpg): choice "Natural gas" | "LPG", lpg_basis, storage_days
+    # fuel choice (see ofa.data.lpg): choice "Natural gas" | "LPG", storage_days
     fuel: dict = field(default_factory=dict)
     # published references found for a typed product (see ofa.research): {"product", "retrieved", "sources": [...]}
     research: dict = field(default_factory=dict)

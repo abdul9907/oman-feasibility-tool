@@ -27,8 +27,8 @@ def compare(project: Project, reg: Registry, location_ids: list[str]) -> tuple[p
                "Electricity (OMR/kWh)": next((m.price for m in p.opex.materials
                                               if m.category == "Electricity"), None),
                "Water (OMR/m³)": next((m.price for m in p.opex.materials if m.category == "Water"), None),
-               "Gas (OMR/MMBtu)": next((m.price for m in p.opex.materials
-                                        if m.category == "Natural gas"), None),
+               **({"Gas (OMR/MMBtu)": next(m.price for m in p.opex.materials if m.category == "Natural gas")}
+                  if any(m.category == "Natural gas" for m in p.opex.materials) else {}),
                **({"LPG (OMR/t)": next(m.price for m in p.opex.materials if m.category == "LPG")}
                   if any(m.category == "LPG" for m in p.opex.materials) else {}),
                "Tax holiday applied (yr)": p.tax.tax_holiday_years,

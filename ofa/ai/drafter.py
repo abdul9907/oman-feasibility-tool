@@ -13,7 +13,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Optional
 
-from ..data.apply import CRT_THRESHOLD_KWH, annual_electricity_kwh, apply_location
+from ..data import lpg
+from ..data.apply import CRT_THRESHOLD_KWH, annual_electricity_kwh, apply_location, unit_factor
 from ..data.registry import Registry
 from ..defaults import new_project
 from ..knowledge.processes import DRAFT, PLACEHOLDER, STOICH, find_template
@@ -24,7 +25,8 @@ CLAUDE_DRAFT = "AI (Claude) draft – unverified"
 WEB_DRAFT = "AI draft with a web source"      # the link was returned by the search tool; the figure is still to confirm
 USER_RECIPE = "Your recipe"
 SOURCED = "Oman database (sourced)"
-UTILITY_UNITS = {"Electricity": "kWh", "Natural gas": "MMBtu", "Water": "m3"}
+FUEL_PRICE = "Fuel price"
+UTILITY_UNITS = {"Electricity": "kWh", "Natural gas": "MMBtu", "LPG": "t", "Water": "m3"}
 CONSTRUCTION_PROFILES = {1: [1.0], 2: [0.4, 0.6], 3: [0.2, 0.4, 0.4], 4: [0.1, 0.3, 0.4, 0.2]}
 
 
@@ -45,10 +47,12 @@ def _row(group, item, path, value, unit, status, basis, list_key=None, editable=
 
 def draft_project(industry: str, product: str, capacity_value: float, capacity_unit: str,
                   location_id: Optional[str], reg: Registry, name: Optional[str] = None,
-                  template: Optional[dict] = None, family: Optional[str] = None, recipe: str = "") -> Draft:
+                  template: Optional[dict] = None, family: Optional[str] = None, recipe: str = "",
+                  fuel: str = "Natural gas") -> Draft:
     """Draft a full project. ``family`` overrides the recognised process family of a product without a
     template (the "Recognised as" picker on Quick Start). ``recipe`` ("sulfur 80 %, kaolin 10 % @ 40")
-    replaces the drafted raw materials with the user's own, per tonne of product."""
+    replaces the drafted raw materials with the user's own, per tonne of product. ``fuel`` "LPG" drafts the
+    heat demand as LPG at equal heat, with its storage, instead of natural gas."""
     if template is not None:
         tid, T, label = "claude", template, CLAUDE_DRAFT
     else:
@@ -82,6 +86,11 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
             T = dict(T, materials=raw + utils)
             warnings.append(f"Raw materials taken from your recipe ({len(raw)} lines, per {T['unit']} of product). "
                             "Prices you did not type are placeholders: replace them with quotations.")
+    if fuel == "LPG":
+        T, kept = _burn_lpg(T)
+        if kept:
+            warnings.append(f"Natural gas is a raw material in this process ({', '.join(kept)}), so LPG cannot replace "
+                            "that part. Its price stays in the draft.")
     p = new_project(name or f"{product} plant")
     p.meta.industry, p.meta.product = industry, product
     p.meta.technology = T["technology"]
@@ -156,7 +165,11 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
         rows.append(_row("Raw materials & utilities", f"{m['name']}: consumption",
                          f"opex.materials[{i}].specific_consumption", m["sc"], f"{m['unit']}/{T['unit']}",
                          bas(m["basis"]), m["note"], list_key=f"opex.materials[{i}]"))
-        if util:
+        if m["category"] in lpg.FUEL_PRICES:
+            rows.append(_row("Raw materials & utilities", f"{m['name']}: price", None, None, "", FUEL_PRICE,
+                             "The calculated, editable price in question 5" if m["category"] == fuel else
+                             "Shown below this table", list_key=f"opex.materials[{i}]", editable=False))
+        elif util:
             rows.append(_row("Raw materials & utilities", f"{m['name']}: price", None, None, "", SOURCED,
                              "Tariff for the chosen location from the Oman database", list_key=f"opex.materials[{i}]",
                              editable=False))
@@ -219,8 +232,42 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     if location_id:
         s.location_id = location_id
         s.compare_locations = [x for x in ["sohar_ic", "rusayl_ic", "sezad_duqm", "raysut_ic"] if x != location_id][:2]
+    if fuel == "LPG":
+        rows += _lpg_storage(p, reg)
     missing = missing_location_values(p, reg)
     return Draft(p, rows, tid, label, missing, warnings)
+
+
+def _burn_lpg(T: dict) -> tuple[dict, list[str]]:
+    """The template with its natural-gas fuel lines as LPG at equal heat, and the names of gas lines kept
+    because the gas is a raw material."""
+    mats, kept = [], []
+    for m in T["materials"]:
+        if m["category"] == "Natural gas" and "feed" in m["name"].lower():
+            kept.append(m["name"])
+        elif m["category"] == "Natural gas":
+            t = float(m["sc"]) * (unit_factor("Natural gas", m["unit"]) or 1.0) / lpg.MMBTU_PER_T
+            m = dict(m, name=m["name"].replace("Natural gas", "LPG"), category="LPG", unit="t", sc=float(f"{t:.4g}"),
+                     note=f"{m['sc']:g} {m['unit']} of heat ÷ {lpg.MMBTU_PER_T:.1f} MMBtu per t of LPG. {m['note']}".strip())
+        mats.append(m)
+    return dict(T, materials=mats), kept
+
+
+def _lpg_storage(p: Project, reg: Registry) -> list[dict]:
+    """Add LPG storage and a vaporiser to the draft; returns their review rows."""
+    fx = reg.get("fx_usd_omr")
+    if fx and fx.get("value") is not None:
+        p.fx_rates.setdefault("USD", fx["value"])
+    if not lpg.uses(p, "LPG") or lpg.add_storage(p) is None:
+        return []
+    rows = []
+    for i, e in enumerate(p.capex.equipment):
+        path = f"capex.equipment[{i}].cost"
+        if e.name in (lpg.STORAGE_NAME, lpg.VAPORISER_NAME):
+            rows.append(_row("Equipment (delivered cost)", e.name + (f" (× {e.quantity}, cost per unit)" if e.quantity > 1 else ""),
+                             path, e.cost, "USD", "Correlation:" + p.provenance[path].split(":", 1)[1], p.notes[path],
+                             list_key=f"capex.equipment[{i}]"))
+    return rows
 
 
 GENERIC_ALLOWANCE_USD, GENERIC_ALLOWANCE_REF_T = 8_000_000, 50_000
@@ -282,6 +329,8 @@ def missing_location_values(p: Project, reg: Registry) -> list[dict]:
         out.append("elec_cost_reflective")
     if any(m.category == "Natural gas" for m in p.opex.materials):
         out.append("natural_gas_industrial")
+    if lpg.uses(p, "LPG"):
+        out.append("lpg_industrial")
     _, report = apply_location(p, reg, p.spec.location_id)
     loc = reg.location(p.spec.location_id) or {}
     land_pid = loc.get("land_param") or {"sohar_fz": "land_sohar_fz", "salalah_fz": "land_salalah_fz",
@@ -299,9 +348,9 @@ def missing_location_values(p: Project, reg: Registry) -> list[dict]:
                 from ..data.estimates import crt_initial
                 est = crt_initial(p.spec.location_id, p.spec.hours_per_day,
                                   (reg.get("elec_nonresidential_flat") or {}).get("value"))
-            elif pid == "natural_gas_industrial":
-                from ..data.estimates import gas_estimate
-                est = gas_estimate()
+            elif pid in ("natural_gas_industrial", "lpg_industrial"):
+                t = lpg.tariff("LPG" if pid.startswith("lpg") else "Natural gas", reg)
+                est = dict(value=t["value"], basis=t["basis"]) if t["value"] is not None else None
             res.append(dict(id=pid, name=prm["name"], unit=prm["unit"], url=prm.get("source_url") or "",
                             org=prm.get("source_org") or "", conditions=prm.get("conditions") or "",
                             estimate=est["value"] if est else None, estimate_basis=est["basis"] if est else ""))
@@ -355,19 +404,25 @@ def apply_review(d: Draft, edited: list[dict], user_values: dict[str, float]) ->
         items = getattr(getattr(p, obj), attr)
         keep = [i for i in range(len(items)) if i not in gone]
         setattr(getattr(p, obj), attr, [items[i] for i in keep])
-        prov = {}
-        for k, v in list(p.provenance.items()):
-            mm = re.match(rf"{re.escape(lst)}\[(\d+)\](.*)", k)
-            if mm:
-                del p.provenance[k]
-                old_i = int(mm.group(1))
-                if old_i in keep:
-                    prov[f"{lst}[{keep.index(old_i)}]{mm.group(2)}"] = v
-        p.provenance.update(prov)
+        for store in (p.provenance, p.notes):
+            moved = {}
+            for k, v in list(store.items()):
+                mm = re.match(rf"{re.escape(lst)}\[(\d+)\](.*)", k)
+                if mm:
+                    del store[k]
+                    old_i = int(mm.group(1))
+                    if old_i in keep:
+                        moved[f"{lst}[{keep.index(old_i)}]{mm.group(2)}"] = v
+            store.update(moved)
         if attr == "materials" and p.process.get("feeds"):
             p.process["feeds"] = [p.process["feeds"][i] for i in keep if i < len(p.process["feeds"])]
         if attr == "byproducts" and p.process.get("byproducts"):
             p.process["byproducts"] = [p.process["byproducts"][i] for i in keep if i < len(p.process["byproducts"])]
+    # LPG storage follows the reviewed fuel use, unless the user priced or removed it
+    tags = [p.provenance.get(f"capex.equipment[{i}].cost", "") for i, e in enumerate(p.capex.equipment)
+            if e.name in (lpg.STORAGE_NAME, lpg.VAPORISER_NAME)]
+    if len(tags) == 2 and all(t.startswith("correlation:") for t in tags):
+        lpg.add_storage(p)
     p.user_values.update({k: float(v) for k, v in user_values.items() if v is not None})
     p.notes["ai_draft"] = (f"Inputs drafted from the {d.template_label}; approved by the user. "
                            "Values tagged 'AI draft – unverified' or 'Placeholder' must be confirmed.")

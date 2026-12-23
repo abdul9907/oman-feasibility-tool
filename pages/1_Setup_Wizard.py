@@ -6,8 +6,10 @@ from ofa import freshness
 
 freshness.refresh_if_changed()   # never run a new page with modules from before an update
 
+from ofa.data import lpg
 from ofa.defaults import GLOSSARY, INDUSTRIES
 from ofa.wizard import RAMP_OPTIONS, project_from_answers
+from ofa.ui.fuel import price_field
 from ofa.ui.state import page, registry, set_project
 from ofa.units import CAPACITY_UNITS
 
@@ -212,13 +214,9 @@ elif s == "Utilities":
     if W["gas"] > 0:
         W["fuel"] = st.radio("Which fuel supplies this heat?", ["Natural gas", "LPG"], horizontal=True,
                              index=["Natural gas", "LPG"].index(W.get("fuel", "Natural gas")))
-        if W["fuel"] == "LPG":
-            st.info("LPG replaces the gas at equal heat (44.8 MMBtu per tonne). Oman publishes no LPG tariff for "
-                    "factories: the tool starts from the Aramco contract price as a labelled estimate, and you can "
-                    "enter a supplier's price on the *Fuel: gas or LPG* page.")
-        else:
-            st.info("Oman publishes no industrial gas tariff: the tool starts from a labelled estimate, and you can "
-                    "enter the price from your gas-supply offer under *Location data*.")
+        prices = W.setdefault("fuel_prices", {})
+        pid, prices[W["fuel"]] = price_field(st, W["fuel"], registry(), key="wiz_price_" + W["fuel"][:3],
+                                             current=prices.get(W["fuel"]))
 
 elif s == "Manpower":
     st.subheader("○ How many people will the plant employ?")
@@ -319,6 +317,7 @@ elif s == "Review":
             ("Lifetime", f"{W.get('life')} years + {W.get('construction')} construction"),
             ("Equipment items", len(W.get("equipment", []))),
             ("Raw materials", len(W.get("materials", []))),
+            *([("Fuel", W.get("fuel", "Natural gas"))] if W.get("gas", 0) > 0 else []),
             ("Selling price", "MSP to be calculated" if W.get("price") is None else
              f"{W['price']:,.2f} OMR/{base_unit}"),
             ("Discount rate", f"{W.get('disc', 0):.1%}"), ("Debt share", f"{W.get('debt', 0):.0%}"),
@@ -329,9 +328,13 @@ elif s == "Review":
                "on the Project Overview page, where everything can be edited.")
     if st.button("Create assessment and calculate", type="primary"):
         p = project_from_answers(W)
-        if W.get("fuel") == "LPG" and W.get("gas", 0) > 0:
-            from ofa.data import lpg
-            p = lpg.to_lpg(p, registry())[0]
+        if W.get("gas", 0) > 0:
+            burnt = W.get("fuel", "Natural gas")
+            own = (W.get("fuel_prices") or {}).get(burnt)
+            if own is not None:
+                p.user_values[lpg.FUEL_PRICES[burnt][0]] = own
+            if burnt == "LPG":
+                p = lpg.to_lpg(p, registry())[0]
         set_project(p)
         st.session_state["wiz_step"] = 0
         st.switch_page("pages/3_Results_Dashboard.py")
