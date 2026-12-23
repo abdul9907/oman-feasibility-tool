@@ -78,7 +78,7 @@ def overall(item: dict) -> tuple[float, float, float, bool]:
     if "diameter" in p:                                     # vessels and columns typed by the user
         d = float(p["diameter"])
         long = float(p.get("height") or p.get("length") or (float(p["trays"]) * 0.6 + 4 if "trays" in p else 3 * d))
-        return _cap(long, d, d + 0.9) if kind == "vessel_horizontal" else _cap(d, d, long + 1.2)
+        return _cap(long, d, d + 0.9) if "length" in p else _cap(d, d, long + 1.2)
     if size > 0 and c:                                      # other published types: scaled from their default size
         base = float(c.params[0][3] or size)
         k = min(max((size / base) ** 0.35, 0.5), 2.2)

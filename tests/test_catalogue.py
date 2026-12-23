@@ -149,3 +149,16 @@ def test_reports_show_the_plant_and_its_equipment(reg, name, fuel):
     assert len(wb["Plant layout"]._images) == 1
     slide = next(s for s in Presentation(io.BytesIO(build_pptx(b))).slides if s.shapes.title.text_frame.text.startswith("Plant:"))
     assert any(s.shape_type == 13 for s in slide.shapes) and any(s.has_table for s in slide.shapes)
+
+
+def test_lpg_vessels_stand_outside_the_process_hall(reg):
+    """Stored LPG belongs in the open, lying down, away from the machines."""
+    from ofa.data import lpg
+    from ofa.reporting.plant import section
+    from ofa.ui import plant3d
+    _, q = project(catalog.find("Paints and coatings (solvent-based alkyd)"), reg, "LPG")
+    rows = section(q, 1.0).rows
+    lay = plant3d.arrange(rows, "site")
+    tank = next(b for b in lay["blocks"] if b.row["name"] == lpg.STORAGE_NAME)
+    assert tank in lay["raw"] and tank.l > tank.w and lay["hall"]
+    assert next(b for b in lay["blocks"] if b.row["name"] == lpg.VAPORISER_NAME) in lay["utility"]

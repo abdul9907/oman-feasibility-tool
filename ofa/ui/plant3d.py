@@ -23,6 +23,7 @@ MAX_UNITS = 8
 
 STORES = {"tank", "silo", "silo_c", "bullet", "cryo", "sphere", "dome", "building", "coldroom", "coldroom_s", "pile", "yard", "tankrow",
           "cylrack", "loadbay", "hopper"}
+FLUID_STORES = {"tank", "bullet", "cryo", "sphere", "tankrow"}      # piped, also in a plant that moves its product on belts
 # machines that stand in a hall, and equipment that stands in the open; the others follow the majority
 INDOOR = {"disperser", "beadmill", "rollerfloor", "ribbon", "drumblend", "planetary", "doser", "hopper_s", "packline", "vffs", "bottling",
           "bfs", "tabletpress", "bagging", "palletiser", "extruder", "extruder_s", "imm", "blowm", "filmtower", "printer", "converting", "loom",
@@ -225,10 +226,11 @@ def _links(lay: dict) -> list:
 def _connect(m: Mesh, lay: dict, belts: bool):
     tall = sorted(b.top for b in lay["process"])[len(lay["process"]) // 2]
     r = min(max(0.022 * tall, 0.07), 0.3)
-    level = 0.75 if belts else min(max(tall * 0.9, 2.6), 6.0)
     broad = min(max(0.009 * lay["size"][0], 0.6), 1.8)
+    plant_moves_solids = belts
     for a, b in _links(lay):
-        z = level
+        belts = plant_moves_solids and not {a.kind, b.kind} & FLUID_STORES
+        z = 0.75 if belts else min(max(tall * 0.9, 2.6), 6.0)
         way = _path(a, b, lay["lanes"], z)
         pts = way[:1] + [q for p, q in zip(way, way[1:]) if math.dist(p, q) > 0.05]
         if belts:
@@ -255,7 +257,7 @@ def _connect(m: Mesh, lay: dict, belts: bool):
             s = min(max(3.2 * r, 0.35) if not belts else 1.1 * broad, d / 3)
             zz = c[2] + (0.2 + 0.55 * s if belts else r + 0.45)
             m.tube((c[0] - u[0] * s, c[1] - u[1] * s, zz), (c[0] + u[0] * s, c[1] + u[1] * s, zz), s * 0.55, 0.03, ORANGE if belts else PIPE, 10)
-    if lay["utility"] and not belts:                                 # utility header from the back strip into the plant
+    if lay["utility"] and not plant_moves_solids:                                 # utility header from the back strip into the plant
         y = min(b.y - b.bw / 2 for b in lay["utility"]) - 1.5
         xs = [b.x for b in lay["utility"]]
         t = max(lay["process"], key=lambda b: b.y)
