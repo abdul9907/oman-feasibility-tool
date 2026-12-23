@@ -374,6 +374,7 @@ baler|Baler|baler|8,2.6,3@8|t/h|0.3|40|R:8,230e3,.55
 sort_line|Waste sorting line|conveyor_f|32,6,6@15|t/h|0.5|80|R:15,1.7e6,.66
 dismantle|Dismantling and separation line|washline|20,6,4@2|t/h|0.1|20|R:2,850e3,.68
 pond|Evaporation ponds|pond|p|m²|1000|5000000|R:100000,900e3,.9
+pond_salt|Solar salt pans, compacted earth|pond|p|m²|5000|20000000|R:1000000,2.2e6,.95
 landfill|Process residue area|pond|p|m²|500|500000|U:
 # ---- utilities (drawn; their cost is inside the service-facilities factor)
 u_boiler|Steam boiler house|boiler_h|9,5,5@5000|kW heat|100|200000|U:

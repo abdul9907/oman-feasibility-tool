@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from ..costing import factors as _factors  # noqa: F401 - adds the "lines" preset to the table
 from ..models import (CAPEX_CATEGORY_OF_FACTOR, CAPEX_FACTOR_PRESETS, DIRECT_FACTORS,
                       INDIRECT_FACTORS, InputError, Project)
 

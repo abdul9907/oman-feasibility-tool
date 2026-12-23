@@ -1,4 +1,4 @@
-@assembly|Light product assembly (appliances, tools, instruments)|solid bulk=.2 solid=1 env=assembly staff=5:10/90/16 land=5:15000 build=1 inv=9@5 hours=16 pct=.05 logi=30 util=power,air
+@assembly|Light product assembly (appliances, tools, instruments)|solid bulk=.2 solid=1 env=assembly staff=5:10/90/16 land=5:15000 build=1 inv=9@5 hours=16 pct=.05 logi=30 util=power,air lines=1 bop=0.2
 > Component store|Sheet-metal parts|Moulded parts|Surface finishing|Final assembly|Testing, packing & store
 0 Component warehouse: warehouse FD*45
 1 Sheet cutting and pressing line: sheet_line P*0.4
@@ -22,7 +22,7 @@
 5 Performance test rooms: test_bay P*1
 5 Packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*90
-@solar_panel|Solar photovoltaic modules|solid bulk=.5 solid=1 env=assembly staff=25:16/120/18 land=25:28000 build=1 inv=32@25 pct=.03 logi=20 util=power,air,cooling
+@solar_panel|Solar photovoltaic modules|solid bulk=.5 solid=1 env=assembly staff=25:16/120/18 land=25:28000 build=1 inv=32@25 pct=.03 logi=20 util=power,air,cooling lines=1
 > Cell & glass store|Cell testing & stringing|Lay-up|Lamination|Framing & junction box|Flash test & store
 0 Glass, cell and frame store: warehouse FD*20
 1 Cell tester and stringers: stringer P*0.6
@@ -34,7 +34,7 @@
 5 Clean-room air handling: isolator =3000
 5 Packing: packer P*1
 5 Module warehouse: warehouse PD*30
-@battery_li|Lithium-ion cells and battery packs|solid bulk=.8 solid=1 env=assembly staff=10:45/260/35 land=10:70000 build=2 life=15 inv=190@10 pct=.03 logi=40 util=power,air,cooling,chiller,nitrogen
+@battery_li|Lithium-ion cells and battery packs|solid bulk=.8 solid=1 env=assembly staff=10:45/260/35 land=10:70000 build=2 life=15 inv=190@10 pct=.03 logi=40 util=power,air,cooling,chiller,nitrogen lines=1
 > Material store|Electrode mixing|Coating & calendering|Cell assembly (dry room)|Electrolyte filling & formation|Pack assembly & store
 0 Active-material store: warehouse FD*20
 0 Solvent tank and recovery: tank_ss P*12 x2
@@ -47,7 +47,7 @@
 4 Formation and testing racks: formation P*1
 5 Pack assembly line: asm_line P*1
 5 Battery store: warehouse PD*20
-@battery_lead|Lead-acid batteries|solid bulk=1.5 solid=1 env=assembly staff=30:9/100/14 land=30:25000 build=1 inv=22@30 pct=.03 logi=12 util=power,air,cooling,water,effluent
+@battery_lead|Lead-acid batteries|solid bulk=1.5 solid=1 env=assembly staff=30:9/100/14 land=30:25000 build=1 inv=22@30 pct=.03 logi=12 util=power,air,cooling,water,effluent lines=1
 > Lead & component store|Oxide making|Grid casting & pasting|Curing|Assembly|Acid filling, charging & store
 0 Lead ingot store: warehouse FD*20
 1 Lead-oxide ball mill: ball_mill P*0.6
@@ -84,7 +84,7 @@
 4 Overhead crane: crane =30
 5 High-voltage test bay: test_bay P*2
 5 Finished-goods yard: yard PD*40
-@switchgear|Switchboards, panels, lighting and electrical accessories|solid bulk=.25 solid=1 env=assembly staff=2:14/70/16 land=2:9000 build=1 inv=6@2 hours=10 pct=.05 logi=40 util=power,air
+@switchgear|Switchboards, panels, lighting and electrical accessories|solid bulk=.25 solid=1 env=assembly staff=2:14/70/16 land=2:9000 build=1 inv=6@2 hours=10 pct=.05 logi=40 util=power,air lines=1 bop=0.15
 > Component store|Sheet-metal parts|Powder coating|Moulded parts|Wiring & assembly|Testing & store
 0 Component warehouse: warehouse FD*60
 1 Punching and bending line: sheet_line P*0.7
@@ -93,7 +93,7 @@
 4 Wiring and assembly line: asm_line P*1
 5 Electrical test bay: test_bay P*1
 5 Finished-goods warehouse: warehouse PD*90
-@electronics|Electronic boards, meters and devices|solid bulk=.2 solid=1 env=assembly staff=.3:18/90/18 land=.3:8000 build=1 inv=9@.3 hours=16 pct=.06 logi=150 util=power,air,chiller,nitrogen
+@electronics|Electronic boards, meters and devices|solid bulk=.2 solid=1 env=assembly staff=.3:18/90/18 land=.3:8000 build=1 inv=9@.3 hours=16 pct=.06 logi=150 util=power,air,chiller,nitrogen lines=1 bop=0.1
 > Component store|Solder-paste printing|Component placement|Reflow soldering|Housing assembly|Testing & store
 0 Component store, climate controlled: cold_store =800
 1 Electronics (SMT) assembly lines: smt P*1
@@ -116,7 +116,7 @@
 4 Overhead crane: crane =20
 5 End-of-line test bay: test_bay P*1.5
 5 Vehicle yard: yard PD*120
-@concrete_wind|Large composite and steel energy parts (blades, towers)|solid bulk=.15 solid=1 env=assembly staff=15:16/150/16 land=15:120000 build=1 inv=26@15 pct=.03 logi=50 util=power,air
+@concrete_wind|Large composite and steel energy parts (blades, towers)|solid bulk=.15 solid=1 env=assembly staff=15:16/150/16 land=15:120000 build=1 inv=26@15 pct=.03 logi=50 util=power,air lines=1 bop=0.45
 > Material store|Cutting & rolling|Moulding / welding|Curing|Finishing & painting|Product yard
 0 Material store: warehouse FD*20
 0 Overhead cranes: crane =60 x2
@@ -128,7 +128,7 @@
 4 Blasting and painting: shot_blast P*1
 4 Paint line: paint_line P*1
 5 Product yard: yard PD*200
-@desalination|Seawater desalination (reverse osmosis)|fluid rho=1 env=bottling staff=15000:8/36/8 land=15000:40000 build=2 life=25 inv=60@15000 util=power
+@desalination|Seawater desalination (reverse osmosis)|fluid rho=1 env=bottling staff=15000:8/36/8 land=15000:40000 build=2 life=25 inv=60@15000 util=power lines=1
 > Sea-water intake|Pre-treatment|Cartridge filtration|Reverse osmosis|Remineralisation|Storage & distribution
 0 Intake basin and screens: intake V*1
 0 Intake pumps: pump V*0.55 x4
@@ -140,7 +140,7 @@
 4 Carbon dioxide tank: bullet_lp =30
 5 Product water tanks: tank_cs VD*0.15 x2
 5 Distribution pumps: pump V*0.55 x3
-@water_treat|Water and wastewater treatment|fluid rho=1 env=bottling staff=3000:5/24/5 land=3000:25000 build=2 life=25 inv=13@3000 util=power,water
+@water_treat|Water and wastewater treatment|fluid rho=1 env=bottling staff=3000:5/24/5 land=3000:25000 build=2 life=25 inv=13@3000 util=power,water lines=1
 > Inlet screening|Primary treatment|Biological treatment|Clarification|Tertiary filtration|Reuse storage & sludge
 0 Inlet screens: screen =4
 0 Inlet pumps: pump V*0.55 x3
@@ -152,7 +152,7 @@
 5 Treated-water tank: tank_cs VD*0.25
 5 Sludge decanter: decanter V*0.012
 5 Sludge digester: digester V*2
-@biogas|Biogas, waste to energy gas and biomethane|fluid rho=.0012 env=hydrogen staff=5:4/18/4 land=5:28000 build=1 inv=9.5@5 util=power,flare,effluent
+@biogas|Biogas, waste to energy gas and biomethane|fluid rho=.0012 env=hydrogen staff=5:4/18/4 land=5:28000 build=1 inv=9.5@5 util=power,flare,effluent lines=1
 > Waste receiving|Shredding & slurry|Anaerobic digestion|Gas cleaning|Upgrading / power|Digestate handling
 0 Waste receiving bunker: warehouse FD*3
 1 Shredder and mixer: shredder F*1.2
@@ -164,7 +164,7 @@
 4 Membrane / PSA skid: drum P*3 x3
 5 Digestate decanter: decanter F*1
 5 Digestate store: aer_basin FD*4
-@wte|Waste incineration and treatment (energy or hazardous waste)|solid bulk=.4 solid=1 env=metals staff=100:10/60/8 land=100:45000 build=3 life=25 inv=95@100 util=power,water,cooling
+@wte|Waste incineration and treatment (energy or hazardous waste)|solid bulk=.4 solid=1 env=metals staff=100:10/60/8 land=100:45000 build=3 life=25 inv=95@100 util=power,water,cooling lines=1 bop=0.3
 > Waste bunker|Shredding & feeding|Combustion|Heat recovery & power|Flue-gas cleaning|Ash handling
 0 Waste bunker: warehouse FD*6
 0 Waste crane: crane P*3
@@ -175,7 +175,7 @@
 4 Activated-carbon and lime dosing: doser P*0.05
 4 Bag filter: bagfilter P*6500
 5 Ash silo: silo PD*0.3
-@waste_sort|Sorting, baling and metal recovery from waste|solid bulk=.5 solid=1 env=minerals staff=60:4/56/7 land=60:25000 build=1 inv=9@60 hours=16 util=power,air
+@waste_sort|Sorting, baling and metal recovery from waste|solid bulk=.5 solid=1 env=minerals staff=60:4/56/7 land=60:25000 build=1 inv=9@60 hours=16 util=power,air lines=1 bop=0.2
 > Tipping hall|Bag opening & screening|Sorting|Shredding|Metal separation|Baling & store
 0 Tipping hall: warehouse FD*3
 1 Trommel and conveyors: conveyor F*2.5 x3
@@ -196,7 +196,7 @@
 4 Leaching / smelting unit: ind_furnace P*0.6
 4 Off-gas scrubber: scrubber P*4000
 5 Product store: warehouse PD*15
-@tyre_recycle|Tyre and rubber recycling (crumb, pyrolysis oil)|solid bulk=.5 solid=1 env=minerals staff=15:4/28/6 land=15:16000 build=1 inv=8@15 util=power,water,cooling,flare
+@tyre_recycle|Tyre and rubber recycling (crumb, pyrolysis oil)|solid bulk=.5 solid=1 env=minerals staff=15:4/28/6 land=15:16000 build=1 inv=8@15 util=power,water,cooling,flare lines=1 bop=0.1
 > Tyre yard|Shredding|Granulating & steel removal|Pyrolysis / fine grinding|Condensing & separation|Product storage
 0 Tyre yard: yard FD*25
 1 Shredder: shredder F*1.2
@@ -208,7 +208,7 @@
 4 Screens and dust filter: bagfilter P*4000
 5 Oil tanks: tank_cs P*25 x2
 5 Carbon / crumb bagging: bagging P*1
-@mushroom|Controlled-environment biological production (algae, mushrooms, hydroponics)|solid bulk=.3 solid=1 env=food_processing staff=2:6/50/8 land=2:30000 build=1 inv=8@2 pct=.05 logi=40 util=power,water,air,chiller
+@mushroom|Controlled-environment biological production (algae, mushrooms, hydroponics)|solid bulk=.3 solid=1 env=food_processing staff=2:6/50/8 land=2:30000 build=1 inv=8@2 pct=.05 logi=40 util=power,water,air,chiller bop=0.9
 > Substrate / nutrient store|Substrate preparation|Sterilising|Growing|Harvesting|Drying, packing & cold store
 0 Substrate store: warehouse FD*20
 1 Mixing and bagging: mix_paddle F*2
@@ -219,7 +219,7 @@
 5 Dryer: dryer_belt P*600
 5 Tray packing: fill_pouch P*1
 5 Chilled store: cold_store PD*15
-@algae|Microalgae and spirulina|solid_fluid rho=1 bulk=.5 solid=1 env=food_processing staff=.3:7/24/6 land=.3:120000 build=1 inv=9@.3 pct=.05 logi=60 util=power,water,air
+@algae|Microalgae and spirulina|solid_fluid rho=1 bulk=.5 solid=1 env=food_processing staff=.3:7/24/6 land=.3:120000 build=1 inv=9@.3 pct=.05 logi=60 util=power,water,air bop=0.25
 > Nutrient store|Culture preparation|Open-pond growth|Harvesting & filtration|Spray drying|Packing & store
 0 Nutrient store: warehouse FD*20
 0 Carbon dioxide tank: bullet =20

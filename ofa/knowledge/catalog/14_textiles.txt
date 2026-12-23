@@ -18,8 +18,8 @@ Filter bags and industrial filters; filter bags, air filters, oil filters | hygi
 Polyester staple fibre (from chips or flakes); polyester staple fibre, psf | fibre | 40 | petflk:1.06 | 500,3,2 | 550320@1200 | P;x=.85
 Polyester filament yarn; polyester filament yarn, poy, dty | fibre | 40 | pet_chip:1.02 | 1400,1.5,2 | 540233@1700 | X;x=1.1
 Polypropylene fibre for concrete and carpets | fibre | 8 | pp:1.03,masterb:.02 | 1000,0,1 | 550340@2100 | X
-Carpets and rugs; carpets, carpet, rugs | carpet | 10 | pp:.42,sbr:.12,limestone:.42,jute:.08 | 700,4,1 | 570320@2300 | P
-Artificial grass; artificial grass, artificial turf | carpet | 10 | ldpe:.42,sbr:.12,limestone:.36,fabcoat:.06,masterb:.04 | 700,3.5,.5 | 570333@2300 | P
+Carpets and rugs; carpets, carpet, rugs | carpet | 10 | pp:.42,sbr:.12,limestone:.42,jute:.08 | 700,4,1 | 570329@2300 | P
+Artificial grass; artificial grass, artificial turf | carpet | 10 | ldpe:.42,sbr:.12,limestone:.36,fabcoat:.06,masterb:.04 | 700,3.5,.5 | 570339@2300 | P
 Leather tanning; leather, tannery, finished leather | leather | 2 | hides:4.4,cr2o3:.08,salt:.3,hlime:.2,dyes:.04 | 4500,28,140 | 410799@14500 | by=splits and trimmings:.4@500
 Leather goods and bags; leather goods, handbags, bags | footwear | .3 | leather_:1.15,fabricp:.15,hardware:.12 | 2500,1,1 | 420221@46000 | X;pk=6
 Footwear and safety shoes; footwear, shoes, safety shoes, sandals | footwear | 1 | leather_:.24,purr:.45,sbr:.15,fabricp:.12,nr:.1 | 2400,1.5,1 | 640399@17500 | X;pk=5

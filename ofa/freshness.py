@@ -14,12 +14,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+WATCHED = (".py", ".txt", ".csv", ".json")      # code and the data files that modules read once and keep
 KEEP = {"ofa", "ofa.models", "ofa.units", "ofa.freshness"}
 
 
 def stamp() -> tuple:
     out = []
-    for f in sorted(ROOT.rglob("*.py")):
+    for f in sorted(x for x in ROOT.rglob("*") if x.suffix in WATCHED):
         try:
             st = f.stat()
         except OSError:

@@ -1,0 +1,28 @@
+# Fallback plants for a product that matches nothing in the catalogue. Typical unit operations, sized from the throughput.
+@generic_fluid|Liquid or gas product (generic process plant)|fluid rho=.95 env=refining_distillation staff=50:8/36/8 land=50:30000 build=2 inv=30@50 util=power,cooling,boiler,water,effluent bop=.6
+> Raw material storage|Feed preparation|Reaction / processing|Separation|Purification|Product storage & loading
+0 Raw-material tanks: tank_cs VD*8 x2
+0 Feed pumps: pump V*1.5 x2
+1 Feed heater / cooler: hx P*8
+1 Mixing vessel: tank_day V*0.5
+2 Process reactors: reactor_ss V*1.5 x2
+3 Separator drum: drum V*0.4
+3 Main separation column: column P*4
+4 Purification column: column P*2.5
+4 Reboilers and condensers: hx P*18 x2
+5 Product tanks: tank_cs VD*10 x2
+5 Loading pumps: pump V*4
+@generic_solid|Solid product (generic solids plant)|solid bulk=.8 solid=1 env=minerals staff=50:6/36/8 land=50:25000 build=2 inv=18@50 util=power,air,water bop=.6
+> Raw material receiving|Preparation & grinding|Mixing / processing|Drying or cooling|Screening & finishing|Packing & store
+0 Feed hopper: hopper FD*0.3
+0 Raw-material silos: silo FD*4 x2
+1 Mill: hammer F*1.1
+2 Mixer: mix_paddle P*1.1
+2 Process vessel: reactor V*1.5
+3 Rotary dryer: dryer_rot P*8
+3 Dust bag filter: bagfilter P*3000
+4 Vibrating screen: screen P*0.4
+4 Bucket elevator: elevator P*1.2
+5 Product silos: silo SD*3 x2
+5 Bagging line: bagging P*1
+5 Finished-goods store: warehouse SD*15

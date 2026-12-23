@@ -373,7 +373,7 @@ live|Live broiler chickens|1350|010594|L
 cattle|Live cattle and goats|2900|010410|L
 eggs|Shell eggs|1400|040721|L
 potato|Potatoes|280|070190|L
-veg|Fresh vegetables|450|070990|L
+veg|Fresh vegetables|450|070999|L
 tomato|Tomatoes|400|070200|L
 tompaste|Tomato paste|1150|200290|
 fruit|Fresh fruit|650|080450|L
@@ -384,7 +384,7 @@ cabbage|Garlic and onions|700|070320|L
 honey|Bulk honey|3000|040900|
 cofpow|Coffee extract|11000|210111|
 flavour|Food flavours|14000|330210|
-emuls|Emulsifiers and stabilisers|3800|340213|
+emuls|Emulsifiers and stabilisers|3800|340242|
 culture|Starter cultures and enzymes|25000|350790|
 yeast|Yeast|1600|210210|
 vitamins|Vitamins|13000|293627|
@@ -421,7 +421,7 @@ kraft|Kraft paper|720|480411|
 fluting|Containerboard|560|480519|
 board|Coated board|950|481092|
 printp|Printing paper|950|480255|
-timber|Sawn timber|480|440710|
+timber|Sawn timber|480|440719|
 panelb|Wood panels|520|441112|
 psf|Polyester staple fibre|1150|550320|
 viscose|Viscose fibre|1900|550410|
@@ -541,7 +541,7 @@ crumb|Rubber crumb|350|400400|L
 cfib|Carbon fibre|24000|681511|
 melpap|Melamine decor paper|2600|480591|
 veneer|Wood veneer|720|440890|
-logs|Imported logs|190|440320|
+logs|Imported logs|190|440326|
 petflk|Recycled PET flakes|760|391590|L
 jute|Backing cloth|1700|531010|
 wool|Wool|3900|510119|
@@ -553,7 +553,7 @@ optf|Optical fibre|95000|900110|
 cutube|Copper tubes|11000|741110|
 grpp|Glass-fibre reinforced panels|2900|392190|
 axl|Axles, wheels and suspension sets|3600|871690|
-dispp|Display panels|26000|852410|
+dispp|Display panels|26000|852491|
 reflf|Reflective film|14000|391990|
 cdw|Construction and demolition waste|1|-|L
 libw|Used lithium batteries|1500|854911|

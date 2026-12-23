@@ -61,6 +61,9 @@ def _basis(tag: str | None, reg: Registry) -> tuple[str, str, str, str]:
                 f"&Reporters=all&period={year}")
     if tag.startswith("ai_draft_approved:"):
         return "AI-drafted, approved by the user: " + tag.split(":", 1)[1], "", "", ""
+    if tag.startswith("screening:"):
+        return ("Screening reference cost of this tool (no open published equation; size is an assumption to confirm). "
+                "Replace it with a quotation", "Engineering estimate, CEPCI-escalated", "", "")
     if tag.startswith("correlation:"):
         from ofa.costing.correlations import CORRELATIONS
         c = CORRELATIONS.get(tag.split(":", 1)[1])

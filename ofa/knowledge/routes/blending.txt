@@ -1,4 +1,4 @@
-@paint_solvent|Solvent-based paints and coatings (dispersing, bead milling, filling)|solid_fluid rho=1.2 env=liquid_blending staff=12:8/52/16 land=12:15000 build=1 inv=10@12 hours=16 pct=.05 logi=8 util=power,air,chiller,oilheat
+@paint_solvent|Solvent-based paints and coatings (dispersing, bead milling, filling)|solid_fluid rho=1.2 env=liquid_blending staff=12:8/52/16 land=12:15000 build=1 inv=10@12 hours=16 pct=.05 logi=8 util=power,air,chiller,oilheat lines=1 bop=0.6
 > Raw material stores|Pre-mixing (high-speed dispersion)|Bead milling|Let-down & tinting|Testing & filtration|Can filling & store
 0 Solvent storage tanks: tank_cs P*24 x4
 0 Resin storage tanks: tank_ss P*24 x3
@@ -14,7 +14,7 @@
 5 Can and pail filling line: fill_drum P*1
 5 Case packer and palletiser: packer P*1
 5 Finished-goods warehouse: warehouse VD*30
-@paint_water|Water-based paints, plasters and coatings|solid_fluid rho=1.35 env=liquid_blending staff=25:7/44/14 land=25:14000 build=1 inv=11@25 hours=16 pct=.05 logi=8 util=power,air,water,effluent
+@paint_water|Water-based paints, plasters and coatings|solid_fluid rho=1.35 env=liquid_blending staff=25:7/44/14 land=25:14000 build=1 inv=11@25 hours=16 pct=.05 logi=8 util=power,air,water,effluent lines=1 bop=0.65
 > Raw material stores|Pigment dispersion|Let-down & mixing|Tinting & testing|Filtration|Pail filling & store
 0 Binder emulsion tanks: tank_ss P*24 x3
 0 Filler silos (calcium carbonate, talc): silo FD*2 x3
@@ -41,7 +41,7 @@
 4 Rotary sieve: sifter P*1
 5 Carton filling: fill_drum P*1
 5 Finished-goods warehouse: warehouse SD*30
-@adhesive|Adhesives, sealants and printing inks (planetary mixing)|solid_fluid rho=1.15 env=liquid_blending staff=8:5/34/10 land=8:9000 build=1 inv=6.5@8 hours=16 pct=.05 logi=8 util=power,air,oilheat,chiller
+@adhesive|Adhesives, sealants and printing inks (planetary mixing)|solid_fluid rho=1.15 env=liquid_blending staff=8:5/34/10 land=8:9000 build=1 inv=6.5@8 hours=16 pct=.05 logi=8 util=power,air,oilheat,chiller lines=1
 > Raw material stores|Dosing|Mixing / kneading|Dispersion & deaeration|Filtration|Cartridge & pail filling
 0 Liquid raw-material tanks: tank_ss P*40 x3
 0 Filler silo: silo FD*3
@@ -53,7 +53,7 @@
 5 Cartridge filling line: fill_tube P*0.5
 5 Pail and drum filling: fill_drum P*0.6
 5 Finished-goods warehouse: warehouse VD*30
-@liquid_blend|Liquid mixing and bottle filling (detergents, cleaners, fluids)|fluid rho=1.03 env=liquid_blending staff=25:5/38/14 land=25:12000 build=1 inv=7.5@25 hours=16 pct=.05 logi=8 util=power,air,water,effluent
+@liquid_blend|Liquid mixing and bottle filling (detergents, cleaners, fluids)|fluid rho=1.03 env=liquid_blending staff=25:5/38/14 land=25:12000 build=1 inv=7.5@25 hours=16 pct=.05 logi=8 util=power,air,water,effluent lines=1
 > Raw material storage|Water treatment|Mixing|Quality hold & filtration|Bottle filling & capping|Finished-goods store
 0 Active-matter storage tanks: tank_ss P*30 x3
 0 Drum and bag store: warehouse FD*10
@@ -66,7 +66,7 @@
 4 Bottle filling and labelling line: fill_bottle P*1
 5 Case packer and palletiser: packer P*1
 5 Finished-goods warehouse: warehouse VD*20
-@bleach_fill|Hypochlorite bleach and acid cleaners (corrosion-proof mixing and filling)|fluid rho=1.08 env=chlor_alkali staff=25:4/30/10 land=25:10000 build=1 inv=6@25 hours=16 pct=.05 logi=8 util=power,air,water,effluent
+@bleach_fill|Hypochlorite bleach and acid cleaners (corrosion-proof mixing and filling)|fluid rho=1.08 env=chlor_alkali staff=25:4/30/10 land=25:10000 build=1 inv=6@25 hours=16 pct=.05 logi=8 util=power,air,water,effluent lines=1
 > Chemical storage|Water treatment|Reaction / dilution|Filtration|Bottle filling|Finished-goods store
 0 Caustic / acid tanks: tank_frp P*30 x3
 0 Chlorine cylinder shed: warehouse =400
@@ -92,7 +92,7 @@
 5 Bottle filling line: fill_bottle P*0.5
 5 Cartoning and case packing: packer P*1
 5 Finished-goods warehouse: warehouse VD*30
-@perfume|Perfumes, colognes and air fresheners|fluid rho=.85 env=liquid_blending staff=1.5:4/36/14 land=1.5:5000 build=1 inv=3.5@1.5 hours=16 pct=.1 logi=15 util=power,air,chiller
+@perfume|Perfumes, colognes and air fresheners|fluid rho=.85 env=liquid_blending staff=1.5:4/36/14 land=1.5:5000 build=1 inv=3.5@1.5 hours=16 pct=.1 logi=15 util=power,air,chiller lines=1
 > Alcohol & fragrance store|Compounding|Maceration|Chilling & filtration|Bottle filling & crimping|Cartoning & store
 0 Alcohol tank: tank_ss VD*10
 0 Fragrance oil store: warehouse =500
@@ -104,7 +104,7 @@
 4 Bottle filling and crimping line: fill_tube P*1
 5 Cartoning machine: assembly_med P*0.3
 5 Finished-goods warehouse: warehouse VD*60
-@aerosol|Aerosol can filling|fluid rho=.75 env=liquid_blending staff=5:5/34/10 land=5:9000 build=1 inv=6@5 hours=16 pct=.06 logi=10 util=power,air
+@aerosol|Aerosol can filling|fluid rho=.75 env=liquid_blending staff=5:5/34/10 land=5:9000 build=1 inv=6@5 hours=16 pct=.06 logi=10 util=power,air lines=1 bop=0.5
 > Raw material storage|Concentrate mixing|Can feeding & filling|Propellant gassing|Water-bath leak test|Packing & store
 0 Solvent tanks: tank_cs P*24 x2
 0 Propellant bullets: bullet P*30 x2
@@ -114,7 +114,7 @@
 4 Leak-test water bath: washer =1
 5 Case packer: packer P*1
 5 Finished-goods warehouse: warehouse VD*30
-@agro_dry_formulation|Water-dispersible granules (WDG) and wettable powders|solid bulk=.6 solid=1 env=agro_dry_formulation staff=15:8/44/12 land=15:14000 build=1 inv=14@15 pct=.04 logi=10 util=power,air,oilheat,effluent
+@agro_dry_formulation|Water-dispersible granules (WDG) and wettable powders|solid bulk=.6 solid=1 env=agro_dry_formulation staff=15:8/44/12 land=15:14000 build=1 inv=14@15 pct=.04 logi=10 util=power,air,oilheat,effluent bop=1.2
 > Raw material store & feeding|Pre-mixing|Jet / air-classifying milling|Granulation|Drying, cooling & sieving|Packing & store
 0 Active ingredient store: warehouse FD*20
 0 Sulphur / technical feed silos: silo FD*2 x2
@@ -146,7 +146,7 @@
 5 Bottle filling line: fill_bottle P*0.7
 5 Drum and can filling: fill_drum P*0.4
 5 Finished-goods warehouse: warehouse VD*40
-@agro_ec|Pesticide solutions (EC, SL, EW)|fluid rho=1 env=agro_liquid_formulation staff=6:5/30/10 land=6:8000 build=1 inv=5@6 hours=16 pct=.05 logi=10 util=power,air,oilheat,effluent
+@agro_ec|Pesticide solutions (EC, SL, EW)|fluid rho=1 env=agro_liquid_formulation staff=6:5/30/10 land=6:8000 build=1 inv=5@6 hours=16 pct=.05 logi=10 util=power,air,oilheat,effluent lines=1
 > Raw material store|Melting & charging|Dissolving / emulsifying|Testing & filtration|Filling|Finished-goods store
 0 Solvent tanks: tank_cs P*40 x3
 0 Technical ingredient store: warehouse FD*25
@@ -158,7 +158,7 @@
 4 Bottle filling line: fill_bottle P*0.8
 4 Drum filling: fill_drum P*0.4
 5 Finished-goods warehouse: warehouse VD*40
-@agro_dust|Dustable powders, baits and granules (carrier-based)|solid bulk=.8 solid=1 env=agro_dry_formulation staff=8:4/26/8 land=8:8000 build=1 inv=4.5@8 hours=16 pct=.04 logi=8 util=power,air
+@agro_dust|Dustable powders, baits and granules (carrier-based)|solid bulk=.8 solid=1 env=agro_dry_formulation staff=8:4/26/8 land=8:8000 build=1 inv=4.5@8 hours=16 pct=.04 logi=8 util=power,air bop=0.65
 > Carrier store|Drying & sieving|Active dosing|Blending / coating|Dust collection|Packing & store
 0 Carrier silos: silo FD*3 x2
 0 Technical ingredient store: warehouse FD*10
@@ -169,7 +169,7 @@
 4 Bag filter: bagfilter P*4000
 5 Pouch and bag filling: fill_pouch P*1
 5 Finished-goods warehouse: warehouse SD*30
-@fertilizer_granulation|Compound fertiliser granulation (NPK, DAP)|solid bulk=.95 solid=1 env=fertilizer_granulation staff=200:8/50/10 land=200:45000 build=2 inv=45@200 util=power,cooling,air,effluent
+@fertilizer_granulation|Compound fertiliser granulation (NPK, DAP)|solid bulk=.95 solid=1 env=fertilizer_granulation staff=200:8/50/10 land=200:45000 build=2 inv=45@200 util=power,cooling,air,effluent bop=0.45
 > Raw material store|Weighing & mixing|Drum granulation|Drying|Cooling, screening & coating|Storage & bagging
 0 Raw material warehouse: warehouse FD*15
 0 Feed hoppers: hopper F*2 x4
@@ -188,7 +188,7 @@
 5 Bucket elevators: elevator P*1.5 x2
 5 Product warehouse: warehouse SD*20
 5 Bagging line: bagging P*1.2
-@bulk_blend|Dry blending of fertilisers and powders|solid bulk=1 solid=1 env=fertilizer_granulation staff=60:3/22/8 land=60:15000 build=1 inv=4.5@60 hours=16 util=power,air
+@bulk_blend|Dry blending of fertilisers and powders|solid bulk=1 solid=1 env=fertilizer_granulation staff=60:3/22/8 land=60:15000 build=1 inv=4.5@60 hours=16 util=power,air bop=0.05
 > Raw material store|Feeding|Weighing|Blending|Bagging|Warehouse & dispatch
 0 Raw material bays: warehouse FD*15
 1 Feed hoppers: hopper F*0.6 x4
@@ -198,7 +198,7 @@
 3 Dust filter: bagfilter P*600
 4 Bagging line: bagging P*1.2
 5 Product warehouse: warehouse SD*15
-@superphosphate|Superphosphate fertilisers (acidulation and curing)|solid bulk=.95 solid=1 env=fertilizer_granulation staff=100:7/44/8 land=100:35000 build=2 inv=24@100 util=power,air,water,effluent
+@superphosphate|Superphosphate fertilisers (acidulation and curing)|solid bulk=.95 solid=1 env=fertilizer_granulation staff=100:7/44/8 land=100:35000 build=2 inv=24@100 util=power,air,water,effluent bop=0.75
 > Rock store & grinding|Acid dilution|Den reaction|Curing|Granulation & drying|Storage & bagging
 0 Phosphate rock store: warehouse FD*15
 0 Rock mill: ball_mill P*0.6
@@ -213,7 +213,7 @@
 4 Dust bag filter: bagfilter P*3500
 5 Product warehouse: warehouse SD*15
 5 Bagging line: bagging P*1.2
-@liquid_fertilizer|Liquid and water-soluble fertilisers|fluid rho=1.25 env=liquid_blending staff=20:4/24/8 land=20:9000 build=1 inv=4.5@20 hours=16 pct=.03 logi=8 util=power,water,air
+@liquid_fertilizer|Liquid and water-soluble fertilisers|fluid rho=1.25 env=liquid_blending staff=20:4/24/8 land=20:9000 build=1 inv=4.5@20 hours=16 pct=.03 logi=8 util=power,water,air lines=1
 > Raw material store|Water treatment|Dissolving & reaction|Filtration|Storage|Filling & dispatch
 0 Raw material warehouse: warehouse FD*20
 0 Acid tank: tank_frp P*15
@@ -224,16 +224,16 @@
 4 Product tanks: tank_frp VD*4 x4
 5 Can and drum filling: fill_drum P*1
 5 Finished-goods warehouse: warehouse VD*20
-@compost|Compost and organic fertiliser|solid bulk=.6 solid=1 env=minerals staff=30:3/24/5 land=30:40000 build=1 inv=5@30 hours=12 util=power,water
+@compost|Compost and organic fertiliser|solid bulk=.6 solid=1 env=minerals staff=30:3/24/5 land=30:40000 build=1 inv=5@30 hours=12 util=power,water lines=1
 > Waste receiving|Shredding & mixing|Windrow composting|Curing|Screening & pelletising|Bagging & dispatch
 0 Receiving yard: yard FD*5
-1 Shredder: shredder F*2
+1 Shredder: shredder F*0.5
 1 Mixer: mix_paddle F*2
 2 Windrows with turner: windrow PD*180
 3 Curing pad: stockpile PD*50
 4 Trommel screen: screen P*1
 4 Pellet mill: pelletmill P*0.6
-4 Dryer: dryer_rot P*8
+4 Dryer: dryer_rot P*4
 5 Bagging line: bagging P*1.5
 5 Product warehouse: warehouse SD*20
 @masterbatch|Plastic compounding and masterbatch|solid bulk=.6 solid=1 env=polymer_processing staff=15:5/36/8 land=15:9000 build=1 inv=11@15 pct=.03 logi=6 util=power,air,chiller

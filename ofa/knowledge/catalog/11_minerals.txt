@@ -12,7 +12,7 @@ Precipitated calcium carbonate from marble waste; marble pcc, calcium carbonate 
 Silica sand processing; silica sand processing, silica sand, glass sand | silica_sand | 300 | silica_l:1.25 | 18,.35,.6 | 250510@48 |
 Silica flour and frac sand; silica flour, frac sand, proppant | silica_sand | 150 | silica_l:1.35 | 45,.4,.7 | 250510@85 | J
 Quartz powder for engineered stone; quartz powder | mineral_grinding | 60 | quartzite:1.05 | 90,.05,.05 | 250610@120 | B
-Barite powder (API drilling grade); barite, barite powder | mineral_grinding | 60 | barite_l:1.05 | 60,.1,0 | 251120@175 | J
+Barite powder (API drilling grade); barite, barite powder | mineral_grinding | 60 | barite_l:1.05 | 60,.1,0 | 251110@175 | J
 Bentonite (activated, drilling grade); bentonite | mineral_grinding | 60 | benton_l:1.2,soda:.03 | 60,.8,.02 | 250810@130 | J
 Kaolin (washed and calcined); kaolin, china clay | silica_sand | 60 | kaolin_l:2.2 | 90,2.2,3 | 250700@190 | J;x=1.6
 Talc powder; talc | mineral_grinding | 40 | talc_l:1.05 | 90,.1,0 | 252620@290 | B
@@ -31,7 +31,7 @@ Bauxite calcination and refractory aggregates; calcined bauxite | calcine_pigmen
 Abrasives (fused alumina); fused alumina, abrasives | fe_alloy | 25 | bauxite:1.45,coke:.06 | 3000,.3,2 | 281810@850 | co2=.2
 Grinding wheels and abrasive paper; grinding wheels, sandpaper | powder_metal | 4 | sil_carb:.45,alumina_cal:.45,phr:.12 | 900,3,.5 | 680422@6500 | X
 Salt blocks and Himalayan-type salt products | stone_cutting | 5 | salt:1.1 | 60,0,.1 | 250100@330 | X
-Basalt fibre; basalt fiber | mineral_wool | 10 | basalt:1.12,epoxyr:.01 | 2200,9,1 | 681510@2700 | X;x=1.6
+Basalt fibre; basalt fiber | mineral_wool | 10 | basalt:1.12,epoxyr:.01 | 2200,9,1 | 681599@2700 | X;x=1.6
 Zeolite and natural mineral cat litter; cat litter | mineral_grinding | 30 | benton_l:1.25 | 45,1,.02 | 382499@280 | U;pk=.35
 Graphite electrodes and carbon blocks; graphite electrodes, carbon electrodes | calcine_pigment | 20 | petcoke:1.0,pitch:.28 | 5500,9,2 | 854511@4200 | x=2.6;co2=.6
 # industry: Building materials

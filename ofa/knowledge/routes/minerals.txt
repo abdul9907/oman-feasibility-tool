@@ -12,7 +12,7 @@
 5 Bucket elevators: elevator P*1.5 x2
 5 Lime silos: silo SD*3 x3
 5 Bulk loading and bagging: bagging P*0.8
-@lime_hydration|Hydrated lime|solid bulk=.5 solid=1 env=lime_hydration staff=80:4/26/6 land=80:15000 build=1 life=20 inv=9@80 util=power,water,air
+@lime_hydration|Hydrated lime|solid bulk=.5 solid=1 env=lime_hydration staff=80:4/26/6 land=80:15000 build=1 life=20 inv=9@80 util=power,water,air bop=0.3
 > Quicklime receiving|Crushing|Hydration|Classification|Dust collection|Storage & bagging
 0 Quicklime silo: silo FD*4 x2
 0 Rotary feeders and elevator: elevator F*1.3
@@ -25,7 +25,7 @@
 4 Bag filter: bagfilter P*2500
 5 Hydrate silos: silo SD*3 x2
 5 Bagging and palletising: bagging P*1.2
-@pcc_marble|Precipitated / ground calcium carbonate from marble|solid_fluid rho=1.2 bulk=.6 solid=1 env=pcc_marble staff=50:6/38/8 land=50:25000 build=2 inv=25@50 util=power,water,air,oilheat,effluent
+@pcc_marble|Precipitated / ground calcium carbonate from marble|solid_fluid rho=1.2 bulk=.6 solid=1 env=pcc_marble staff=50:6/38/8 land=50:25000 build=2 inv=34@50 util=power,water,air,oilheat,effluent
 > Marble receiving & crushing|Calcination|Slaking|Carbonation|Filtration|Drying, milling & packing
 0 Marble stockpile: stockpile FD*10
 0 Jaw crusher: jaw F*1.5
@@ -42,7 +42,7 @@
 5 Bag filter: bagfilter P*4500
 5 Product silos: silo SD*3 x2
 5 Bagging line: bagging P*1.2
-@cement|Cement (clinker burning and grinding)|solid bulk=1.2 solid=1 env=cement staff=1000:28/160/24 land=1000:350000 build=3 life=30 inv=185@1000 util=power,cooling,water,air
+@cement|Cement (clinker burning and grinding)|solid bulk=1.2 solid=1 env=cement staff=1000:28/160/24 land=1000:350000 build=3 life=30 inv=185@1000 util=power,cooling,water,air lines=1 bop=0.05
 > Quarry material store|Raw grinding|Preheating & kiln|Clinker cooling|Cement grinding|Cement silos & packing
 0 Limestone crusher: hammer F*1.6
 0 Pre-blending stockpile: stockpile FD*7
@@ -58,7 +58,7 @@
 4 Mill bag filter: bagfilter P*1500
 5 Cement silos: silo_conc SD*4 x3
 5 Bagging and truck loading: bagging P*1
-@cement_grinding|Cement and slag grinding (from clinker)|solid bulk=1.2 solid=1 env=cement staff=500:12/60/14 land=500:60000 build=2 life=25 inv=48@500 util=power,water,air
+@cement_grinding|Cement and slag grinding (from clinker)|solid bulk=1.2 solid=1 env=cement staff=500:12/60/14 land=500:60000 build=2 life=25 inv=48@500 util=power,water,air lines=1 bop=0.3
 > Clinker receiving|Storage & proportioning|Grinding|Separation & dust collection|Cement silos|Packing & dispatch
 0 Clinker receiving hopper and conveyors: conveyor F*1.5 x3
 1 Clinker silo: silo_conc FD*10
@@ -69,7 +69,7 @@
 4 Cement silos: silo_conc SD*4 x3
 5 Bagging and palletising: bagging P*1.2
 5 Bulk loading: loadout P*2
-@aggregate|Crushing and screening of stone and sand|solid bulk=1.5 solid=1 env=minerals staff=1000:5/40/8 land=1000:80000 build=1 inv=11@1000 hours=16 util=power,water
+@aggregate|Crushing and screening of stone and sand|solid bulk=1.5 solid=1 env=minerals staff=1000:5/40/8 land=1000:80000 build=1 inv=11@1000 hours=16 util=power,water lines=1 bop=0.4
 > Rock receiving|Primary crushing|Secondary crushing|Tertiary shaping|Screening & washing|Stockpiles & loading
 0 Feed hopper with grizzly: hopper F*0.3
 1 Jaw crusher: jaw F*1.1
@@ -93,7 +93,7 @@
 5 Product silos: silo SD*3 x3
 5 Bucket elevator: elevator P*1.3
 5 Bagging line: bagging P*1.2
-@ultrafine_gcc|Ultrafine and surface-coated mineral fillers|solid bulk=.6 solid=1 env=minerals staff=50:5/30/7 land=50:16000 build=1 inv=13@50 util=power,air,oilheat
+@ultrafine_gcc|Ultrafine and surface-coated mineral fillers|solid bulk=.6 solid=1 env=minerals staff=50:5/30/7 land=50:16000 build=1 inv=13@50 util=power,air,oilheat bop=0.35
 > Raw rock store|Crushing|Ball milling|Air classification|Surface coating|Silos & bagging
 0 Raw rock stockpile: stockpile FD*10
 1 Jaw and hammer crushers: hammer F*1.2
@@ -118,7 +118,7 @@
 4 Bag filter: bagfilter P*900
 5 Product silos: silo SD*2 x4
 5 Bulk loading and bagging: bagging P*0.7
-@gypsum|Gypsum, plaster and calcined powders|solid bulk=.9 solid=1 env=minerals staff=200:5/34/8 land=200:35000 build=1 inv=17@200 util=power,air
+@gypsum|Gypsum, plaster and calcined powders|solid bulk=.9 solid=1 env=minerals staff=200:5/34/8 land=200:35000 build=1 inv=17@200 util=power,air lines=1
 > Rock stockpile|Crushing & screening|Grinding|Calcining|Additive mixing|Silos & bagging
 0 Gypsum rock stockpile: stockpile FD*10
 1 Jaw crusher: jaw F*1.3
@@ -129,7 +129,7 @@
 4 Additive dosing and mixer: mix_paddle P*0.6
 5 Product silos: silo SD*2 x3
 5 Bagging line: bagging P*0.9
-@gypsum_board|Gypsum board|solid bulk=.7 solid=1 env=minerals staff=150:9/70/14 land=150:60000 build=2 inv=42@150 pct=.02 logi=8 util=power,air,water
+@gypsum_board|Gypsum board|solid bulk=.7 solid=1 env=minerals staff=150:9/70/14 land=150:60000 build=2 inv=42@150 pct=.02 logi=8 util=power,air,water lines=1 bop=0.2
 > Gypsum rock store|Grinding & calcining|Stucco & additive mixing|Board forming|Drying|Stacking & store
 0 Gypsum rock stockpile: stockpile FD*8
 1 Roller mill: mill_vrm F*0.9
@@ -141,7 +141,7 @@
 4 Multi-deck board dryer: dryer_belt P*380
 5 Stacker and bundler: packer P*0.8
 5 Board warehouse: warehouse SD*12
-@concrete|Ready-mix concrete|solid_fluid rho=2.4 bulk=2.4 env=concrete staff=300:5/50/10 land=300:15000 build=1 inv=4@300 hours=14 util=power,water,chiller
+@concrete|Ready-mix concrete|solid_fluid rho=2.4 bulk=2.4 env=concrete staff=300:5/50/10 land=300:15000 build=1 inv=4@300 hours=14 util=power,water,chiller lines=1 bop=0.25
 > Aggregate bays|Cement silos|Weighing|Mixing|Truck loading|Truck fleet & washing
 0 Aggregate bays: stockpile FD*2
 0 Loading conveyors: conveyor P*0.6 x2
@@ -153,14 +153,14 @@
 4 Truck loading bay: loadout P*1.4
 5 Truck wash and water recycling: clarifier =30
 5 Mixer-truck yard: yard =6000
-@concrete_block|Concrete blocks, pavers and kerbstones|solid bulk=1.2 solid=1 env=concrete staff=100:4/34/8 land=100:30000 build=1 inv=6.5@100 hours=16 util=power,water,air
+@concrete_block|Concrete blocks, pavers and kerbstones|solid bulk=1.2 solid=1 env=concrete staff=100:4/34/8 land=100:30000 build=1 inv=6.5@100 hours=16 util=power,water,air lines=1
 > Aggregate bays|Cement silo|Batching & mixing|Block forming|Curing|Cubing & yard
 0 Aggregate bays: stockpile FD*3
 0 Conveyor: conveyor P*0.8 x2
 1 Cement silos: silo P*3 x2
 2 Batching and mixing plant: batch_plant P*1.1
 3 Block-making machine with handling: block_m P*1
-3 Moulds: moulds =2
+3 Moulds: moulds =0.3
 4 Curing chambers and racks: cure_ch P*1
 5 Cubing and packing: packer P*1
 5 Block yard: yard PD*20
@@ -175,7 +175,7 @@
 4 Curing chambers: cure_ch P*0.6
 4 Steam boiler: boiler_wh P*60
 5 Element yard: yard PD*40
-@aac|Autoclaved aerated concrete and sand-lime bricks|solid bulk=.5 solid=1 env=concrete staff=100:8/60/12 land=100:45000 build=2 inv=24@100 util=power,water,air,boiler
+@aac|Autoclaved aerated concrete and sand-lime bricks|solid bulk=.5 solid=1 env=concrete staff=100:8/60/12 land=100:45000 build=2 inv=24@100 util=power,water,air,boiler bop=0.05
 > Sand, lime & cement store|Wet grinding|Slurry mixing & casting|Rising & cutting|Autoclaving|Packing & yard
 0 Cement and lime silos: silo P*4 x3
 0 Sand stockpile: stockpile FD*4
@@ -187,7 +187,7 @@
 4 Curing autoclaves: autoclave_b P*1
 5 Packing line: packer P*1
 5 Block yard: yard PD*20
-@fibre_cement|Fibre-cement and calcium-silicate boards|solid bulk=1.2 solid=1 env=concrete staff=40:7/56/10 land=40:25000 build=2 inv=18@40 util=power,water,air,boiler,effluent
+@fibre_cement|Fibre-cement and calcium-silicate boards|solid bulk=1.2 solid=1 env=concrete staff=40:7/56/10 land=40:25000 build=2 inv=18@40 util=power,water,air,boiler,effluent lines=1 bop=0.1
 > Raw material silos|Pulping & slurry|Sheet forming|Pressing|Autoclaving & drying|Finishing & store
 0 Cement and sand silos: silo FD*3 x3
 0 Sand ball mill: ball_mill P*0.5
@@ -211,7 +211,7 @@
 4 Paddle mixer: mix_paddle P*1.3
 5 Bagging and palletising: bagging P*1.2
 5 Finished-goods warehouse: warehouse SD*8
-@stone_cutting|Marble, granite and engineered stone slabs|solid bulk=1.5 solid=1 env=minerals staff=40:5/50/12 land=40:25000 build=1 inv=11@40 hours=16 pct=.03 logi=10 util=power,water,air,effluent
+@stone_cutting|Marble, granite and engineered stone slabs|solid bulk=1.5 solid=1 env=minerals staff=40:5/50/12 land=40:25000 build=1 inv=11@40 hours=16 pct=.03 logi=10 util=power,water,air,effluent lines=1
 > Block yard|Block dressing|Gang sawing|Resin line & drying|Polishing & cutting|Packing & slab yard
 0 Block yard with gantry crane: yard FD*30
 0 Gantry crane: crane F*6
@@ -223,7 +223,7 @@
 4 Slurry thickener and filter press: filterpress P*2
 5 Packing: packer P*0.5
 5 Slab yard: yard PD*25
-@tiles|Ceramic and porcelain tiles|solid bulk=1.6 solid=1 env=ceramics staff=120:14/130/18 land=120:80000 build=2 inv=52@120 pct=.02 logi=8 util=power,air,water,cooling
+@tiles|Ceramic and porcelain tiles|solid bulk=1.6 solid=1 env=ceramics staff=120:14/130/18 land=120:80000 build=2 inv=52@120 pct=.02 logi=8 util=power,air,water,cooling lines=1 bop=0.05
 > Clay & feldspar store|Wet ball milling|Spray drying|Pressing & glazing|Kiln firing|Sorting, polishing & store
 0 Raw material boxes: warehouse FD*20
 0 Box feeders: doser F*1
@@ -237,7 +237,7 @@
 5 Sorting and polishing line: polish_tile P*0.8
 5 Palletiser: packer P*1
 5 Tile warehouse: warehouse SD*20
-@sanitaryware|Sanitary ware, tableware and technical ceramics|solid bulk=.35 solid=1 env=ceramics staff=12:9/110/16 land=12:25000 build=2 inv=18@12 pct=.03 logi=20 util=power,air,water
+@sanitaryware|Sanitary ware, tableware and technical ceramics|solid bulk=.35 solid=1 env=ceramics staff=12:9/110/16 land=12:25000 build=2 inv=18@12 pct=.03 logi=20 util=power,air,water bop=0.1
 > Raw material store|Slip preparation|Casting & drying|Glazing|Kiln firing|Inspection & packing
 0 Raw material boxes: warehouse FD*25
 1 Ball mills: ball_mill P*1.2
@@ -249,7 +249,7 @@
 5 Inspection and testing: test_bay P*0.5
 5 Packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*60
-@brick|Clay bricks, roof tiles and refractory bricks|solid bulk=1.2 solid=1 env=ceramics staff=100:6/60/10 land=100:45000 build=1 inv=17@100 util=power,air,water
+@brick|Clay bricks, roof tiles and refractory bricks|solid bulk=1.2 solid=1 env=ceramics staff=100:6/60/10 land=100:45000 build=1 inv=17@100 util=power,air,water lines=1 bop=0.1
 > Clay store|Crushing & mixing|Extrusion & cutting|Drying|Tunnel kiln|Packing & yard
 0 Clay stockpile: stockpile FD*15
 0 Box feeder and conveyors: conveyor F*0.8 x3
@@ -261,7 +261,7 @@
 4 Flue-gas scrubber: scrubber P*1800
 5 Packing line: packer P*1
 5 Brick yard: yard PD*20
-@glass|Flat (float) glass|solid bulk=1.5 solid=1 env=glass staff=180:20/140/20 land=180:120000 build=2 life=20 inv=165@180 util=power,cooling,air,water,nitrogen
+@glass|Flat (float) glass|solid bulk=1.5 solid=1 env=glass staff=180:20/140/20 land=180:120000 build=2 life=20 inv=165@180 util=power,cooling,air,water,nitrogen lines=1 bop=0.1
 > Raw material silos|Batch weighing & mixing|Melting furnace|Float bath|Annealing lehr|Cutting & store
 0 Sand, soda-ash and dolomite silos: silo FD*3 x5
 0 Bucket elevators: elevator F*1.5 x2
@@ -272,7 +272,7 @@
 3 Tin bath and annealing lehr: bath_float P*1.1
 5 Cutting and stacking line: temper P*0.5
 5 Glass warehouse: warehouse SD*20
-@glass_container|Glass bottles, jars and tableware|solid bulk=.35 solid=1 env=glass staff=80:14/110/16 land=80:60000 build=2 life=20 inv=78@80 util=power,cooling,air,water
+@glass_container|Glass bottles, jars and tableware|solid bulk=.35 solid=1 env=glass staff=80:14/110/16 land=80:60000 build=2 life=20 inv=78@80 util=power,cooling,air,water lines=1 bop=0.35
 > Raw material silos|Batch weighing & mixing|Melting furnace|Forming|Annealing & coating|Inspection & palletising
 0 Sand, soda-ash and limestone silos: silo FD*3 x4
 0 Cullet crusher: hammer P*0.4
@@ -286,7 +286,7 @@
 5 Inspection machines: sorter P*1
 5 Palletisers: packer P*1
 5 Finished-goods warehouse: warehouse SD*30
-@glass_process|Tempered, laminated and insulating glass, mirrors|solid bulk=.8 solid=1 env=glass staff=15:6/50/12 land=15:14000 build=1 inv=9@15 hours=16 pct=.03 logi=20 util=power,air,water,cooling
+@glass_process|Tempered, laminated and insulating glass, mirrors|solid bulk=.8 solid=1 env=glass staff=15:6/50/12 land=15:14000 build=1 inv=9@15 hours=16 pct=.03 logi=20 util=power,air,water,cooling lines=1
 > Glass sheet store|Cutting & edging|Washing|Tempering / coating|Laminating / sealing|Racking & dispatch
 0 Glass sheet store with crane: warehouse FD*15
 0 Crane: crane P*2
@@ -308,7 +308,7 @@
 4 Cutting and slitting: converting P*0.7
 5 Compression packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*120
-@foam_mineral|Expanded minerals (perlite, vermiculite, lightweight aggregate)|solid bulk=.3 solid=1 env=minerals staff=20:3/22/6 land=20:14000 build=1 inv=7@20 util=power,air
+@foam_mineral|Expanded minerals (perlite, vermiculite, lightweight aggregate)|solid bulk=.3 solid=1 env=minerals staff=20:3/22/6 land=20:14000 build=1 inv=7@20 util=power,air lines=1 bop=0.25
 > Raw mineral store|Crushing & drying|Preheating|Expansion furnace|Cooling & classifying|Silos & bagging
 0 Raw mineral stockpile: stockpile FD*15
 1 Crusher: jaw F*2
@@ -319,7 +319,7 @@
 4 Cooler and classifier: air_class P*1.1
 5 Product silos: silo SD*2 x2
 5 Bagging line: bagging P*2
-@asphalt|Hot-mix asphalt|solid bulk=1.7 solid=1 env=concrete staff=200:3/24/6 land=200:18000 build=1 inv=4@200 hours=12 util=power,oilheat
+@asphalt|Hot-mix asphalt|solid bulk=1.7 solid=1 env=concrete staff=200:3/24/6 land=200:18000 build=1 inv=4@200 hours=12 util=power,oilheat lines=1
 > Aggregate bays|Cold feeding|Drying & heating|Bitumen storage|Hot mixing|Silo & truck loading
 0 Aggregate bays: stockpile FD*3
 1 Cold-feed bins and conveyors: conveyor P*0.7 x2
@@ -329,7 +329,7 @@
 3 Thermal-oil heater: oil_heater P*12
 4 Filler silo: silo P*0.6
 5 Hot-mix silo and truck loading: loadout P*1.4
-@waterproofing|Bituminous membranes and roofing sheets|solid bulk=.9 solid=1 env=minerals staff=20:4/28/8 land=20:14000 build=1 inv=7@20 hours=16 pct=.03 logi=8 util=power,oilheat,cooling
+@waterproofing|Bituminous membranes and roofing sheets|solid bulk=.9 solid=1 env=minerals staff=20:4/28/8 land=20:14000 build=1 inv=7@20 hours=16 pct=.03 logi=8 util=power,oilheat,cooling lines=1
 > Bitumen & filler store|Compound mixing|Impregnation|Coating & surfacing|Cooling|Winding & store
 0 Heated bitumen tanks: tank_cs P*30 x2
 0 Filler silo: silo P*6

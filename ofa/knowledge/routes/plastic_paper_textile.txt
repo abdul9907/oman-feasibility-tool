@@ -1,4 +1,4 @@
-@polymer_processing|Plastic pipes, profiles and conduits (extrusion)|solid bulk=.35 solid=1 env=polymer_processing staff=20:5/44/10 land=20:18000 build=1 inv=8@20 pct=.03 logi=15 util=power,air,chiller
+@polymer_processing|Plastic pipes, profiles and conduits (extrusion)|solid bulk=.35 solid=1 env=polymer_processing staff=20:5/44/10 land=20:18000 build=1 inv=8@20 pct=.03 logi=15 util=power,air,chiller lines=1 bop=0.1
 > Resin silos|Dosing & mixing|Extrusion|Vacuum sizing & cooling|Cutting & socketing|Testing & pipe yard
 0 Resin silos: silo FD*4 x3
 0 Vacuum conveying: pneumatic P*1
@@ -10,7 +10,7 @@
 4 Regrind granulator: cutter P*0.1
 5 Pressure-test laboratory: test_bay P*0.2
 5 Pipe yard: yard PD*40
-@grp|Glass-fibre reinforced plastic pipes, tanks and boats|solid bulk=.4 solid=1 env=polymer_processing staff=8:6/52/10 land=8:22000 build=1 inv=7.5@8 hours=16 pct=.03 logi=25 util=power,air
+@grp|Glass-fibre reinforced plastic pipes, tanks and boats|solid bulk=.4 solid=1 env=polymer_processing staff=8:6/52/10 land=8:22000 build=1 inv=7.5@8 hours=16 pct=.03 logi=25 util=power,air lines=1
 > Resin & glass-fibre store|Resin mixing|Winding / lay-up|Curing|Trimming & machining|Testing & yard
 0 Resin tanks: tank_ss P*24 x2
 0 Glass-fibre store: warehouse FD*20
@@ -22,7 +22,7 @@
 4 Cutting and grinding: converting P*0.3
 5 Hydrostatic test bay: test_bay P*1
 5 Product yard: yard PD*60
-@film|Plastic film, bags and sheeting (blown film)|solid bulk=.35 solid=1 env=polymer_processing staff=15:5/52/12 land=15:12000 build=1 inv=11@15 pct=.03 logi=12 util=power,air,chiller
+@film|Plastic film, bags and sheeting (blown film)|solid bulk=.35 solid=1 env=polymer_processing staff=15:5/52/12 land=15:12000 build=1 inv=11@15 pct=.03 logi=12 util=power,air,chiller lines=1
 > Resin silos|Dosing & blending|Blown-film extrusion|Printing|Bag making & slitting|Packing & store
 0 Resin silos: silo FD*4 x3
 0 Vacuum conveying: pneumatic P*1
@@ -35,18 +35,18 @@
 4 Edge-trim repelletiser: extr_comp P*0.08
 5 Case packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*40
-@bopp|Oriented and cast film, laminates and flexible packaging|solid bulk=.6 solid=1 env=polymer_processing staff=30:9/64/12 land=30:25000 build=2 inv=42@30 pct=.02 logi=12 util=power,air,chiller,oilheat
+@bopp|Oriented and cast film, laminates and flexible packaging|solid bulk=.6 solid=1 env=polymer_processing staff=30:9/64/12 land=30:25000 build=2 inv=52@30 pct=.02 logi=12 util=power,air,chiller,oilheat lines=1
 > Resin silos|Dosing & drying|Casting & stretching|Metallising / coating|Slitting & printing|Roll store
 0 Resin silos: silo FD*4 x3
 1 Gravimetric dosing: doser P*1
 2 Cast and stretching film line: film_cast P*1.05
 2 Thermal-oil heater: oil_heater P*150
 2 Edge-trim recycling: extr_comp P*0.15
-3 Coating and laminating line: tufting P*0.3
+3 Coating and laminating line: tufting P*0.12
 4 Slitter rewinders: converting P*0.6
 4 Printing press: print_flexo P*0.3
 5 Roll store: warehouse PD*20
-@injection|Injection-moulded plastic goods|solid bulk=.12 solid=1 env=polymer_processing staff=8:6/56/12 land=8:12000 build=1 inv=10@8 pct=.04 logi=25 util=power,air,chiller
+@injection|Injection-moulded plastic goods|solid bulk=.12 solid=1 env=polymer_processing staff=8:6/56/12 land=8:12000 build=1 inv=10@8 pct=.04 logi=25 util=power,air,chiller lines=1 bop=0.05
 > Resin silos|Drying & colouring|Injection moulding|Trimming & regrinding|Assembly & printing|Packing & store
 0 Resin silos: silo FD*4 x3
 0 Vacuum conveying: pneumatic P*1
@@ -58,7 +58,7 @@
 4 Assembly and pad printing: assembly_med P*0.3
 5 Case packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*120
-@pet_bottle|PET preforms, bottles and blow-moulded containers|solid bulk=.12 solid=1 env=polymer_processing staff=15:5/40/10 land=15:14000 build=1 inv=13@15 pct=.02 logi=20 util=power,air,chiller
+@pet_bottle|PET preforms, bottles and blow-moulded containers|solid bulk=.12 solid=1 env=polymer_processing staff=15:5/40/10 land=15:14000 build=1 inv=13@15 pct=.02 logi=20 util=power,air,chiller lines=1
 > PET silos|Drying|Preform moulding|Blow moulding|Inspection|Palletising & store
 0 PET resin silos: silo FD*4 x2
 0 Vacuum conveying: pneumatic P*1
@@ -71,7 +71,7 @@
 4 Vision inspection: test_bay P*0.3
 5 Palletiser: packer P*1
 5 Finished-goods warehouse: warehouse PD*90
-@thermoform|Sheet, cups, trays and thermoformed packaging|solid bulk=.08 solid=1 env=polymer_processing staff=8:5/40/10 land=8:12000 build=1 inv=9@8 pct=.03 logi=35 util=power,air,chiller
+@thermoform|Sheet, cups, trays and thermoformed packaging|solid bulk=.08 solid=1 env=polymer_processing staff=8:5/40/10 land=8:12000 build=1 inv=9@8 pct=.03 logi=35 util=power,air,chiller lines=1 bop=0.05
 > Resin silos|Dosing & drying|Sheet extrusion|Thermoforming|Printing & rimming|Packing & store
 0 Resin silos: silo FD*4 x3
 1 Dosing and drying: doser P*1.3
@@ -83,7 +83,7 @@
 4 Cup printing: print_flexo P*0.3
 5 Counting and packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*150
-@foam|Polyurethane, polystyrene and polyethylene foam products|solid bulk=.03 solid=1 env=polymer_processing staff=8:5/38/10 land=8:14000 build=1 inv=7.5@8 hours=16 pct=.04 logi=60 util=power,air,boiler,chiller
+@foam|Polyurethane, polystyrene and polyethylene foam products|solid bulk=.03 solid=1 env=polymer_processing staff=8:5/38/10 land=8:14000 build=1 inv=7.5@8 hours=16 pct=.04 logi=60 util=power,air,boiler,chiller lines=1
 > Raw material tanks|Metering & mixing|Foaming|Curing|Cutting & lamination|Packing & store
 0 Polyol and isocyanate tanks: tank_ss P*24 x3
 0 Blowing agent tank: bullet_lp P*6
@@ -95,7 +95,7 @@
 4 Laminating press: hotpress P*0.3
 5 Compression packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*200
-@eps|Expanded polystyrene boxes, blocks and panels|solid bulk=.02 solid=1 env=polymer_processing staff=4:3/30/8 land=4:11000 build=1 inv=4.5@4 hours=16 pct=.03 logi=70 util=power,air,boiler,cooling
+@eps|Expanded polystyrene boxes, blocks and panels|solid bulk=.02 solid=1 env=polymer_processing staff=4:3/30/8 land=4:11000 build=1 inv=4.5@4 hours=16 pct=.03 logi=70 util=power,air,boiler,cooling lines=1 bop=0.05
 > Bead store|Pre-expansion|Maturing|Block / shape moulding|Hot-wire cutting|Packing & store
 0 Bead store: warehouse FD*20
 1 Pre-expander: eps_line P*0.6
@@ -106,7 +106,7 @@
 4 Scrap recycling: shredder =0.3
 5 Packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*250
-@panel|Insulated sandwich panels|solid bulk=.1 solid=1 env=polymer_processing staff=20:6/40/10 land=20:20000 build=1 inv=10@20 hours=16 pct=.03 logi=25 util=power,air,oilheat
+@panel|Insulated sandwich panels|solid bulk=.1 solid=1 env=polymer_processing staff=20:6/40/10 land=20:20000 build=1 inv=10@20 hours=16 pct=.03 logi=25 util=power,air,oilheat lines=1
 > Coil & chemical store|Roll forming|Foam metering|Double-belt lamination|Cutting & cooling|Packing & store
 0 Steel coil store: warehouse FD*15
 0 Polyol and isocyanate tanks: tank_ss P*6 x3
@@ -117,18 +117,18 @@
 4 Flying saw and cooling racks: saw_line P*0.4
 5 Stacking and wrapping: packer P*1
 5 Panel warehouse: warehouse PD*60
-@woven_bag|Woven sacks, big bags and ropes (tape extrusion)|solid bulk=.3 solid=1 env=polymer_processing staff=10:5/76/12 land=10:14000 build=1 inv=9@10 pct=.03 logi=15 util=power,air,chiller
+@woven_bag|Woven sacks, big bags and ropes (tape extrusion)|solid bulk=.3 solid=1 env=polymer_processing staff=10:5/76/12 land=10:14000 build=1 inv=9@10 pct=.03 logi=15 util=power,air,chiller lines=1
 > Resin store|Tape extrusion|Winding|Circular weaving|Lamination & printing|Cutting, sewing & store
 0 Resin silos: silo FD*5 x2
 1 Tape extrusion and stretching line: sheet_extr P*1.03
 2 Tape winders: converting P*0.5
 3 Circular looms: loom P*1
-4 Extrusion laminating line: tufting P*0.5
+4 Extrusion laminating line: sheet_extr P*0.35
 4 Printing press: print_flexo P*0.5
 5 Cutting and sewing machines: converting P*1
 5 Baling press: baler P*1
 5 Finished-goods warehouse: warehouse PD*40
-@rubber_goods|Rubber goods (hoses, seals, mats, belts)|solid bulk=.5 solid=1 env=polymer_processing staff=8:7/56/10 land=8:14000 build=1 inv=11@8 pct=.03 logi=15 util=power,air,cooling,boiler
+@rubber_goods|Rubber goods (hoses, seals, mats, belts)|solid bulk=.5 solid=1 env=polymer_processing staff=8:7/56/10 land=8:14000 build=1 inv=11@8 pct=.03 logi=15 util=power,air,cooling,boiler lines=1
 > Rubber & filler store|Internal mixing|Calendering / extrusion|Building|Curing|Finishing & store
 0 Rubber and carbon-black store: warehouse FD*20
 1 Internal mixer with mills: banbury P*1.05
@@ -154,7 +154,7 @@
 4 Moulds: moulds P*1
 5 X-ray and uniformity test: test_bay P*1
 5 Tyre warehouse: warehouse PD*60
-@dip_goods|Dipped latex goods (gloves, balloons)|solid bulk=.2 solid=1 env=polymer_processing staff=8:7/70/12 land=8:16000 build=1 inv=16@8 pct=.03 logi=35 util=power,air,water,boiler,effluent
+@dip_goods|Dipped latex goods (gloves, balloons)|solid bulk=.2 solid=1 env=polymer_processing staff=8:7/70/12 land=8:16000 build=1 inv=16@8 pct=.03 logi=35 util=power,air,water,boiler,effluent lines=1
 > Latex tanks|Compounding|Former washing & dipping|Vulcanising oven|Leaching & stripping|Testing, packing & store
 0 Latex storage tanks: tank_ss P*40 x3
 0 Ammonia / chemical store: warehouse =200
@@ -167,7 +167,7 @@
 5 Water-leak testing: test_bay P*0.3
 5 Counting and boxing: assembly_med P*0.4
 5 Finished-goods warehouse: warehouse PD*100
-@plastic_recycle|Plastic washing and recycling|solid bulk=.4 solid=1 env=polymer_processing staff=15:4/40/7 land=15:15000 build=1 inv=9@15 util=power,water,effluent
+@plastic_recycle|Plastic washing and recycling|solid bulk=.4 solid=1 env=polymer_processing staff=15:4/40/7 land=15:15000 build=1 inv=9@15 util=power,water,effluent lines=1
 > Bale yard|Sorting|Shredding|Washing & flotation|Drying|Pelletising & store
 0 Bale yard: yard FD*20
 1 Bale breaker and sorting line: sort_line F*1
@@ -179,7 +179,7 @@
 5 Repelletising extruder: extr_comp P*0.7
 5 Pellet / flake silos: silo SD*3 x2
 5 Big-bag filling: bagging P*2
-@paper_packaging|Paper and board from recycled fibre|solid bulk=.7 solid=1 env=paper_packaging staff=100:16/120/16 land=100:70000 build=2 life=25 inv=105@100 util=power,water,boiler,air,effluent
+@paper_packaging|Paper and board from recycled fibre|solid bulk=.7 solid=1 env=paper_packaging staff=100:16/120/16 land=100:70000 build=2 life=25 inv=105@100 util=power,water,boiler,air,effluent lines=1 bop=0.05
 > Waste-paper yard|Pulping|Screening & cleaning|Refining & stock chest|Paper machine|Winding & roll store
 0 Waste-paper yard: yard FD*20
 0 Bale conveyor: conveyor F*3
@@ -192,7 +192,7 @@
 4 White-water flotation unit: daf P*15
 5 Slitter rewinder: converting P*0.3
 5 Roll warehouse: warehouse SD*15
-@tissue|Tissue paper and hygiene rolls|solid bulk=.15 solid=1 env=paper_packaging staff=25:9/76/14 land=25:28000 build=2 inv=38@25 pct=.04 logi=25 util=power,water,boiler,air,effluent
+@tissue|Tissue paper and hygiene rolls|solid bulk=.15 solid=1 env=paper_packaging staff=25:9/76/14 land=25:28000 build=2 inv=38@25 pct=.04 logi=25 util=power,water,boiler,air,effluent lines=1
 > Pulp store|Pulping|Refining|Tissue machine|Converting|Packing & store
 0 Pulp bale store: warehouse FD*20
 1 Pulper: pulper P*1.05
@@ -203,7 +203,7 @@
 4 Tissue converting lines: tissue_conv P*1
 5 Case packer: packer P*1
 5 Finished-goods warehouse: warehouse PD*60
-@corrugated|Corrugated board and boxes|solid bulk=.15 solid=1 env=paper_packaging staff=30:6/64/14 land=30:22000 build=1 inv=17@30 hours=16 pct=.02 logi=15 util=power,air,boiler,effluent
+@corrugated|Corrugated board and boxes|solid bulk=.15 solid=1 env=paper_packaging staff=30:6/64/14 land=30:22000 build=1 inv=17@30 hours=16 pct=.02 logi=15 util=power,air,boiler,effluent lines=1 bop=0.2
 > Paper-reel store|Starch glue|Corrugating|Printing & slotting|Folding & gluing|Bundling & store
 0 Paper-reel store: warehouse FD*20
 1 Starch silo and glue kitchen: tank_day P*0.6 x2
@@ -213,7 +213,7 @@
 4 Waste baler: baler P*0.12
 5 Bundling and palletising: packer P*1
 5 Finished-goods warehouse: warehouse PD*30
-@carton_print|Cartons, labels, paper bags, books and printing|solid bulk=.4 solid=1 env=paper_packaging staff=10:7/60/16 land=10:12000 build=1 inv=11@10 hours=16 pct=.03 logi=20 util=power,air
+@carton_print|Cartons, labels, paper bags, books and printing|solid bulk=.4 solid=1 env=paper_packaging staff=10:7/60/16 land=10:12000 build=1 inv=11@10 hours=16 pct=.03 logi=20 util=power,air lines=1 bop=0.05
 > Board & paper store|Pre-press|Printing|Coating & die-cutting|Folding & gluing|Packing & store
 0 Paper and board store: warehouse FD*25
 1 Plate-making room: assembly_med =0.02
@@ -235,7 +235,7 @@
 4 Bagging machines: fill_pouch P*1 x2
 4 Case packer: packer P*1
 5 Finished-goods warehouse: warehouse PD*120
-@pulp|Wood or date-palm pulp|solid_fluid rho=1 bulk=.6 solid=1 env=paper_packaging staff=100:18/110/14 land=100:120000 build=3 life=25 inv=230@100 util=power,water,boiler,cooling,effluent
+@pulp|Wood or date-palm pulp|solid_fluid rho=1 bulk=.6 solid=1 env=paper_packaging staff=100:18/110/14 land=100:120000 build=3 life=25 inv=230@100 util=power,water,boiler,cooling,effluent bop=0.05
 > Fibre yard|Chipping|Digesting|Washing & screening|Bleaching|Drying & baling
 0 Fibre yard: yard FD*25
 1 Chippers: chipper F*1.1
@@ -259,7 +259,7 @@
 4 Thermal-oil heater: oil_heater P*450
 5 Sanding and cutting line: saw_line P*0.8
 5 Board warehouse: warehouse SD*20
-@furniture|Wooden furniture, doors, kitchens and pallets|solid bulk=.2 solid=1 env=paper_packaging staff=8:6/70/14 land=8:14000 build=1 inv=6.5@8 hours=10 pct=.05 logi=30 util=power,air
+@furniture|Wooden furniture, doors, kitchens and pallets|solid bulk=.2 solid=1 env=paper_packaging staff=8:6/70/14 land=8:14000 build=1 inv=6.5@8 hours=10 pct=.05 logi=30 util=power,air lines=1
 > Board & timber store|Cutting|Edging & drilling|Assembly|Painting & finishing|Packing & store
 0 Board and timber store: warehouse FD*30
 1 Panel saws and planers: saw_line P*0.8
@@ -269,7 +269,7 @@
 4 Spray booths and drying: paint_line P*0.4
 5 Packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*90
-@wood_pellet|Biomass pellets, briquettes and charcoal|solid bulk=.6 solid=1 env=minerals staff=30:3/26/6 land=30:18000 build=1 inv=6@30 util=power,air
+@wood_pellet|Biomass pellets, briquettes and charcoal|solid bulk=.6 solid=1 env=minerals staff=30:3/26/6 land=30:18000 build=1 inv=6@30 util=power,air lines=1 bop=0.2
 > Biomass yard|Chipping|Drying|Hammer milling|Pelletising|Cooling & bagging
 0 Biomass yard: yard FD*20
 1 Chipper: chipper F*1
@@ -280,7 +280,7 @@
 5 Cooler: cooler P*1
 5 Pellet silo: silo SD*4
 5 Bagging line: bagging P*1.5
-@textiles|Yarn spinning|solid bulk=.3 solid=1 env=textiles staff=8:8/90/12 land=8:20000 build=2 inv=24@8 util=power,air,cooling
+@textiles|Yarn spinning|solid bulk=.3 solid=1 env=textiles staff=8:8/90/12 land=8:20000 build=2 inv=24@8 util=power,air,cooling lines=1
 > Bale store|Opening & cleaning|Carding & drawing|Roving|Spinning|Winding & store
 0 Fibre bale store: warehouse FD*30
 1 Blow room and carding: spin_prep P*1.1
@@ -290,7 +290,7 @@
 5 Winding machines: converting P*1
 5 Cone packing: packer P*1
 5 Yarn store: warehouse PD*30
-@fabric|Woven and knitted fabrics, dyeing and finishing|solid bulk=.3 solid=1 env=textiles staff=6:9/100/14 land=6:22000 build=2 inv=25@6 pct=.03 logi=20 util=power,air,water,boiler,effluent
+@fabric|Woven and knitted fabrics, dyeing and finishing|solid bulk=.3 solid=1 env=textiles staff=6:9/100/14 land=6:22000 build=2 inv=25@6 pct=.03 logi=20 util=power,air,water,boiler,effluent lines=1 bop=0.25
 > Yarn store|Warping & sizing|Weaving / knitting|Scouring & dyeing|Drying & finishing|Inspection & roll store
 0 Yarn store: warehouse FD*30
 1 Warping and sizing: tufting P*0.3
@@ -301,42 +301,42 @@
 4 Stenter finishing range: stenter P*1.05
 5 Inspection machines: converting P*0.5
 5 Roll store: warehouse PD*30
-@garments|Garments, uniforms and home textiles|solid bulk=.12 solid=1 env=textiles staff=1.5:7/230/16 land=1.5:9000 build=1 inv=4.5@1.5 hours=10 pct=.06 logi=60 util=power,air,boiler
+@garments|Garments, uniforms and home textiles|solid bulk=.12 solid=1 env=textiles staff=1.5:7/230/16 land=1.5:9000 build=1 inv=4.5@1.5 hours=10 pct=.06 logi=60 util=power,air,boiler lines=1
 > Fabric store|Spreading & cutting|Sewing|Embroidery / printing|Ironing & inspection|Packing & store
 0 Fabric store: warehouse FD*45
 1 Automatic cutting tables: converting P*0.5
 2 Sewing lines: sewing P*1.1
 3 Embroidery and printing: print_flexo P*0.2
-4 Steam ironing stations: assembly_med P*0.2
+4 Steam ironing stations: converting P*0.15
 5 Bagging and case packing: packer P*1
 5 Finished-goods warehouse: warehouse PD*90
-@nonwoven_line|Nonwoven fabrics, geotextiles and synthetic fibre|solid bulk=.12 solid=1 env=textiles staff=15:6/44/10 land=15:18000 build=2 inv=24@15 pct=.02 logi=20 util=power,air,oilheat,chiller
+@nonwoven_line|Nonwoven fabrics, geotextiles and synthetic fibre|solid bulk=.12 solid=1 env=textiles staff=15:6/44/10 land=15:18000 build=2 inv=30@15 pct=.02 logi=20 util=power,air,oilheat,chiller lines=1
 > Resin silos|Melt extrusion|Spinning|Web forming & bonding|Slitting & winding|Roll store
 0 Resin silos: silo FD*4 x3
 1 Melt extruder: extr_comp P*1.04
-2 Fibre spinning unit: fibre_spin P*0.5
+2 Fibre spinning unit: fibre_spin P*0.12
 3 Spunbond / needle-punch line: nonwoven P*1.03
 3 Thermal-oil heater: oil_heater P*150
 4 Slitter rewinder: converting P*0.8
 4 Edge-trim recycling: extr_comp P*0.08
 5 Roll warehouse: warehouse PD*60
-@fibre|Synthetic filament and staple fibre (polyester, polypropylene)|solid bulk=.3 solid=1 env=textiles staff=30:9/76/12 land=30:28000 build=2 inv=48@30 pct=.02 logi=12 util=power,air,chiller,oilheat
+@fibre|Synthetic filament and staple fibre (polyester, polypropylene)|solid bulk=.3 solid=1 env=textiles staff=30:9/76/12 land=30:28000 build=2 inv=48@30 pct=.02 logi=12 util=power,air,chiller,oilheat lines=1
 > Chip silos|Drying|Melt spinning|Drawing & texturing|Winding / cutting|Packing & store
 0 Chip silos: silo FD*4 x3
 1 Chip dryer: dryer_fb P*20
 2 Melt-spinning line: fibre_spin P*1.03
 2 Thermal-oil heater: oil_heater P*180
-3 Drawing and texturing machines: spinning P*0.5
+3 Drawing and texturing machines: spinning P*0.2
 4 Winders / tow cutters: converting P*1
 5 Baler and carton packing: baler P*1
 5 Finished-goods warehouse: warehouse PD*30
-@carpet|Carpets, artificial grass and rugs|solid bulk=.25 solid=1 env=textiles staff=10:6/60/12 land=10:18000 build=1 inv=17@10 pct=.04 logi=20 util=power,air,oilheat
+@carpet|Carpets, artificial grass and rugs|solid bulk=.25 solid=1 env=textiles staff=10:6/60/12 land=10:18000 build=1 inv=17@10 pct=.04 logi=20 util=power,air,oilheat lines=1
 > Yarn / resin store|Yarn extrusion|Tufting / weaving|Backing & coating|Drying & cutting|Roll store
 0 Resin and yarn store: warehouse FD*25
 1 Yarn extrusion line: fibre_spin P*0.4
 2 Tufting machines: tufting P*0.6
 2 Weaving looms: weaving P*0.3
-3 Latex backing line: tufting P*0.6
+3 Latex backing line: stenter P*0.6
 4 Drying oven: stenter P*1
 4 Cutting and edging: converting P*0.6
 5 Roll warehouse: warehouse PD*40
@@ -351,7 +351,7 @@
 4 Finishing spray line: paint_line P*0.5
 4 Chrome recovery and effluent tanks: aer_basin P*1200
 5 Leather store: warehouse PD*60
-@footwear|Footwear and bags|solid bulk=.15 solid=1 env=textiles staff=1:6/120/12 land=1:8000 build=1 inv=5@1 hours=10 pct=.05 logi=60 util=power,air
+@footwear|Footwear and bags|solid bulk=.15 solid=1 env=textiles staff=1:6/120/12 land=1:8000 build=1 inv=5@1 hours=10 pct=.05 logi=60 util=power,air lines=1 bop=0.05
 > Material store|Cutting|Stitching|Sole moulding|Lasting & cementing|Finishing & store
 0 Material store: warehouse FD*45
 1 Cutting presses: converting P*0.6

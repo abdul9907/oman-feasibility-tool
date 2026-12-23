@@ -86,7 +86,7 @@ Hydrobromic acid and bromides | crystal_salt | 8 | br2:.55,naoh:.32 | 120,3,3 | 
 Iodine derivatives (potassium iodide) | crystal_salt | .5 | i2:.79,koh:.36 | 200,4,5 | 282760@57000 | rx=KOH + HI -> KI + H2O
 Table and industrial salt (solar); salt, table salt, sea salt, industrial salt | solar_salt | 200 | seawater:45 | 35,.4,.4 | 250100@75 | J
 Refined iodised salt; iodised salt | solar_salt | 60 | salt:1.08,i2:.00004 | 90,1.2,1.5 | 250100@140 | U;x=1.1
-Precipitated calcium carbonate; pcc | pcc_marble | 60 | limestone:1.75 | 110,6.5,3 | 283650@330 | rx=CaCO3 -> CaO + CO2;co2=0
+Precipitated calcium carbonate (from limestone); pcc from limestone | pcc_marble | 60 | limestone:1.75 | 110,6.5,3 | 283650@330 | rx=CaCO3 -> CaO + CO2;co2=0
 Calcium formate | crystal_salt | 15 | formic:.75,hlime:.59 | 60,2,1 | 291512@620 | rx=Ca(OH)2 + 2 HCOOH -> Ca(HCOO)2 + 2 H2O
 Sulphur (granulated from liquid); sulphur granulation | fertilizer_granulation | 300 | sulphur:1.005 | 18,.1,.4 | 250300@210 | x=.45
 Silicon carbide | fe_alloy | 20 | silica:1.75,petcoke:1.2 | 7500,1,3 | 284920@1300 | rx=SiO2 + 3 C -> SiC + 2 CO;co2=2.2

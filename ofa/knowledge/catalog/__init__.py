@@ -155,8 +155,8 @@ def _names() -> dict:
 
 
 def norm(text: str) -> str:
-    t = text.lower().replace("sulfur", "sulphur").replace("aluminum", "aluminium").replace("fiber", "fibre").replace("tire", "tyre")
-    t = re.sub(r"[^a-z0-9%.]+", " ", t.replace("sulphuric", "sulphuric"))
+    t = text.lower().replace("%", " ").replace("sulfur", "sulphur").replace("aluminum", "aluminium").replace("fiber", "fibre").replace("tire", "tyre")
+    t = re.sub(r"[^a-z0-9.]+", " ", t)
     return " ".join(w for w in t.split() if w not in ("the", "a", "of", "and", "plant", "factory", "production", "manufacturing",
                                                       "manufacture", "project", "unit", "industry", "process", "for", "in", "oman"))
 
@@ -165,46 +165,56 @@ def _sing(w: str) -> str:
     return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
 
 
-def find(product: str) -> Process | None:
-    """The catalogue process a product name means: exact name or alias, or an alias that covers the whole typed text."""
+def match(product: str) -> tuple:
+    """(process, share of the typed text its name covers) or (None, 0). 1.0 means an exact name or alias."""
     q = norm(product or "")
     if not q:
-        return None
-    names = _names()
-    P = processes()
-    if q in names:
-        return P[names[q]]
+        return None, 0.0
+    names, P = _names(), processes()
+    for t in (q, norm(re.sub(r"\(.*?\)", " ", product))):       # as typed, then without what stands in brackets
+        if t in names:
+            return P[names[t]], 1.0
     qs = " ".join(_sing(w) for w in q.split())
     best = None
     for n, pid in names.items():
         ns = " ".join(_sing(w) for w in n.split())
         if ns == qs:
-            return P[pid]
+            return P[pid], 1.0
         # the typed text holds a whole alias of two words or more, or most of it: the longest one wins
         if ns and re.search(rf"\b{re.escape(ns)}\b", qs):
-            score = len(ns) / len(qs)
-            if (score >= 0.6 or (" " in ns and score >= 0.45)) and (best is None or score > best[0]):
-                best = (score, pid)
-    return P[best[1]] if best else None
+            share = len(ns) / len(qs)
+            if (share >= 0.6 or (" " in ns and share >= 0.45)) and (best is None or share > best[0]):
+                best = (min(share, 0.99), pid)
+    return (P[best[1]], best[0]) if best else (None, 0.0)
 
 
-def search(text: str, limit: int = 6) -> list:
-    """Catalogue processes closest to a typed text, best first (words shared with the name and the aliases)."""
-    words = {_sing(w) for w in norm(text).split() if len(w) > 2}
+def find(product: str) -> Process | None:
+    """The catalogue process a product name means, or None."""
+    return match(product)[0]
+
+
+def scored(text: str) -> list:
+    """[(score 0-1, process)] by words shared with the name and the aliases, best first."""
+    words = {_sing(w) for w in norm(text).split() if len(w) > 2 and not w.isdigit()}
     if not words:
         return []
-    scored = []
+    out = []
     for p in processes().values():
         best = 0.0
         for a in [p.name] + p.aliases:
             aw = {_sing(w) for w in norm(a).split()}
-            hit = len(words & aw)
+            hit = sum(len(w) for w in words & aw)
             if hit:
-                best = max(best, hit / len(words) * 0.7 + hit / max(len(aw), 1) * 0.3)
+                best = max(best, 0.7 * hit / sum(map(len, words)) + 0.3 * hit / max(sum(map(len, aw)), 1))
         if best:
-            scored.append((best, p.name, p))
-    scored.sort(key=lambda t: (-t[0], t[1]))
-    return [p for _, _, p in scored[:limit]]
+            out.append((best, p))
+    out.sort(key=lambda t: (-t[0], t[1].name))
+    return out
+
+
+def search(text: str, limit: int = 6) -> list:
+    """The catalogue processes closest to a typed text."""
+    return [p for _, p in scored(text)[:limit]]
 
 
 def by_industry() -> dict:

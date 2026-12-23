@@ -44,6 +44,8 @@ class Route:
     pct: float = 0.01               # selling and packaging cost, share of revenue
     logi: float = 4.0               # OMR/t delivery
     util: list = field(default_factory=list)
+    bop: float = 0.0                # equipment not listed one by one (exchangers, drums, pumps, spares), share of the list
+    lines: bool = False             # ready-built machinery lines: lighter capital-cost factors than a process plant
 
 
 def _pair(v: str) -> list:
@@ -72,8 +74,8 @@ def parse(text: str) -> list:
                     r.util = v.split(",")
                 elif k == "env":
                     r.env = v
-                elif k == "solid":
-                    r.solid = v == "1"
+                elif k in ("solid", "lines"):
+                    setattr(r, k, v == "1")
                 elif k in ("build", "life"):
                     setattr(r, k, int(v))
                 else:

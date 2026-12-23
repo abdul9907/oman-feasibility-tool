@@ -1,0 +1,9599 @@
+{
+"source": "UN Comtrade public preview API, imports from the world, median unit value (CIF)",
+"reporters": [
+"Oman",
+"UAE",
+"Saudi Arabia",
+"India",
+"China",
+"USA",
+"Germany",
+"Türkiye",
+"Netherlands",
+"Italy"
+],
+"retrieved": "2026-12-23",
+"codes": {
+"010410": {
+"usd": 3973.0,
+"low": 1983.0,
+"high": 4657.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Sheep; live"
+},
+"010594": {
+"usd": 2503.0,
+"low": 1379.0,
+"high": 19220.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Poultry; live, fowls of the species Gallus domesticus, weighing more than 185g"
+},
+"020230": {
+"usd": 6384.0,
+"low": 4737.0,
+"high": 6873.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Meat; of bovine animals, boneless cuts, frozen"
+},
+"020422": {
+"usd": 11600.0,
+"low": 7260.0,
+"high": 13360.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Meat; of sheep (including lamb), cuts with bone in (excluding carcasses and half-carcasses), fresh or chilled"
+},
+"020712": {
+"usd": 2079.0,
+"low": 1748.0,
+"high": 2970.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Meat and edible offal; of fowls of the species Gallus domesticus, not cut in pieces, frozen"
+},
+"020714": {
+"usd": 2657.0,
+"low": 1945.0,
+"high": 3176.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Meat and edible offal; of fowls of the species Gallus domesticus, cuts and offal, frozen"
+},
+"030342": {
+"usd": 3435.0,
+"low": 2327.0,
+"high": 11160.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fish; frozen, yellowfin tunas (Thunnus albacares), excluding fillets, fish meat of 0304, and edible fish offal of subheadings 0303.91 to 0303.99"
+},
+"030389": {
+"usd": 3211.0,
+"low": 1617.0,
+"high": 4486.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fish; frozen, n.e.c. in heading 0303, excluding fillets, fish meat of 0304, and edible fish offal of subheadings 0303.91 to 0303.99"
+},
+"030489": {
+"usd": 8453.0,
+"low": 5670.0,
+"high": 11730.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fish fillets; frozen, of fish n.e.c. in heading 0304.8"
+},
+"030559": {
+"usd": 6332.0,
+"low": 2028.0,
+"high": 9544.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Fish; dried, whether or not salted but not smoked, other than edible fish offal, n.e.c. in item no. 0305.5"
+},
+"030617": {
+"usd": 7143.0,
+"low": 5638.0,
+"high": 7990.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Crustaceans; frozen, shrimps and prawns, excluding cold-water varieties, in shell or not, smoked, cooked or not before or during smoking; in shell, cooked by steaming or by boiling in water"
+},
+"030783": {
+"usd": 27610.0,
+"low": 14470.0,
+"high": 38480.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Molluscs; abalone (Haliotis spp.), whether in shell or not, frozen"
+},
+"040120": {
+"usd": 919.4,
+"low": 585.1,
+"high": 1211.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; milk and cream, not concentrated, not containing added sugar or other sweetening matter, of a fat content, by weight, exceeding 1% but not exceeding 6%"
+},
+"040210": {
+"usd": 2900.0,
+"low": 2528.0,
+"high": 3098.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; milk and cream, concentrated or containing added sugar or other sweetening matter, in powder, granules or other solid forms, of a fat content not exceeding 1.5% (by weight)"
+},
+"040221": {
+"usd": 4012.0,
+"low": 3556.0,
+"high": 4176.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; milk and cream, concentrated, not containing added sugar or other sweetening matter, in powder, granules or other solid forms, of a fat content exceeding 1.5% (by weight)"
+},
+"040291": {
+"usd": 1665.0,
+"low": 1532.0,
+"high": 2275.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; milk and cream, concentrated, not containing added sugar or other sweetening matter, other than in powder, granules or other solid forms"
+},
+"040299": {
+"usd": 2551.0,
+"low": 2196.0,
+"high": 2899.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; milk and cream, containing added sugar or other sweetening matter, other than in powder, granules or other solid forms"
+},
+"040320": {
+"usd": 1995.0,
+"low": 1670.0,
+"high": 2178.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; yoghurt, whether or not concentrated or containing added sugar or other sweetening matter or flavoured or containing added fruit, nuts or cocoa"
+},
+"040410": {
+"usd": 1195.0,
+"low": 697.1,
+"high": 1543.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; whey, whether or not concentrated or containing added sugar or other sweetening matter"
+},
+"040510": {
+"usd": 6267.0,
+"low": 5875.0,
+"high": 7090.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; derived from milk, butter"
+},
+"040590": {
+"usd": 6680.0,
+"low": 5961.0,
+"high": 7100.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; fats and oils derived from milk (other than butter or dairy spreads)"
+},
+"040610": {
+"usd": 4438.0,
+"low": 4125.0,
+"high": 4901.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; fresh cheese (including whey cheese), not fermented, and curd"
+},
+"040630": {
+"usd": 5512.0,
+"low": 4951.0,
+"high": 6041.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Dairy produce; cheese, processed (not grated or powdered)"
+},
+"040721": {
+"usd": 1718.0,
+"low": 1292.0,
+"high": 2198.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Birds' eggs, in shell; fresh, not for incubation, of fowls of the species Gallus domesticus (domestic hens)"
+},
+"040819": {
+"usd": 4497.0,
+"low": 3461.0,
+"high": 4921.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Eggs; birds' eggs, yolks, fresh, cooked by steaming or by boiling in water, moulded, frozen or otherwise preserved, whether or not containing added sugar or other sweetening matter"
+},
+"040891": {
+"usd": 7454.0,
+"low": 6379.0,
+"high": 8752.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Eggs; birds' eggs (not in shell, excluding yolks only), dried, whether or not containing added sugar or other sweetening matter"
+},
+"040900": {
+"usd": 3595.0,
+"low": 3044.0,
+"high": 5121.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Honey; natural"
+},
+"070190": {
+"usd": 402.2,
+"low": 273.8,
+"high": 577.7,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Vegetables; potatoes (other than seed), fresh or chilled"
+},
+"070200": {
+"usd": 1450.0,
+"low": 500.2,
+"high": 2073.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Vegetables; tomatoes, fresh or chilled"
+},
+"070320": {
+"usd": 1784.0,
+"low": 938.2,
+"high": 2799.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetables, alliaceous; garlic, fresh or chilled"
+},
+"070951": {
+"usd": 2831.0,
+"low": 2571.0,
+"high": 4955.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Vegetables; mushrooms of the genus Agaricus, fresh or chilled"
+},
+"070992": {
+"usd": 2226.0,
+"low": 1109.0,
+"high": 2867.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Vegetables; olives, fresh or chilled"
+},
+"070999": {
+"usd": 1236.0,
+"low": 899.7,
+"high": 2437.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Vegetables; edible, n.e.c. in chapter 07, fresh or chilled"
+},
+"071090": {
+"usd": 1344.0,
+"low": 1170.0,
+"high": 1682.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable mixtures; uncooked or cooked by steaming or boiling in water, frozen"
+},
+"071290": {
+"usd": 3284.0,
+"low": 2415.0,
+"high": 4384.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetables; mixtures of vegetables n.e.c. in heading no. 0712, whole, cut, sliced, broken or in powder but not further prepared, dried"
+},
+"071320": {
+"usd": 1050.0,
+"low": 944.3,
+"high": 1199.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetables, leguminous; chickpeas (garbanzos), shelled, whether or not skinned or split, dried"
+},
+"071340": {
+"usd": 967.0,
+"low": 761.2,
+"high": 1209.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Vegetables, leguminous; lentils, shelled, whether or not skinned or split, dried"
+},
+"080212": {
+"usd": 4867.0,
+"low": 4533.0,
+"high": 5369.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Nuts, edible; almonds, fresh or dried, shelled"
+},
+"080410": {
+"usd": 1829.0,
+"low": 959.2,
+"high": 2919.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fruit, edible; dates, fresh or dried"
+},
+"080450": {
+"usd": 2173.0,
+"low": 1414.0,
+"high": 2800.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fruit, edible; guavas, mangoes and mangosteens, fresh or dried"
+},
+"080510": {
+"usd": 956.7,
+"low": 504.6,
+"high": 1121.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fruit, edible; oranges, fresh or dried"
+},
+"081090": {
+"usd": 1646.0,
+"low": 1139.0,
+"high": 2903.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fruit, edible; fruits n.e.c. in heading no. 0801 to 0810, fresh"
+},
+"081340": {
+"usd": 2016.0,
+"low": 1488.0,
+"high": 11320.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fruit, edible; fruit n.e.c. in heading no. 0812, dried"
+},
+"090111": {
+"usd": 4221.0,
+"low": 3648.0,
+"high": 4646.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Coffee; not roasted or decaffeinated"
+},
+"090121": {
+"usd": 12860.0,
+"low": 9776.0,
+"high": 14870.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Coffee; roasted, not decaffeinated"
+},
+"090230": {
+"usd": 11830.0,
+"low": 6923.0,
+"high": 16000.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Tea, black; (fermented) and partly fermented tea, in immediate packings of a content not exceeding 3kg"
+},
+"090240": {
+"usd": 3061.0,
+"low": 2191.0,
+"high": 3599.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Tea, black; (fermented) and partly fermented tea, in immediate packings of a content exceeding 3kg"
+},
+"090421": {
+"usd": 3732.0,
+"low": 2594.0,
+"high": 4849.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Spices; fruits of the genus Capsicum or Pimenta, dried, neither crushed nor ground"
+},
+"091030": {
+"usd": 2085.0,
+"low": 1266.0,
+"high": 2918.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Spices; turmeric (curcuma)"
+},
+"091099": {
+"usd": 2716.0,
+"low": 2029.0,
+"high": 4572.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Spices; n.e.c. in heading no. 0910"
+},
+"100199": {
+"usd": 301.4,
+"low": 271.3,
+"high": 353.9,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Cereals; wheat and meslin, other than durum wheat, other than seed"
+},
+"100390": {
+"usd": 290.0,
+"low": 262.1,
+"high": 320.7,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Cereals; barley, other than seed"
+},
+"100590": {
+"usd": 278.0,
+"low": 256.5,
+"high": 343.1,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cereals; maize (corn), other than seed"
+},
+"100620": {
+"usd": 1173.0,
+"low": 953.3,
+"high": 1284.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Cereals; husked (brown) rice"
+},
+"100630": {
+"usd": 1074.0,
+"low": 848.0,
+"high": 1197.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cereals; rice, semi-milled or wholly milled, whether or not polished or glazed"
+},
+"110100": {
+"usd": 604.1,
+"low": 560.3,
+"high": 762.8,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Wheat or meslin flour"
+},
+"110311": {
+"usd": 712.6,
+"low": 646.5,
+"high": 1273.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cereal groats and meal; of wheat"
+},
+"110710": {
+"usd": 814.2,
+"low": 650.7,
+"high": 922.9,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Malt; not roasted"
+},
+"110811": {
+"usd": 722.1,
+"low": 556.5,
+"high": 870.9,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Starch; wheat"
+},
+"110812": {
+"usd": 1000.0,
+"low": 640.1,
+"high": 1693.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Starch; maize (corn) starch"
+},
+"120190": {
+"usd": 579.9,
+"low": 497.4,
+"high": 668.2,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Soya beans; other than seed, whether or not broken"
+},
+"120242": {
+"usd": 1731.0,
+"low": 1215.0,
+"high": 1862.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Ground-nuts; other than seed, not roasted or otherwise cooked, shelled, whether or not broken,"
+},
+"120510": {
+"usd": 580.1,
+"low": 502.9,
+"high": 719.3,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Oil seeds; low erucic acid rape or colza seeds, whether or not broken"
+},
+"120600": {
+"usd": 722.9,
+"low": 637.4,
+"high": 1550.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Oil seeds; sunflower seeds, whether or not broken"
+},
+"120740": {
+"usd": 1946.0,
+"low": 1642.0,
+"high": 2494.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Oil seeds; sesamum seeds, whether or not broken"
+},
+"121020": {
+"usd": 18040.0,
+"low": 12410.0,
+"high": 22390.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Hop cones; ground, powdered or in the form of pellets; lupulin"
+},
+"121190": {
+"usd": 6251.0,
+"low": 2392.0,
+"high": 7351.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plants and parts (including seeds and fruits) n.e.c. in heading no. 1211, of a kind used primarily in perfumery, in pharmacy or for insecticidal, fungicidal or similar purposes, fresh, chilled, frozen or dried, whether or not cut, crushed or powdered"
+},
+"121221": {
+"usd": 10250.0,
+"low": 5786.0,
+"high": 13290.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Seaweeds and other algae; fit for human consumption, fresh, chilled, frozen or dried, whether or not ground"
+},
+"121410": {
+"usd": 363.4,
+"low": 291.1,
+"high": 438.7,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Lucerne (alfalfa) meal and pellets"
+},
+"121490": {
+"usd": 418.1,
+"low": 357.8,
+"high": 497.8,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Forage products including swedes, mangolds, fodder roots, hay, sainfoin, clover, forage kale, lupines, vetches etc., pelletised or otherwise"
+},
+"130190": {
+"usd": 5788.0,
+"low": 3477.0,
+"high": 13130.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Natural gums, resins, gum-resins and oleoresins, n.e.c. in heading no. 1301"
+},
+"130219": {
+"usd": 9538.0,
+"low": 3927.0,
+"high": 33760.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable saps and extracts; n.e.c. in item no. 1302.1"
+},
+"130220": {
+"usd": 14750.0,
+"low": 11160.0,
+"high": 16660.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Pectic substances; pectinates and pectates"
+},
+"130231": {
+"usd": 18520.0,
+"low": 14490.0,
+"high": 23050.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Mucilages and thickeners; agar-agar, whether or not modified, derived from vegetable products"
+},
+"130232": {
+"usd": 3277.0,
+"low": 2886.0,
+"high": 4651.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Mucilages and thickeners; whether or not modified, derived from locust beans, locust bean seeds or guar seeds"
+},
+"150290": {
+"usd": 1467.0,
+"low": 810.0,
+"high": 1907.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Fats of bovine animals, sheep or goats; excluding tallow, and other than those of heading 1503"
+},
+"150710": {
+"usd": 1132.0,
+"low": 964.6,
+"high": 1164.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable oils; soya-bean oil and its fractions, crude, whether or not degummed, not chemically modified"
+},
+"150920": {
+"usd": 6637.0,
+"low": 5478.0,
+"high": 8942.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable oils; olive oil and its fractions, extra virgin olive oil, whether or not refined, but not chemically modified"
+},
+"150990": {
+"usd": 6533.0,
+"low": 4956.0,
+"high": 7466.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable oils; olive oil and its fractions, other than virgin, whether or not refined, but not chemically modified"
+},
+"151190": {
+"usd": 1093.0,
+"low": 986.3,
+"high": 1261.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable oils; palm oil and its fractions, other than crude, whether or not refined, but not chemically modified"
+},
+"151211": {
+"usd": 1085.0,
+"low": 1013.0,
+"high": 1182.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable oils; sunflower seed or safflower oil and their fractions, crude, not chemically modified"
+},
+"151219": {
+"usd": 1425.0,
+"low": 1271.0,
+"high": 1672.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable oils; sunflower seed or safflower oil and their fractions, other than crude, whether or not refined, but not chemically modified"
+},
+"151321": {
+"usd": 1248.0,
+"low": 1172.0,
+"high": 1443.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable oils; palm kernel or babassu oil and their fractions, crude, not chemically modified"
+},
+"151411": {
+"usd": 1136.0,
+"low": 1091.0,
+"high": 1431.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable oils; low erucic acid rape or colza oil and its fractions, crude"
+},
+"151521": {
+"usd": 1156.0,
+"low": 958.9,
+"high": 1360.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable oils; maize (corn) oil and its fractions, crude, not chemically modified"
+},
+"151590": {
+"usd": 4571.0,
+"low": 2521.0,
+"high": 5430.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fixed vegetable fats and oils and their fractions n.e.c. in heading 1515; other than linseed, maize (corn), castor, sesame, microbial oils, whether or not refined, but not chemically modified"
+},
+"151710": {
+"usd": 1995.0,
+"low": 1725.0,
+"high": 2253.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Margarine; excluding liquid margarine"
+},
+"151790": {
+"usd": 2206.0,
+"low": 1868.0,
+"high": 2346.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Edible mixtures or preparations of animal, vegetable or microbial fats or oils or of fractions of different fats or oils of this Chapter, n.e.c. in heading 1517, other than edible fats and oils or their fractions of heading 15.16"
+},
+"151800": {
+"usd": 1192.0,
+"low": 1042.0,
+"high": 1952.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Animal, vegetable or microbial fats, oils and their fractions; boiled, oxidised, dehydrated or otherwise chemically modified, excluding those of heading no. 1516, inedible mixtures or preparations of fats, oils or their fractions, n.e.c. in chapter 15"
+},
+"160232": {
+"usd": 4706.0,
+"low": 3870.0,
+"high": 5333.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Meat preparations; of the poultry of heading no. 0105, (i.e. of fowls of the species Gallus domesticus)"
+},
+"160414": {
+"usd": 5208.0,
+"low": 3586.0,
+"high": 5571.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Fish preparations; tunas, skipjack tuna and bonito (Sarda spp.), prepared or preserved, whole or in pieces (but not minced)"
+},
+"160420": {
+"usd": 4953.0,
+"low": 4257.0,
+"high": 5617.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fish preparations; fish minced or in forms n.e.c. in heading no. 1604, prepared or preserved"
+},
+"170114": {
+"usd": 771.9,
+"low": 653.3,
+"high": 1065.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Sugars; cane sugar, raw, in solid form, other than as specified in Subheading Note 2 to this chapter, not containing added flavouring or colouring matter"
+},
+"170199": {
+"usd": 776.8,
+"low": 674.0,
+"high": 925.2,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Sugars; sucrose, chemically pure, in solid form, not containing added flavouring or colouring matter"
+},
+"170211": {
+"usd": 1947.0,
+"low": 1463.0,
+"high": 3093.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Sugars; lactose and lactose syrup, containing by weight 99% or more lactose, expressed as anhydrous lactose, calculated on the dry matter"
+},
+"170230": {
+"usd": 848.2,
+"low": 726.5,
+"high": 1116.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Sugars; glucose and glucose syrup, not containing fructose or containing in the dry state less than 20% by weight of fructose, the syrup not containing added flavouring or colouring matter"
+},
+"170290": {
+"usd": 1658.0,
+"low": 1341.0,
+"high": 2320.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sugars; n.e.c. in heading no. 1702, including invert sugar and other sugar and sugar syrup blends containing, in the dry state, 50% by weight of fructose"
+},
+"170310": {
+"usd": 293.0,
+"low": 275.1,
+"high": 330.2,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Sugars; molasses, from sugar cane, resulting from the extraction or refining of sugar"
+},
+"170410": {
+"usd": 5078.0,
+"low": 4077.0,
+"high": 6365.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sugar confectionery; chewing gum, whether or not sugar-coated, not containing cocoa"
+},
+"170490": {
+"usd": 4706.0,
+"low": 3728.0,
+"high": 5061.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sugar confectionery; (excluding chewing gum, including white chocolate), not containing cocoa"
+},
+"180310": {
+"usd": 5068.0,
+"low": 4314.0,
+"high": 8100.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cocoa; paste, not defatted"
+},
+"180632": {
+"usd": 7614.0,
+"low": 6588.0,
+"high": 8742.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Chocolate and other food preparations containing cocoa; in blocks, slabs or bars, (not filled), weighing 2kg or less"
+},
+"190110": {
+"usd": 7921.0,
+"low": 6326.0,
+"high": 12960.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; of flour, meal, starch, malt extract or milk products, suitable for infants or young children, put up for retail sale"
+},
+"190120": {
+"usd": 2786.0,
+"low": 2490.0,
+"high": 2886.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; mixes and doughs for the preparation of bread, pastry, cakes, biscuits and other bakers' wares"
+},
+"190190": {
+"usd": 2868.0,
+"low": 2440.0,
+"high": 3116.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; of flour, meal, starch, malt extract or milk products, for uses n.e.c. in heading no. 1901"
+},
+"190219": {
+"usd": 1714.0,
+"low": 1220.0,
+"high": 2089.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; pasta, uncooked (excluding that containing eggs), not stuffed or otherwise prepared"
+},
+"190230": {
+"usd": 2941.0,
+"low": 2155.0,
+"high": 3235.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; pasta (excluding stuffed), cooked or otherwise prepared"
+},
+"190410": {
+"usd": 3917.0,
+"low": 3389.0,
+"high": 4227.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; obtained by the swelling or roasting of cereals or cereal products"
+},
+"190531": {
+"usd": 3556.0,
+"low": 3168.0,
+"high": 4371.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; sweet biscuits, whether or not containing cocoa"
+},
+"190532": {
+"usd": 5026.0,
+"low": 3607.0,
+"high": 5658.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; waffles and wafers, whether or not containing cocoa"
+},
+"190590": {
+"usd": 3320.0,
+"low": 2838.0,
+"high": 4458.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; bakers' wares n.e.c. in heading no. 1605, whether or not containing cocoa; communion wafers, empty cachets suitable for pharmaceutical use, sealing wafers, rice papers and similar products"
+},
+"200110": {
+"usd": 1317.0,
+"low": 1188.0,
+"high": 1419.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable preparations; cucumbers and gherkins, prepared or preserved by vinegar or acetic acid"
+},
+"200290": {
+"usd": 1465.0,
+"low": 1313.0,
+"high": 1640.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable preparations; tomatoes, (other than whole or in pieces), prepared or preserved otherwise than by vinegar or acetic acid"
+},
+"200410": {
+"usd": 1470.0,
+"low": 1301.0,
+"high": 1540.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable preparations; potatoes, prepared or preserved otherwise than by vinegar or acetic acid, frozen"
+},
+"200520": {
+"usd": 4234.0,
+"low": 2576.0,
+"high": 5411.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable preparations; potatoes, prepared or preserved otherwise than by vinegar or acetic acid, not frozen"
+},
+"200559": {
+"usd": 1352.0,
+"low": 1042.0,
+"high": 1474.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable preparations; beans, (not shelled), prepared or preserved otherwise than by vinegar or acetic acid, not frozen"
+},
+"200799": {
+"usd": 2637.0,
+"low": 2379.0,
+"high": 2994.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Jams, fruit jellies, marmalades, purees and pastes; of fruit or nuts n.e.c. in heading no. 2007, cooked preparations (excluding homogenised), whether or not containing added sugar or other sweetening matter"
+},
+"200811": {
+"usd": 3336.0,
+"low": 3044.0,
+"high": 3792.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Nuts; ground-nuts, whether or not containing added sugar, other sweetening matter or spirit"
+},
+"200819": {
+"usd": 6113.0,
+"low": 3914.0,
+"high": 7634.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Nuts and other seeds; whether or not containing added sugar, other sweetening matter or spirit (excluding ground-nuts except in mixtures)"
+},
+"200870": {
+"usd": 1678.0,
+"low": 1444.0,
+"high": 1774.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fruit; peaches, including nectarines, prepared or preserved in ways n.e.c. in heading no. 2007 and 2008, whether or not containing added sugar, other sweetening matter or spirit"
+},
+"200899": {
+"usd": 2375.0,
+"low": 1591.0,
+"high": 2866.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fruit, nuts and other edible parts of plants; prepared or preserved, whether or not containing added sugar, other sweetening matter or spirit, n.e.c. in heading no. 2008"
+},
+"200911": {
+"usd": 2457.0,
+"low": 1725.0,
+"high": 3711.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Juice; orange, frozen, unfermented, (not containing added spirit), whether or not containing added sugar or other sweetening matter"
+},
+"200912": {
+"usd": 879.2,
+"low": 707.3,
+"high": 1110.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Juice; orange, not frozen, of a Brix value not exceeding 20, unfermented, not containing added spirit, whether or not containing added sugar or other sweetening matter"
+},
+"200989": {
+"usd": 1781.0,
+"low": 1162.0,
+"high": 3344.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Juice; of any single fruit, nut or vegetable n.e.c. in heading no. 2009, unfermented, not containing added spirit, whether or not containing added sugar or other sweetening matter"
+},
+"210111": {
+"usd": 12180.0,
+"low": 9633.0,
+"high": 13240.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Extracts, essences and concentrates; of coffee, and preparations with a basis of these extracts, essences or concentrates or with a basis of coffee"
+},
+"210210": {
+"usd": 3454.0,
+"low": 3132.0,
+"high": 4737.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Yeasts; active"
+},
+"210320": {
+"usd": 1941.0,
+"low": 1578.0,
+"high": 2030.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sauces; tomato ketchup and other tomato sauces"
+},
+"210390": {
+"usd": 2930.0,
+"low": 2832.0,
+"high": 3385.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sauces and preparations therefor; mixed condiments and mixed seasonings"
+},
+"210410": {
+"usd": 3205.0,
+"low": 2908.0,
+"high": 3909.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Soups and broths and preparations therefor"
+},
+"210500": {
+"usd": 4360.0,
+"low": 3474.0,
+"high": 4816.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Ice cream and other edible ice; whether or not containing cocoa"
+},
+"210690": {
+"usd": 6119.0,
+"low": 4506.0,
+"high": 7851.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Food preparations; n.e.c. in item no. 2106.10"
+},
+"220110": {
+"usd": 712.2,
+"low": 291.1,
+"high": 977.9,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Waters; mineral and aerated, including natural or artificial, (not containing added sugar or other sweetening matter nor flavoured)"
+},
+"220190": {
+"usd": 567.9,
+"low": 236.2,
+"high": 710.7,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Waters; other than mineral and aerated, (not containing added sugar or other sweetening matter nor flavoured), ice and snow"
+},
+"220210": {
+"usd": 1008.0,
+"low": 792.2,
+"high": 1238.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Waters; including mineral and aerated, containing added sugar or other sweetening matter or flavoured"
+},
+"220291": {
+"usd": 994.5,
+"low": 751.4,
+"high": 1249.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Non-alcoholic beverages; non-alcoholic beer"
+},
+"220299": {
+"usd": 1321.0,
+"low": 1091.0,
+"high": 1746.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Non-alcoholic beverages; other than non-alcoholic beer, n.e.c. in item no. 2202.10, not including fruit, nut or vegetable juices of heading no. 2009"
+},
+"220710": {
+"usd": 1191.0,
+"low": 884.6,
+"high": 1716.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Undenatured ethyl alcohol; of an alcoholic strength by volume of 80% vol. or higher"
+},
+"220720": {
+"usd": 981.7,
+"low": 810.9,
+"high": 1287.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Ethyl alcohol and other spirits; denatured, of any strength"
+},
+"220900": {
+"usd": 1363.0,
+"low": 922.7,
+"high": 1653.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vinegar and substitutes for vinegar; obtained from acetic acid"
+},
+"230110": {
+"usd": 866.7,
+"low": 769.2,
+"high": 1066.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Flours, meals and pellets; of meat or meat offal, greaves"
+},
+"230120": {
+"usd": 1661.0,
+"low": 1538.0,
+"high": 1942.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Flours, meals and pellets; of fish or of crustaceans, molluscs or other aquatic invertebrates"
+},
+"230230": {
+"usd": 229.9,
+"low": 198.9,
+"high": 265.4,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Bran, sharps and other residues; of wheat, whether or not in the form of pellets, derived from the sifting, milling or other workings thereof"
+},
+"230400": {
+"usd": 557.2,
+"low": 468.4,
+"high": 583.9,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Oil-cake and other solid residues; whether or not ground or in the form of pellets, resulting from the extraction of soya-bean oil"
+},
+"230641": {
+"usd": 355.6,
+"low": 315.1,
+"high": 411.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Oil-cake and other solid residues; whether or not ground or in the form of pellets, resulting from the extraction of low erucic acid rape or colza seed oils"
+},
+"230910": {
+"usd": 2655.0,
+"low": 2364.0,
+"high": 3009.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Dog or cat food; put up for retail sale, used in animal feeding"
+},
+"230990": {
+"usd": 1430.0,
+"low": 847.5,
+"high": 1804.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Dog or cat food; (not put up for retail sale), used in animal feeding"
+},
+"250100": {
+"usd": 119.5,
+"low": 48.96,
+"high": 155.5,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Salt (including table salt and denatured salt); pure sodium chloride whether or not in aqueous solution; sea water"
+},
+"250300": {
+"usd": 218.3,
+"low": 126.9,
+"high": 299.1,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Sulphur of all kinds; other than sublimed, precipitated and colloidal sulphur"
+},
+"250410": {
+"usd": 1116.0,
+"low": 760.7,
+"high": 1466.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Graphite; natural, in powder or in flakes"
+},
+"250510": {
+"usd": 66.47,
+"low": 57.03,
+"high": 119.5,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Sands; natural, silica and quartz sands, whether or not coloured"
+},
+"250590": {
+"usd": 115.0,
+"low": 27.86,
+"high": 404.5,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Sands; natural, (other than silica and quartz sands), whether or not coloured, (other than metal-bearing sands of chapter 26)"
+},
+"250610": {
+"usd": 380.5,
+"low": 200.3,
+"high": 658.8,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Quartz; other than natural sands"
+},
+"250700": {
+"usd": 243.4,
+"low": 195.4,
+"high": 339.8,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Kaolin and other kaolinic clays; whether or not calcined"
+},
+"250810": {
+"usd": 227.5,
+"low": 157.7,
+"high": 334.2,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Clays (excluding expanded clays of heading no. 6806); bentonite, whether or not calcined"
+},
+"251010": {
+"usd": 150.1,
+"low": 129.3,
+"high": 232.2,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Natural calcium phosphates, natural aluminium calcium phosphates and phosphatic chalk; unground"
+},
+"251020": {
+"usd": 263.7,
+"low": 128.6,
+"high": 639.4,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Natural calcium phosphates, natural aluminium calcium phosphates and phosphatic chalk; ground"
+},
+"251110": {
+"usd": 154.0,
+"low": 121.9,
+"high": 372.1,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Barium sulphate (barytes); natural"
+},
+"251120": {
+"usd": 879.9,
+"low": 659.8,
+"high": 1692.0,
+"n": 8,
+"years": [
+2023,
+2024
+],
+"text": "Barium carbonate (witherite); natural, whether or not calcined, other than barium oxide of heading no. 2816"
+},
+"251200": {
+"usd": 935.4,
+"low": 729.1,
+"high": 1260.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Siliceous fossil meals (e.g. kieselguhr, tripolite and diatomite) and similar siliceous earths; whether or not calcined, of an apparent specific gravity of 1 or less"
+},
+"251512": {
+"usd": 403.1,
+"low": 273.4,
+"high": 540.4,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Marble and travertine; merely cut, by sawing or otherwise, into blocks or slabs of a rectangular (including square) shape, having a specific gravity of 2.5 or more"
+},
+"251611": {
+"usd": 244.6,
+"low": 143.1,
+"high": 364.1,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Granite; crude or roughly trimmed"
+},
+"251710": {
+"usd": 22.7,
+"low": 20.56,
+"high": 44.66,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Pebbles, gravel, broken or crushed stone; of a kind commonly used for concrete aggregates, for road metalling or for railway or other ballast, shingle and flint, whether or not heat-treated"
+},
+"251820": {
+"usd": 293.7,
+"low": 241.2,
+"high": 568.7,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Dolomite, calcined or sintered; including dolomite roughly trimmed, or merely cut by sawing or otherwise into blocks or slabs of rectangular (including square) shape"
+},
+"251910": {
+"usd": 518.0,
+"low": 162.3,
+"high": 953.8,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Magnesium carbonate (magnesite); natural"
+},
+"251990": {
+"usd": 572.2,
+"low": 429.5,
+"high": 741.6,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Magnesia, fused or dead-burned (sintered); whether or not containing small quantities of other oxides added before sintering, other magnesium oxide, whether or not pure, (not natural magnesium carbonate)"
+},
+"252010": {
+"usd": 41.85,
+"low": 24.63,
+"high": 57.1,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Gypsum; anhydrite"
+},
+"252020": {
+"usd": 232.6,
+"low": 96.27,
+"high": 571.4,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plasters; (consisting of calcined gypsum or calcium sulphate), whether or not coloured, with or without small quantities of accelerators or retarders"
+},
+"252210": {
+"usd": 164.7,
+"low": 122.7,
+"high": 299.4,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Quicklime; excluding calcium oxide and hydroxide of heading no. 2825"
+},
+"252220": {
+"usd": 276.9,
+"low": 245.2,
+"high": 319.5,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Slaked lime; excluding calcium oxide and hydroxide of heading no. 2825"
+},
+"252310": {
+"usd": 71.38,
+"low": 44.11,
+"high": 106.1,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Cement clinkers (whether or not coloured)"
+},
+"252321": {
+"usd": 125.9,
+"low": 107.2,
+"high": 161.1,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Cement; portland, white, whether or not artificially coloured"
+},
+"252329": {
+"usd": 92.24,
+"low": 60.93,
+"high": 110.3,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Cement; portland, other than white, whether or not artificially coloured"
+},
+"252520": {
+"usd": 1058.0,
+"low": 624.9,
+"high": 1480.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Mica; powder"
+},
+"252610": {
+"usd": 303.9,
+"low": 196.4,
+"high": 387.9,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Steatite; natural, (not crushed or powdered), whether or not roughly trimmed or merely cut, by sawing or otherwise, into blocks or slabs of a rectangular (including square) shape; talc"
+},
+"252620": {
+"usd": 550.0,
+"low": 451.6,
+"high": 700.8,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Steatite; natural, crushed, powdered, whether or not roughly trimmed or merely cut, by sawing or otherwise, into blocks or slabs of a rectangular (including square) shape; talc"
+},
+"252910": {
+"usd": 117.7,
+"low": 79.88,
+"high": 205.9,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Feldspar"
+},
+"252922": {
+"usd": 533.5,
+"low": 441.5,
+"high": 616.1,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Fluorspar; containing by weight more than 97% of calcium fluoride"
+},
+"253010": {
+"usd": 188.5,
+"low": 137.3,
+"high": 376.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vermiculite, perlite and chlorites; unexpanded"
+},
+"253090": {
+"usd": 448.5,
+"low": 192.0,
+"high": 618.7,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Mineral substances; n.e.c. in chapter 25"
+},
+"260111": {
+"usd": 107.1,
+"low": 95.84,
+"high": 113.4,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Iron ores and concentrates; non-agglomerated"
+},
+"260112": {
+"usd": 158.8,
+"low": 143.5,
+"high": 172.3,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Iron ores and concentrates; agglomerated (excluding roasted iron pyrites)"
+},
+"260200": {
+"usd": 299.0,
+"low": 174.9,
+"high": 767.8,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Manganese ores and concentrates, including ferruginous manganese ores and concentrates with a manganese content of 20% or more, calculated on the dry weight"
+},
+"260300": {
+"usd": 2287.0,
+"low": 608.1,
+"high": 2969.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Copper ores and concentrates"
+},
+"260400": {
+"usd": 1979.0,
+"low": 190.5,
+"high": 4159.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Nickel ores and concentrates"
+},
+"260600": {
+"usd": 298.8,
+"low": 68.46,
+"high": 487.2,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium ores and concentrates"
+},
+"260700": {
+"usd": 1571.0,
+"low": 827.6,
+"high": 2088.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Lead ores and concentrates"
+},
+"260800": {
+"usd": 958.1,
+"low": 505.6,
+"high": 1115.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Zinc ores and concentrates"
+},
+"261000": {
+"usd": 378.1,
+"low": 345.7,
+"high": 437.4,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Chromium ores and concentrates"
+},
+"261400": {
+"usd": 757.6,
+"low": 566.5,
+"high": 1461.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Titanium ores and concentrates"
+},
+"261510": {
+"usd": 2028.0,
+"low": 1869.0,
+"high": 2186.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Zirconium ores and concentrates"
+},
+"261710": {
+"usd": 5356.0,
+"low": 4471.0,
+"high": 13610.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Antimony ores and concentrates"
+},
+"261800": {
+"usd": 47.81,
+"low": 25.04,
+"high": 66.57,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Slag, granulated (slag sand); from the manufacture or iron or steel"
+},
+"262099": {
+"usd": 1018.0,
+"low": 469.7,
+"high": 2533.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Slag, ash and residues; (not from the manufacture of iron or steel), containing mainly metals or their compounds, n.e.c. in heading no. 2620"
+},
+"270112": {
+"usd": 215.9,
+"low": 135.1,
+"high": 257.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Coal; bituminous, whether or not pulverised, but not agglomerated"
+},
+"270400": {
+"usd": 347.1,
+"low": 312.7,
+"high": 425.5,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Coke and semi-coke; of coal, lignite or peat, whether or not agglomerated; retort carbon"
+},
+"270810": {
+"usd": 1050.0,
+"low": 847.5,
+"high": 1390.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Pitch; obtained from coal tar or from other mineral tars"
+},
+"270900": {
+"usd": 612.4,
+"low": 586.0,
+"high": 628.1,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Oils; petroleum oils and oils obtained from bituminous minerals, crude"
+},
+"271012": {
+"usd": 752.3,
+"low": 670.2,
+"high": 811.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum oils and oils from bituminous minerals, not containing biodiesel, not crude, not waste oils; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; light oils and preparations"
+},
+"271019": {
+"usd": 795.1,
+"low": 621.7,
+"high": 897.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum oils and oils from bituminous minerals, not containing biodiesel, not crude, not waste oils; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals; not light oils and preparations"
+},
+"271020": {
+"usd": 1003.0,
+"low": 799.3,
+"high": 3360.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum oils and oils from bituminous minerals, containing biodiesel, not crude, not waste oils; preparations n.e.c, containing by weight 70% or more of petroleum oils or oils from bituminous minerals"
+},
+"271111": {
+"usd": 635.9,
+"low": 575.4,
+"high": 695.5,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum gases and other gaseous hydrocarbons; liquefied, natural gas"
+},
+"271112": {
+"usd": 632.5,
+"low": 583.0,
+"high": 649.1,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum gases and other gaseous hydrocarbons; liquefied, propane"
+},
+"271113": {
+"usd": 688.3,
+"low": 601.9,
+"high": 1152.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum gases and other gaseous hydrocarbons; liquefied, butanes"
+},
+"271119": {
+"usd": 669.4,
+"low": 646.0,
+"high": 756.6,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum gases and other gaseous hydrocarbons; liquefied, n.e.c. in heading no. 2711"
+},
+"271121": {
+"usd": 671.1,
+"low": 565.0,
+"high": 729.2,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum gases and other gaseous hydrocarbons; in gaseous state, natural gas"
+},
+"271129": {
+"usd": 4108.0,
+"low": 1043.0,
+"high": 16990.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum gases and other gaseous hydrocarbons; in gaseous state, other than natural gas"
+},
+"271220": {
+"usd": 1752.0,
+"low": 1488.0,
+"high": 2305.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Paraffin wax; containing by weight less than 0.75% of oil, obtained by synthesis or by other processes, whether or not coloured"
+},
+"271311": {
+"usd": 167.2,
+"low": 137.6,
+"high": 221.2,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum coke; (not calcined), obtained from bituminous minerals"
+},
+"271312": {
+"usd": 572.6,
+"low": 476.8,
+"high": 670.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum coke; calcined, obtained from bituminous minerals"
+},
+"271320": {
+"usd": 448.1,
+"low": 409.1,
+"high": 504.8,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Petroleum bitumen; obtained from bituminous minerals"
+},
+"271490": {
+"usd": 648.1,
+"low": 387.4,
+"high": 941.5,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Bitumen and asphalt, natural; asphaltites and asphaltic rock"
+},
+"271500": {
+"usd": 849.6,
+"low": 513.2,
+"high": 1609.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Bituminous mixtures based on natural asphalt, on natural bitumen, on petroleum bitumen, on mineral tar or on mineral tar pitch (e.g. bituminous mastics, cut-backs)"
+},
+"280110": {
+"usd": 753.3,
+"low": 439.9,
+"high": 3444.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Chlorine"
+},
+"280120": {
+"usd": 65630.0,
+"low": 61770.0,
+"high": 69050.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iodine"
+},
+"280130": {
+"usd": 5163.0,
+"low": 3769.0,
+"high": 9407.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Fluorine; bromine"
+},
+"280300": {
+"usd": 1729.0,
+"low": 1442.0,
+"high": 1909.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Carbon; carbon blacks and other forms of carbon n.e.c."
+},
+"280410": {
+"usd": 11510.0,
+"low": 3341.0,
+"high": 15310.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Hydrogen"
+},
+"280421": {
+"usd": 543.0,
+"low": 385.5,
+"high": 733.7,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Gases, rare; argon"
+},
+"280429": {
+"usd": 94890.0,
+"low": 23980.0,
+"high": 108800.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Gases, rare; other than argon"
+},
+"280430": {
+"usd": 210.2,
+"low": 134.4,
+"high": 624.7,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Nitrogen"
+},
+"280440": {
+"usd": 242.5,
+"low": 128.4,
+"high": 1125.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Oxygen"
+},
+"280469": {
+"usd": 2846.0,
+"low": 2466.0,
+"high": 3358.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Silicon; containing by weight less than 99.99% of silicon"
+},
+"280470": {
+"usd": 4725.0,
+"low": 4392.0,
+"high": 7536.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Phosphorus"
+},
+"280530": {
+"usd": 26240.0,
+"low": 12060.0,
+"high": 58510.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Earth-metals, rare; scandium and yttrium, whether or not intermixed or interalloyed"
+},
+"280610": {
+"usd": 225.7,
+"low": 164.1,
+"high": 869.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Hydrogen chloride (hydrochloric acid)"
+},
+"280700": {
+"usd": 138.5,
+"low": 87.58,
+"high": 162.5,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Sulphuric acid; oleum"
+},
+"280800": {
+"usd": 453.9,
+"low": 242.2,
+"high": 1059.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Nitric acid; sulphonitric acids"
+},
+"280920": {
+"usd": 1077.0,
+"low": 907.8,
+"high": 1361.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Phosphoric acid and polyphosphoric acids"
+},
+"281000": {
+"usd": 1120.0,
+"low": 991.2,
+"high": 1223.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Oxides of boron; boric acids"
+},
+"281111": {
+"usd": 2414.0,
+"low": 1732.0,
+"high": 2746.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Hydrogen fluoride (hydrofluoric acid)"
+},
+"281121": {
+"usd": 233.9,
+"low": 169.6,
+"high": 664.3,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Carbon dioxide"
+},
+"281122": {
+"usd": 2047.0,
+"low": 546.0,
+"high": 2508.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Silicon dioxide"
+},
+"281129": {
+"usd": 2551.0,
+"low": 1905.0,
+"high": 4286.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Inorganic oxygen compounds; of non-metals, n.e.c. in item no. 2811.2"
+},
+"281212": {
+"usd": 2868.0,
+"low": 2391.0,
+"high": 7093.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Phosphorus oxychloride"
+},
+"281213": {
+"usd": 2112.0,
+"low": 1532.0,
+"high": 2676.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Phosphorus trichloride"
+},
+"281217": {
+"usd": 1363.0,
+"low": 1164.0,
+"high": 1697.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Thionyl chloride"
+},
+"281310": {
+"usd": 919.4,
+"low": 681.2,
+"high": 1198.0,
+"n": 9,
+"years": [
+2023,
+2024
+],
+"text": "Carbon disulphide"
+},
+"281410": {
+"usd": 588.8,
+"low": 501.1,
+"high": 769.6,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Ammonia; anhydrous"
+},
+"281420": {
+"usd": 689.2,
+"low": 393.3,
+"high": 2187.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Ammonia; in aqueous solution"
+},
+"281511": {
+"usd": 808.8,
+"low": 679.0,
+"high": 1058.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Sodium hydroxide (caustic soda); solid"
+},
+"281520": {
+"usd": 1226.0,
+"low": 910.2,
+"high": 1471.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Potassium hydroxide (caustic potash)"
+},
+"281610": {
+"usd": 1655.0,
+"low": 772.0,
+"high": 2127.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Hydroxide and peroxide of magnesium"
+},
+"281700": {
+"usd": 2941.0,
+"low": 2391.0,
+"high": 3066.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Zinc; oxide and peroxide"
+},
+"281810": {
+"usd": 1205.0,
+"low": 989.5,
+"high": 1562.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium oxide; artificial corundum"
+},
+"281820": {
+"usd": 532.7,
+"low": 451.4,
+"high": 924.7,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium oxide; other than artificial corundum"
+},
+"281830": {
+"usd": 641.1,
+"low": 550.0,
+"high": 887.3,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium hydroxide"
+},
+"281990": {
+"usd": 5655.0,
+"low": 5268.0,
+"high": 6573.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Chromium oxides and hydroxides; excluding chromium trioxide"
+},
+"282010": {
+"usd": 2318.0,
+"low": 1621.0,
+"high": 2605.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Manganese dioxide"
+},
+"282110": {
+"usd": 1099.0,
+"low": 978.7,
+"high": 1502.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Iron oxides and hydroxides"
+},
+"282410": {
+"usd": 4093.0,
+"low": 2481.0,
+"high": 5794.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Lead; lead monoxide (litharge, massicot)"
+},
+"282510": {
+"usd": 4220.0,
+"low": 2785.0,
+"high": 6259.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Hydrazine and hydroxylamine and their inorganic salts"
+},
+"282520": {
+"usd": 17010.0,
+"low": 12900.0,
+"high": 46820.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Lithium oxide and hydroxide"
+},
+"282612": {
+"usd": 1690.0,
+"low": 1499.0,
+"high": 2387.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Fluorides; of aluminium"
+},
+"282619": {
+"usd": 4146.0,
+"low": 1979.0,
+"high": 4962.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fluorides; other than of aluminium"
+},
+"282630": {
+"usd": 869.1,
+"low": 276.9,
+"high": 1069.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sodium hexafluoroaluminate (synthetic cryolite)"
+},
+"282710": {
+"usd": 595.6,
+"low": 432.4,
+"high": 2307.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Chlorides; of ammonium"
+},
+"282720": {
+"usd": 560.4,
+"low": 336.7,
+"high": 1042.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Chlorides; of calcium"
+},
+"282731": {
+"usd": 563.1,
+"low": 409.3,
+"high": 860.2,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Chlorides; of magnesium"
+},
+"282732": {
+"usd": 734.7,
+"low": 504.1,
+"high": 1025.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Chlorides; of aluminium"
+},
+"282739": {
+"usd": 1025.0,
+"low": 440.5,
+"high": 2248.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Chlorides; other than of ammonium, calcium, magnesium, aluminium and nickel"
+},
+"282741": {
+"usd": 6511.0,
+"low": 6105.0,
+"high": 7756.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Chloride oxides and chloride hydroxides; of copper"
+},
+"282751": {
+"usd": 2728.0,
+"low": 1849.0,
+"high": 3391.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Bromides; of sodium or of potassium"
+},
+"282760": {
+"usd": 53160.0,
+"low": 30960.0,
+"high": 63120.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iodides and iodide oxides"
+},
+"282810": {
+"usd": 2198.0,
+"low": 1909.0,
+"high": 2795.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Hypochlorites; commercial calcium hypochlorite and other calcium hypochlorites"
+},
+"282890": {
+"usd": 717.8,
+"low": 405.8,
+"high": 879.4,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Hypochlorites; n.e.c. in heading no. 2828"
+},
+"282911": {
+"usd": 985.8,
+"low": 823.2,
+"high": 1321.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Chlorates; of sodium"
+},
+"283010": {
+"usd": 717.7,
+"low": 585.1,
+"high": 948.2,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Sulphides; of sodium, whether or not chemically defined"
+},
+"283110": {
+"usd": 2006.0,
+"low": 1441.0,
+"high": 2926.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Dithionites and sulphoxylates; of sodium"
+},
+"283210": {
+"usd": 545.8,
+"low": 496.4,
+"high": 658.5,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Sulphites; of sodium"
+},
+"283220": {
+"usd": 1199.0,
+"low": 686.0,
+"high": 1786.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sulphites; other than of sodium"
+},
+"283230": {
+"usd": 650.7,
+"low": 490.3,
+"high": 1310.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Thiosulphates"
+},
+"283311": {
+"usd": 191.5,
+"low": 119.2,
+"high": 216.2,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Sodium sulphates; disodium sulphate"
+},
+"283321": {
+"usd": 582.5,
+"low": 438.9,
+"high": 951.7,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Sulphates; of magnesium"
+},
+"283322": {
+"usd": 507.5,
+"low": 296.3,
+"high": 1141.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Sulphates; of aluminium"
+},
+"283324": {
+"usd": 5197.0,
+"low": 4301.0,
+"high": 6039.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Sulphates; of nickel"
+},
+"283325": {
+"usd": 2793.0,
+"low": 2471.0,
+"high": 5180.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Sulphates; of copper"
+},
+"283327": {
+"usd": 1233.0,
+"low": 700.0,
+"high": 1756.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Sulphates; of barium"
+},
+"283329": {
+"usd": 846.5,
+"low": 506.6,
+"high": 1822.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Sulphates; n.e.c. in item no. 2833.2"
+},
+"283421": {
+"usd": 1157.0,
+"low": 995.2,
+"high": 1301.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Nitrates; of potassium"
+},
+"283522": {
+"usd": 2925.0,
+"low": 2428.0,
+"high": 3329.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Phosphates; of mono- or disodium, whether or not chemically defined"
+},
+"283525": {
+"usd": 1544.0,
+"low": 876.6,
+"high": 2234.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Phosphates; calcium hydrogenorthophosphate (dicalcium phosphate), whether or not chemically defined"
+},
+"283531": {
+"usd": 1766.0,
+"low": 1301.0,
+"high": 2023.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Polyphosphates; sodium triphosphate (sodium tripolyphosphate), whether or not chemically defined"
+},
+"283620": {
+"usd": 335.9,
+"low": 283.9,
+"high": 417.9,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Carbonates; disodium carbonate"
+},
+"283630": {
+"usd": 426.7,
+"low": 369.9,
+"high": 513.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Carbonates; sodium hydrogen carbonate (sodium bicarbonate)"
+},
+"283650": {
+"usd": 205.4,
+"low": 155.3,
+"high": 449.8,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Carbonates; calcium carbonate"
+},
+"283660": {
+"usd": 679.4,
+"low": 646.1,
+"high": 1414.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Carbonates; barium carbonate"
+},
+"283691": {
+"usd": 17470.0,
+"low": 12800.0,
+"high": 39870.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Carbonates; lithium carbonate"
+},
+"283692": {
+"usd": 1546.0,
+"low": 1324.0,
+"high": 1806.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Carbonates; strontium carbonate"
+},
+"283699": {
+"usd": 1423.0,
+"low": 1025.0,
+"high": 1998.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Carbonates; n.e.c. in heading no. 2836 and other than lithium or strontium"
+},
+"283711": {
+"usd": 2479.0,
+"low": 1867.0,
+"high": 3557.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Cyanides and cyanide oxides; of sodium"
+},
+"283911": {
+"usd": 868.9,
+"low": 600.6,
+"high": 1017.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Silicates; sodium metasilicates"
+},
+"283919": {
+"usd": 538.3,
+"low": 456.0,
+"high": 702.9,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Silicates; of sodium (excluding sodium metasilicates)"
+},
+"284019": {
+"usd": 610.5,
+"low": 519.0,
+"high": 1089.0,
+"n": 8,
+"years": [
+2023,
+2024
+],
+"text": "Borates; disodium tetraborate (refined borax), other than anhydrous"
+},
+"284030": {
+"usd": 1789.0,
+"low": 1604.0,
+"high": 3932.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Peroxoborates (perborates)"
+},
+"284130": {
+"usd": 1589.0,
+"low": 1373.0,
+"high": 1951.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Salts; sodium dichromate"
+},
+"284161": {
+"usd": 3457.0,
+"low": 2697.0,
+"high": 3958.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Salts; of oxometallic or peroxometallic acids, manganites, manganates and permanganates, potassium permanganate"
+},
+"284190": {
+"usd": 6585.0,
+"low": 5507.0,
+"high": 9104.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Salts of oxometallic or peroxometallic acids; n.e.c. in heading no. 2841"
+},
+"284210": {
+"usd": 2790.0,
+"low": 1645.0,
+"high": 4050.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Salts of inorganic acids or peroxoacids, double or complex silicates, including aluminosilicates, whether or not chemically defined, excluding azides"
+},
+"284690": {
+"usd": 16190.0,
+"low": 12060.0,
+"high": 33170.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Compounds, inorganic or organic (excluding cerium), of rare-earth metals, of yttrium, scandium or of mixtures of these metals"
+},
+"284700": {
+"usd": 631.4,
+"low": 536.1,
+"high": 809.2,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Hydrogen peroxide; whether or not solidified with urea"
+},
+"284910": {
+"usd": 1277.0,
+"low": 850.0,
+"high": 1458.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Carbides; of calcium, whether or not chemically defined"
+},
+"284920": {
+"usd": 1422.0,
+"low": 1108.0,
+"high": 1661.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Carbides; of silicon, whether or not chemically defined"
+},
+"284990": {
+"usd": 33140.0,
+"low": 28080.0,
+"high": 37920.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Carbides; whether or not chemically defined, other than of calcium or silicon"
+},
+"285390": {
+"usd": 5054.0,
+"low": 2521.0,
+"high": 8181.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Phosphides, chemically defined or not, not ferrophosphorus; other inorganic compounds n.e.c. (including distilled, conductivity water and water of like purity); liquid air, rare gases removed or not; compressed air; amalgams, not precious metal amalgams"
+},
+"290110": {
+"usd": 1066.0,
+"low": 805.5,
+"high": 1585.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Acyclic hydrocarbons; saturated"
+},
+"290121": {
+"usd": 1058.0,
+"low": 883.5,
+"high": 1325.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Acyclic hydrocarbons; unsaturated, ethylene"
+},
+"290122": {
+"usd": 980.6,
+"low": 863.8,
+"high": 1110.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Acyclic hydrocarbons; unsaturated, propene (propylene)"
+},
+"290123": {
+"usd": 1438.0,
+"low": 1218.0,
+"high": 3143.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Acyclic hydrocarbons; unsaturated, butene (butylene) and isomers thereof"
+},
+"290124": {
+"usd": 1167.0,
+"low": 958.5,
+"high": 2967.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Acyclic hydrocarbons; unsaturated, buta-1,3-diene and isoprene"
+},
+"290129": {
+"usd": 1732.0,
+"low": 1543.0,
+"high": 2152.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Acyclic hydrocarbons; unsaturated, n.e.c. in heading no. 2901"
+},
+"290211": {
+"usd": 1465.0,
+"low": 1231.0,
+"high": 4243.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; cyclohexane"
+},
+"290220": {
+"usd": 1011.0,
+"low": 946.0,
+"high": 1049.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; benzene"
+},
+"290230": {
+"usd": 1040.0,
+"low": 933.1,
+"high": 1111.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; toluene"
+},
+"290241": {
+"usd": 1215.0,
+"low": 1063.0,
+"high": 1368.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; o-xylene"
+},
+"290243": {
+"usd": 1064.0,
+"low": 968.0,
+"high": 1128.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; p-xylene"
+},
+"290244": {
+"usd": 1138.0,
+"low": 976.2,
+"high": 2205.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; mixed xylene isomers"
+},
+"290250": {
+"usd": 1238.0,
+"low": 1127.0,
+"high": 1312.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; styrene"
+},
+"290260": {
+"usd": 1293.0,
+"low": 1032.0,
+"high": 2227.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; ethylbenzene"
+},
+"290270": {
+"usd": 1071.0,
+"low": 804.8,
+"high": 1229.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; cumene"
+},
+"290290": {
+"usd": 2869.0,
+"low": 2027.0,
+"high": 3555.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic hydrocarbons; n.e.c. in heading no. 2902"
+},
+"290312": {
+"usd": 830.2,
+"low": 645.1,
+"high": 963.1,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Saturated chlorinated derivatives of acyclic hydrocarbons; dichloromethane (methylene chloride)"
+},
+"290313": {
+"usd": 733.0,
+"low": 385.4,
+"high": 1685.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Saturated chlorinated derivatives of acyclic hydrocarbons; chloroform (trichloromethane)"
+},
+"290314": {
+"usd": 401.7,
+"low": 143.1,
+"high": 728.5,
+"n": 6,
+"years": [
+2023,
+2024
+],
+"text": "Saturated chlorinated derivatives of acyclic hydrocarbons; carbon tetrachloride"
+},
+"290315": {
+"usd": 6127.0,
+"low": 357.1,
+"high": 27870.0,
+"n": 7,
+"years": [
+2023,
+2024
+],
+"text": "Saturated chlorinated derivatives of acyclic hydrocarbons; ethylene dichloride (ISO) (1,2-dichloroethane)"
+},
+"290321": {
+"usd": 694.7,
+"low": 610.9,
+"high": 3174.0,
+"n": 9,
+"years": [
+2023,
+2024
+],
+"text": "Unsaturated chlorinated derivatives of acyclic hydrocarbons; vinyl chloride (chloroethylene)"
+},
+"290323": {
+"usd": 1483.0,
+"low": 1060.0,
+"high": 1870.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Unsaturated chlorinated derivatives of acyclic hydrocarbons; tetrachloroethylene (perchloroethylene)"
+},
+"290345": {
+"usd": 6010.0,
+"low": 4269.0,
+"high": 17140.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Saturated fluorinated derivatives of acyclic hydrocarbons; 1,1,1,2-tetrafluoroethane (HFC-134a) and 1,1,2,2-tetrafluoroethane (HFC-134)"
+},
+"290369": {
+"usd": 6554.0,
+"low": 5346.0,
+"high": 8711.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Brominated or iodinated derivatives of acyclic hydrocarbons; n.e.c. in item no. 2903.6"
+},
+"290391": {
+"usd": 1529.0,
+"low": 1053.0,
+"high": 3396.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Halogenated derivatives of aromatic hydrocarbons; chlorobenzene, o-dichlorobenzene, and p-dichlorobenzene"
+},
+"290420": {
+"usd": 3126.0,
+"low": 1507.0,
+"high": 6820.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Derivatives of hydrocarbons; containing only nitro or only nitroso groups, whether or not halogenated"
+},
+"290511": {
+"usd": 313.3,
+"low": 298.3,
+"high": 327.8,
+"n": 8,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; saturated monohydric, methanol (methyl alcohol)"
+},
+"290512": {
+"usd": 1356.0,
+"low": 1245.0,
+"high": 1582.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; saturated monohydric, propan-1-ol (propyl alcohol) and propan-2-ol (isopropyl alcohol)"
+},
+"290513": {
+"usd": 1257.0,
+"low": 1072.0,
+"high": 1421.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; saturated monohydric, butan-1-ol (n-butyl alcohol)"
+},
+"290516": {
+"usd": 1543.0,
+"low": 1365.0,
+"high": 1951.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; saturated monohydric, octanol (octyl alcohol) and isomers thereof"
+},
+"290517": {
+"usd": 2189.0,
+"low": 1723.0,
+"high": 2850.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; saturated monohydric, dodecan-1-ol (lauryl alcohol), hexadecan-1-ol (cetyl alcohol) and octadecan-1-ol (stearyl alcohol)"
+},
+"290531": {
+"usd": 561.4,
+"low": 522.3,
+"high": 661.7,
+"n": 10,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; acyclic, diols; ethylene glycol (ethanediol)"
+},
+"290532": {
+"usd": 1358.0,
+"low": 1276.0,
+"high": 1632.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; acyclic, diols; propylene glycol (propane-1, 2-diol)"
+},
+"290541": {
+"usd": 1812.0,
+"low": 1565.0,
+"high": 2191.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; polyhydric, 2-ethyl-2- (hydroxymethyl) propane-1,3-diol (trimethylolpropane)"
+},
+"290542": {
+"usd": 1721.0,
+"low": 1534.0,
+"high": 2187.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; polyhydric, pentaerythritol"
+},
+"290544": {
+"usd": 1396.0,
+"low": 1126.0,
+"high": 1628.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; polyhydric, d-glucitol (sorbitol)"
+},
+"290545": {
+"usd": 1113.0,
+"low": 795.4,
+"high": 1201.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Alcohols; polyhydric, glycerol"
+},
+"290711": {
+"usd": 1291.0,
+"low": 1127.0,
+"high": 1520.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Monophenols; phenol (hydroxybenzene) and its salts"
+},
+"290712": {
+"usd": 3721.0,
+"low": 3149.0,
+"high": 6982.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Monophenols; cresols and their salts"
+},
+"290719": {
+"usd": 4411.0,
+"low": 2857.0,
+"high": 6102.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Monophenols; n.e.c. in item no. 2907.1"
+},
+"290723": {
+"usd": 1510.0,
+"low": 1290.0,
+"high": 1612.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Polyphenols; 4,4'-isopropylidenediphenol (bisphenol A, diphenylolpropane) and its salts"
+},
+"290919": {
+"usd": 1360.0,
+"low": 1016.0,
+"high": 5156.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Ethers; acyclic, and their halogenated, sulphonated, nitrated or nitrosated derivatives, other than diethyl ether"
+},
+"290941": {
+"usd": 830.4,
+"low": 656.0,
+"high": 899.9,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Ether-alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives; 2,2-oxydiethanol (diethylene glycol, digol)"
+},
+"290943": {
+"usd": 1424.0,
+"low": 1313.0,
+"high": 1654.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Ether-alcohols and their halogenated, sulphonated, nitrated or nitrosated derivatives; monobutyl ethers of ethylene glycol or of diethylene glycol"
+},
+"291010": {
+"usd": 3105.0,
+"low": 1417.0,
+"high": 9510.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Epoxides, epoxyalcohols, epoxyphenols and epoxyethers; with a three-membered ring and their halogenated, sulphonated, nitrated or nitrosated derivatives; oxirane (ethylene oxide)"
+},
+"291020": {
+"usd": 1663.0,
+"low": 1418.0,
+"high": 1831.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Epoxides, epoxyalcohols, epoxyphenols and epoxyethers; with a three-membered ring and their halogenated, sulphonated, nitrated or nitrosated derivatives, methyloxirane (propylene oxide)"
+},
+"291030": {
+"usd": 1631.0,
+"low": 1485.0,
+"high": 1837.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Epoxides, epoxyalcohols, epoxyphenols and epoxyethers; with a three-membered ring and their halogenated, sulphonated, nitrated or nitrosated derivatives, 1-chloro-2,3-epoxypropane (epichlorohydrin)"
+},
+"291211": {
+"usd": 649.6,
+"low": 430.0,
+"high": 4525.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Aldehydes; acyclic, without other oxygen function, methanal (formaldehyde)"
+},
+"291212": {
+"usd": 3330.0,
+"low": 1903.0,
+"high": 6630.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Aldehydes; acyclic, without other oxygen function, ethanal (acetaldehyde)"
+},
+"291221": {
+"usd": 5973.0,
+"low": 4592.0,
+"high": 11850.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Aldehydes; cyclic, without other oxygen function, benzaldehyde"
+},
+"291260": {
+"usd": 953.1,
+"low": 863.7,
+"high": 1085.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Paraformaldehyde"
+},
+"291411": {
+"usd": 1062.0,
+"low": 904.4,
+"high": 1174.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Ketones; acyclic, without other oxygen function, acetone"
+},
+"291412": {
+"usd": 1433.0,
+"low": 1345.0,
+"high": 1685.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Ketones; acyclic, without other oxygen function, butanone (methyl ethyl ketone)"
+},
+"291413": {
+"usd": 1818.0,
+"low": 1667.0,
+"high": 1995.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Ketones; acyclic, without other oxygen function, 4-methylpentan-2-one (methyl isobutyl ketone)"
+},
+"291422": {
+"usd": 1684.0,
+"low": 1560.0,
+"high": 6636.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Ketones; cyclanic, cyclenic or cycloterpenic, without other oxygen function, cyclohexanone and methylcyclohexanones"
+},
+"291511": {
+"usd": 786.5,
+"low": 647.2,
+"high": 1156.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; formic acid"
+},
+"291512": {
+"usd": 828.6,
+"low": 738.4,
+"high": 1221.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; salts of formic acids"
+},
+"291513": {
+"usd": 3519.0,
+"low": 3015.0,
+"high": 6065.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; esters of formic acid"
+},
+"291521": {
+"usd": 745.3,
+"low": 669.8,
+"high": 872.4,
+"n": 9,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; acetic acid"
+},
+"291524": {
+"usd": 1150.0,
+"low": 859.7,
+"high": 1417.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; acetic anhydride"
+},
+"291531": {
+"usd": 1192.0,
+"low": 1077.0,
+"high": 1426.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; ethyl acetate"
+},
+"291532": {
+"usd": 1002.0,
+"low": 893.3,
+"high": 1166.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; vinyl acetate"
+},
+"291533": {
+"usd": 1350.0,
+"low": 1244.0,
+"high": 1853.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; n-butyl acetate"
+},
+"291539": {
+"usd": 2193.0,
+"low": 1638.0,
+"high": 2836.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; esters of acetic acid n.e.c. in item no. 2915.3"
+},
+"291540": {
+"usd": 1263.0,
+"low": 846.4,
+"high": 1796.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; mono-, di- or trichloroacetic acids, their salts and esters"
+},
+"291570": {
+"usd": 2134.0,
+"low": 1798.0,
+"high": 2332.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Acids; saturated acyclic monocarboxylic acids; palmitic acid, stearic acid, their salts and esters"
+},
+"291611": {
+"usd": 1285.0,
+"low": 1084.0,
+"high": 1360.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Acids; unsaturated acyclic monocarboxylic acids; acrylic acid and its salts"
+},
+"291612": {
+"usd": 2145.0,
+"low": 1662.0,
+"high": 2431.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Acids; unsaturated acyclic monocarboxylic acids; esters of acrylic acid"
+},
+"291614": {
+"usd": 2070.0,
+"low": 1864.0,
+"high": 3153.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Acids; unsaturated acyclic monocarboxylic acids; esters of methacrylic acid"
+},
+"291631": {
+"usd": 2345.0,
+"low": 2101.0,
+"high": 2886.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Acids; aromatic monocarboxylic acids, benzoic acid, its salts and esters"
+},
+"291639": {
+"usd": 13320.0,
+"low": 10590.0,
+"high": 14920.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Acids; aromatic monocarboxylic acids, and their anhydrides, halides, peroxides, peroxyacids and their derivatives, other than benzoic acid, its salts and esters, benzoyl peroxide and benzoyl chloride, phenylacetic acid and its salts"
+},
+"291711": {
+"usd": 2120.0,
+"low": 1302.0,
+"high": 3406.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Acids; acyclic polycarboxylic acids; oxalic acid, its salts and esters"
+},
+"291712": {
+"usd": 1648.0,
+"low": 1427.0,
+"high": 2065.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Acids; acyclic polycarboxylic acids; adipic acid, its salts and esters"
+},
+"291714": {
+"usd": 1335.0,
+"low": 1002.0,
+"high": 1551.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Acids; acyclic polycarboxylic acids; maleic anhydride"
+},
+"291719": {
+"usd": 3466.0,
+"low": 2992.0,
+"high": 4553.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Acids; acyclic polycarboxylic acids; n.e.c. in item no. 2917.1"
+},
+"291735": {
+"usd": 1186.0,
+"low": 1102.0,
+"high": 1354.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Acids; aromatic polycarboxylic acids; phthalic anhydride"
+},
+"291736": {
+"usd": 811.1,
+"low": 774.7,
+"high": 907.9,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Acids; aromatic polycarboxylic acids; terephthalic acid and its salts"
+},
+"291737": {
+"usd": 1601.0,
+"low": 1455.0,
+"high": 2020.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Acids; aromatic polycarboxylic acids; dimethyl terephthalate"
+},
+"291739": {
+"usd": 1605.0,
+"low": 1449.0,
+"high": 2020.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Acids; aromatic polycarboxylic acids; n.e.c. in item no. 2917.3"
+},
+"291811": {
+"usd": 2466.0,
+"low": 1879.0,
+"high": 3538.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Acids; carboxylic acids, (with alcohol function but without other oxygen function), lactic acid, its salts and esters"
+},
+"291814": {
+"usd": 1259.0,
+"low": 967.9,
+"high": 1705.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Acids; carboxylic acids, (with alcohol function but without other oxygen function), citric acid"
+},
+"291821": {
+"usd": 4752.0,
+"low": 4200.0,
+"high": 5285.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Acids; carboxylic acids, (with phenol function but without other oxygen function), salicylic acid and its salts"
+},
+"291822": {
+"usd": 5897.0,
+"low": 5087.0,
+"high": 7869.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Acids; carboxylic acids, (with phenol function but without other oxygen function), o-acetylsalicylic acid, its salts and esters"
+},
+"291899": {
+"usd": 8907.0,
+"low": 6248.0,
+"high": 16210.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Acids; carboxylic acids, with additional oxygen function (not alcohol, phenol, aldehyde or ketone) and their anhydrides, halides, peroxides and peroxyacids; their halogenated, sulphonated, nitrated or nitrosated derivatives; other than 2,4,5-T (ISO)"
+},
+"292023": {
+"usd": 5113.0,
+"low": 3321.0,
+"high": 6093.0,
+"n": 7,
+"years": [
+2023,
+2024
+],
+"text": "Esters; phosphite esters and their salts; their halogenated, sulphonated, nitrated or nitrosated derivatives, trimethyl phosphite"
+},
+"292111": {
+"usd": 1602.0,
+"low": 999.7,
+"high": 3567.0,
+"n": 9,
+"years": [
+2023,
+2024
+],
+"text": "Amine-function compounds; acyclic monoamines and their derivatives, methylamine, di- or trimethylamine and their salts"
+},
+"292119": {
+"usd": 3358.0,
+"low": 2909.0,
+"high": 4508.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Amine-function compounds; acyclic monoamines and their derivatives, and salts thereof, n.e.c. in item no. 2921.1"
+},
+"292122": {
+"usd": 2885.0,
+"low": 2658.0,
+"high": 3317.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Amine-function compounds; acyclic polyamines and their derivatives, hexamethylenediamine and its salts"
+},
+"292141": {
+"usd": 1687.0,
+"low": 1567.0,
+"high": 2130.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Amine-function compounds; aromatic monoamines and their derivatives, aniline and its salts"
+},
+"292211": {
+"usd": 1558.0,
+"low": 1210.0,
+"high": 1780.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Amino-alcohols, other than those containing more than one kind of oxygen function; their ethers and esters; salts thereof, monoethanolamine and its salts"
+},
+"292212": {
+"usd": 1316.0,
+"low": 1062.0,
+"high": 1436.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Amino-alcohols, other than those containing more than one kind of oxygen function; their ethers and esters; salts thereof, diethanolamine and its salts"
+},
+"292215": {
+"usd": 1322.0,
+"low": 1076.0,
+"high": 1755.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Amino-alcohols, other than those containing more than one kind of oxygen function; their ethers and esters; salts thereof, triethanolamine"
+},
+"292217": {
+"usd": 2155.0,
+"low": 1876.0,
+"high": 2476.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Amino-alcohols, other than those containing more than one kind of oxygen function; their ethers and esters; salts thereof, Methyldiethanolamine and ethyldiethanolamine"
+},
+"292241": {
+"usd": 1523.0,
+"low": 1424.0,
+"high": 1603.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Amino-acids, other than those containing more than one kind of oxygen function, and their esters; lysine and its esters; salts thereof"
+},
+"292242": {
+"usd": 2246.0,
+"low": 2030.0,
+"high": 2560.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Amino-acids, other than those containing more than one kind of oxygen function, and their esters; glutamic acid and its esters; salts thereof"
+},
+"292249": {
+"usd": 4842.0,
+"low": 3430.0,
+"high": 8442.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Amino-acids, other than those containing more than one kind of oxygen function, their esters; salts thereof, excluding lysine, glutamic acid, anthranalic acid and tilidine, their esters and salts thereof"
+},
+"292419": {
+"usd": 3543.0,
+"low": 2611.0,
+"high": 5449.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Acyclic amides (including acyclic carbamates) and their derivatives; salts thereof, other than meprobamate (INN), fluoroacetamide (ISO), monocrotophos (ISO) or phosphamidon (ISO)"
+},
+"292429": {
+"usd": 19770.0,
+"low": 13330.0,
+"high": 60150.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Cyclic amides (including cyclic carbamates) and their derivatives; other than the derivatives and salts of ureines, 2-acetamidobenzoic acid (N-acetylanthancillic acid),ethinamate S, and alachlor (ISO) and their derivatives and salts"
+},
+"292529": {
+"usd": 7154.0,
+"low": 5007.0,
+"high": 8661.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Imines and their derivatives; salts thereof; other than chlordimeform (ISO)"
+},
+"292610": {
+"usd": 1596.0,
+"low": 1274.0,
+"high": 1897.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Nitrile-function compounds; acrylonitrile"
+},
+"292620": {
+"usd": 3199.0,
+"low": 2168.0,
+"high": 5425.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Nitrile-function compounds; 1-cyanoguanidine (dicyandiamide)"
+},
+"292690": {
+"usd": 4463.0,
+"low": 3760.0,
+"high": 10330.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Nitrile-function compounds; n.e.c. heading no. 2926"
+},
+"292910": {
+"usd": 2709.0,
+"low": 2172.0,
+"high": 3023.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Nitrogen-function compounds; n.e.c. in chapter 29, isocyanates"
+},
+"293040": {
+"usd": 2351.0,
+"low": 2125.0,
+"high": 2695.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Organo-sulphur compounds; methionine"
+},
+"293090": {
+"usd": 5634.0,
+"low": 3358.0,
+"high": 6618.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Organo-sulphur compounds; n.e.c. in heading no. 2930"
+},
+"293149": {
+"usd": 3178.0,
+"low": 1970.0,
+"high": 4158.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Non-halogenated organo-phosphorous derivatives; other non-halogenated organo-phosphorous derivatives, n.e.c. in item no. 2931.4"
+},
+"293190": {
+"usd": 5207.0,
+"low": 4439.0,
+"high": 6718.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Organo-inorganic compounds; other than tetramethyl lead, tetraethyl lead, tributyltin compounds, and other organo-phosphorous derivatives"
+},
+"293329": {
+"usd": 25750.0,
+"low": 13340.0,
+"high": 34840.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Heterocyclic compounds; with nitrogen hetero-atom(s) only, containing an unfused imidazole ring (whether or not hydrogenated) in the structure, other than hydantoin and its derivatives"
+},
+"293339": {
+"usd": 36490.0,
+"low": 19710.0,
+"high": 67000.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Heterocyclic compounds; containing an unfused pyridine ring (whether or not hydrogenated) in the structure, n.e.c. in 2933.3"
+},
+"293361": {
+"usd": 1388.0,
+"low": 1096.0,
+"high": 2098.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Heterocyclic compounds; containing an unfused triazine ring (whether or not hydrogenated) in the structure, melamine"
+},
+"293369": {
+"usd": 3138.0,
+"low": 2533.0,
+"high": 9858.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Heterocyclic compounds; containing an unfused triazine ring (whether or not hydrogenated) in the structure, others excluding melamine"
+},
+"293371": {
+"usd": 1858.0,
+"low": 1723.0,
+"high": 1975.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Heterocyclic compounds; lactams; 6-hexanelactam (epsilon-caprolactam)"
+},
+"293623": {
+"usd": 22110.0,
+"low": 20000.0,
+"high": 23560.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vitamins; vitamin B2 and its derivatives, unmixed"
+},
+"293627": {
+"usd": 4302.0,
+"low": 3819.0,
+"high": 5855.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Vitamins; vitamin C and its derivatives, unmixed"
+},
+"294110": {
+"usd": 38300.0,
+"low": 36010.0,
+"high": 41960.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Antibiotics; penicillins and their derivatives with a penicillanic acid structure; salts thereof"
+},
+"294190": {
+"usd": 167300.0,
+"low": 87880.0,
+"high": 384900.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Antibiotics; n.e.c. in heading no. 2941"
+},
+"294200": {
+"usd": 17580.0,
+"low": 12050.0,
+"high": 29500.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Organic compounds; n.e.c. in chapter 29"
+},
+"300212": {
+"usd": 299500.0,
+"low": 228600.0,
+"high": 479800.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Blood, human or animal, antisera, other blood fractions and immunological products; antisera and other blood fractions"
+},
+"300215": {
+"usd": 2324000.0,
+"low": 1291000.0,
+"high": 3939000.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Blood, human or animal, antisera, other blood fractions and immunological products; immunological products, put up in measured doses or in forms or packings for retail sale"
+},
+"300241": {
+"usd": 1271000.0,
+"low": 537700.0,
+"high": 3323000.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Vaccines, toxins, cultures of micro-organisms (excluding yeasts) and similar products; for human medicine"
+},
+"300410": {
+"usd": 53000.0,
+"low": 38550.0,
+"high": 71130.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Medicaments; containing penicillins, streptomycins or their derivatives, for therapeutic or prophylactic uses, packaged for retail sale"
+},
+"300431": {
+"usd": 206700.0,
+"low": 154600.0,
+"high": 256700.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Medicaments; containing insulin, for therapeutic or prophylactic uses, packaged for retail sale"
+},
+"300450": {
+"usd": 24060.0,
+"low": 14310.0,
+"high": 29930.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Medicaments; containing vitamins or their derivatives, for therapeutic or prophylactic use, packaged for retail sale"
+},
+"300490": {
+"usd": 104900.0,
+"low": 54170.0,
+"high": 141700.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Medicaments; consisting of mixed or unmixed products n.e.c. in heading no. 3004, for therapeutic or prophylactic uses, packaged for retail sale"
+},
+"300510": {
+"usd": 26830.0,
+"low": 22140.0,
+"high": 35030.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Dressings, adhesive; and other articles having an adhesive layer, packed for retail sale for medical, surgical, dental or veterinary purposes"
+},
+"300590": {
+"usd": 15440.0,
+"low": 11090.0,
+"high": 20910.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Wadding, gauze, bandages and similar articles; (excluding adhesive dressings), impregnated or coated with pharmaceutical substances, packaged for retail sale"
+},
+"310100": {
+"usd": 912.0,
+"low": 411.5,
+"high": 1479.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, animal or vegetable; whether or not mixed together or chemically treated; fertilizers, produced by the mixing or chemical treatment of animal or vegetable products"
+},
+"310210": {
+"usd": 417.3,
+"low": 366.4,
+"high": 535.2,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; nitrogenous, urea, whether or not in aqueous solution"
+},
+"310221": {
+"usd": 283.3,
+"low": 196.5,
+"high": 339.7,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; nitrogenous, ammonium sulphate"
+},
+"310230": {
+"usd": 457.9,
+"low": 401.2,
+"high": 578.7,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; nitrogenous, ammonium nitrate, whether or not in aqueous solution"
+},
+"310240": {
+"usd": 339.7,
+"low": 272.7,
+"high": 378.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; ammonium nitrate with calcium carbonate or other inorganic non-fertilizing substances, mixtures thereof"
+},
+"310260": {
+"usd": 447.6,
+"low": 325.9,
+"high": 498.9,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; nitrogenous, double salts and mixtures of calcium nitrate and ammonium nitrate"
+},
+"310280": {
+"usd": 385.6,
+"low": 277.7,
+"high": 626.5,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; nitrogenous, mixtures of urea and ammonium nitrate in aqueous or ammoniacal solution"
+},
+"310290": {
+"usd": 810.6,
+"low": 563.4,
+"high": 967.9,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; nitrogenous, other kinds including mixtures not specified in the foregoing subheadings"
+},
+"310311": {
+"usd": 472.6,
+"low": 448.1,
+"high": 519.8,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; phosphatic, superphosphates, containing by weight 35% or more of diphosphorus pentaoxide (P2O5)"
+},
+"310319": {
+"usd": 280.0,
+"low": 197.7,
+"high": 461.4,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; phosphatic, superphosphates, other than containing by weight 35% or more of diphosphorus pentaoxide (P2O5)"
+},
+"310420": {
+"usd": 398.6,
+"low": 309.5,
+"high": 507.7,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; potassic, potassium chloride"
+},
+"310430": {
+"usd": 637.1,
+"low": 552.8,
+"high": 742.5,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; potassic, potassium sulphate"
+},
+"310520": {
+"usd": 706.0,
+"low": 588.5,
+"high": 813.7,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; containing the three fertilizing elements nitrogen, phosphorus and potassium"
+},
+"310530": {
+"usd": 614.4,
+"low": 587.7,
+"high": 674.3,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; diammonium hydrogenorthophosphate (diammonium phosphate)"
+},
+"310540": {
+"usd": 732.7,
+"low": 670.0,
+"high": 1052.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; ammonium dihydrogenorthophosphate (monoammonium phosphate) and mixtures thereof with diammonium hydrogenorthophosphate (diammonium phosphate)"
+},
+"310551": {
+"usd": 554.2,
+"low": 433.2,
+"high": 685.1,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; containing nitrates and phosphates"
+},
+"310559": {
+"usd": 572.1,
+"low": 443.6,
+"high": 713.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; containing the two fertilizing elements nitrogen and phosphorus, other than nitrates and phosphates"
+},
+"310590": {
+"usd": 1231.0,
+"low": 1020.0,
+"high": 1747.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fertilizers, mineral or chemical; n.e.c. in heading no. 3105"
+},
+"320416": {
+"usd": 8489.0,
+"low": 4402.0,
+"high": 9767.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Dyes; reactive dyes and preparations based thereon"
+},
+"320417": {
+"usd": 9791.0,
+"low": 7232.0,
+"high": 10880.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Dyes; pigments and preparations based thereon"
+},
+"320420": {
+"usd": 5782.0,
+"low": 4494.0,
+"high": 8952.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Dyes; synthetic organic products of a kind used as fluorescent brightening agents"
+},
+"320611": {
+"usd": 3025.0,
+"low": 2712.0,
+"high": 3255.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Colouring matter; pigments and preparations based on titanium dioxide, containing 80% or more by weight of titanium dioxide calculated on the dry matter"
+},
+"320649": {
+"usd": 4635.0,
+"low": 3883.0,
+"high": 5318.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Colouring matter; other preparations n.e.c. in item no. 3206.4"
+},
+"320740": {
+"usd": 1347.0,
+"low": 1183.0,
+"high": 2132.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Glass; glass frit and other glass, in the form of powder, granules or flakes"
+},
+"320820": {
+"usd": 6484.0,
+"low": 5978.0,
+"high": 7863.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Paints and varnishes; based on acrylic or vinyl polymers, dispersed or dissolved in a non-aqueous medium"
+},
+"320890": {
+"usd": 5826.0,
+"low": 5095.0,
+"high": 6485.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Paints and varnishes; based on polymers n.e.c. in heading no. 3208, dispersed or dissolved in a non-aqueous medium"
+},
+"320910": {
+"usd": 3310.0,
+"low": 3029.0,
+"high": 3598.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Paints and varnishes; based on acrylic or vinyl polymers, dispersed or dissolved in an aqueous medium"
+},
+"321410": {
+"usd": 3820.0,
+"low": 3388.0,
+"high": 4968.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Mastics; painters' fillings"
+},
+"321490": {
+"usd": 1167.0,
+"low": 1025.0,
+"high": 2806.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Mastics; n.e.c. in heading no. 3214"
+},
+"321519": {
+"usd": 9403.0,
+"low": 7209.0,
+"high": 11490.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Ink; for printing, other than black, whether or not concentrated or solid"
+},
+"330129": {
+"usd": 41990.0,
+"low": 33690.0,
+"high": 52970.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Oils, essential; n.e.c. in heading no. 3301 (terpeneless or not), including concretes and absolutes"
+},
+"330190": {
+"usd": 12490.0,
+"low": 10180.0,
+"high": 15570.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Oils, essential; concentrates in fats, fixed oils, waxes and the like, terpenic by-products, aqueous distillates and solutions, extracted oleoresins, n.e.c. in heading no. 3301"
+},
+"330210": {
+"usd": 19210.0,
+"low": 15220.0,
+"high": 25490.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Odoriferous substances and mixtures; of a kind used in the food or drink industries"
+},
+"330290": {
+"usd": 20840.0,
+"low": 16270.0,
+"high": 25200.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Odoriferous substances and mixtures; used as raw materials in industries other than the food or drink industries"
+},
+"330300": {
+"usd": 37200.0,
+"low": 27920.0,
+"high": 53070.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Perfumes and toilet waters"
+},
+"330410": {
+"usd": 34280.0,
+"low": 28590.0,
+"high": 42920.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cosmetic and toilet preparations; lip make-up"
+},
+"330499": {
+"usd": 18020.0,
+"low": 13060.0,
+"high": 19880.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cosmetic and toilet preparations; n.e.c. in heading no. 3304, for the care of the skin (excluding medicaments, including sunscreen or sun tan preparations)"
+},
+"330510": {
+"usd": 4537.0,
+"low": 3751.0,
+"high": 6147.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Hair preparations; shampoos"
+},
+"330590": {
+"usd": 6814.0,
+"low": 6580.0,
+"high": 9279.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Hair preparations; n.e.c. in heading no. 3305"
+},
+"330610": {
+"usd": 5555.0,
+"low": 4594.0,
+"high": 8114.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Oral or dental hygiene preparations; dentifrices"
+},
+"330720": {
+"usd": 9667.0,
+"low": 9189.0,
+"high": 13110.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Perfumery, cosmetic or toilet preparations; personal deodorants and antiperspirants"
+},
+"330741": {
+"usd": 4880.0,
+"low": 3703.0,
+"high": 10020.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Perfumes and deodorizers; perfuming or deodorizing preparations for rooms, agarbatti and other odoriferous preparations which operate by burning (including those used during religious rites)"
+},
+"330749": {
+"usd": 5354.0,
+"low": 5070.0,
+"high": 9204.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Perfumes and deodorizers; perfuming or deodorizing preparations for rooms, (excluding those which operate by burning)"
+},
+"340111": {
+"usd": 2616.0,
+"low": 2175.0,
+"high": 2979.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Soap and organic surface-active products; in the form of bars, cakes, moulded shapes, and paper, wadding, felt and nonwovens, impregnated, coated or covered with soap or detergent, for toilet use (including medicated products)"
+},
+"340119": {
+"usd": 2107.0,
+"low": 1726.0,
+"high": 2732.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Soap and organic surface-active products; in the form of bars, cakes, moulded shapes, and paper, wadding, felt and nonwovens, impregnated, coated or covered with soap or detergent, not for toilet use"
+},
+"340130": {
+"usd": 3532.0,
+"low": 3059.0,
+"high": 5636.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Organic surface-active products and preparations for washing the skin, in the form of liquid or cream and put up for retail sale, whether or not containing soap"
+},
+"340231": {
+"usd": 1770.0,
+"low": 1378.0,
+"high": 1931.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Anionic organic surface-active agents (other than soap); linear alkylbenzene sulphonic acids and their salts, whether or not put up for retail sale"
+},
+"340239": {
+"usd": 2048.0,
+"low": 1294.0,
+"high": 2499.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Anionic organic surface-active agents (other than soap); other than linear alkylbenzene sulphonic acids and their salts, whether or not put up for retail sale"
+},
+"340241": {
+"usd": 2972.0,
+"low": 2588.0,
+"high": 3602.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Organic surface-active agents; cationic (other than soap), whether or not put up for retail sale"
+},
+"340242": {
+"usd": 2959.0,
+"low": 2608.0,
+"high": 3151.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Organic surface-active agents; non-ionic (other than soap), whether or not put up for retail sale"
+},
+"340249": {
+"usd": 2154.0,
+"low": 1558.0,
+"high": 2626.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Organic surface-active agents; whether or not put up for retail sale, n.e.c. in item no. 3402"
+},
+"340250": {
+"usd": 2072.0,
+"low": 1758.0,
+"high": 2773.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Washing and cleaning preparations; powders, flakes and granules, surface-active, whether or not containing soap (excluding those of heading no. 3401), put up for retail sale"
+},
+"340319": {
+"usd": 4853.0,
+"low": 4183.0,
+"high": 6125.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Lubricating preparations; (other than for the treatment of textile and similar materials), containing less than 70% (by weight) of petroleum oils or oils obtained from bituminous minerals"
+},
+"340420": {
+"usd": 2053.0,
+"low": 1344.0,
+"high": 3206.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Waxes; artificial and prepared, of poly(oxyethylene) (polyethylene glycol)"
+},
+"340510": {
+"usd": 7913.0,
+"low": 5826.0,
+"high": 8646.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Polishes, creams and similar preparations; for footwear or leather, excluding waxes of heading no. 3404"
+},
+"340530": {
+"usd": 6931.0,
+"low": 5463.0,
+"high": 8727.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Polishes, creams and similar preparations; for coachwork, other than metal polishes, excluding waxes of heading no. 3404"
+},
+"340600": {
+"usd": 3777.0,
+"low": 3372.0,
+"high": 5163.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Candles, tapers and the like"
+},
+"350300": {
+"usd": 7255.0,
+"low": 5978.0,
+"high": 8076.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Gelatin (including gelatin in rectangular sheets, whether or not surface-worked or coloured) and gelatin derivatives; isinglass; other glues of animal origin, excluding casein glues of heading no. 3501"
+},
+"350400": {
+"usd": 7821.0,
+"low": 6296.0,
+"high": 9125.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Peptones and their derivatives; other protein substances and their derivatives n.e.c. or included, hide powder, whether or not chromed"
+},
+"350691": {
+"usd": 4061.0,
+"low": 3232.0,
+"high": 5034.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Adhesives; prepared, based on polymers of heading 3901 to 3913 or on rubber"
+},
+"350699": {
+"usd": 4358.0,
+"low": 3488.0,
+"high": 5224.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Glues and other adhesives; prepared, n.e.c. in heading no. 3506, not exceeding a net weight of 1kg"
+},
+"350790": {
+"usd": 11930.0,
+"low": 7164.0,
+"high": 21340.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Enzymes and prepared enzymes; other than rennet and concentrates thereof"
+},
+"360690": {
+"usd": 2683.0,
+"low": 2401.0,
+"high": 4124.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Ferro-cerium and other pyrophoric alloys in all forms; articles of combustible materials n.e.c. in chapter 36"
+},
+"380210": {
+"usd": 2253.0,
+"low": 1987.0,
+"high": 2873.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Carbon; activated"
+},
+"380290": {
+"usd": 623.8,
+"low": 393.9,
+"high": 792.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Chemical products; activated natural mineral products, animal black, including spent animal black"
+},
+"380400": {
+"usd": 662.8,
+"low": 338.7,
+"high": 969.6,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Lyes, residual; from the manufacture of wood pulp, whether or not concentrated, desugared or chemically treated, including lignin sulphonates but excluding tall oil of heading no. 3803"
+},
+"380590": {
+"usd": 4131.0,
+"low": 3500.0,
+"high": 5603.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Terpenic oils; produced by the treatment of coniferous woods, crude dipentene, sulphite turpentine and other crude para-cymene, n.e.c. in heading no. 3805"
+},
+"380891": {
+"usd": 15770.0,
+"low": 9767.0,
+"high": 24690.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Insecticides; other than containing goods specified in Subheading Notes 1 & 2 to this Chapter; put up in forms or packings for retail sale or as preparations or articles"
+},
+"380892": {
+"usd": 12040.0,
+"low": 9588.0,
+"high": 14240.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fungicides; other than containing goods specified in Subheading Note 1 to this Chapter; put up in forms or packings for retail sale or as preparations or articles"
+},
+"380893": {
+"usd": 9039.0,
+"low": 5588.0,
+"high": 10890.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Herbicides, anti-sprouting products and plant-growth regulators; other than containing goods of Subheading Note 1 to this Chapter; put up in forms or packings for retail sale or as preparations or articles"
+},
+"380894": {
+"usd": 3783.0,
+"low": 3341.0,
+"high": 4888.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Disinfectants; other than containing goods specified in Subheading Note 1 in this Chapter; put up in forms or packings for retail sale or as preparations or articles"
+},
+"380899": {
+"usd": 3739.0,
+"low": 3068.0,
+"high": 4883.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Rodenticides and other similar products n.e.c. in heading no. 3808.9; other than containing goods specified in Subheading Note 1 in this Chapter, put up in forms or packings for retail sale or as preparations or articles"
+},
+"380991": {
+"usd": 1859.0,
+"low": 1505.0,
+"high": 3247.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Finishing agents and dye carriers; to accelerate dyeing or fixing of dye-stuffs, other products and preparations, used in the textile industry (excluding those with a basis of amylaceous substances)"
+},
+"380993": {
+"usd": 3653.0,
+"low": 3094.0,
+"high": 4673.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Finishing agents and dye carriers; to accelerate dyeing or fixing of dye-stuffs, other products and preparations, used in the leather or like (excluding paper and textile) industries, (excluding those with a basis of amylaceous substances)"
+},
+"381090": {
+"usd": 2927.0,
+"low": 2233.0,
+"high": 4694.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Fluxes and other auxiliary preparations; for soldering, brazing or welding, or preparations used as cores or coatings for welding electrodes or rods"
+},
+"381121": {
+"usd": 4301.0,
+"low": 3922.0,
+"high": 4729.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Lubricating oil additives; containing petroleum oils or oils obtained from bituminous minerals"
+},
+"381239": {
+"usd": 5080.0,
+"low": 3704.0,
+"high": 5702.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Anti-oxidising preparations and other compound stabilisers; for rubber or plastics, other than mixtures of oligomers of 2,2,4-trimethyl-1,2-dihydroquinoline (TMQ)"
+},
+"381300": {
+"usd": 2297.0,
+"low": 1985.0,
+"high": 4538.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fire-extinguishers; preparations and charges and charged fire-extinguishing grenades"
+},
+"381400": {
+"usd": 4148.0,
+"low": 2315.0,
+"high": 4488.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Solvents and thinners; organic composite solvents and thinners, n.e.c. or included, prepared paint or varnish removers"
+},
+"381511": {
+"usd": 18920.0,
+"low": 16690.0,
+"high": 24520.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Catalysts, supported; reaction initiators, reaction accelerators and catalytic preparations, with nickel or nickel compounds as the active substance, n.e.c. or included"
+},
+"381512": {
+"usd": 124900.0,
+"low": 47790.0,
+"high": 161600.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Catalysts, supported; reaction initiators, reaction accelerators and catalytic preparations, with precious metal or precious metal compounds as the active substance, n.e.c. or included"
+},
+"381590": {
+"usd": 5014.0,
+"low": 4586.0,
+"high": 6114.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Reaction initiators, reaction accelerators and catalytic preparations, unsupported, n.e.c. or included"
+},
+"381700": {
+"usd": 1619.0,
+"low": 1512.0,
+"high": 1782.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Mixed alkylbenzenes and mixed alkylnaphthalenes, other than those of heading no. 2707 or 2902"
+},
+"382000": {
+"usd": 1775.0,
+"low": 1495.0,
+"high": 1981.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Anti-freezing preparations and prepared de-icing fluids"
+},
+"382100": {
+"usd": 50230.0,
+"low": 25190.0,
+"high": 72810.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Prepared culture media for the development or maintenance of micro-organisms (including viruses and the like) or of plant, human or animal cells"
+},
+"382219": {
+"usd": 86800.0,
+"low": 58610.0,
+"high": 164400.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Reagents; diagnostic or laboratory reagents on a backing, prepared diagnostic or laboratory reagents whether or not on a backing, whether or not put up in the form of kits; n.e.c.in item 3822.1"
+},
+"382319": {
+"usd": 1258.0,
+"low": 991.5,
+"high": 1402.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Industrial monocarboxylic fatty acids; acid oils from refining; (other than stearic acid, oleic acid or tall oil fatty acids)"
+},
+"382440": {
+"usd": 1381.0,
+"low": 1038.0,
+"high": 2115.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cements, mortars or concretes; their prepared additives"
+},
+"382450": {
+"usd": 582.2,
+"low": 363.8,
+"high": 1021.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Mortars and concretes; non-refractory"
+},
+"382499": {
+"usd": 3063.0,
+"low": 2450.0,
+"high": 3448.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Chemical products, mixtures and preparations; n.e.c. heading 3824"
+},
+"382549": {
+"usd": 137.1,
+"low": 60.04,
+"high": 474.2,
+"n": 6,
+"years": [
+2023,
+2024
+],
+"text": "Residual products of the chemical or allied industries, not elsewhere specified or included; waste organic solvents, other than halogenated"
+},
+"382600": {
+"usd": 1427.0,
+"low": 1081.0,
+"high": 2693.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Biodiesel and mixtures thereof; not containing or containing less than 70% by weight of petroleum oils or oils obtained from bituminous minerals"
+},
+"390110": {
+"usd": 1195.0,
+"low": 1146.0,
+"high": 1405.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Ethylene polymers; in primary forms, polyethylene having a specific gravity of less than 0.94"
+},
+"390120": {
+"usd": 1158.0,
+"low": 1068.0,
+"high": 1319.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Ethylene polymers; in primary forms, polyethylene having a specific gravity of 0.94 or more"
+},
+"390130": {
+"usd": 1976.0,
+"low": 1714.0,
+"high": 2265.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Ethylene polymers; in primary forms, ethylene-vinyl acetate copolymers"
+},
+"390210": {
+"usd": 1263.0,
+"low": 1048.0,
+"high": 1389.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Propylene, other olefin polymers; polypropylene in primary forms"
+},
+"390220": {
+"usd": 2475.0,
+"low": 1925.0,
+"high": 2897.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Propylene, other olefin polymers; polyisobutylene in primary forms"
+},
+"390311": {
+"usd": 1783.0,
+"low": 1693.0,
+"high": 2002.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Styrene polymers; expansible polystyrene, in primary forms"
+},
+"390319": {
+"usd": 1559.0,
+"low": 1498.0,
+"high": 1658.0,
+"n": 8,
+"years": [
+2023,
+2024
+],
+"text": "Styrene polymers; (other than expansible polystyrene), in primary forms"
+},
+"390320": {
+"usd": 1770.0,
+"low": 1474.0,
+"high": 2017.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Styrene polymers; styrene-acrylonitrile (SAN) copolymers, in primary forms"
+},
+"390330": {
+"usd": 1986.0,
+"low": 1704.0,
+"high": 2227.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Styrene polymers; acrylonitrile-butadiene-styrene (ABS) copolymers, in primary forms"
+},
+"390390": {
+"usd": 2118.0,
+"low": 1822.0,
+"high": 2555.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Styrene polymers; in primary forms, n.e.c. in heading no. 3903"
+},
+"390410": {
+"usd": 951.8,
+"low": 880.8,
+"high": 1131.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Vinyl chloride, other halogenated olefin polymers; poly(vinyl chloride), not mixed with any other substances, in primary forms"
+},
+"390422": {
+"usd": 1906.0,
+"low": 1631.0,
+"high": 2008.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Vinyl chloride, other halogenated olefin polymers; plasticised poly(vinyl chloride), in primary forms, mixed with other substances"
+},
+"390512": {
+"usd": 1511.0,
+"low": 1375.0,
+"high": 1657.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Poly(vinyl acetate); in aqueous dispersion, in primary forms"
+},
+"390530": {
+"usd": 3074.0,
+"low": 2809.0,
+"high": 3667.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Poly(vinyl alcohol); whether or not containing unhydrolysed acetate groups"
+},
+"390610": {
+"usd": 2744.0,
+"low": 2045.0,
+"high": 3616.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Acrylic polymers; poly(methyl methacrylate), in primary forms"
+},
+"390690": {
+"usd": 2314.0,
+"low": 1995.0,
+"high": 2570.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Acrylic polymers; (other than polymethyl methacrylate), in primary forms"
+},
+"390710": {
+"usd": 2093.0,
+"low": 1872.0,
+"high": 2724.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Polyacetals; in primary forms"
+},
+"390729": {
+"usd": 2224.0,
+"low": 1937.0,
+"high": 2720.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Polyethers other than polyacetals, and bis(polyoxyethylene) methylphosphonate; in primary forms"
+},
+"390730": {
+"usd": 3673.0,
+"low": 3018.0,
+"high": 4669.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Epoxide resins; in primary forms"
+},
+"390740": {
+"usd": 2623.0,
+"low": 2269.0,
+"high": 3307.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Polycarbonates; in primary forms"
+},
+"390750": {
+"usd": 2798.0,
+"low": 1835.0,
+"high": 3192.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Alkyd resins; in primary forms"
+},
+"390761": {
+"usd": 1194.0,
+"low": 991.0,
+"high": 1369.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Poly(ethylene terephthalate); in primary forms, having a viscosity of 78ml/g or higher"
+},
+"390769": {
+"usd": 1133.0,
+"low": 913.4,
+"high": 1336.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Poly(ethylene terephthalate); in primary forms, having a viscosity of less than 78ml/g"
+},
+"390770": {
+"usd": 3246.0,
+"low": 2651.0,
+"high": 5464.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Poly(lactic acid); in primary forms"
+},
+"390791": {
+"usd": 2997.0,
+"low": 1929.0,
+"high": 3697.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Polyesters; n.e.c. in heading no. 3907, unsaturated, in primary forms"
+},
+"390799": {
+"usd": 3255.0,
+"low": 2486.0,
+"high": 3716.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Polyesters; n.e.c. in heading no. 3907, saturated, in primary forms"
+},
+"390810": {
+"usd": 2832.0,
+"low": 2650.0,
+"high": 3390.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Polyamides; polyamide-6, -11, -12, -6,6, -6,9, -6,10 or -6,12, in primary forms"
+},
+"390890": {
+"usd": 5206.0,
+"low": 4038.0,
+"high": 5927.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Polyamides; n.e.c. in heading no. 3908, in primary forms"
+},
+"390910": {
+"usd": 1957.0,
+"low": 557.9,
+"high": 2186.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Amino-resins; urea and thiourea resins, in primary forms"
+},
+"390920": {
+"usd": 2224.0,
+"low": 1731.0,
+"high": 2649.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Amino-resins; melamine resins, in primary forms"
+},
+"390931": {
+"usd": 1986.0,
+"low": 1707.0,
+"high": 2138.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Amino-resins; n.e.c. in heading no. 3909, in primary forms, poly(methylene phenyl isocyanate) (Crude MDI, polymeric MDI)"
+},
+"390940": {
+"usd": 2633.0,
+"low": 2149.0,
+"high": 3265.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Phenolic resins; in primary forms"
+},
+"390950": {
+"usd": 4340.0,
+"low": 3236.0,
+"high": 4770.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Polyurethanes; in primary forms"
+},
+"391000": {
+"usd": 6051.0,
+"low": 3933.0,
+"high": 7311.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Silicones; in primary forms"
+},
+"391231": {
+"usd": 3986.0,
+"low": 3589.0,
+"high": 4598.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cellulose ethers; carboxymethylcellulose and its salts, in primary forms"
+},
+"391239": {
+"usd": 7064.0,
+"low": 5208.0,
+"high": 10350.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cellulose ethers; (other than carboxymethylcellulose and its salts), in primary forms"
+},
+"391390": {
+"usd": 12020.0,
+"low": 6056.0,
+"high": 15000.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Polymers, natural and modified natural; in primary forms (excluding alginic acid, its salts and esters)"
+},
+"391400": {
+"usd": 7558.0,
+"low": 5381.0,
+"high": 11090.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Ion-exchangers; based on polymers of heading no. 3901 to 3913, in primary forms"
+},
+"391510": {
+"usd": 466.0,
+"low": 322.8,
+"high": 628.2,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Ethylene polymers; waste, parings and scrap"
+},
+"391590": {
+"usd": 455.3,
+"low": 357.7,
+"high": 525.1,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Plastics n.e.c. in heading no. 3915; waste, parings and scrap"
+},
+"391620": {
+"usd": 3803.0,
+"low": 2779.0,
+"high": 5917.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Vinyl chloride polymers; monofilament, of which any cross-sectional dimension exceeds 1mm, rods, sticks and profile shapes, whether or not surface-worked but not otherwise worked"
+},
+"391690": {
+"usd": 7205.0,
+"low": 5531.0,
+"high": 9479.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; monofilament, of plastics n.e.c. in heading no. 3916, cross-sectional dimension exceeds 1mm, rods, sticks and profile shapes, whether or not surface-worked but not otherwise worked"
+},
+"391721": {
+"usd": 4141.0,
+"low": 3721.0,
+"high": 4681.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; tubes, pipes and hoses thereof, rigid, of polymers of ethylene"
+},
+"391722": {
+"usd": 4753.0,
+"low": 3955.0,
+"high": 5012.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; tubes, pipes and hoses thereof, rigid, of polymers of propylene"
+},
+"391723": {
+"usd": 3589.0,
+"low": 2850.0,
+"high": 4037.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; tubes, pipes and hoses thereof, rigid, of polymers of vinyl chloride"
+},
+"391729": {
+"usd": 14870.0,
+"low": 6743.0,
+"high": 19990.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; tubes, pipes and hoses thereof, rigid, of plastics n.e.c. in heading no. 3917"
+},
+"391732": {
+"usd": 7916.0,
+"low": 5211.0,
+"high": 10560.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; tubes, pipes and hoses thereof, other than those of item no. 3917.31, not reinforced or otherwise combined with other materials, without fittings"
+},
+"391740": {
+"usd": 13530.0,
+"low": 8415.0,
+"high": 15760.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; tube, pipe and hose fittings (e.g. joints, elbows, flanges)"
+},
+"391810": {
+"usd": 1945.0,
+"low": 1688.0,
+"high": 2524.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Floor, wall or ceiling coverings; of polymers of vinyl chloride, whether or not self-adhesive, in rolls or in the form of tiles"
+},
+"391910": {
+"usd": 5697.0,
+"low": 4649.0,
+"high": 8444.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; plates, sheets, film, foil, tape, strip, other flat shapes thereof, self-adhesive, in rolls of a width not exceeding 20cm"
+},
+"391990": {
+"usd": 6048.0,
+"low": 5228.0,
+"high": 9632.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; plates, sheets, film, foil, tape, strip, other flat shapes thereof, self-adhesive, other than in rolls of a width not exceeding 20cm"
+},
+"392010": {
+"usd": 2868.0,
+"low": 2290.0,
+"high": 3420.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; plates, sheets, film, foil and strip (not self-adhesive), of polymers of ethylene, non-cellular and not reinforced, laminated, supported or similarly combined with other materials"
+},
+"392020": {
+"usd": 3185.0,
+"low": 2550.0,
+"high": 3732.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; of polymers of propylene, plates, sheets, film, foil and strip (not self-adhesive), non-cellular and not reinforced, laminated, supported or similarly combined with other materials"
+},
+"392043": {
+"usd": 3608.0,
+"low": 1816.0,
+"high": 4113.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; polymers of vinyl chloride, containing by weight not less than 6% of plasticisers; plates, sheets, film, foil and strip (not self-adhesive), non-cellular and not reinforced, laminated, supported or similarly combined with other materials"
+},
+"392049": {
+"usd": 4450.0,
+"low": 2228.0,
+"high": 5139.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; polymers of vinyl chloride, containing by weight, less than 6% of plasticisers; plates, sheets, film, foil and strip (not self-adhesive), non-cellular and not reinforced, laminated, supported or similarly combined with other materials"
+},
+"392062": {
+"usd": 2884.0,
+"low": 2029.0,
+"high": 3539.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; plates, sheets, film, foil and strip (not self-adhesive), of poly(ethylene terephthalate), non-cellular and not reinforced, laminated, supported or similarly combined with other materials"
+},
+"392091": {
+"usd": 6171.0,
+"low": 4938.0,
+"high": 6949.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; plates, sheets, film, foil and strip (not self-adhesive), of poly(vinyl butyral), non-cellular and not reinforced, laminated, supported or similarly combined with other materials"
+},
+"392111": {
+"usd": 3615.0,
+"low": 2592.0,
+"high": 5164.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; plates, sheets, film, foil and strip, of polymers of styrene, cellular"
+},
+"392113": {
+"usd": 5537.0,
+"low": 4297.0,
+"high": 7449.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; plates, sheets, film, foil and strip, of polyurethanes, cellular"
+},
+"392119": {
+"usd": 7303.0,
+"low": 5476.0,
+"high": 9181.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; plates, sheets, film, foil and strip, of plastics n.e.c. in heading no. 3921, cellular"
+},
+"392190": {
+"usd": 4752.0,
+"low": 3202.0,
+"high": 5510.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; plates, sheets, film, foil and strip, other than cellular"
+},
+"392310": {
+"usd": 3597.0,
+"low": 3376.0,
+"high": 3961.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; boxes, cases, crates and similar articles for the conveyance or packing of goods"
+},
+"392321": {
+"usd": 3661.0,
+"low": 2187.0,
+"high": 4171.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Ethylene polymers; sacks and bags (including cones), for the conveyance or packing of goods"
+},
+"392330": {
+"usd": 4963.0,
+"low": 3391.0,
+"high": 6753.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; carboys, bottles, flasks and similar articles, for the conveyance or packing of goods"
+},
+"392350": {
+"usd": 6439.0,
+"low": 3701.0,
+"high": 8596.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; stoppers, lids, caps and other closures, for the conveyance or packing of goods"
+},
+"392390": {
+"usd": 4018.0,
+"low": 2930.0,
+"high": 5544.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; articles for the conveyance or packing of goods n.e.c. in heading no. 3923"
+},
+"392410": {
+"usd": 4828.0,
+"low": 3163.0,
+"high": 6656.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; tableware and kitchenware"
+},
+"392490": {
+"usd": 4755.0,
+"low": 3203.0,
+"high": 5617.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; household articles and hygienic or toilet articles"
+},
+"392510": {
+"usd": 3154.0,
+"low": 2167.0,
+"high": 5059.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; builders' ware, reservoirs, tanks, vats and similar containers of a capacity exceeding 300 litres"
+},
+"392690": {
+"usd": 7563.0,
+"low": 5663.0,
+"high": 12060.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Plastics; other articles n.e.c. in chapter 39"
+},
+"400110": {
+"usd": 1454.0,
+"low": 1313.0,
+"high": 1665.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; natural rubber latex, whether or not pre-vulcanised, in primary forms or in plates, sheets or strip"
+},
+"400122": {
+"usd": 1746.0,
+"low": 1526.0,
+"high": 2009.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; technically specified natural rubber (TSNR), in primary forms or in plates, sheets or strip (excluding latex and smoked sheets)"
+},
+"400219": {
+"usd": 2137.0,
+"low": 1975.0,
+"high": 2363.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; synthetic, styrene-butadiene rubber (SBR) and carboxylated styrene-butadiene rubber (XSBR), (other than latex), in primary forms or in plates, sheets or strip"
+},
+"400220": {
+"usd": 1912.0,
+"low": 1801.0,
+"high": 2361.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; synthetic, butadiene rubber (BR), in primary forms or in plates, sheets or strip"
+},
+"400231": {
+"usd": 2718.0,
+"low": 2060.0,
+"high": 2911.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; synthetic, isobutene-isoprene (butyl) rubber (IIR), in primary forms or in plates, sheets or strip"
+},
+"400251": {
+"usd": 1456.0,
+"low": 1033.0,
+"high": 2514.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; synthetic, acrylonitrile-butadiene rubber (NBR), latex, in primary forms or in plates, sheets or strip"
+},
+"400259": {
+"usd": 3297.0,
+"low": 2314.0,
+"high": 5162.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; synthetic, acrylonitrile-butadiene rubber (NBR), (other than latex), in primary forms or in plates, sheets or strip"
+},
+"400270": {
+"usd": 2670.0,
+"low": 2036.0,
+"high": 2916.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; synthetic, ethylene-propylene-non-conjugated diene rubber (EPDM), in primary forms or in plates, sheets or strip"
+},
+"400299": {
+"usd": 3510.0,
+"low": 3074.0,
+"high": 4336.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; synthetic, n.e.c. in heading 4002, (other than latex), in primary forms or in plates, sheets or strip"
+},
+"400400": {
+"usd": 203.3,
+"low": 121.4,
+"high": 280.9,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; waste, parings and scrap of rubber (other than hard rubber) and powders and granules obtained therefrom"
+},
+"400922": {
+"usd": 15770.0,
+"low": 9528.0,
+"high": 20470.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; vulcanised (other than hard rubber), tubing, piping and hoses, reinforced or otherwise combined only with metal, with fittings"
+},
+"401110": {
+"usd": 6004.0,
+"low": 5856.0,
+"high": 6182.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; new pneumatic tyres, of a kind used on motor cars (including station wagons and racing cars)"
+},
+"401212": {
+"usd": 4184.0,
+"low": 3735.0,
+"high": 4792.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Retreaded tyres; of a kind used on motor buses or lorries"
+},
+"401512": {
+"usd": 5184.0,
+"low": 4339.0,
+"high": 5901.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; vulcanised (other than hard rubber), gloves, of a kind used for medical, surgical, dental or veterinary purposes"
+},
+"401691": {
+"usd": 2388.0,
+"low": 1727.0,
+"high": 3437.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Rubber; vulcanised (other than hard rubber), floor coverings and mats, of non-cellular rubber"
+},
+"410150": {
+"usd": 993.6,
+"low": 919.5,
+"high": 1213.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Hides and skins; raw, whole, of bovine or equine animals, of a weight per skin exceeding 16 kg"
+},
+"410221": {
+"usd": 2306.0,
+"low": 1982.0,
+"high": 5635.0,
+"n": 12,
+"years": [
+2023,
+2024
+],
+"text": "Skins; raw, of sheep or lambs, pickled (but not tanned, parchment-dressed or further preserved), without wool on"
+},
+"410799": {
+"usd": 20280.0,
+"low": 12660.0,
+"high": 23840.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Leather; further prepared after tanning or crusting, incl. parchment-dressed, of bovine (including buffalo) or equine animals, no hair, excluding leather of heading 41.14, and whole hides and skins, and sides, (full grains, unsplit and grain splits)"
+},
+"420221": {
+"usd": 151900.0,
+"low": 46680.0,
+"high": 436600.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Cases and containers; handbags (whether or not with shoulder strap and including those without handle), with outer surface of leather or of composition leather"
+},
+"440131": {
+"usd": 248.8,
+"low": 193.5,
+"high": 295.9,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Wood; for fuel, sawdust and wood waste and scrap, agglomerated in wood pellets"
+},
+"440149": {
+"usd": 139.5,
+"low": 63.08,
+"high": 256.8,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Wood; for fuel, sawdust and wood waste and scrap, not agglomerated and not including sawdust"
+},
+"440290": {
+"usd": 629.0,
+"low": 511.6,
+"high": 760.3,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Wood; charcoal of wood other than bamboo, nut or shell, whether or not agglomerated"
+},
+"440326": {
+"usd": 203.7,
+"low": 146.9,
+"high": 703.5,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Wood; coniferous species n.e.c in headings 4403.22 or 4403.24, in the rough, whether or not stripped of bark or sapwood, or roughly squared, untreated, of which any cross-sectional dimension is less than 15 cm"
+},
+"440719": {
+"usd": 602.8,
+"low": 456.1,
+"high": 722.3,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Wood; coniferous species, other than of pine (Pinus spp.) or fir (Abies spp.) or spruce (Picea spp.), sawn or chipped lengthwise, sliced or peeled, whether or not planed, sanded or finger-jointed, of a thickness exceeding 6mm"
+},
+"440890": {
+"usd": 3673.0,
+"low": 752.4,
+"high": 4753.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Wood; n.e.c. in heading no. 4408, sheets for veneer or plywood, other wood sawn lengthwise, sliced or peeled, whether or not planed, sanded or end-jointed, not exceeding 6mm in thickness"
+},
+"441011": {
+"usd": 502.8,
+"low": 362.6,
+"high": 579.5,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Particle board of wood, whether or not agglomerated with resins or other organic binding substances"
+},
+"441112": {
+"usd": 601.7,
+"low": 340.9,
+"high": 703.8,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Medium density fibreboard (MDF), of a thickness not exceeding 5 mm"
+},
+"441113": {
+"usd": 859.7,
+"low": 393.7,
+"high": 1011.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Medium density fibreboard (MDF), of a thickness exceeding 5 mm but not exceeding 9 mm"
+},
+"441233": {
+"usd": 1356.0,
+"low": 766.3,
+"high": 1506.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plywood; with sheets of wood only; not bamboo; each ply 6mm or less, with at least one outer ply of alder, ash, beech, birch, cherry, chestnut, elm, eucalyptus, hickory, horse chestnut, lime, maple, oak, plane, poplar, aspen, robinia, tulipwood or walnut"
+},
+"441520": {
+"usd": 616.0,
+"low": 553.9,
+"high": 692.8,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Wood; pallets, box pallets and other load boards; pallet collars"
+},
+"441829": {
+"usd": 2938.0,
+"low": 2113.0,
+"high": 3891.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Wood; doors and their frames and thresholds, (of other than tropical wood)"
+},
+"470321": {
+"usd": 835.2,
+"low": 772.6,
+"high": 908.1,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Wood pulp; chemical wood pulp, soda or sulphate, (other than dissolving grades), semi-bleached or bleached, of coniferous wood"
+},
+"470329": {
+"usd": 645.3,
+"low": 617.0,
+"high": 687.8,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Wood pulp; chemical wood pulp, soda or sulphate, (other than dissolving grades), semi-bleached or bleached, of non-coniferous wood"
+},
+"470710": {
+"usd": 158.3,
+"low": 141.2,
+"high": 199.3,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Paper or paperboard; waste and scrap, of unbleached kraft paper or paperboard or corrugated paper or paperboard"
+},
+"470790": {
+"usd": 174.3,
+"low": 146.7,
+"high": 202.9,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Paper or paperboard; waste and scrap, of paper or paperboard n.e.c. in heading no. 4707 and of unsorted waste and scrap"
+},
+"480255": {
+"usd": 1232.0,
+"low": 946.9,
+"high": 1318.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Uncoated paper and paperboard (not 4801 or 4803); printing, writing or graphic, 10% or less by weight of mechanical or chemi-mechanical processed fibre, weighing 40g/m2 to 150g/m2, in rolls"
+},
+"480256": {
+"usd": 1113.0,
+"low": 885.1,
+"high": 1242.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Uncoated paper and paperboard (not 4801 or 4803); printing, writing or graphic, 10% or less by weight of mechanical or chemi-mechanical processed fibre, weight 40-150g/m2, in sheets 435mm or less by 297mm or less (unfolded)"
+},
+"480411": {
+"usd": 593.3,
+"low": 553.3,
+"high": 680.7,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Kraft paper and paperboard; kraftliner, uncoated, unbleached, in rolls or sheets, other than that of heading no. 4802 or 4803"
+},
+"480519": {
+"usd": 438.9,
+"low": 403.3,
+"high": 482.2,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Paper and paperboard; uncoated, fluting paper other than semi-chemical or straw, rolls or sheets"
+},
+"480524": {
+"usd": 493.9,
+"low": 461.5,
+"high": 545.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Paper & paperboard; uncoated, testliner (recycled linerboard), weight 150g/m2, or less, in rolls or sheets"
+},
+"480525": {
+"usd": 492.2,
+"low": 442.2,
+"high": 576.6,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Paper & paperboard; uncoated, testliner (recycled linerboard), weight over 150g/m2, in rolls or sheets"
+},
+"480591": {
+"usd": 1261.0,
+"low": 1094.0,
+"high": 1628.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Paper and paperboard; uncoated, weight 150g/m2 or less, in rolls or sheets, n.e.c. in heading no.4805"
+},
+"481092": {
+"usd": 970.0,
+"low": 810.0,
+"high": 1088.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Paper and paperboard; multi-ply, coated with kaolin or other inorganic substances only, for non-graphic purposes, n.e.c. in heading no. 4810, in rolls or sheets"
+},
+"481190": {
+"usd": 2745.0,
+"low": 2015.0,
+"high": 3060.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Paper, paperboard, cellulose wadding and webs of soft cellulose fibres; coated, impregnated, covered, surface-decorated or surface-coloured, n.e.c. in heading no. 4811, in rolls or sheets"
+},
+"481810": {
+"usd": 2229.0,
+"low": 1972.0,
+"high": 2378.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Paper articles; toilet paper"
+},
+"481910": {
+"usd": 2260.0,
+"low": 1664.0,
+"high": 2937.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Paper and paperboard; cartons, boxes and cases, of corrugated paper or paperboard"
+},
+"481920": {
+"usd": 3793.0,
+"low": 2482.0,
+"high": 4131.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Paper and paperboard; folding cartons, boxes and cases, of non-corrugated paper or paperboard"
+},
+"481930": {
+"usd": 2558.0,
+"low": 2383.0,
+"high": 2740.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Paper and paperboard; sacks and bags of paper, paperboard, cellulose wadding or fibres, having a base of a width of 40cm or more"
+},
+"482020": {
+"usd": 2571.0,
+"low": 1950.0,
+"high": 4288.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Paper and paperboard; exercise books"
+},
+"482110": {
+"usd": 7320.0,
+"low": 5281.0,
+"high": 16170.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Paper and paperboard; labels or all kinds, printed"
+},
+"482290": {
+"usd": 1788.0,
+"low": 1459.0,
+"high": 2110.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Paper pulp, paper or paperboard; bobbins, spools, cops and similar supports, other than of a kind used for winding textile yarn (whether or not perforated or hardened)"
+},
+"482369": {
+"usd": 3530.0,
+"low": 2727.0,
+"high": 4034.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Paper and paperboard; trays, dishes, plates, cups and the like, of paper or paperboard other than of bamboo"
+},
+"482370": {
+"usd": 2604.0,
+"low": 2350.0,
+"high": 2780.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Paper pulp; moulded or pressed articles or paper pulp"
+},
+"490199": {
+"usd": 10890.0,
+"low": 9034.0,
+"high": 15490.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Printed matter; books, brochures, leaflets and similar printed matter n.e.c. in item no. 4901.10 or 4901.91"
+},
+"510119": {
+"usd": 3404.0,
+"low": 1262.0,
+"high": 5128.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Wool; (other than shorn), greasy (including fleece-washed wool), not carded or combed"
+},
+"520100": {
+"usd": 2681.0,
+"low": 2177.0,
+"high": 4367.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Cotton; not carded or combed"
+},
+"520524": {
+"usd": 4508.0,
+"low": 3631.0,
+"high": 5405.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Cotton yarn; (not sewing thread), single, of combed fibres, 85% or more by weight of cotton, less than 192.31 but not less than 125 decitex (exceeding 52 but not exceeding 80 metric number), not for retail sale"
+},
+"520811": {
+"usd": 7722.0,
+"low": 4950.0,
+"high": 9661.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fabrics, woven; containing 85% or more by weight of cotton, unbleached, plain weave, weighing not more than 100g/m2"
+},
+"520932": {
+"usd": 10760.0,
+"low": 9969.0,
+"high": 12840.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fabrics, woven; containing 85% or more by weight of cotton, dyed, 3-thread or 4-thread twill, including cross twill, weighing more than 200g/m2"
+},
+"520942": {
+"usd": 7406.0,
+"low": 5829.0,
+"high": 8839.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fabrics, woven; containing 85% or more by weight of cotton, of yarns of different colours, weighing more than 200g/m2, denim"
+},
+"531010": {
+"usd": 1974.0,
+"low": 1181.0,
+"high": 2117.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fabrics, woven; of jute or of other textile bast fibres of heading no. 5303, unbleached"
+},
+"540110": {
+"usd": 13200.0,
+"low": 9822.0,
+"high": 17070.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sewing thread; of synthetic filaments, whether or not put up for retail sale"
+},
+"540233": {
+"usd": 2372.0,
+"low": 1743.0,
+"high": 3017.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Yarn, synthetic; filament, monofilament (less than 67 decitex), textured, of polyesters, not for retail sale, not sewing thread"
+},
+"540752": {
+"usd": 7792.0,
+"low": 5009.0,
+"high": 9083.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fabrics, woven; containing 85% or more by weight of textured polyester filaments, dyed"
+},
+"550320": {
+"usd": 1233.0,
+"low": 1138.0,
+"high": 1388.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Fibres; synthetic staple fibres, of polyesters, not carded, combed or otherwise processed for spinning"
+},
+"550340": {
+"usd": 1863.0,
+"low": 1808.0,
+"high": 2094.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fibres; synthetic staple fibres, of polypropylene, not carded, combed or otherwise processed for spinning"
+},
+"550410": {
+"usd": 2187.0,
+"low": 1976.0,
+"high": 2460.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Fibres; artificial staple fibres, of viscose, not carded, combed or otherwise processed for spinning"
+},
+"550953": {
+"usd": 2709.0,
+"low": 2118.0,
+"high": 3425.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Yarn; (not sewing thread), of polyester staple fibres, mixed mainly or solely with cotton, not put up for retail sale"
+},
+"560312": {
+"usd": 4737.0,
+"low": 4041.0,
+"high": 6048.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Nonwovens; whether or not impregnated, coated, covered or laminated, of man-made filaments, (weighing more than 25g/m2 but not more than 70g/m2)"
+},
+"560314": {
+"usd": 6494.0,
+"low": 4302.0,
+"high": 9295.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Nonwovens; whether or not impregnated, coated, covered or laminated, of man-made filaments, (weighing more than 150g/m2)"
+},
+"560749": {
+"usd": 4167.0,
+"low": 2138.0,
+"high": 5454.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Twine, cordage, ropes, cables; of polyethylene or polypropylene (excluding binder or baler twine), whether or not plaited, braided or rubber or plastic impregnated, coated, covered or sheathed"
+},
+"570110": {
+"usd": 22050.0,
+"low": 10020.0,
+"high": 32750.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Carpets and other textile floor coverings; knotted, of wool or fine animal hair, whether or not made up"
+},
+"570329": {
+"usd": 5393.0,
+"low": 5113.0,
+"high": 6745.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Carpets; tufted, of nylon or other polyamides, whether or not made up"
+},
+"570339": {
+"usd": 3955.0,
+"low": 2318.0,
+"high": 4087.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Carpets; tufted, of man-made textile materials (other than polyamides), whether of not made up"
+},
+"590210": {
+"usd": 6924.0,
+"low": 6303.0,
+"high": 8247.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Textile fabrics; tyrecord of high tenacity yarn of nylon or other polyamides"
+},
+"590310": {
+"usd": 6444.0,
+"low": 2460.0,
+"high": 7926.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Textile fabrics; impregnated, coated, covered or laminated with poly(vinyl chloride)"
+},
+"600622": {
+"usd": 7972.0,
+"low": 6029.0,
+"high": 9566.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fabrics; knitted or crocheted fabrics, other than those of headings 60.01 to 60.04, of cotton, dyed"
+},
+"610910": {
+"usd": 21480.0,
+"low": 12550.0,
+"high": 27300.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "T-shirts, singlets and other vests; of cotton, knitted or crocheted"
+},
+"611510": {
+"usd": 48900.0,
+"low": 32710.0,
+"high": 67910.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Graduated compression hosiery (for example, stockings for varicose veins), knitted or crocheted"
+},
+"620312": {
+"usd": 33920.0,
+"low": 15120.0,
+"high": 41040.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Suits; men's or boys', of synthetic fibres (not knitted or crocheted)"
+},
+"620342": {
+"usd": 21690.0,
+"low": 16610.0,
+"high": 27360.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Trousers, bib and brace overalls, breeches and shorts; men's or boys', of cotton (not knitted or crocheted)"
+},
+"621010": {
+"usd": 7661.0,
+"low": 5505.0,
+"high": 8209.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Garments; of felt or non-wovens (not knitted or crocheted)"
+},
+"621133": {
+"usd": 29050.0,
+"low": 23150.0,
+"high": 34640.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Track suits and other garments n.e.c.; men's or boys', of man-made fibres (not knitted or crocheted)"
+},
+"630231": {
+"usd": 10290.0,
+"low": 8967.0,
+"high": 14950.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Bed linen; of cotton (not printed, knitted or crocheted)"
+},
+"630260": {
+"usd": 7708.0,
+"low": 6755.0,
+"high": 9023.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Kitchen and toilet linen; of terry towelling or similar terry fabrics, of cotton"
+},
+"630533": {
+"usd": 2864.0,
+"low": 2252.0,
+"high": 3399.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sacks and bags; of a kind used for the packing of goods, of man-made textile materials, of polyethylene or polypropylene strip or the like, not flexible intermediate bulk containers"
+},
+"630612": {
+"usd": 6540.0,
+"low": 2780.0,
+"high": 10300.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Tarpaulins, awnings and sunblinds; of synthetic fibres"
+},
+"630790": {
+"usd": 8231.0,
+"low": 6548.0,
+"high": 13120.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Textiles; made up articles (including dress patterns), n.e.c. in chapter 63, n.e.c. in heading no. 6307"
+},
+"640399": {
+"usd": 42390.0,
+"low": 32020.0,
+"high": 45500.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Footwear; n.e.c. in heading no. 6403, (not covering the ankle), outer soles of rubber, plastics or composition leather, uppers of leather"
+},
+"640620": {
+"usd": 15460.0,
+"low": 9566.0,
+"high": 19440.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Footwear; parts, outer soles and heels, of rubber or plastics"
+},
+"680210": {
+"usd": 393.7,
+"low": 318.7,
+"high": 1179.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Tiles, cubes and similar articles; whether or not rectangular (including square), largest face of which is capable of being enclosed in square, side less than 7cm, coloured granules, chippings, powder"
+},
+"680221": {
+"usd": 836.6,
+"low": 400.5,
+"high": 1018.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Marble, travertine and alabaster; simply cut or sawn, with a flat or even surface"
+},
+"680422": {
+"usd": 6626.0,
+"low": 2850.0,
+"high": 9203.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Millstones, grindstones, grinding wheels and the like; of other agglomerated abrasives or of ceramics"
+},
+"680610": {
+"usd": 2015.0,
+"low": 1386.0,
+"high": 2262.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Slag wool, rock wool and similar mineral wools (including intermixtures thereof), in bulk, sheets or rolls"
+},
+"680620": {
+"usd": 1729.0,
+"low": 1239.0,
+"high": 2880.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Exfoliated vermiculite, expanded clays, foamed slag and similar expanded mineral materials (including intermixtures thereof)"
+},
+"680710": {
+"usd": 985.4,
+"low": 781.0,
+"high": 1441.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Asphalt or similar material; articles (e.g. petroleum bitumen or coal tar pitch) in rolls"
+},
+"680911": {
+"usd": 301.8,
+"low": 198.9,
+"high": 490.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Plaster, or plaster compositions; boards, sheets, panels, tiles and similar articles, faced or reinforced with paper or paperboard only, not ornamented"
+},
+"680919": {
+"usd": 461.1,
+"low": 275.8,
+"high": 610.2,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Plaster, or plaster compositions; boards, sheets, panels, tiles and similar articles, (other than faced or reinforced with paper or paperboard only), not ornamented"
+},
+"681011": {
+"usd": 218.2,
+"low": 177.6,
+"high": 419.3,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cement, concrete or artificial stone; building blocks or bricks, whether or not reinforced"
+},
+"681019": {
+"usd": 598.9,
+"low": 342.7,
+"high": 837.9,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cement, concrete or artificial stone; tiles, flagstones and similar, (excluding building blocks and bricks) whether or not reinforced"
+},
+"681091": {
+"usd": 486.4,
+"low": 327.2,
+"high": 605.5,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Cement, concrete or artificial stone; prefabricated structural components for building or civil engineering, whether or not reinforced"
+},
+"681099": {
+"usd": 1573.0,
+"low": 883.4,
+"high": 1926.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cement, concrete or artificial stone; articles (other than prefabricated structural components for building or civil engineering), whether or not reinforced, n.e.c. in heading no. 6810"
+},
+"681182": {
+"usd": 845.2,
+"low": 276.5,
+"high": 1397.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Cellulose fibre-cement; articles or the like, sheets, panels, tiles and similar articles (other than corrugated sheets), not containing asbestos"
+},
+"681511": {
+"usd": 31590.0,
+"low": 21490.0,
+"high": 44030.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Stone or other mineral substances not elsewhere specified or included; carbon fibres for non-electrical uses"
+},
+"681519": {
+"usd": 29140.0,
+"low": 15010.0,
+"high": 58740.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Stone or other mineral substances not elsewhere specified or included; non-electrical articles of graphite or carbon n.e.c. in heading 6815"
+},
+"681599": {
+"usd": 1727.0,
+"low": 1247.0,
+"high": 3186.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Stone articles and articles of other mineral substances; n.e.c. or included in heading no. 6815"
+},
+"690220": {
+"usd": 2174.0,
+"low": 1713.0,
+"high": 2587.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Refractory bricks, blocks, tiles and similar refractory ceramic constructional goods; containing by weight more than 50% of alumina (Al2o3), of silica (SiO2) or of a mixture or compound of these"
+},
+"690410": {
+"usd": 223.8,
+"low": 133.7,
+"high": 452.3,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Ceramic building bricks"
+},
+"690510": {
+"usd": 359.9,
+"low": 310.6,
+"high": 402.6,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Ceramic roofing tiles"
+},
+"690721": {
+"usd": 556.8,
+"low": 394.8,
+"high": 775.7,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Ceramic tiles; flags and paving, hearth or wall tiles other than those of subheadings 6907.30 and 6907.40, of a water absorption coefficient by weight not over 0.5%"
+},
+"691010": {
+"usd": 3137.0,
+"low": 1394.0,
+"high": 4451.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Ceramic sinks, wash basins, wash basin pedestals, baths, bidets, water closet pans, flushing cisterns, urinals and similar sanitary fixtures; of porcelain or china"
+},
+"691110": {
+"usd": 4051.0,
+"low": 3354.0,
+"high": 5237.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Tableware and kitchenware; of porcelain or china"
+},
+"700100": {
+"usd": 105.7,
+"low": 72.07,
+"high": 147.5,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Glass; cullet and other waste and scrap of glass, excluding glass from cathode ray tubes or other activated glass of heading 85.49, glass in the mass"
+},
+"700529": {
+"usd": 465.8,
+"low": 375.6,
+"high": 527.5,
+"n": 9,
+"years": [
+2023,
+2024
+],
+"text": "Glass; float glass and surface ground or polished glass, in sheets, non-wired, (other than coloured throughout the mass (body tinted), opacified, flashed or merely surface ground)"
+},
+"700719": {
+"usd": 2154.0,
+"low": 1479.0,
+"high": 2581.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Glass; safety glass, toughened (tempered), (not of a size and shape suitable for incorporation in vehicles, aircraft, spacecraft or vessels)"
+},
+"700721": {
+"usd": 6502.0,
+"low": 2888.0,
+"high": 7857.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Glass; safety glass, laminated, of size and shape suitable for incorporation in vehicles, aircraft, spacecraft or vessels"
+},
+"700800": {
+"usd": 2998.0,
+"low": 1492.0,
+"high": 3363.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Glass; multiple-walled insulating units of glass"
+},
+"701090": {
+"usd": 1315.0,
+"low": 1136.0,
+"high": 2052.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Glass; carboys, bottles, flasks, jars, pots, phials and other containers of glass, (not ampoules), used for the conveyance or packing of goods"
+},
+"701337": {
+"usd": 2387.0,
+"low": 1312.0,
+"high": 2835.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Glassware; drinking glasses (not stemware), other than of lead crystal or glass-ceramics"
+},
+"701820": {
+"usd": 1286.0,
+"low": 864.4,
+"high": 2270.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Glass microspheres; not exceeding 1mm in diameter"
+},
+"701911": {
+"usd": 1380.0,
+"low": 1104.0,
+"high": 1488.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Glass fibres; (including glass wool), chopped strands, of a length of not more than 50mm"
+},
+"701912": {
+"usd": 1150.0,
+"low": 764.5,
+"high": 1398.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Glass fibres; (including glass wool), rovings"
+},
+"701980": {
+"usd": 2919.0,
+"low": 2484.0,
+"high": 5077.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Glass fibres; glass wool and articles thereof"
+},
+"711311": {
+"usd": 1200000.0,
+"low": 926900.0,
+"high": 1878000.0,
+"n": 13,
+"years": [
+2023,
+2024
+],
+"text": "Jewellery; of silver, whether or not plated or clad with other precious metal, and parts thereof"
+},
+"720110": {
+"usd": 452.0,
+"low": 425.9,
+"high": 530.1,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Iron; non-alloy pig iron containing by weight 0.5% or less of phosphorus, in pigs, blocks or other primary forms"
+},
+"720211": {
+"usd": 1073.0,
+"low": 1002.0,
+"high": 1151.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Ferro-alloys; ferro-manganese, containing by weight more than 2% of carbon"
+},
+"720221": {
+"usd": 1479.0,
+"low": 1338.0,
+"high": 1834.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Ferro-alloys; ferro-silicon, containing by weight more than 55% of silicon"
+},
+"720230": {
+"usd": 1104.0,
+"low": 970.4,
+"high": 1130.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Ferro-alloys; ferro-silico-manganese"
+},
+"720241": {
+"usd": 1896.0,
+"low": 1487.0,
+"high": 2419.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Ferro-alloys; ferro-chromium, containing by weight more than 4% of carbon"
+},
+"720310": {
+"usd": 359.2,
+"low": 338.7,
+"high": 419.9,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Ferrous products; obtained by direct reduction of iron ore, in lumps, pellets or similar forms"
+},
+"720421": {
+"usd": 1385.0,
+"low": 1152.0,
+"high": 1560.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Ferrous waste and scrap; of stainless steel"
+},
+"720449": {
+"usd": 394.5,
+"low": 363.9,
+"high": 414.9,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Ferrous waste and scrap; n.e.c. in heading no. 7204"
+},
+"720521": {
+"usd": 3418.0,
+"low": 1772.0,
+"high": 5807.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Alloy steel powders"
+},
+"720711": {
+"usd": 636.0,
+"low": 519.9,
+"high": 792.7,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; semi-finished products of iron or non-alloy steel; containing by weight less than 0.25% of carbon, of rectangular (including square) cross-section, width less than twice thickness"
+},
+"720837": {
+"usd": 717.5,
+"low": 639.1,
+"high": 804.2,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; in coils, without patterns in relief, flat-rolled, of a width 600mm or more, hot-rolled, of a thickness of 4.75mm or more but not exceeding 10mm"
+},
+"720852": {
+"usd": 870.3,
+"low": 777.9,
+"high": 985.1,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; (not in coils), flat-rolled, of a width 600mm or more, hot-rolled, without patterns in relief, of a thickness of 4.75mm or more but not exceeding 10mm"
+},
+"720917": {
+"usd": 797.6,
+"low": 719.7,
+"high": 913.8,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; in coils, flat-rolled, width 600mm or more, cold-rolled, of a thickness of 0.5mm or more but not exceeding 1mm"
+},
+"721012": {
+"usd": 1253.0,
+"low": 1038.0,
+"high": 1493.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; flat-rolled, width 600mm or more, plated or coated with tin, thickness of less than 0.5mm"
+},
+"721049": {
+"usd": 958.7,
+"low": 883.2,
+"high": 1067.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; flat-rolled, width 600mm or more, (not corrugated), plated or coated with zinc (not electrolytically)"
+},
+"721070": {
+"usd": 1252.0,
+"low": 1030.0,
+"high": 1455.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; flat-rolled, width 600mm or more, painted, varnished or coated with plastics"
+},
+"721391": {
+"usd": 739.0,
+"low": 596.5,
+"high": 887.5,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; bars and rods, hot-rolled, in irregularly wound coils, n.e.c. in heading no. 7213, of circular cross-section measuring less than 14mm in diameter"
+},
+"721420": {
+"usd": 700.9,
+"low": 628.1,
+"high": 772.5,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; bars and rods, hot-rolled, hot-drawn or hot-extruded, containing indentations, ribs, grooves or other deformations produced during the rolling process or twisted after rolling"
+},
+"721633": {
+"usd": 877.8,
+"low": 797.9,
+"high": 1057.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Iron or non-alloy steel; H sections, hot-rolled, hot-drawn or extruded, of a height of 80mm or more"
+},
+"721934": {
+"usd": 2450.0,
+"low": 1825.0,
+"high": 2776.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Steel, stainless; flat-rolled, width 600mm or more, cold-rolled, of a thickness of 0.5mm or more but not exceeding 1mm"
+},
+"722211": {
+"usd": 5396.0,
+"low": 4394.0,
+"high": 5959.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Steel, stainless; bars and rods, hot-rolled, hot-drawn or extruded, of circular cross-section"
+},
+"722511": {
+"usd": 2749.0,
+"low": 2032.0,
+"high": 3601.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Steel, alloy; flat-rolled, width 600mm or more, of silicon-electrical steel, grain-oriented"
+},
+"722860": {
+"usd": 3226.0,
+"low": 2075.0,
+"high": 4217.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Steel, alloy; bars and rods n.e.c. in heading no. 7228"
+},
+"730429": {
+"usd": 2392.0,
+"low": 1915.0,
+"high": 2887.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel (excluding cast iron or stainless steel); seamless, casing and tubing, of a kind used in drilling for oil or gas"
+},
+"730511": {
+"usd": 1866.0,
+"low": 1604.0,
+"high": 2455.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel (excluding cast iron); line pipe of a kind used for oil or gas pipelines (not seamless), longitudinally submerged arc welded, having circular cross-sections, external diameter exceeds 406.4mm"
+},
+"730661": {
+"usd": 1210.0,
+"low": 918.9,
+"high": 1422.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel (excluding cast iron); tubes, pipes and hollow profiles (not seamless), welded, of square or rectangular cross-section, n.e.c. in chapter 73"
+},
+"730791": {
+"usd": 3628.0,
+"low": 2477.0,
+"high": 4973.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel; tube or pipe fittings, flanges, other than stainless steel"
+},
+"730820": {
+"usd": 2719.0,
+"low": 1735.0,
+"high": 2936.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel; structures and parts thereof, towers and lattice masts"
+},
+"730890": {
+"usd": 3082.0,
+"low": 2800.0,
+"high": 3627.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel; structures and parts thereof, n.e.c. in heading 7308"
+},
+"730900": {
+"usd": 4641.0,
+"low": 4500.0,
+"high": 6444.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Reservoirs, tanks, vats and similar containers; for any material (excluding compressed or liquefied gas), of iron or steel, capacity exceeding 300l, whether or not lined or heat insulated"
+},
+"731010": {
+"usd": 4347.0,
+"low": 3202.0,
+"high": 5177.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Tanks, casks, drums, cans, boxes and similar containers, for any material (excluding compressed or liquefied gas), 50l or more capacity but not exceeding 300l"
+},
+"731021": {
+"usd": 4182.0,
+"low": 2725.0,
+"high": 4438.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Cans; which are to be closed by soldering or crimping, for any material (excluding compressed or liquefied gas), less than 50l capacity, of iron or steel"
+},
+"731100": {
+"usd": 3974.0,
+"low": 2739.0,
+"high": 4662.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Containers for compressed or liquefied gas, of iron or steel"
+},
+"731210": {
+"usd": 2509.0,
+"low": 2072.0,
+"high": 3270.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel; stranded wire, ropes and cables, not electrically insulated"
+},
+"731420": {
+"usd": 1571.0,
+"low": 937.1,
+"high": 2700.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel wire; grill, netting and fencing, welded at intersections, of wire with a maximum cross-sectional dimension of 3mm or more and mesh size 100cm2 or more"
+},
+"731815": {
+"usd": 3784.0,
+"low": 3326.0,
+"high": 6273.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel; threaded screws and bolts n.e.c. in item no. 7318.1, whether or not with their nuts or washers"
+},
+"732020": {
+"usd": 6011.0,
+"low": 4927.0,
+"high": 10320.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel; helical springs and leaves for springs"
+},
+"732111": {
+"usd": 7020.0,
+"low": 4632.0,
+"high": 8795.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Cooking appliances and plate warmers; for gas fuel or for both gas and other fuels, of iron or steel"
+},
+"732393": {
+"usd": 8063.0,
+"low": 4940.0,
+"high": 10170.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Steel, stainless; table, kitchen and other household articles and parts thereof"
+},
+"732510": {
+"usd": 2608.0,
+"low": 1900.0,
+"high": 2959.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Iron; articles of non-malleable cast iron"
+},
+"732591": {
+"usd": 1429.0,
+"low": 1292.0,
+"high": 1588.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Iron; grinding balls and similar articles for mills, other than of non-malleable cast iron"
+},
+"732599": {
+"usd": 3910.0,
+"low": 2375.0,
+"high": 4392.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel; cast articles, excluding grinding balls and similar articles for mills, other than of non-malleable cast iron"
+},
+"732690": {
+"usd": 4861.0,
+"low": 4130.0,
+"high": 5237.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Iron or steel; articles n.e.c. in heading 7326"
+},
+"740311": {
+"usd": 9125.0,
+"low": 8596.0,
+"high": 9303.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Copper; refined, unwrought, cathodes and sections of cathodes"
+},
+"740321": {
+"usd": 7010.0,
+"low": 6335.0,
+"high": 8833.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Copper; copper-zinc base alloys (brass) unwrought"
+},
+"740400": {
+"usd": 6240.0,
+"low": 3818.0,
+"high": 7070.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Copper; waste and scrap"
+},
+"740811": {
+"usd": 9048.0,
+"low": 8771.0,
+"high": 9363.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Copper; wire, of refined copper, of which the maximum cross-sectional dimension exceeds 6mm"
+},
+"740911": {
+"usd": 10500.0,
+"low": 10170.0,
+"high": 11460.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Copper; strip, of a thickness exceeding 0.15mm, of refined copper, in coils"
+},
+"741011": {
+"usd": 12050.0,
+"low": 9790.0,
+"high": 14190.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Copper; foil, not backed, of a thickness not exceeding 0.15mm, of refined copper"
+},
+"741110": {
+"usd": 10520.0,
+"low": 9620.0,
+"high": 11440.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Copper; tubes and pipes, of refined copper"
+},
+"750120": {
+"usd": 12800.0,
+"low": 3583.0,
+"high": 16620.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Nickel; oxide sinters and other intermediate products of nickel metallurgy"
+},
+"750210": {
+"usd": 20700.0,
+"low": 17080.0,
+"high": 23360.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Nickel; unwrought, not alloyed"
+},
+"760110": {
+"usd": 2572.0,
+"low": 2500.0,
+"high": 2720.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; unwrought, (not alloyed)"
+},
+"760120": {
+"usd": 2698.0,
+"low": 2586.0,
+"high": 2816.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; unwrought, alloys"
+},
+"760200": {
+"usd": 1805.0,
+"low": 1658.0,
+"high": 1972.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; waste and scrap"
+},
+"760310": {
+"usd": 4177.0,
+"low": 3595.0,
+"high": 4734.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; powders of non-lamellar structure"
+},
+"760421": {
+"usd": 5099.0,
+"low": 4664.0,
+"high": 5775.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; alloys, hollow profiles"
+},
+"760511": {
+"usd": 2750.0,
+"low": 2581.0,
+"high": 3048.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; (not alloyed), wire, maximum cross-sectional dimension exceeds 7mm"
+},
+"760611": {
+"usd": 3549.0,
+"low": 3221.0,
+"high": 4226.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; plates, sheets and strip, thickness exceeding 0.2mm, (not alloyed), rectangular (including square)"
+},
+"760612": {
+"usd": 3855.0,
+"low": 3616.0,
+"high": 4220.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; plates, sheets and strip, thickness exceeding 0.2mm, alloys, rectangular (including square)"
+},
+"760711": {
+"usd": 4601.0,
+"low": 3404.0,
+"high": 5068.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; foil, (not backed), rolled (but not further worked), of a thickness not exceeding 0.2mm"
+},
+"761010": {
+"usd": 8977.0,
+"low": 6247.0,
+"high": 18660.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; structures (excluding prefabricated buildings of heading no. 9406) and parts of structures, doors, windows and their frames and thresholds for doors"
+},
+"761290": {
+"usd": 9082.0,
+"low": 8159.0,
+"high": 10450.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; casks, drums, cans, boxes and the like for any material (not compressed or liquefied gas), 300l capacity or less, whether or not lined or heat-insulated, no mechanical or thermal equipment"
+},
+"761699": {
+"usd": 11740.0,
+"low": 5732.0,
+"high": 15300.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Aluminium; articles n.e.c. in heading 7616"
+},
+"780110": {
+"usd": 2294.0,
+"low": 2143.0,
+"high": 2370.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Lead; unwrought, refined"
+},
+"780200": {
+"usd": 1704.0,
+"low": 1121.0,
+"high": 1890.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Lead; waste and scrap"
+},
+"790111": {
+"usd": 2901.0,
+"low": 2695.0,
+"high": 3068.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Zinc; unwrought, (not alloyed), containing by weight 99.99% or more of zinc"
+},
+"790700": {
+"usd": 9536.0,
+"low": 7320.0,
+"high": 11890.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Zinc; articles n.e.c. in chapter 79"
+},
+"800110": {
+"usd": 26900.0,
+"low": 26630.0,
+"high": 30300.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Tin; unwrought, not alloyed"
+},
+"810411": {
+"usd": 3388.0,
+"low": 3081.0,
+"high": 3575.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Magnesium; unwrought, containing at least 99.8% by weight of magnesium"
+},
+"810890": {
+"usd": 54220.0,
+"low": 39490.0,
+"high": 82010.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Titanium; other than unwrought, n.e.c. in heading no. 8108"
+},
+"811010": {
+"usd": 13900.0,
+"low": 9876.0,
+"high": 16880.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Antimony and articles thereof; unwrought antimony, powders"
+},
+"820719": {
+"usd": 17300.0,
+"low": 13320.0,
+"high": 28210.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Tools, interchangeable; rock drilling or earth boring tools, with working part (other than of cermets), whether or not power operated, including parts"
+},
+"820900": {
+"usd": 242000.0,
+"low": 191300.0,
+"high": 279600.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Tools; plates, sticks, tips and the like for tools, unmounted, of sintered metal carbides or cermets"
+},
+"830242": {
+"usd": 5435.0,
+"low": 4149.0,
+"high": 6756.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Mountings, fittings and similar articles; suitable for furniture of base metal"
+},
+"830810": {
+"usd": 8735.0,
+"low": 4483.0,
+"high": 19830.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Hooks, eyes and eyelets; of base metal, of a kind used for clothing, footwear, awnings, handbags, travel goods or other made up articles"
+},
+"831110": {
+"usd": 4903.0,
+"low": 3361.0,
+"high": 7195.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Electrodes; coated, of base metal, for electric arc-welding"
+},
+"840212": {
+"usd": 12550.0,
+"low": 8075.0,
+"high": 19720.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Boilers; watertube boilers with a steam production not exceeding 45t per hour"
+},
+"840820": {
+"usd": 19270.0,
+"low": 14330.0,
+"high": 20240.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Engines; compression-ignition internal combustion piston engines (diesel or semi-diesel engines), of a kind used for the propulsion of vehicles of chapter 87"
+},
+"841370": {
+"usd": 15550.0,
+"low": 12890.0,
+"high": 21820.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Pumps; centrifugal, n.e.c. in heading no. 8413, for liquids"
+},
+"841430": {
+"usd": 11640.0,
+"low": 8491.0,
+"high": 14610.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Compressors; of a kind used in refrigerating equipment"
+},
+"841459": {
+"usd": 19030.0,
+"low": 12110.0,
+"high": 25270.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Fans; n.e.c. in item no. 8414.51"
+},
+"841510": {
+"usd": 10790.0,
+"low": 6634.0,
+"high": 15970.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Air conditioning machines; comprising a motor-driven fan and elements for changing the temperature and humidity, of a kind designed to be fixed to a window, wall, ceiling or floor, self-contained or 'split-system'"
+},
+"841810": {
+"usd": 5160.0,
+"low": 4344.0,
+"high": 5392.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Refrigerators and freezers; combined refrigerator-freezers, fitted with separate external doors, electric or other"
+},
+"841869": {
+"usd": 23740.0,
+"low": 12940.0,
+"high": 25200.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Refrigerating or freezing equipment; n.e.c. in heading no. 8418"
+},
+"841950": {
+"usd": 21140.0,
+"low": 15850.0,
+"high": 24490.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Heat exchange units; not used for domestic purposes"
+},
+"841989": {
+"usd": 30940.0,
+"low": 21380.0,
+"high": 44440.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Machinery, plant and laboratory equipment; for treating materials by change of temperature, other than for making hot drinks or cooking or heating food"
+},
+"842139": {
+"usd": 21670.0,
+"low": 19160.0,
+"high": 34450.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Machinery; for filtering or purifying gases, other than intake air filters, catalytic converters or particulate filters for internal combustion engines"
+},
+"842410": {
+"usd": 7611.0,
+"low": 3973.0,
+"high": 13840.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Fire extinguishers; whether or not charged"
+},
+"842482": {
+"usd": 10180.0,
+"low": 8337.0,
+"high": 11900.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Mechanical appliances; agricultural or horticultural, n.e.c. in heading 8424"
+},
+"842490": {
+"usd": 15810.0,
+"low": 11220.0,
+"high": 25900.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Mechanical appliances; parts of machines projecting, dispersing or spraying liquids or powders, whether or not hand-operated"
+},
+"842810": {
+"usd": 7469.0,
+"low": 4400.0,
+"high": 8804.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Lifts and skip hoists"
+},
+"842833": {
+"usd": 21300.0,
+"low": 14840.0,
+"high": 22950.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Elevators and conveyors; continuous-action, for goods or materials, belt type, n.e.c. in item no. 8428.20 or 8428.31"
+},
+"845011": {
+"usd": 4038.0,
+"low": 3541.0,
+"high": 4501.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Washing machines; household or laundry-type, fully-automatic, (of a dry linen capacity not exceeding 10kg)"
+},
+"847629": {
+"usd": 9896.0,
+"low": 3763.0,
+"high": 21560.0,
+"n": 10,
+"years": [
+2023,
+2024
+],
+"text": "Machines; automatic beverage-vending machines, not incorporating heating or refrigerating devices"
+},
+"848180": {
+"usd": 26020.0,
+"low": 16450.0,
+"high": 29650.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Taps, cocks, valves and similar appliances; for pipes, boiler shells, tanks, vats or the like, including thermostatically controlled valves"
+},
+"848210": {
+"usd": 16130.0,
+"low": 14490.0,
+"high": 22800.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Ball bearings"
+},
+"848340": {
+"usd": 19210.0,
+"low": 14860.0,
+"high": 24410.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Gears and gearing; (not toothed wheels, chain sprockets and other transmission elements presented separately); ball or roller screws; gear boxes and other speed changers, including torque converters"
+},
+"848790": {
+"usd": 24010.0,
+"low": 18670.0,
+"high": 30180.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Machinery parts; not containing electrical connectors, insulators, coils, contacts or other electrical features, n.e.c. in chapter 84, other than ships' or boats' propellers and blades therefor"
+},
+"850152": {
+"usd": 11420.0,
+"low": 9875.0,
+"high": 15530.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Electric motors; AC motors, multi-phase, of an output exceeding 750W but not exceeding 75kW"
+},
+"850213": {
+"usd": 12720.0,
+"low": 11920.0,
+"high": 16230.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Electric generating sets; with compression-ignition internal combustion piston engines (diesel or semi-diesel engines), of an output exceeding 375kVA"
+},
+"850300": {
+"usd": 10010.0,
+"low": 8269.0,
+"high": 18170.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Electric motors and generators; parts suitable for use solely or principally with the machines of heading no. 8501 or 8502"
+},
+"850421": {
+"usd": 8598.0,
+"low": 5730.0,
+"high": 10600.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Electrical transformers; liquid dielectric, having a power handling capacity not exceeding 650kVA"
+},
+"850440": {
+"usd": 40860.0,
+"low": 33540.0,
+"high": 66270.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Electrical static converters"
+},
+"850511": {
+"usd": 18580.0,
+"low": 7928.0,
+"high": 50830.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Magnets; permanent magnets and articles intended to become permanent magnets after magnetisation, of metal"
+},
+"850710": {
+"usd": 3087.0,
+"low": 2481.0,
+"high": 3162.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Electric accumulators; lead-acid, of a kind used for starting piston engines, including separators, whether or not rectangular (including square)"
+},
+"850760": {
+"usd": 32600.0,
+"low": 24290.0,
+"high": 49240.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Electric accumulators; lithium-ion, including separators, whether or not rectangular (including square)"
+},
+"851610": {
+"usd": 8816.0,
+"low": 6676.0,
+"high": 11570.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Heaters; electric, instantaneous or storage water and immersion heaters"
+},
+"851713": {
+"usd": 1007000.0,
+"low": 780100.0,
+"high": 1345000.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Telephone sets; smartphones for cellular or other wireless networks"
+},
+"852491": {
+"usd": 132500.0,
+"low": 85210.0,
+"high": 145100.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Flat panel display modules, whether or not incorporating touch-sensitive screens; of liquid crystals, with drivers or control circuits"
+},
+"852589": {
+"usd": 143700.0,
+"low": 130800.0,
+"high": 190400.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Television cameras; n.e.c. in item no 8525.8"
+},
+"852872": {
+"usd": 26140.0,
+"low": 20500.0,
+"high": 26680.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Reception apparatus for television, whether or not incorporating radio-broadcast receivers or sound or video recording or reproducing apparatus; incorporating a colour video display or screen"
+},
+"853400": {
+"usd": 76400.0,
+"low": 51030.0,
+"high": 183100.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Circuits; printed"
+},
+"853690": {
+"usd": 36700.0,
+"low": 28930.0,
+"high": 50590.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Electrical apparatus; n.e.c. in heading no. 8536, for switching or protecting electrical circuits, for a voltage not exceeding 1000 volts"
+},
+"853710": {
+"usd": 79990.0,
+"low": 61520.0,
+"high": 139900.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Boards, panels, consoles, desks and other bases; for electric control or the distribution of electricity, (other than switching apparatus of heading no. 8517), for a voltage not exceeding 1000 volts"
+},
+"854142": {
+"usd": 15130.0,
+"low": 5344.0,
+"high": 40400.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Electrical apparatus; photosensitive semiconductor devices, photovoltaic cells not assembled in modules or made up into panels"
+},
+"854143": {
+"usd": 3788.0,
+"low": 2901.0,
+"high": 4953.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Electrical apparatus; photosensitive semiconductor devices, photovoltaic cells assembled in modules or made up into panels"
+},
+"854330": {
+"usd": 71890.0,
+"low": 34280.0,
+"high": 99420.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Electrical machines and apparatus; for electroplating, electrolysis or electrophoresis"
+},
+"854411": {
+"usd": 11480.0,
+"low": 9403.0,
+"high": 12060.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Insulated electric conductors; winding wire, of copper"
+},
+"854449": {
+"usd": 9108.0,
+"low": 8324.0,
+"high": 11140.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Insulated electric conductors; for a voltage not exceeding 1000 volts, not fitted with connectors"
+},
+"854460": {
+"usd": 7834.0,
+"low": 6780.0,
+"high": 10030.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Insulated electric conductors; for a voltage exceeding 1000 volts"
+},
+"854470": {
+"usd": 18120.0,
+"low": 8440.0,
+"high": 30740.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Insulated electric conductors; optical fibre cables"
+},
+"854511": {
+"usd": 3471.0,
+"low": 3113.0,
+"high": 4244.0,
+"n": 11,
+"years": [
+2023,
+2024
+],
+"text": "Carbon electrodes; with or without metal, of a kind used for furnaces"
+},
+"854620": {
+"usd": 6262.0,
+"low": 5477.0,
+"high": 6750.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Electrical insulators; of ceramics"
+},
+"854911": {
+"usd": 874.6,
+"low": 740.9,
+"high": 1116.0,
+"n": 10,
+"years": [
+2023,
+2024
+],
+"text": "Waste and scrap of lead-acid accumulators; spent lead-acid accumulators"
+},
+"854991": {
+"usd": 571.0,
+"low": 363.3,
+"high": 42370.0,
+"n": 7,
+"years": [
+2023,
+2024
+],
+"text": "Waste and scrap; n.e.c. in heading no 8549"
+},
+"870210": {
+"usd": 12480.0,
+"low": 10780.0,
+"high": 15610.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vehicles; public transport type (carries 10 or more persons, including driver), with only compression-ignition internal combustion piston engine (diesel or semi-diesel), new or used"
+},
+"870380": {
+"usd": 19830.0,
+"low": 19340.0,
+"high": 24100.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vehicles; with only electric motor for propulsion"
+},
+"870850": {
+"usd": 7442.0,
+"low": 6074.0,
+"high": 9501.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vehicle parts; drive-axles with differential, whether or not provided with other transmission components, and non-driving axles; parts thereof"
+},
+"870899": {
+"usd": 13170.0,
+"low": 8500.0,
+"high": 14860.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vehicle parts and accessories; n.e.c. in heading no. 8708"
+},
+"871639": {
+"usd": 5067.0,
+"low": 1754.0,
+"high": 5510.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Trailers and semi-trailers; (other than tanker type)"
+},
+"871690": {
+"usd": 4159.0,
+"low": 3055.0,
+"high": 5446.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Trailers, semi-trailers and other vehicles not mechanically propelled; parts thereof for heading no. 8716"
+},
+"880622": {
+"usd": 436800.0,
+"low": 380700.0,
+"high": 596600.0,
+"n": 15,
+"years": [
+2023,
+2024
+],
+"text": "Unmanned aircraft; for remote-controlled flight only, for other than for carriage of passengers, with the maximum take-off weight of more than 250g but not more than 7kg"
+},
+"890399": {
+"usd": 32320.0,
+"low": 14650.0,
+"high": 35380.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vessels; (other than sailboats and motorboats), for pleasure or sports, other than inflatable, of a length exceeding 7.5m"
+},
+"900110": {
+"usd": 78760.0,
+"low": 27770.0,
+"high": 125600.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Optical fibres, optical fibre bundles and cables; excluding those of heading no. 8544"
+},
+"900150": {
+"usd": 134000.0,
+"low": 85140.0,
+"high": 172900.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Lenses, spectacle; unmounted, of materials other than glass"
+},
+"901831": {
+"usd": 29520.0,
+"low": 16470.0,
+"high": 43180.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Medical, surgical instruments and appliances; syringes, with or without needles"
+},
+"901832": {
+"usd": 36080.0,
+"low": 21860.0,
+"high": 58260.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Medical, surgical instruments and appliances; tubular metal needles and needles for sutures"
+},
+"901839": {
+"usd": 68660.0,
+"low": 36780.0,
+"high": 90330.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Medical, surgical instruments and appliances; catheters, cannulae and the like"
+},
+"901890": {
+"usd": 56870.0,
+"low": 45230.0,
+"high": 144800.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Medical, surgical or dental instruments and appliances; n.e.c. in heading no. 9018"
+},
+"901920": {
+"usd": 41080.0,
+"low": 31170.0,
+"high": 82610.0,
+"n": 16,
+"years": [
+2023,
+2024
+],
+"text": "Therapeutic respiration apparatus; ozone, oxygen, aerosol therapy apparatus; artificial respiration or other therapeutic respiration apparatus"
+},
+"902110": {
+"usd": 130400.0,
+"low": 85790.0,
+"high": 263500.0,
+"n": 14,
+"years": [
+2023,
+2024
+],
+"text": "Orthopaedic or fracture appliances"
+},
+"902830": {
+"usd": 62700.0,
+"low": 43430.0,
+"high": 74140.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Meters; electricity supply or production meters, including calibrating meters thereof"
+},
+"940161": {
+"usd": 5891.0,
+"low": 4832.0,
+"high": 7842.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Seats; with wooden frames, upholstered, (excluding medical, surgical, dental, veterinary or barber furniture)"
+},
+"940290": {
+"usd": 22110.0,
+"low": 12770.0,
+"high": 25040.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Furniture; for medical, surgical, veterinary use (e.g. operating tables, examination tables, hospital beds with mechanical fittings) and parts thereof"
+},
+"940320": {
+"usd": 3964.0,
+"low": 3243.0,
+"high": 5996.0,
+"n": 17,
+"years": [
+2023,
+2024
+],
+"text": "Furniture; metal, other than for office use"
+},
+"940340": {
+"usd": 4373.0,
+"low": 2629.0,
+"high": 6280.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Furniture; wooden, for kitchen use"
+},
+"940360": {
+"usd": 3359.0,
+"low": 2619.0,
+"high": 4225.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Furniture; wooden, other than for office, kitchen or bedroom use"
+},
+"940370": {
+"usd": 4688.0,
+"low": 2164.0,
+"high": 5277.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Furniture; plastic"
+},
+"940429": {
+"usd": 5001.0,
+"low": 4539.0,
+"high": 5774.0,
+"n": 18,
+"years": [
+2023,
+2024
+],
+"text": "Mattresses; of other materials, not cellular rubber or plastics"
+},
+"940440": {
+"usd": 6867.0,
+"low": 5357.0,
+"high": 8231.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Quilts, bedspreads, eiderdowns and duvets (comforters)"
+},
+"940511": {
+"usd": 17590.0,
+"low": 15580.0,
+"high": 27100.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Luminaires and light fittings; chandeliers and electric ceiling or wall light fittings; (excluding those used for lighting public open spaces or thoroughfares), for use solely with light-emitting diode (LED) light sources"
+},
+"940690": {
+"usd": 4259.0,
+"low": 3782.0,
+"high": 5345.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Buildings; prefabricated, not of wood"
+},
+"960200": {
+"usd": 23240.0,
+"low": 13740.0,
+"high": 30570.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Vegetable, mineral carving material and articles of these materials, moulded or carved articles of wax, stearin, natural gums, resins or modelling pastes, worked unhardened gelatin (not heading no. 3503)"
+},
+"961900": {
+"usd": 4692.0,
+"low": 4012.0,
+"high": 5544.0,
+"n": 19,
+"years": [
+2023,
+2024
+],
+"text": "Sanitary towels (pads) and tampons, napkins (diapers), napkin liners and similar articles, of any material"
+}
+}
+}

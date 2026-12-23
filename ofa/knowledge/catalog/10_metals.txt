@@ -28,7 +28,7 @@ Metal cans and closures; metal cans, food cans, crown caps | can_making | 15 | t
 Aluminium beverage cans; aluminum cans, beverage cans | can_making | 15 | alsh:1.2,epoxyr:.03 | 1600,5,3 | 761290@6200 | X;x=2.2;by=aluminium scrap:.18@1600
 Steel drums; steel drums, drums | can_making | 15 | crc:1.09,epoxyr:.012 | 200,1,.3 | 731010@1700 | x=.7
 LPG cylinders and gas cylinders; gas cylinders | sheet_metal | 8 | hrc:1.18,brass:.012,flux:.015,znin:.008 | 420,1.6,.6 | 731100@2100 | x=1.2
-Hot-dip galvanising service; hot dip galvanizing, galvanizing | galvanizing | 30 | znin:.065,hcl:.02,nh4cl:.002 | 45,.9,.15 | 720521@190 | tolling;note=service price per tonne of customers' steel
+Hot-dip galvanising service; hot dip galvanizing, galvanizing | galvanizing | 30 | znin:.065,hcl:.02,nh4cl:.002 | 45,.9,.15 | -@190 | tolling;note=service price per tonne of customers' steel
 Primary aluminium; aluminium smelter, aluminum smelter, primary aluminum | al_smelter | 300 | alumina:1.93,petcoke:.36,pitch:.09,naf:.017 | 14200,2.6,1 | 760110@2550 | rx=2 Al2O3 + 3 C -> 4 Al + 3 CO2;co2=1.6
 Aluminium products (extruded profiles); aluminium products, aluminum profiles, aluminium extrusion, aluminium profiles | al_extrusion | 15 | albil:1.2,polyesterr:.025 | 850,3.2,3 | 760421@4100 | X;pk=.6;by=aluminium scrap:.17@1800
 Aluminium billets from scrap and primary metal; aluminium billet, secondary aluminium | secondary_al | 30 | alin:.4,alsc:.66,mgin:.006 | 160,3.4,1 | 760120@2700 |

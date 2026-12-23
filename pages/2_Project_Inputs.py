@@ -53,6 +53,8 @@ def prov(path):
         return '<span class="badge b-old">Estimate</span> <small>LPG reference price: enter your quotation</small>'
     if t.startswith("correlation:"):
         return f'<span class="badge b-sec">Cost correlation</span> <small>{t.split(":", 1)[1]}</small>'
+    if t.startswith("screening:"):
+        return '<span class="badge b-old">Screening cost</span> <small>get a quotation</small>'
     if t.startswith("document:"):
         return f'<span class="badge b-usr">From document</span> <small>{t.split(":", 1)[1]}</small>'
     if t == "default":

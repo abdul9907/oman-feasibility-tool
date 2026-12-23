@@ -79,11 +79,13 @@ def _key(k: str) -> str:
 
 
 def family_of(p) -> str:
+    """The group of similar plants the project belongs to (keys of the tables above)."""
+    from ..knowledge.equipment import group_of
     fam = (getattr(p, "equipment_design", None) or {}).get("family") or (p.process or {}).get("family")
     if fam:
-        return fam
+        return group_of(fam)
     from ..knowledge.equipment import recognize
-    return recognize(p.meta.product, p.meta.industry, p.meta.technology, p.meta.description)["family"]
+    return recognize(p.meta.product, p.meta.industry, p.meta.technology, p.meta.description)["group"]
 
 
 def actual_output(p) -> tuple[float, str]:
@@ -99,9 +101,8 @@ GRID_ITEM = "CO₂ from purchased electricity (indirect, scope 2)"
 
 
 def _template(p):
-    from ..knowledge.processes import TEMPLATES
-    tid = (p.process or {}).get("template")
-    return TEMPLATES.get(tid) if tid in TEMPLATES and tid != "generic" else None
+    from ..knowledge.processes import get_template
+    return get_template((p.process or {}).get("template") or "")
 
 
 def _fuel_label(p, label: str) -> str:
