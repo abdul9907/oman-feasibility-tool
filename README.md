@@ -3,7 +3,7 @@
 AI-enabled techno-economic feasibility assessment for industrial projects in Oman
 (CHPE5412 Plant and Process Design, Sultan Qaboos University, December 2026).
 
-> ## ▶ Open the app: LIVE_APP_LINK_PENDING
+> ## ▶ Open the app: https://oman-feasibility-tool.streamlit.app/
 > No installation, no account. Open the link in any browser (PC, Mac or phone). The first load after a quiet
 > period can take about a minute while the app wakes up.
 
