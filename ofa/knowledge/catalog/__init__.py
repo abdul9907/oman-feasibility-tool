@@ -181,16 +181,22 @@ def match(product: str) -> tuple:
         if t in names:
             return P[names[t]], 1.0
     qs = " ".join(_sing(w) for w in q.split())
+    head, made_from, feed = qs.partition(" from ")               # "biodiesel from used cooking oil" is biodiesel
     best = None
     for n, pid in names.items():
         ns = " ".join(_sing(w) for w in n.split())
         if ns == qs:
             return P[pid], 1.0
+        if made_from and re.search(rf"\b{re.escape(ns)}\b", feed) and not re.search(rf"\b{re.escape(ns)}\b", head):
+            continue                                             # names the raw material, not the product
         # the typed text holds a whole alias of two words or more, or most of it: the longest one wins
         if ns and re.search(rf"\b{re.escape(ns)}\b", qs):
             share = len(ns) / len(qs)
             if (share >= 0.6 or (" " in ns and share >= 0.45)) and (best is None or share > best[0]):
                 best = (min(share, 0.99), pid)
+    if best is None and made_from:
+        p, share = match(head)
+        return p, min(share, 0.99)
     return (P[best[1]], best[0]) if best else (None, 0.0)
 
 

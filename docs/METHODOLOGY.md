@@ -107,7 +107,7 @@ prices and × CEPCI(target)/CEPCI(quote year) escalation; each is tagged `docume
 
 **Process library.** `ofa/knowledge/catalog/` holds 909 processes in 15 industries (908 in the lists; the marble-waste case is found by
 typing its name). Each one names its plant type, a typical size, its raw materials per tonne, electricity, heat, water, by-products,
-packaging and, for 164 of them, its reactions. `ofa/knowledge/routes/` holds the 239 plant types used by the lists (plus two generic
+packaging and, for 164 of them, its reactions. `ofa/knowledge/routes/` holds the 277 plant types used by the lists (plus two generic
 ones for typed products), each with its own six process steps, main machines, staff and plot area. The consumptions are engineering
 estimates written for this tool, except where a reaction fixes them; every value is shown as a draft until the user confirms it.
 
@@ -115,12 +115,12 @@ estimates written for this tool, except where a reaction fixes them; every value
 heat kW, V volume flow, days of storage, and so on. A duty above the largest unit of a machine type is split over parallel units, and
 below the smallest unit the smallest one is bought.
 
-**Costs.** 368 machine types in three groups that are never mixed (`ofa/costing/correlations.py`, `equipment_types.py`):
+**Costs.** 371 machine types in three groups that are never mixed (`ofa/costing/correlations.py`, `equipment_types.py`):
 
 | Group | Number | Basis |
 |---|---|---|
 | Published equation | 108 | Seider, Lewin, Seader, Widagdo, Gani & Ng (2017), *Product and Process Design Principles*, 4th ed., ch. 16, as coded in BioSTEAM 2.56.1; Seider 2013, Turton, Towler, Perry, Ulrich and others as collected in OpenPyTEA 3.2.3 (see `THIRD_PARTY_NOTICES.md`). The source is listed for every item. About ±25-40 % |
-| Screening reference cost | 246 | Special machines (bead mills, tablet presses, kilns, looms, filling lines...) for which no open equation was found: cost of one unit at a reference size, scaled with an exponent. **Engineering estimates written for this tool**, about ±50 %, to be replaced by a vendor quotation |
+| Screening reference cost | 249 | Special machines (bead mills, tablet presses, kilns, looms, filling lines...) for which no open equation was found: cost of one unit at a reference size, scaled with an exponent. **Engineering estimates written for this tool**, about ±50 %, to be replaced by a vendor quotation |
 | Inside the plant factors | 14 | Buildings, substation, cooling water, effluent treatment: drawn and sized, without a cost of their own |
 
 Purchase cost = equation at its own CEPCI × (CEPCI target ÷ CEPCI basis); delivered = purchase × 1.10 (Peters, Timmerhaus & West 2003).

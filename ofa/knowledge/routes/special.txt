@@ -55,7 +55,6 @@
 3 Aftercoolers: hx_air P*60
 3 High-pressure storage cascades: drum_hp P*2 x4
 4 Trailer filling posts: fill_cyl P*0.7
-4 Tube-trailer parking: yard =1200
 5 Vehicle dispensers: fill_cyl P*0.3
 @claus|Sulphur recovery (Claus process with tail-gas treating)|fluid rho=1.8 env=sulfuric_acid staff=100:7/28/6 land=100:18000 build=2 life=25 inv=48@100 util=power,cooling,flare,nitrogen bop=0.35
 > Acid gas receiving|Thermal reaction|Catalytic conversion|Sulphur condensing|Tail-gas treating|Degassing & storage

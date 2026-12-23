@@ -38,8 +38,8 @@ Detailed feature list, AI settings, data gaps and code layout of the Oman Indust
    and reselling the product (NPV, incremental IRR, import parity price).
 11. **Methodology & validation**: formulas, the textbook validation (Sullivan et al. Example 5-1), the
    case studies and the test suite.
-12. **Equipment & 3D plant** (Step 1): the process is recognised (239 plant types), its main machines are listed with draft sizes and
-   costed from 368 machine types: published equations (Seider et al. 2017 via BioSTEAM, OpenPyTEA), or a labelled screening estimate for
+12. **Equipment & 3D plant** (Step 1): the process is recognised (277 plant types), its main machines are listed with draft sizes and
+   costed from 371 machine types: published equations (Seider et al. 2017 via BioSTEAM, OpenPyTEA), or a labelled screening estimate for
    special machines, or your quotation. The plant is drawn in 3D with every machine at its own size and shape, as the whole site or the
    process area alone (also on the dashboard *Process* tab and in all three reports). *Use these costs in the assessment* writes the
    list to CAPEX.
@@ -73,7 +73,7 @@ validation: `python -m validation.textbook_example_5_1`.
 
 ## 2. AI features and the optional API key
 Without a key the AI features run offline from the built-in process library (`ofa/knowledge/catalog/`: 909 processes;
-`ofa/knowledge/routes/`: 239 plant types; `ofa/knowledge/processes.py`: a few hand-written templates) and the rule-based assistant (`ofa/ai/offline.py`): input drafting, block flow
+`ofa/knowledge/routes/`: 277 plant types; `ofa/knowledge/processes.py`: a few hand-written templates) and the rule-based assistant (`ofa/ai/offline.py`): input drafting, block flow
 diagrams, result interpretation, drivers, scenarios, location advice. A key adds Claude for open-ended
 questions and for drafting products outside the knowledge base (validated and labelled
 "AI (Claude) draft – unverified").
@@ -132,4 +132,4 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | P13 | Sweep of all 47 Quick Start products (family-based drafting for products without a template), templates for green ammonia, ammonia, sulphuric acid, hydrogen, caustic soda; isometric 3D; electricity for any hours and units; Environmental Assessment page | Done (Dec 2026) |
 | P12 | Oman 2026 electricity tariffs (seasonal, time-of-use), equipment cost correlations with CEPCI, process recognition and typed equipment lists, 3D process sketch, new theme and homepage | Done (Dec 2026) |
 | P14 | LPG option, Excel and PowerPoint reports, evidence grade and price search | Done (Dec 2026) |
-| P15 | Process library of 909 processes and 239 plant types, 368 machine types with costs, trade prices, realistic 3D plant, plant picture and equipment list in the reports | Done (Dec 2026) |
+| P15 | Process library of 909 processes and 277 plant types, 371 machine types with costs, trade prices, realistic 3D plant, plant picture and equipment list in the reports | Done (Dec 2026) |

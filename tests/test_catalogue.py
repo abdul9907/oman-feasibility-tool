@@ -15,7 +15,7 @@ from ofa.ai.drafter import apply_review, draft_project
 from ofa.data.apply import apply_location
 from ofa.data.registry import Registry
 from ofa.engine.cashflow import evaluate
-from ofa.knowledge import catalog, plant
+from ofa.knowledge import catalog, equipment, plant
 from ofa.knowledge.routes import routes
 from ofa.reporting import bundle
 from ofa.reporting.excel_export import build_xlsx
@@ -32,7 +32,7 @@ MASS = dict(H=1.008, C=12.011, N=14.007, O=15.999, F=18.998, Na=22.99, Mg=24.305
             As=74.92, Co=58.933)
 SUBSCRIPT = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
 # what these plants sell is a service, or matter that is not a purchased raw material (seawater, air, treated water)
-NO_FEED = {"desalination", "water_treat", "air_separation", "cylinder_gas", "galvanizing", "wte"}
+NO_FEED = {"desalination", "water_treat", "air_separation", "psa_nitrogen", "cylinder_gas", "galvanizing", "wte"}
 
 
 def atoms(formula: str) -> Counter:
@@ -179,3 +179,11 @@ def test_a_second_assessment_starts_from_its_own_plant_size():
     assert (again.number_input(key="qs_cap").value, again.selectbox(key="qs_unit").value) == first
     again.number_input(key="qs_cap").set_value(77.0).run()            # a typed size stays
     assert again.number_input(key="qs_cap").value == 77.0
+
+
+@pytest.mark.parametrize("typed, route", [
+    ("Biodiesel from used cooking oil", "biodiesel"), ("Used cooking oil", "uco"), ("Helium from natural gas", "helium"),
+    ("Tyre pyrolysis oil", "pyrolysis"), ("Rubber crumb from old tyres", "tyre_recycle"), ("Plywood", "plywood"),
+    ("Water tanks", "rotomoulding"), ("Instant coffee", "instant_coffee"), ("Fuel ethanol from dates", "ethanol_ferm")])
+def test_the_product_is_recognised_not_its_raw_material(typed, route):
+    assert equipment.recognize(typed)["family"] == route

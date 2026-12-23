@@ -156,7 +156,7 @@ architecture and assigned to parts P2-P7.
 | Request | Where | Verification |
 |---|---|---|
 | Every listed project works, with a realistic 3D layout and reasonable economics | `ofa/knowledge/routes/`, `ofa/knowledge/plant.py`, `ofa/ui/machines.py`, `ofa/ui/plant3d.py` | `tests/test_catalogue.py`, `tests/test_product_sweep.py`, `tests/test_equipment_intelligence.py` |
-| 800+ industrial processes, each implemented | `ofa/knowledge/catalog/` (909 processes, 239 plant types) | `tests/test_catalogue.py` |
+| 800+ industrial processes, each implemented | `ofa/knowledge/catalog/` (909 processes, 277 plant types) | `tests/test_catalogue.py` |
 | Costs and prices from identified sources, search when a process is not in the library | `ofa/costing/`, `ofa/data/trade_prices.py`, `ofa/research/investigate.py` | `tests/test_costing.py`, `tests/test_dec23_features.py` |
 | Plant picture and equipment list in the reports | `ofa/ui/plant_image.py`, `ofa/reporting/plant.py` | `tests/test_catalogue.py` |
 
