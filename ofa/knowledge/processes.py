@@ -410,22 +410,60 @@ TEMPLATES: dict[str, dict] = {
 }
 
 
+# Plant route (ofa.knowledge.routes) and catalogue entry behind each hand-written template: they give its machines, their
+# sizes and the 3D layout. ``keep_costs``: the template's own equipment budget stays in the assessment, because the course
+# cases were built on it.
+TEMPLATE_ROUTE = {
+    "hydrated_lime": ("lime_hydration", "cat_hydrated_lime"), "quicklime": ("lime_calcination", "cat_limestone_lime"),
+    "bottled_water": ("bottled_water", "cat_bottled_drinking_water"), "methanol": ("syngas_methanol", "cat_methanol"),
+    "urea": ("urea", "cat_urea"), "hdpe_pipe": ("polymer_processing", "cat_hdpe_pipes"),
+    "air_separation": ("air_separation", "cat_oxygen_and_nitrogen"), "ammonia": ("ammonia", "cat_ammonia"),
+    "green_ammonia": ("green_ammonia", "cat_green_ammonia"), "sulphuric_acid": ("sulfuric_acid", "cat_sulphuric_acid"),
+    "hydrogen": ("hydrogen_elec", "cat_green_hydrogen"), "caustic_soda": ("chlor_alkali", "cat_caustic_soda_and_chlorine"),
+    "calcium_carbonate_marble": ("pcc_marble", "cat_precipitated_calcium_carbonate_from_marble_waste")}
+KEEP_COSTS = ("quicklime", "hydrated_lime", "calcium_carbonate_marble")
+for _tid, (_route, _cat) in TEMPLATE_ROUTE.items():
+    TEMPLATES[_tid].update(route=_route, process_id=_cat, keep_costs=_tid in KEEP_COSTS)
+_TWIN = {c: t for t, (_, c) in TEMPLATE_ROUTE.items()}
+
+
+def get_template(tid: str) -> dict | None:
+    """The template with this id: hand-written, or drafted from the process catalogue (``cat_…``). None for others."""
+    if tid in TEMPLATES:
+        return TEMPLATES[tid] if tid != "generic" else None
+    from . import catalog, plant
+    return plant.template(tid) if tid in catalog.processes() else None
+
+
 def find_template(product: str, industry: str = "") -> tuple[str, dict]:
-    """Return (template id, template). Exact alias first, then the longest alias found as whole words in the
-    product name (a template's ``exclude`` words veto it). Falls back to the generic template."""
+    """Return (template id, template) for a product name.
+
+    Order: an exact alias of a hand-written template; an exact name or alias of the process catalogue; then the name that
+    covers most of the typed text, from either list (a template's ``exclude`` words veto it). A catalogue process that has
+    a hand-written twin gives the twin. Falls back to the generic template."""
     import re
+    from . import catalog
     key = (product or "").strip().lower()
+    if not key:
+        return "generic", TEMPLATES["generic"]
     for tid, t in TEMPLATES.items():
-        if key and (key in t["aliases"] or key == t["product"].lower()):
+        if key in t["aliases"] or key == t["product"].lower():
             return tid, t
+    hit, share = catalog.match(product)
+    if hit and share >= 1.0:
+        tid = _TWIN.get(hit.id, hit.id)
+        return tid, get_template(tid)
     best = None
     for tid, t in TEMPLATES.items():
-        if not key or any(x in key for x in t.get("exclude", [])):
+        if any(x in key for x in t.get("exclude", [])):
             continue
         for a in t["aliases"]:
             if a and re.search(r"(?<![a-z0-9])" + re.escape(a) + r"(?![a-z0-9])", key):
                 if best is None or len(a) > best[0]:
                     best = (len(a), tid)
+    if hit and (best is None or share > best[0] / len(key)):
+        tid = _TWIN.get(hit.id, hit.id)
+        return tid, get_template(tid)
     if best:
         return best[1], TEMPLATES[best[1]]
     return "generic", TEMPLATES["generic"]

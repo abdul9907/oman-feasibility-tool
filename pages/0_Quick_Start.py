@@ -12,10 +12,13 @@ from ofa.data import lpg
 from ofa.data.apply import apply_location
 from ofa.data.guidance import how_to_obtain
 from ofa.defaults import INDUSTRIES
+from ofa.knowledge import catalog
 from ofa.knowledge.processes import PLACEHOLDER, find_template
+from ofa.knowledge.routes import routes
 from ofa.reporting import bfd
 from ofa.research import lookup
 from ofa.research.claude_research import research_template
+from ofa.research.investigate import investigate
 from ofa.units import CAPACITY_UNITS
 from ofa.ui.fuel import price_field
 from ofa.ui.state import go, page, registry, set_project
@@ -26,71 +29,106 @@ page("Quick start with AI", "Answer five questions. The AI assistant drafts ever
 reg = registry()
 key = configured_key() or st.session_state.get("user_api_key")
 
+lib = catalog.processes()
 c1, c2 = st.columns(2)
-other = "Other (type it)"
-industry = c1.selectbox("1 ● Industry", list(INDUSTRIES) + [other], key="qs_ind")
+every, other = "All industries (search by name)", "Other (type it)"
+industry = c1.selectbox("1 ● Industry", list(INDUSTRIES) + [every, other], key="qs_ind",
+                        help=f"{len(lib)} processes in {len(INDUSTRIES)} industries. Pick 'All industries' to search them all by name.")
 if industry == other:
     # an industry name is optional: the product name drives the draft
     industry = c1.text_input("Industry name (optional)", key="qs_ind_txt") or "Other"
-prods = INDUSTRIES.get(industry, [])
-product = c2.selectbox("2 ● Product", prods + [other], key="qs_prod") if prods else other
+prods = sorted(p.name for p in lib.values()) if industry == every else INDUSTRIES.get(industry, [])
+product = c2.selectbox("2 ● Product (click and type a few letters to search)", prods + [other], key="qs_prod") if prods else other
 if product == other:
     product = c2.text_input("Product name", key="qs_prod_txt")
-tid, _ = find_template(product or "", industry or "")
-if product:
-    if tid == "generic":
-        c2.caption("No built-in process template for this product: the draft will use a generic process"
-                   + (" unless you ask Claude below." if key else ". Add an API key on the AI page to let Claude "
-                      "draft a product-specific process."))
-    else:
-        c2.caption("✅ Built-in process template available for this product.")
+tid, T = find_template(product or "", "" if industry == every else industry or "")
+known = lib.get(T.get("process_id") or "") if tid != "generic" else None
+if industry == every:
+    industry = known.industry if known else "Other"
+if known:
+    c2.caption(f"✅ In the process library: {known.name}. Plant type: {T['technology']}.")
+elif product:
+    c2.caption("Not in the process library: the tool looks it up and proposes the closest process below.")
+
+
+def closest_process() -> str | None:
+    """Look the typed product up and let the user confirm the library process that works most like it."""
+    found = _investigate(product, industry)
+    with st.container(border=True):
+        st.markdown(f"**🔎 What was found about '{product}'**")
+        a = found["article"]
+        if a:
+            st.markdown(f"[{a['title']}]({a['url']}) (encyclopedia): {a['intro'][:350].rsplit(' ', 1)[0]}…")
+        if found["machines"]:
+            st.caption("Machines and steps the article names: " + ", ".join(found["machines"][:8]) + ".")
+        if found["trade"]:
+            st.markdown(f"Trade price: {lookup.describe_trade(found['trade'])} · [UN Comtrade]({found['trade']['url']})")
+            st.caption("Customs averages mix grades. Check that this code is your product before you use the price.")
+        cand = [x["id"] for x in found["processes"]]
+        why = {x["id"]: x["why"] for x in found["processes"]}
+        rest = sorted((pid for pid in lib if pid not in cand), key=lambda pid: lib[pid].name)
+        if not cand:
+            cand = [None]
+            st.warning("Nothing in the library is close enough to be proposed. Pick the process that works most like yours, or "
+                       "keep the generic plant, whose machines and consumptions are only placeholders.")
+        elif why[cand[0]] != "the product name":
+            st.warning("The match is weak for this product: check the process below before you draft.")
+        pid = st.selectbox(
+            "Closest process in the library (change it if it is wrong)", cand + rest, key="qs_process_" + str(abs(hash(product)) % 10**8),
+            format_func=lambda x: "Generic plant (no similar process)" if x is None else
+            lib[x].name + (f"  (from {why[x]})" if x in why else ""),
+            help="Machines, energy use, staff and building time come from this process, scaled to your capacity. Its raw materials "
+                 "are only placeholders: type your own recipe below.")
+        if pid:
+            r = routes()[lib[pid].route]
+            st.caption(f"Plant type: {r.name}. Steps: " + " → ".join(r.steps) + ".")
+        if found["readings"]:
+            with st.expander(f"Published reading ({len(found['readings'])})"):
+                for x in found["readings"]:
+                    title = x["title"].replace("[", "(").replace("]", ")")
+                    st.markdown(f"- [{title}]({x['url']}) · {x['kind']}{', ' + str(x['year']) if x['year'] else ''}")
+        for m in found["messages"]:
+            st.caption(f"ℹ️ {m}. The rest of the draft does not need it.")
+    st.session_state["qs_found"] = (product, found["readings"], found["messages"])
+    return pid
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner="Searching the encyclopedia, published studies and trade statistics...")
+def _investigate(name: str, ind: str) -> dict:
+    return investigate(name, ind)
+
+
+process = closest_process() if product and not known else None
+base = known or lib.get(process or "")
+if base:                                    # start from the usual plant size until the user types another one
+    size = catalog.typical_capacity(base)
+    old = st.session_state.get("qs_typical")
+    # the fields are empty again after a visit to another page: the next product must not inherit a default size
+    if old is None or "qs_cap" not in st.session_state or (st.session_state["qs_cap"], st.session_state.get("qs_unit")) == old:
+        st.session_state["qs_cap"], st.session_state["qs_unit"] = size
+    st.session_state["qs_typical"] = size
 c3, c4, c5 = st.columns([1, 1, 2])
-cap = c3.number_input("3 ● Production capacity", min_value=0.0, value=600.0, step=10.0, key="qs_cap")
-unit = c4.selectbox("Unit", CAPACITY_UNITS, index=CAPACITY_UNITS.index("t/day"), key="qs_unit")
+st.session_state.setdefault("qs_cap", 600.0)
+st.session_state.setdefault("qs_unit", "t/day")
+cap = c3.number_input("3 ● Production capacity", min_value=0.0, step=10.0, key="qs_cap")
+unit = c4.selectbox("Unit", CAPACITY_UNITS, key="qs_unit")
+if base:
+    c3.caption(f"Usual plant size: {size[0]:,g} {size[1]}.")
 locs = {l["id"]: l["name"] for l in reg.locations()}
 loc = c5.selectbox("4 ● Location in Oman", list(locs), format_func=locs.get, key="qs_loc")
 f1, f2 = st.columns([1, 1.4])
 fuel = f1.radio("5 ● Fuel, if the process needs any", ["Natural gas", "LPG"], horizontal=True, key="qs_fuel",
                 help="LPG supplies the same energy as natural gas. Its storage tanks are added to the equipment.")
 fuel_pid, fuel_price = price_field(f2, fuel, reg, key="qs_uv_" + ("lpg_industrial" if fuel == "LPG" else "natural_gas_industrial"))
-fam_choice = None
-if product and tid == "generic":
-    from ofa.knowledge import equipment as eq
-    rec = eq.recognize(product, industry or "")
-    fams = [f for f in eq.FAMILIES]
-    with st.container(border=True):
-        weak = "weak" in rec["how"] or rec["family"].startswith("generic")
-        st.markdown(f"**Recognised as:** {rec['name']}  \n<small>How: {rec['how']}</small>", unsafe_allow_html=True)
-        if weak:
-            st.warning("The recognition is weak for this product: check the process family below.")
-        fam_choice = st.selectbox("Process family (change it if the recognition is wrong)", fams,
-                                  index=fams.index(rec["family"]), format_func=lambda f: eq.FAMILIES[f]["name"],
-                                  key="qs_family")
 recipe = st.text_area(
     "Recipe or main raw materials per tonne of product (optional)", key="qs_recipe", height=80,
     placeholder="e.g. sulfur 80 %, sodium lignosulfonate 7 % @ 300, kaolin 13 % @ 40   or   limestone 1.8 t; coal 120 kg",
     help="One ingredient per comma or line: name, amount and unit (% of product, kg or t per t of product). "
          "Add '@ price' for a delivered price in OMR/t; prices left out stay labelled placeholders.")
-use_claude = bool(key) and tid == "generic" and st.checkbox(
+use_claude = bool(key) and not known and st.checkbox(
     "Let Claude search the web and draft a process for this product (uses your API key, takes one to three minutes)",
     help="Every figure keeps its link only if the search really returned that page. Figures without a page stay labelled as "
          "unverified AI drafts, prices without a page as placeholders.")
-if product and tid == "generic":
-    with st.expander("🔎 Look this product up before drafting (no key needed)"):
-        st.caption("Searches Wikipedia and OpenAlex for the product name only. Use what you find to fill in the recipe above. "
-                   "No numbers are taken automatically.")
-        if st.button("Search", key="qs_lookup"):
-            with st.spinner("Searching..."):
-                st.session_state["qs_found"] = (product, *lookup.reading(product))
-        hit = st.session_state.get("qs_found")
-        if hit and hit[0] == product:
-            for m in hit[2]:
-                st.warning(m)
-            for x in hit[1]:
-                title = x["title"].replace("[", "(").replace("]", ")")
-                st.markdown(f"- [{title}]({x['url']}) · {x['kind']}{', ' + str(x['year']) if x['year'] else ''}")
-            if not hit[1]:
-                st.info("Nothing found that names this product. Check the spelling or use its chemical name.")
 
 if st.button("Draft my assessment", type="primary", disabled=not (industry and product and cap > 0)):
     template = None
@@ -102,9 +140,12 @@ if st.button("Draft my assessment", type="primary", disabled=not (industry and p
                 st.warning(f"Claude's draft could not be used ({e}); using the offline generic template.")
     try:
         args = dict(industry=industry, product=product, capacity_value=cap, capacity_unit=unit, location_id=loc,
-                    template=template, family=fam_choice, recipe=recipe or "")
+                    template=template, process=process, recipe=recipe or "")
         st.session_state["qs_draft"] = draft_project(**args, reg=reg, fuel=fuel)
         st.session_state["qs_draft_args"], st.session_state["qs_draft_fuel"] = args, fuel
+        ref = st.session_state["qs_draft"].price_ref
+        st.session_state["qs_price"] = ref["omr"] if ref else None
+        st.session_state.pop("qs_editor", None)
     except Exception as e:  # noqa: BLE001
         st.error(f"Could not draft this project: {e}")
 try:
@@ -147,10 +188,16 @@ with right:
         "- *AI draft – unverified* / *" + CLAUDE_DRAFT + "*: engineering estimate to confirm.\n"
         f"- *{WEB_DRAFT}*: Claude took it from a page it found; open the link and check it.\n"
         f"- *Placeholder – replace with a quote*: market prices ({n_ph} in this draft); they only let the model run.")
-    st.info("The selling price is not drafted. Leave it empty and the tool calculates the minimum selling price "
-            "(the price at which NPV = 0); enter your market price to get NPV and IRR.")
-    price = st.number_input(f"Your expected selling price (OMR per {d.project.process.get('product', 'unit')} unit, optional)",
-                            min_value=0.0, value=None, step=1.0, key="qs_price")
+    ref = d.price_ref
+    st.session_state.setdefault("qs_price", ref["omr"] if ref else None)
+    price = st.number_input(f"Expected selling price (OMR per {d.project.process.get('product', 'unit')} unit)", min_value=0.0,
+                            step=1.0, key="qs_price")
+    if ref:
+        st.caption(f"Starting value {ref['omr']:,g} OMR/{ref['unit']}. {ref['status']}: {ref['basis']}. Type your market price over it, or "
+                   "clear it to get only the minimum selling price (where NPV = 0).")
+    else:
+        st.caption("No reference price for this product. Enter your market price to get NPV and IRR; the minimum selling price "
+                   "(where NPV = 0) is always calculated.")
 
 st.markdown("**Drafted inputs**: edit any value; untick an item to leave it out.")
 view = rows.copy()
@@ -197,7 +244,10 @@ def reviewed():
         m["id"] == k and m.get("estimate") is not None and v == m["estimate"] for m in d.missing)})
     if price:
         q.revenue.price = float(price)
-        q.provenance["revenue.price"] = "user_supplied"
+        own = not d.price_ref or abs(price - d.price_ref["omr"]) > 1e-9
+        q.provenance["revenue.price"] = "user_supplied" if own else d.price_ref["tag"]
+        if not own:
+            q.notes["revenue.price"] = d.price_ref["basis"]
     return q
 
 

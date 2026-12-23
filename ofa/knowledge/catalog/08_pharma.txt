@@ -1,0 +1,48 @@
+# industry: Pharmaceuticals
+Generic tablets; tablets, tablet, tablet manufacturing, medicines | pharma_solid | .5 | api_g:.42,excip:.4,lactose:.22 | 2800,12,25 | 300490@52000 | V
+Paracetamol tablets; paracetamol tablets, paracetamol | pharma_solid | 1.5 | paracet:.86,excip:.17 | 1500,8,15 | 300490@19000 | V;pk=.45
+Antibiotic tablets and capsules; antibiotics, amoxicillin | pharma_capsule | .4 | api_ab:.72,excip:.12,gelcap:.18 | 2600,10,20 | 300410@68000 | V
+Cardiovascular and diabetes tablets; metformin, diabetes tablets | pharma_solid | .5 | api_g:.55,excip:.35,lactose:.12 | 2800,12,25 | 300490@56000 | V
+Effervescent tablets; effervescent | pharma_solid | .6 | citric:.4,nahco3:.35,vitamins:.12,sorbitol:.14 | 2200,8,12 | 300450@26000 | V;pk=.5
+Vitamin and mineral supplements; nutraceuticals, vitamins, food supplements, supplements | pharma_solid | .6 | vitamins:.3,micro:.2,excip:.35,lactose:.18 | 2200,8,18 | 210690@32000 | V;pk=.7
+Hard and soft capsules; capsules, softgel | pharma_capsule | .3 | api_g:.35,excip:.4,gelcap:.28 | 2600,9,20 | 300490@60000 | V
+Oral powder sachets (rehydration salts); ors, oral rehydration salts|pharma_capsule|.8|glucose:.68,salt:.15,citric:.12,flavour:.01|700,2,4|300490@14000|V;pk=.35;x=.5;st=.5
+Syrups and oral suspensions; syrup medicine, cough syrup, oral liquids | pharma_liquid | 2 | sugar:.45,api_g:.03,flavour:.004,mpg:.05 | 350,2,2.5 | 300490@9800 | L;pk=5
+Antiseptic solutions (povidone iodine); antiseptic, povidone iodine | pharma_liquid | 2 | i2:.012,cmc:.1,nonionic:.01 | 150,.6,1.5 | 300490@5600 | L;pk=3
+Ointments, creams and gels; ointment, medical cream | pharma_cream | 1 | baseoil:.4,wax:.1,api_g:.02,mpg:.1,emuls:.05 | 600,2,3 | 300490@21000 | L;pk=11
+Suppositories | pharma_cream | .1 | fattyac:.95,api_g:.1 | 1500,3,5 | 300490@52000 | V
+Transdermal patches and medical plasters; plasters, adhesive bandage | med_nonwoven | .5 | nonw:.45,hotmelt:.35,gauze:.2 | 1500,2,3 | 300510@13500 | X
+IV fluids; intravenous fluids, iv solutions, saline solution, infusion solution | sterile_liquids | 20 | nacl_p:.01,glucose:.03,pp:.045 | 220,1.6,3.5 | 300490@1150 | X;pk=1.4
+Dialysis solutions and concentrates; dialysis | sterile_liquids | 15 | nacl_p:.2,nahco3:.08,cacl2:.01,hdpe:.04 | 150,1,2.5 | 300490@900 | X
+Eye and ear drops; eye drops | sterile_vial | .2 | nacl_p:.01,api_g:.01,ldpe:.25 | 9000,30,60 | 300490@75000 | V;pk=2
+Injectable vials and ampoules; injectables, injection, ampoules | sterile_vial | .2 | api_s:.05,excip:.05,nacl_p:.01 | 12000,40,80 | 300490@118000 | V;pk=4
+Insulin and pre-filled syringes; insulin | sterile_vial | .1 | api_s:.35,excip:.05,needles:.3 | 16000,40,90 | 300431@245000 | V;pk=5
+Vaccines (formulation and filling); vaccine, vaccines | sterile_vial | .05 | bioact:.02,excip:.1 | 22000,60,150 | 300241@530000 | V;pk=5
+Monoclonal antibodies (biosimilars); biosimilars, monoclonal antibody, biologics|biopharma|0.001|media:300,resins_c:10|2000000,6000,20000|300215@45000000
+Plasma-derived products and albumin | biopharma | .02 | plasma:6,ethanol:8,resins_c:.3 | 150000,400,1500 | 300212@3800000 |
+Paracetamol API; paracetamol api, acetaminophen|batch_chem|5|phenol:.75,hno3:.5,h2:.045,aah:.75|1500,30,30|292429@4600|rx=C6H7NO + C4H6O3 -> C8H9NO2 + C2H4O2;x=1.2
+Aspirin and salicylates API; aspirin|batch_chem|5|phenol:.62,co2:.35,naoh:.28,aah:.66|900,20,20|291822@4800|rx=C7H6O3 + C4H6O3 -> C9H8O4 + C2H4O2;x=1
+Metformin API|batch_chem|3|dicy:.6,methylamine:.4,hcl:.27|900,18,15|292529@4900|x=1
+Ibuprofen API; ibuprofen | batch_chem | 3 | isobutylene:.55,toluene:.6,aah:.65,ng:.3 | 2500,40,30 | 291639@13500 | x=1.4
+Speciality active ingredients (multi-step); api, active pharmaceutical ingredient, active pharmaceutical ingredients | api_synth | .3 | solvent:8,toluene:3,aniline:1.5,socl2:1,naoh:1.5,hcl:1 | 25000,400,300 | 294200@135000 |
+Penicillin and cephalosporin API | api_ferment | 1 | glucose:9,soymeal:1.2,buac:.5,as_:.6 | 16000,120,150 | 294110@36000 |
+Vitamin C; ascorbic acid|yeast_ferment|10|glucose:2.2,h2so4:.6,methanol:.4,naoh:.6|4500,45,60|293627@4300|x=2.2
+Vitamin B12 and B2 (fermentation) | api_ferment | .5 | glucose:22,soymeal:3,coso4:.02 | 30000,220,300 | 293623@62000 |
+Lab reagents and rapid test kits; diagnostic kits, test kits, rapid tests | diagnostic | .05 | bioact:.0006,nonw:.3,abs:.4,media:.2 | 9000,5,60 | 382219@165000 | V;pk=3
+Medical disposables (syringes); medical disposables, syringes, syringe | med_device | 2 | pp:.75,needles:.03,nbr:.05 | 3500,.5,4 | 901831@9800 | X;pk=6
+IV sets, catheters and tubing; iv set, catheter | med_device | 1.5 | pvc:.75,pp:.2,needles:.02 | 3500,.5,4 | 901839@17500 | X;pk=8
+Blood bags and collection tubes; blood bags | med_device | .8 | pvc:.6,pp:.25,citric:.03,needles:.03 | 3500,1,5 | 901890@22000 | X;pk=8
+Surgical masks; face masks, surgical mask | med_nonwoven | 3 | nonw:.85,pp:.1,alsh:.03 | 900,0,.5 | 630790@6500 | X;pk=5
+Surgical gowns and drapes; surgical gowns | med_nonwoven | 3 | nonw:.95,ldpe:.05,cotton:.01 | 700,.1,.5 | 621010@8200 | X;pk=4
+Gauze, bandages and cotton wool; gauze, bandages, cotton wool | med_nonwoven | 3 | gauze:.7,cotton:.35,h2o2:.05 | 900,3,8 | 300590@9800 | X;pk=4
+Examination gloves (nitrile); medical gloves, latex gloves, nitrile gloves, gloves | dip_goods | 8 | nbrl:2.05,tio2:.02,zno:.015,sulphur:.012,koh:.01 | 900,16,18 | 401512@4300 | X;pk=3
+Orthopaedic and dental devices; orthopaedic implants, dental products, dental implants, bone implants | dental_optic | .05 | titan:1.4,ssteel:.4 | 15000,4,30 | 902110@265000 | X
+Contact lenses and spectacle lenses; lenses, spectacles | dental_optic | .05 | pc_:1.4,pmma:.3 | 14000,2,40 | 900150@88000 | X
+Hospital furniture and beds; hospital beds | sheet_metal | 3 | crc:.6,ssteel:.2,abs:.15,motors:.03,fasten:.05 | 550,1,1 | 940290@6800 | X
+Medical oxygen concentrators and respiratory devices | electronics | .3 | elecpart:.2,compressor:.35,abs:.3,elec:.04,motors:.1 | 1600,0,1 | 901920@36000 | X
+Herbal medicines and essential oils; essential oils, herbal medicine, herbal extract, frankincense oil | herbal | .3 | frank:9,ethanol:.4 | 4000,90,60 | 330129@58000 | L
+Rose water and floral waters; rose water|herbal|3|roses:.12,ethanol:.01|120,2.5,1.2|330190@2600|L;x=.35;st=.5
+Psyllium, senna and plant powders; medicinal plant powders, moringa powder | roast_grind | 1 | herbs:1.15 | 300,1.5,.5 | 121190@5200 | U
+Gelatine capsules (empty); empty capsules | pharma_capsule | .8 | gelatin:1.02,mpg:.05 | 6000,10,8 | 960200@21000 | X;x=.8
+Gelatine and collagen; gelatin, collagen | gelatine | 5 | hides:4.5,hlime:.15,h2so4:.2 | 1800,32,60 | 350300@6800 | B
+Pharmaceutical glass vials; glass vials|glass_container|5|silica:.72,borax:.18,feldspar:.1,soda:.06|1800,14,3|701090@3000|X;x=2.6

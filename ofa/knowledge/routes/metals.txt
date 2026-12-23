@@ -1,0 +1,305 @@
+@eaf_steel|Steel melting, casting and bar rolling|solid bulk=4 solid=1 env=metals staff=500:35/230/30 land=500:200000 build=2 life=25 inv=230@500 util=power,cooling,water,air
+> Scrap / DRI yard|Electric arc melting|Ladle refining|Continuous casting|Reheating & rolling|Bundling & yard
+0 Scrap yard: yard FD*15
+0 Scrap charging crane: crane P*2
+1 Electric arc furnace: eaf P*1.1
+1 Fume extraction bag filter: bagfilter P*5500
+2 Ladle furnace: ladle_furnace P*1.1
+3 Billet caster: caster P*1.08
+4 Reheating furnace: reheat P*1.06
+4 Bar and rod rolling mill: mill_bar P*1.05
+5 Cooling bed and bundling: packer P*0.4
+5 Product yard: yard PD*10
+@rolling_bar|Hot rolling of bars, sections and wire rod from billets|solid bulk=4 solid=1 env=metals staff=200:12/90/14 land=200:70000 build=2 life=25 inv=62@200 util=power,cooling,water,air
+> Billet yard|Reheating|Roughing|Finishing rolling|Cooling & cutting|Bundling & yard
+0 Billet yard: yard FD*15
+0 Charging crane: crane P*2
+1 Reheating furnace: reheat P*1.06
+2 Rolling mill stands and drives: mill_bar P*1.05
+4 Cooling bed and shears: conveyor P*0.6
+4 Water scale pit: clarifier P*2
+5 Bundling machine: packer P*0.4
+5 Product yard: yard PD*12
+@dri|Direct reduced iron and pellets|solid bulk=1.8 solid=1 env=metals staff=1500:30/130/18 land=1500:250000 build=3 life=25 inv=560@1500 util=power,cooling,water,flare bop=0.05
+> Ore receiving & storage|Screening & coating|Gas reforming|Shaft reduction|Product cooling|Briquetting & storage
+0 Ore stockpile: stockpile FD*20
+0 Stacker and reclaimer: stacker P*3
+1 Ore screens: screen P*0.1 x2
+2 Gas reformer: reformer H*0.45
+2 Process gas compressors: comp_centr P*60 x2
+3 Direct-reduction shaft furnace: dri_shaft P*1
+3 Top-gas scrubber: scrubber P*1000
+4 Product cooling: hx P*8
+5 Briquetting machines: roll_press P*1 
+5 Product silos: silo_conc SD*3 x2
+@pellet_iron|Ore pelletising and sintering|solid bulk=2 solid=1 env=metals staff=2000:18/90/12 land=2000:180000 build=2 life=25 inv=280@2000 util=power,water,air bop=0.25
+> Ore receiving|Grinding|Dewatering & mixing|Balling|Induration furnace|Screening & storage
+0 Ore stockpile: stockpile FD*15
+0 Stacker and reclaimer: stacker P*2
+1 Ball / roller mills: mill_vrm P*1.05
+2 Filters: filter_belt P*0.8
+2 Mixer: mix_paddle P*1.05
+3 Balling discs: pan_gran P*1.2
+4 Induration kiln: kiln_rot P*1.1
+4 Waste-gas precipitator: esp P*2200
+5 Cooler: cooler P*1
+5 Screens: screen P*0.1
+5 Product stockpile: stockpile SD*15
+@flat_steel|Cold rolled, galvanised and colour-coated sheet|solid bulk=4 solid=1 env=metals staff=200:18/100/18 land=200:80000 build=2 life=25 inv=110@200 util=power,cooling,water,air,effluent lines=1
+> Hot-rolled coil yard|Pickling|Cold rolling|Annealing & galvanising|Colour coating|Slitting & coil yard
+0 Coil yard with crane: yard FD*15
+0 Overhead crane: crane P*2
+1 Pickling line: galv_bath P*0.7
+1 Acid fume scrubber: scrubber P*900
+2 Cold rolling mill: mill_strip P*1.05
+3 Continuous annealing and galvanising line: galv_line P*1
+4 Colour coating line: galv_line P*0.4
+4 Solvent oxidiser: oxidiser P*900
+5 Slitting and packing line: sheet_line P*0.1
+5 Product coil yard: yard PD*12
+@steel_tube|Welded steel pipes and hollow sections|solid bulk=1 solid=1 env=metals staff=60:8/56/12 land=60:35000 build=1 inv=17@60 hours=16 util=power,cooling,water,air lines=1
+> Coil yard|Slitting|Forming & welding|Sizing & cutting|Testing|Galvanising / coating & yard
+0 Coil yard: yard FD*15
+0 Overhead crane: crane P*2
+1 Slitting line: sheet_line P*0.08
+2 Tube mills: tube_mill P*1.03
+3 Flying saw and straightener: sheet_line P*0.05
+4 Hydrostatic and eddy-current test: test_bay P*1
+5 Hot-dip galvanising: galv_bath P*0.5
+5 Product yard: yard PD*20
+@line_pipe|Large-diameter line pipe and pipe coating|solid bulk=.7 solid=1 env=metals staff=150:16/110/18 land=150:120000 build=2 inv=70@150 util=power,cooling,water,air lines=1 bop=0.1
+> Plate / coil yard|Forming|Submerged-arc welding|Testing & inspection|Blasting & coating|Pipe yard
+0 Plate and coil yard: yard FD*15
+0 Overhead crane: crane P*2
+1 Forming press / spiral mill: tube_mill P*1.02 x2
+2 Welding stations: weld_line P*1
+3 Hydrotester and X-ray bay: test_bay P*1
+4 Shot-blasting machine: shot_blast P*1
+4 Epoxy and polyethylene coating line: galv_line P*0.5
+5 Pipe yard: yard PD*40
+@wire_products|Wire, mesh, nails, fasteners and springs|solid bulk=1.5 solid=1 env=metals staff=20:5/46/10 land=20:16000 build=1 inv=7@20 hours=16 util=power,cooling,air,effluent lines=1
+> Wire-rod yard|Descaling|Wire drawing|Forming / welding|Galvanising & heat treatment|Packing & store
+0 Wire-rod yard: yard FD*20
+1 Mechanical descaler: shot_blast P*1
+2 Wire drawing machines: wire_line P*1
+3 Mesh, nail and forming machines: converting P*1
+4 Annealing furnace: heat_treat P*0.5
+4 Galvanising line: galv_bath P*0.3
+5 Coiler and packing: packer P*0.5
+5 Product warehouse: warehouse PD*15
+@steel_fab|Structural steel fabrication, tanks and vessels|solid bulk=.6 solid=1 env=metals staff=15:14/110/16 land=15:40000 build=1 inv=9@15 hours=10 util=power,air lines=1
+> Plate & section yard|Cutting & drilling|Fitting & welding|Inspection|Blasting & painting|Dispatch yard
+0 Plate and section yard: yard FD*30
+0 Overhead cranes: crane P*4 x2
+1 Plasma cutting and drilling line: sheet_line P*0.2
+1 Plate rolls and press brake: sheet_line P*0.1
+2 Welding and fitting stations: weld_line P*1
+3 X-ray and hydrotest bay: test_bay P*0.6
+4 Shot-blasting machine: shot_blast P*1
+4 Paint booth: paint_line P*0.7
+5 Dispatch yard: yard PD*40
+@sheet_metal|Sheet-metal goods (doors, cabinets, ducts, furniture, tanks)|solid bulk=.25 solid=1 env=metals staff=5:6/60/14 land=5:12000 build=1 inv=6@5 hours=16 pct=.04 logi=25 util=power,air,effluent lines=1
+> Sheet store|Cutting & punching|Bending & forming|Welding & assembly|Powder coating|Packing & store
+0 Sheet and coil store: warehouse FD*20
+1 Laser cutting and punching line: sheet_line P*0.6
+2 Press brakes and roll formers: sheet_line P*0.5
+3 Spot and robotic welding: robot_w P*0.5
+3 Assembly line: asm_line P*0.5
+4 Surface treatment and powder-coating line: paint_line P*1
+5 Packing station: packer P*1
+5 Finished-goods warehouse: warehouse PD*60
+@can_making|Metal cans, drums, closures and tinplate packaging|solid bulk=.15 solid=1 env=metals staff=15:8/60/14 land=15:18000 build=1 inv=24@15 pct=.02 logi=20 util=power,air,cooling lines=1
+> Coil & sheet store|Coating & printing|Body making|Neck, flange & seaming|Testing|Palletising & store
+0 Coil and sheet store: warehouse FD*20
+1 Lacquering and printing line: print_flexo P*1
+1 Curing oven: heat_treat P*0.6
+1 Solvent oxidiser: oxidiser =6000
+2 Body and end presses: can_line P*1
+3 Necking, flanging and seaming: can_line P*0.4
+4 Leak tester and vision inspection: test_bay P*1
+5 Palletiser: packer P*1
+5 Finished-goods warehouse: warehouse PD*70
+@al_smelter|Primary aluminium (reduction cells)|solid bulk=1.5 solid=1 env=metals staff=300:60/420/50 land=300:600000 build=3 life=30 inv=1450@300 util=power,cooling,water,air lines=1 bop=0.2
+> Alumina & coke storage|Anode making|Electrolytic reduction|Gas treatment|Casting|Metal yard
+0 Alumina silos: silo_conc FD*15 x2
+0 Pneumatic conveying: pneumatic F*1
+1 Anode baking furnace: kiln_tunnel P*0.55
+2 Reduction cell line: potline P*1
+2 Rectifier station: rectifier P*13800
+3 Dry scrubber and bag filter: bagfilter P*75000
+4 Holding furnaces: furnace_al P*1.02
+4 Casting machines: caster P*1
+5 Ingot and billet yard: yard PD*15
+@al_extrusion|Aluminium extrusion, anodising and powder coating|solid bulk=.5 solid=1 env=metals staff=15:8/80/14 land=15:25000 build=1 inv=20@15 pct=.02 logi=12 util=power,air,cooling,water,effluent lines=1 bop=0.2
+> Billet yard|Billet heating|Extrusion|Stretching, cutting & ageing|Anodising / powder coating|Packing & store
+0 Billet yard: yard FD*20
+1 Billet heater: heat_treat P*1.2
+2 Extrusion presses with handling: press_ext P*1.25
+2 Dies: moulds P*0.2
+3 Ageing furnace: heat_treat P*1.1
+4 Anodising tank line: galv_bath P*0.4
+4 Powder-coating line: paint_line P*0.6
+4 Effluent neutralising: aer_basin P*40
+5 Wrapping and packing: packer P*1
+5 Finished-goods warehouse: warehouse PD*30
+@al_rolling|Aluminium sheet, foil and wire rod|solid bulk=1.5 solid=1 env=metals staff=50:12/80/14 land=50:40000 build=2 inv=65@50 util=power,air,cooling,water lines=1 bop=0.2
+> Ingot & scrap yard|Melting & holding|Casting|Hot / cold rolling|Annealing & finishing|Slitting & store
+0 Ingot yard: yard FD*20
+1 Melting and holding furnaces: furnace_al P*1.1 x2
+1 Melt filter and degasser: ladle_furnace P*0.4
+2 Continuous strip / rod caster: caster P*1.05
+3 Cold rolling mills: mill_strip P*1.1 x2
+3 Rolling-oil fume filter: bagfilter P*6000
+4 Annealing furnaces: heat_treat P*1
+5 Slitters and rewinders: converting P*0.5
+5 Product warehouse: warehouse PD*15
+@secondary_al|Secondary metal melting and ingots (aluminium, copper, lead, zinc)|solid bulk=1.5 solid=1 env=metals staff=20:5/36/8 land=20:18000 build=1 inv=11@20 util=power,air,cooling,water lines=1
+> Scrap yard|Sorting & shredding|Melting|Refining & alloying|Ingot casting|Ingot yard
+0 Scrap yard: yard FD*15
+1 Shredder and magnetic separator: shredder F*1
+1 Eddy-current separator: magsep F*1
+2 Rotary / reverberatory melting furnace: furnace_al P*1.15
+2 Fume bag filter: bagfilter P*9000
+3 Holding and alloying furnace: furnace_al P*1.05
+3 Salt-slag treatment: ball_mill P*0.3
+4 Ingot casting machine: caster =10
+5 Ingot yard: yard PD*15
+@foundry|Castings (iron, steel, bronze, aluminium)|solid bulk=1.5 solid=1 env=metals staff=8:7/70/10 land=8:18000 build=1 inv=13@8 hours=16 pct=.02 logi=12 util=power,air,cooling,water lines=1
+> Raw material yard|Induction melting|Sand moulding|Pouring & cooling|Shake-out & cleaning|Machining & store
+0 Scrap and alloy store: warehouse FD*20
+0 Sand silos: silo P*20 x2
+1 Induction melting furnaces: ind_furnace P*1.6 x2
+2 Sand preparation and moulding line: mould_line P*3
+2 Core making machine: imm P*0.1
+3 Pouring conveyor: conveyor P*4
+4 Shake-out and shot-blasting: shot_blast P*1.3
+4 Sand and dust bag filter: bagfilter P*20000
+4 Heat-treatment furnace: heat_treat P*0.6
+5 CNC machining centres: cnc P*0.15
+5 Finished-goods warehouse: warehouse PD*20
+@forging|Forgings, flanges and fittings|solid bulk=1.5 solid=1 env=metals staff=8:8/60/10 land=8:15000 build=1 inv=12@8 hours=16 pct=.02 logi=12 util=power,air,cooling,water lines=1
+> Billet store|Cutting & heating|Forging|Heat treatment|Machining|Inspection & store
+0 Billet store: yard FD*20
+1 Billet saws and induction heater: ind_furnace P*1.1
+2 Forging presses: forge_press P*1.15
+2 Dies: moulds P*0.4
+3 Heat-treatment furnace: heat_treat P*1.1
+4 CNC machining centres: cnc P*0.35
+4 Shot-blasting machine: shot_blast P*1.1
+5 Inspection bay: test_bay P*0.5
+5 Finished-goods warehouse: warehouse PD*20
+@machining|Precision machined parts, valves, pumps and tools|solid bulk=1 solid=1 env=metals staff=2:9/70/12 land=2:9000 build=1 inv=9@2 hours=16 pct=.04 logi=30 util=power,air,cooling
+> Material store|Cutting|CNC machining|Heat & surface treatment|Assembly|Testing & packing
+0 Bar and casting store: warehouse FD*30
+1 Saws and cutting machines: sheet_line P*0.3
+2 CNC machining centres: cnc P*1
+3 Heat-treatment furnace: heat_treat P*0.6
+3 Surface-treatment line: galv_bath =0.5
+4 Assembly line: asm_line P*0.6
+5 Pressure-test bay: test_bay P*1
+5 Packing station: packer P*1
+5 Finished-goods warehouse: warehouse PD*60
+@galvanizing|Hot-dip galvanising and metal surface treatment|solid bulk=.6 solid=1 env=metals staff=30:4/44/8 land=30:18000 build=1 inv=8@30 hours=16 util=power,air,water,effluent lines=1 bop=0.1
+> Steel receiving yard|Degreasing & pickling|Fluxing & drying|Zinc bath|Quenching & finishing|Dispatch yard
+0 Receiving yard: yard FD*12
+0 Overhead cranes: crane P*3 x2
+1 Pickling and rinsing tanks: tank_frp P*6 x6
+1 Acid fume scrubber: scrubber P*3500
+2 Drying oven: dryer_tray P*30
+3 Galvanising kettle with furnace: galv_bath P*1
+3 Zinc fume bag filter: bagfilter P*4500
+4 Quench tank: tank_cs P*8
+5 Dispatch yard: yard PD*15
+@fe_alloy|Ferro-alloys and silicon metal (submerged arc furnace)|solid bulk=2 solid=1 env=metals staff=50:12/110/14 land=50:60000 build=2 life=25 inv=70@50 util=power,cooling,water,air
+> Ore & reductant yard|Drying & sizing|Batching|Submerged arc smelting|Tapping & casting|Crushing & packing
+0 Ore and coke stockpiles: stockpile FD*25
+1 Ore dryer: dryer_rot P*5
+1 Screens and crusher: jaw F*2
+2 Day bins and batching: doser F*1.2
+3 Submerged arc furnaces: saf P*1
+3 Furnace transformers: rectifier P*4500
+3 Fume bag filter: bagfilter P*35000
+4 Tapping ladles and casting bays: ladle_furnace P*1
+5 Crusher and screens: jaw P*1.5
+5 Bagging and big-bag filling: bagging P*1
+5 Product yard: yard PD*15
+@cu_smelter|Non-ferrous smelting and converting (copper, lead, tin)|solid bulk=2 solid=1 env=metals staff=100:28/220/28 land=100:180000 build=3 life=25 inv=480@100 util=power,cooling,water,air,effluent lines=1 bop=0.4
+> Concentrate storage|Drying|Smelting furnace|Converting & fire refining|Gas cleaning & acid plant|Electrolytic refining & store
+0 Concentrate warehouse: warehouse FD*20
+0 Conveyors: conveyor F*2 x3
+1 Concentrate dryer: dryer_flash F*110
+2 Smelting furnace: smelter F*1
+2 Oxygen plant cold box: coldbox F*0.4
+3 Converters: converter P*1.3 x2
+3 Anode casting wheel: caster P*1
+4 Waste-heat boiler: boiler_wh F*600
+4 Gas-cleaning precipitator: esp F*2500
+4 Acid converter and towers: reactor_fix F*3
+5 Electrolytic refining cells: cells_ew P*1
+5 Rectifier: rectifier P*450
+5 Cathode store: warehouse PD*8
+@hydromet|Leaching, solvent extraction and electrowinning (copper, zinc, nickel)|solid_fluid rho=1.2 bulk=3 solid=1 env=metals staff=20:12/80/12 land=20:120000 build=2 life=20 inv=95@20 util=power,cooling,water,effluent bop=0.05
+> Ore receiving & crushing|Leaching|Solid-liquid separation|Solvent extraction|Electrowinning|Stripping & store
+0 Ore stockpile: stockpile FD*10
+0 Crushers: jaw F*1.2
+1 Ball mill: ball_mill F*0.6
+1 Agitated leach tanks: vat_wood F*8 x4
+1 Sulphuric acid tanks: tank_cs P*30 x2
+2 Thickeners: clarifier F*4 x3
+2 Belt filter: filter_belt F*1.5
+3 Solvent-extraction mixer-settlers: settler P*25 x4
+3 Organic tanks: tank_frp P*20 x2
+4 Electrowinning cells: cells_ew P*1
+4 Rectifier: rectifier P*2300
+5 Stripping machine and cathode store: warehouse PD*10
+5 Tailings area: landfill FD*60
+@beneficiation|Ore concentration (crushing, milling, flotation or gravity)|solid bulk=1.8 solid=1 env=minerals staff=100:14/90/12 land=100:250000 build=2 life=20 inv=25@100 util=power,water,effluent bop=0.4
+> Ore receiving & crushing|Grinding|Separation|Thickening|Filtration & drying|Concentrate store
+0 Run-of-mine stockpile: stockpile FD*6
+0 Jaw crusher: jaw F*1.4
+0 Cone crushers: cone F*1.4
+1 Ball mills: ball_mill F*1
+1 Hydrocyclones and screens: screen F*0.05
+2 Flotation cell banks: flotation F*1
+2 Gravity / magnetic separators: gravity F*0.5
+3 Concentrate thickener: clarifier P*7
+3 Tailings thickener: clarifier F*4
+4 Filter press: filterpress P*5
+4 Dryer: dryer_rot P*4
+5 Concentrate warehouse: warehouse SD*20
+5 Tailings area: landfill FD*60
+@gold|Gold, silver and precious metal recovery|solid_fluid rho=1.2 bulk=2 solid=1 env=metals staff=.002:16/90/14 land=.002:300000 build=2 life=15 inv=75@.002 util=power,water,effluent bop=0.05
+> Ore crushing|Grinding|Cyanide leaching|Carbon adsorption|Elution & electrowinning|Smelting & vault
+0 Run-of-mine stockpile: stockpile FD*4
+0 Jaw crusher: jaw F*1.4
+1 Ball mill: ball_mill F*1
+2 Agitated leach tanks: vat_wood F*7 x6
+3 Carbon columns: drum F*0.4 x3
+3 Loaded-carbon screens: screen F*0.03
+4 Elution column: column_ss =4
+4 Electrowinning cells: cells_ew =0.1
+4 Cyanide detoxification tank: reactor F*0.5
+5 Bullion induction furnace: ind_furnace =0.2
+5 Secure vault: warehouse =200
+5 Tailings area: landfill FD*60
+@jewellery|Precious metal refining and jewellery|solid bulk=5 solid=1 env=metals staff=.01:6/60/16 land=.01:3000 build=1 inv=4@.01 hours=8 pct=.01 logi=100 util=power,air,water bop=0.2
+> Vault & assay|Melting|Refining|Casting & rolling|Polishing & setting|Vault & dispatch
+0 Vault and assay laboratory: warehouse =200
+1 Induction melting furnace: ind_furnace =0.2
+2 Refining reactors, glass lined: reactor_gl =0.5 x2
+2 Acid fume scrubber: scrubber =3000
+3 Rolling and wire machines: wire_line =0.1
+3 Vacuum casting machine: diecast =0.02
+4 Polishing and setting benches: assembly_med =0.01
+5 Packing and vault: warehouse =200
+@powder_metal|Metal powders, magnets, welding consumables and hard metals|solid bulk=2 solid=1 env=metals staff=5:7/44/10 land=5:10000 build=1 inv=10@5 hours=16 pct=.03 logi=25 util=power,air,cooling,nitrogen
+> Raw material store|Melting / powder mixing|Atomising / extrusion|Pressing & forming|Sintering / baking|Packing & store
+0 Raw material store: warehouse FD*20
+1 Induction melting furnace: ind_furnace P*1
+1 Powder mixer: vblend P*1.5
+2 Atomising tower / extrusion press: press_ext P*0.6
+2 Dust bag filter: bagfilter P*9000
+3 Forming presses: forge_press P*0.3
+4 Sintering / baking furnace: heat_treat P*1
+5 Packing machines: fill_pouch P*1
+5 Finished-goods warehouse: warehouse SD*25

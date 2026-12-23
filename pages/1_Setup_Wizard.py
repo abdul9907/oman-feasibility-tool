@@ -8,7 +8,8 @@ freshness.refresh_if_changed()   # never run a new page with modules from before
 
 from ofa.data import lpg
 from ofa.defaults import GLOSSARY, INDUSTRIES
-from ofa.wizard import RAMP_OPTIONS, project_from_answers
+from ofa.knowledge import catalog
+from ofa.wizard import RAMP_OPTIONS, library_answers, project_from_answers
 from ofa.ui.fuel import price_field
 from ofa.ui.state import page, registry, set_project
 from ofa.units import CAPACITY_UNITS
@@ -77,8 +78,11 @@ elif s == "Product":
     st.subheader("● What product will the facility manufacture?")
     sugg = INDUSTRIES.get(W.get("industry"), [])
     if sugg:
-        options_custom("Suggested products", sugg, "product", number=False,
-                       custom_label="Other (type it)", horizontal=False)
+        typed = "Other (type it)"
+        opts, cur = sorted(sugg) + [typed], W.get("product")
+        sel = st.selectbox(f"Product ({len(sugg)} processes in the library)", opts,
+                           index=opts.index(cur) if cur in sugg else (len(opts) - 1 if cur else 0), key="r_product")
+        W["product"] = st.text_input("Product name", value=cur if cur not in sugg and cur else "", key="c_product") if sel == typed else sel
     else:
         W["product"] = st.text_input("Product", W.get("product", ""))
     W["name"] = st.text_input("Project name", W.get("name") or
@@ -93,6 +97,16 @@ elif s == "Production capacity":
     unit = st.selectbox("Capacity unit", CAPACITY_UNITS,
                         index=CAPACITY_UNITS.index(W.get("cap_unit", "t/year")))
     W["cap_unit"] = unit
+    ref = catalog.find(W.get("product") or "")
+    if ref:
+        size, size_unit = catalog.typical_capacity(ref)
+        c1, c2 = st.columns([3, 1])
+        c1.info(f"Usual plant size for {ref.name}: about **{size:,g} {size_unit}** (screening figure of the process library, not a benchmark).")
+        if c2.button("Use this size"):
+            W["capacity"], W["cap_unit"] = float(size), size_unit
+            for k in ("r_capacity", "c_capacity"):
+                st.session_state.pop(k, None)
+            st.rerun()
     st.caption("The scale options below are generic orders of magnitude to help you start, **not "
                "industry benchmarks** (no verified product-specific capacity data is built in). "
                "Use your own figure if you have one.")
@@ -159,12 +173,29 @@ elif s == "Project lifetime":
 
 elif s == "Plant type and technology":
     st.subheader("● What type of process is it?")
+    with st.container(border=True):
+        st.markdown(f"**Start from the process library?** The library can fill in the machines, raw materials, utilities, staff and land for "
+                    f"*{W.get('product')}* at your capacity. They are unverified drafts that you check and change in the next steps.")
+        if st.button("Fill the next steps from the process library"):
+            try:
+                answers, W["lib_note"] = library_answers(W, registry())
+                W.update(answers)
+                for k in ("eq_editor", "rm_editor", "staff_editor", "bp_editor"):
+                    st.session_state.pop(k, None)
+            except (ValueError, KeyError) as exc:
+                st.error(f"The library could not draft this product: {exc}")
+        lib = W.get("lib")
+        if lib and (lib["product"] != W.get("product") or lib["size"] != f"{W['capacity']:g} {W['cap_unit']}"):
+            st.warning(f"The figures in the next steps were drafted for {lib['product']}, {lib['size']}. Fill them in again for your new choice.")
+        elif W.get("lib_note"):
+            st.success(W["lib_note"])
     st.caption("This selects the published capital-cost ratio factors (Peters et al. 2003, "
                "Table 6-9) used to estimate installation, piping, buildings, engineering, "
                "contingency and working capital from the equipment cost.")
     pt = {"solid": "Solids processing (e.g. cement, blocks, food solids)",
           "solid_fluid": "Solid–fluid processing (e.g. fertilizer granulation, crystallisation)",
-          "fluid": "Fluid processing (e.g. petrochemicals, liquids, gases)"}
+          "fluid": "Fluid processing (e.g. petrochemicals, liquids, gases)",
+          "lines": "Ready-built machinery lines (e.g. bottling, plastics, garments; factors of this tool, not of Peters)"}
     W["plant_type"] = st.radio("Plant type", list(pt), format_func=pt.get,
                                index=list(pt).index(W.get("plant_type", "solid_fluid")))
     W["technology"] = st.text_input("○ Technology / manufacturing route (optional)",

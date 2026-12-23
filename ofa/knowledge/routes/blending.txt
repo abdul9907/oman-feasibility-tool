@@ -1,0 +1,286 @@
+@paint_solvent|Solvent-based paints and coatings (dispersing, bead milling, filling)|solid_fluid rho=1.2 env=liquid_blending staff=12:8/52/16 land=12:15000 build=1 inv=10@12 hours=16 pct=.05 logi=8 util=power,air,chiller,oilheat lines=1 bop=0.1
+> Raw material stores|Pre-mixing (high-speed dispersion)|Bead milling|Let-down & tinting|Testing & filtration|Can filling & store
+0 Solvent storage tanks: tank_cs P*24 x4
+0 Resin storage tanks: tank_ss P*24 x3
+0 Pigment and filler store: warehouse FD*20
+0 Bag tipping station with dust extraction: bagdump F*0.4
+0 Solvent and resin transfer pumps: pump V*3 x7
+1 High-speed dispersers: disperser V*2.2 x3
+2 Bead mills: mill_bead P*0.45 x2
+2 Mill-base holding vessels: tank_day V*2 x2
+2 Bead-mill feed pumps: pump V*1.5 x2
+2 Bead-mill cooling unit: chiller P*30
+3 Let-down mixing tanks: tank_day V*5 x4
+3 Tinting and colour dosing machine: doser P*0.4
+3 Additive and drier dosing vessels: tank_day V*0.4 x3
+3 Product transfer pumps: pump V*3 x4
+4 Bag filters: filter_cart P*9
+4 Solvent vapour carbon filter: carbon_bed P*3000
+4 Vessel washing and solvent recovery still: vessel_ss P*0.8
+4 Quality control laboratory equipment: test_bay P*0.15
+4 Explosion-proof exhaust fans: fan P*3000 x2
+5 Can and pail filling line: fill_drum P*1
+5 Case packer and palletiser: packer P*1
+5 Finished-goods warehouse: warehouse VD*30
+5 Pail and drum conveyors: conveyor P*3 x2
+@paint_water|Water-based paints, plasters and coatings|solid_fluid rho=1.35 env=liquid_blending staff=25:7/44/14 land=25:14000 build=1 inv=11@25 hours=16 pct=.05 logi=8 util=power,air,water,effluent lines=1 bop=0.15
+> Raw material stores|Pigment dispersion|Let-down & mixing|Tinting & testing|Filtration|Pail filling & store
+0 Binder emulsion tanks: tank_ss P*24 x3
+0 Filler silos (calcium carbonate, talc): silo FD*2 x3
+0 Demineralised water unit: ro_pack P*0.5
+0 Bag tipping station with dust extraction: bagdump F*0.3
+0 Pneumatic filler conveying: pneumatic F*0.6
+1 High-speed dispersers: disperser V*2 x3
+1 Bead mill: mill_bead P*0.2
+1 Mill-base holding vessels: tank_day V*2 x2
+2 Let-down mixing tanks: tank_day V*4 x4
+2 Transfer pumps: pump V*3 x4
+2 Additive dosing vessels: tank_day V*0.3 x3
+3 Tinting and dosing machine: doser P*0.5
+3 Quality control laboratory equipment: test_bay P*0.1
+4 Product filters: filter_cart P*8
+4 Dust bag filter: bagfilter P*1200
+4 Dispersers dust extraction fan: fan P*1200
+5 Pail filling line: fill_drum P*1 x2
+5 Palletiser: packer P*1
+5 Finished-goods warehouse: warehouse VD*30
+@paint_powder|Powder coatings (extrusion and grinding)|solid bulk=.6 solid=1 env=fertilizer_granulation staff=5:5/36/10 land=5:8000 build=1 inv=6@5 hours=16 pct=.05 logi=8 util=power,air,chiller
+> Raw material store|Weighing & pre-mixing|Melt extrusion|Cooling & flaking|Grinding & classifying|Packing & store
+0 Resin and pigment store: warehouse FD*25
+1 Weighing station: doser F*1
+1 Container mixer: vblend P*2.5
+2 Twin-screw extruders: extr_comp P*1 x2
+3 Cooling belt and flaker: flaker P*1
+4 Classifier mills: mill_pin P*1 x2
+4 Cyclone and bag filter: bagfilter P*5000
+4 Rotary sieve: sifter P*1
+5 Carton filling: fill_drum P*1
+5 Finished-goods warehouse: warehouse SD*30
+@adhesive|Adhesives, sealants and printing inks (planetary mixing)|solid_fluid rho=1.15 env=liquid_blending staff=8:5/34/10 land=8:9000 build=1 inv=6.5@8 hours=16 pct=.05 logi=8 util=power,air,oilheat,chiller lines=1
+> Raw material stores|Dosing|Mixing / kneading|Dispersion & deaeration|Filtration|Cartridge & pail filling
+0 Liquid raw-material tanks: tank_ss P*40 x3
+0 Filler silo: silo FD*3
+1 Weighing and dosing system: doser F*1
+2 Planetary mixers: kneader P*1.4 x2
+2 Jacketed mixing vessels: reactor_ss V*2.5 x2
+3 Vacuum disperser: disperser V*1.5
+4 Filters: filter_cart P*10
+5 Cartridge filling line: fill_tube P*0.5
+5 Pail and drum filling: fill_drum P*0.6
+5 Finished-goods warehouse: warehouse VD*30
+@liquid_blend|Liquid mixing and bottle filling (detergents, cleaners, fluids)|fluid rho=1.03 env=liquid_blending staff=25:5/38/14 land=25:12000 build=1 inv=7.5@25 hours=16 pct=.05 logi=8 util=power,air,water,effluent lines=1
+> Raw material storage|Water treatment|Mixing|Quality hold & filtration|Bottle filling & capping|Finished-goods store
+0 Active-matter storage tanks: tank_ss P*30 x3
+0 Drum and bag store: warehouse FD*10
+1 Water treatment unit: ro_pack P*1
+1 Treated-water tank: tank_frp P*8
+2 Jacketed mixing vessels: tank_day V*4 x3
+2 Dosing system: doser P*0.4
+3 Holding tanks: tank_ss V*8 x3
+3 Product filters: filter_cart P*6
+4 Bottle filling and labelling line: fill_bottle P*1
+5 Case packer and palletiser: packer P*1
+5 Finished-goods warehouse: warehouse VD*20
+@bleach_fill|Hypochlorite bleach and acid cleaners (corrosion-proof mixing and filling)|fluid rho=1.08 env=chlor_alkali staff=25:4/30/10 land=25:10000 build=1 inv=6@25 hours=16 pct=.05 logi=8 util=power,air,water,effluent lines=1
+> Chemical storage|Water treatment|Reaction / dilution|Filtration|Bottle filling|Finished-goods store
+0 Caustic / acid tanks: tank_frp P*30 x3
+0 Chlorine cylinder shed: warehouse =400
+1 Water treatment unit: ro_pack P*1
+2 Lined reactor with cooler: reactor_gl V*1.2
+2 Circulation cooler: hx_plate P*6
+2 Vent scrubber: scrubber P*400
+3 Product filter: filter_cart P*6
+3 Product tanks: tank_frp VD*2 x3
+4 Bottle filling line: fill_bottle P*1
+5 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse VD*20
+@cosmetic_cream|Creams, lotions, shampoo and toothpaste|fluid rho=1 env=liquid_blending staff=6:6/46/16 land=6:8000 build=1 inv=8@6 hours=16 pct=.08 logi=10 util=power,air,water,boiler,effluent
+> Raw material store|Purified water|Phase melting|Vacuum emulsifying|Storage & testing|Tube & bottle filling
+0 Raw material store: warehouse FD*30
+1 Purified water unit: ro_pack P*1.2
+1 Hot-water storage loop: tank_day P*3
+2 Oil and water phase vessels: tank_day V*2 x2
+3 Vacuum emulsifying vessels: emulsifier V*4 x2
+4 Mobile holding vessels: tank_day V*5 x3
+4 Transfer lobe pumps: pump V*3 x3
+5 Tube filling line: fill_tube P*0.5
+5 Bottle filling line: fill_bottle P*0.5
+5 Cartoning and case packing: packer P*1
+5 Finished-goods warehouse: warehouse VD*30
+@perfume|Perfumes, colognes and air fresheners|fluid rho=.85 env=liquid_blending staff=1.5:4/36/14 land=1.5:5000 build=1 inv=3.5@1.5 hours=16 pct=.1 logi=15 util=power,air,chiller lines=1
+> Alcohol & fragrance store|Compounding|Maceration|Chilling & filtration|Bottle filling & crimping|Cartoning & store
+0 Alcohol tank: tank_ss VD*10
+0 Fragrance oil store: warehouse =500
+1 Compounding vessels: tank_day V*4 x2
+1 Dosing robot: doser P*1
+2 Maceration tanks: tank_day VD*5 x4
+3 Glycol chiller: chiller P*60
+3 Polishing filter: filter_cart P*20
+4 Bottle filling and crimping line: fill_tube P*1
+5 Cartoning machine: assembly_med P*0.3
+5 Finished-goods warehouse: warehouse VD*60
+@aerosol|Aerosol can filling|fluid rho=.75 env=liquid_blending staff=5:5/34/10 land=5:9000 build=1 inv=6@5 hours=16 pct=.06 logi=10 util=power,air lines=1 bop=0.5
+> Raw material storage|Concentrate mixing|Can feeding & filling|Propellant gassing|Water-bath leak test|Packing & store
+0 Solvent tanks: tank_cs P*24 x2
+0 Propellant bullets: bullet P*30 x2
+1 Mixing vessels: tank_day V*4 x2
+2 Can filling and crimping line: fill_aero P*1
+3 Propellant pumps: pump_hp P*8 x2
+4 Leak-test water bath: washer =1
+5 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse VD*30
+@agro_dry_formulation|Water-dispersible granules (WDG) and wettable powders|solid bulk=.6 solid=1 env=agro_dry_formulation staff=15:8/44/12 land=15:14000 build=1 inv=14@15 pct=.04 logi=10 util=power,air,oilheat,effluent bop=0.3
+> Raw material store & feeding|Pre-mixing|Jet / air-classifying milling|Granulation|Drying, cooling & sieving|Packing & store
+0 Active ingredient store: warehouse FD*20
+0 Sulphur / technical feed silos: silo FD*2 x2
+0 Big-bag and sack tipping stations: bagdump F*1
+0 Pneumatic conveying to the mills: pneumatic F*1
+1 Weighing and dosing: doser F*1
+1 Pre-mix ribbon blenders: ribbon P*1.6 x2
+2 Air-classifying / jet mills: mill_jet P*1 x2
+2 Mill bag filter: bagfilter P*4500
+2 Jet-mill air compressors: comp_screw P*45 x2
+2 Dynamic air classifier: air_class P*1.2
+3 Paste kneader: mix_paddle P*1.15
+3 Extruder / pan granulators: pan_gran P*1.1 x2
+3 Binder and dispersant solution tanks: tank_day P*2 x2
+4 Fluid-bed dryer and cooler: dryer_fb P*160
+4 Vibrating sieve: screen P*0.8
+4 Dust scrubber: scrubber P*3500
+4 Dryer hot-air heater: oil_heater H*0.8
+4 Dryer exhaust bag filter: bagfilter P*5000
+5 Product bins: silo SD*1 x2
+5 Bag and pouch filling line: fill_pouch P*1
+5 Palletiser: packer P*1
+5 Finished-goods warehouse: warehouse SD*25
+5 Granule cooler and conveying: pneumatic P*1
+5 Packing dust extraction filter: bagfilter P*3500
+5 Big-bag filling station: bagging P*0.5
+@agro_liquid_formulation|Pesticide suspension concentrates (SC, FS, SE)|solid_fluid rho=1.15 env=agro_liquid_formulation staff=6:6/36/10 land=6:9000 build=1 inv=7@6 hours=16 pct=.05 logi=10 util=power,air,chiller,water,effluent
+> Raw material store|Pre-dispersion|Bead milling|Let-down & thickening|Filtration & testing|Filling & store
+0 Technical ingredient store: warehouse FD*25
+0 Bag tipping station: bagdump F*0.6
+0 Glycol and solvent tanks: tank_ss P*30 x2
+1 High-shear dispersers: disperser V*2.5 x2
+2 Bead mills in series: mill_bead P*0.6 x3
+2 Chilled-water unit: chiller P*120
+3 Let-down vessels: tank_day V*5 x3
+4 Filters: filter_cart P*10
+4 Vent carbon filter: carbon_bed P*1500
+5 Bottle filling line: fill_bottle P*0.7
+5 Drum and can filling: fill_drum P*0.4
+5 Finished-goods warehouse: warehouse VD*40
+@agro_ec|Pesticide solutions (EC, SL, EW)|fluid rho=1 env=agro_liquid_formulation staff=6:5/30/10 land=6:8000 build=1 inv=5@6 hours=16 pct=.05 logi=10 util=power,air,oilheat,effluent lines=1
+> Raw material store|Melting & charging|Dissolving / emulsifying|Testing & filtration|Filling|Finished-goods store
+0 Solvent tanks: tank_cs P*40 x3
+0 Technical ingredient store: warehouse FD*25
+1 Drum heating room: dryer_tray =20
+2 Jacketed mixing vessels: reactor_ss V*4 x2
+2 Vent condenser and carbon filter: carbon_bed P*1500
+3 Polishing filters: filter_cart P*10
+3 Holding tanks: tank_ss V*10 x2
+4 Bottle filling line: fill_bottle P*0.8
+4 Drum filling: fill_drum P*0.4
+5 Finished-goods warehouse: warehouse VD*40
+@agro_dust|Dustable powders, baits and granules (carrier-based)|solid bulk=.8 solid=1 env=agro_dry_formulation staff=8:4/26/8 land=8:8000 build=1 inv=4.5@8 hours=16 pct=.04 logi=8 util=power,air bop=0.1
+> Carrier store|Drying & sieving|Active dosing|Blending / coating|Dust collection|Packing & store
+0 Carrier silos: silo FD*3 x2
+0 Technical ingredient store: warehouse FD*10
+0 Carrier conveying: pneumatic P*1
+0 Bag tipping station: bagdump P*0.3
+1 Carrier dryer: dryer_fb P*40
+1 Sieve: sifter P*1
+1 Dryer hot-air heater: oil_heater P*60
+2 Dosing system: doser P*1
+3 Coating drum / blender: ribbon P*1.8 x2
+3 Pre-mix pulveriser: mill_pin P*0.3
+4 Bag filter: bagfilter P*4000
+5 Pouch and bag filling: fill_pouch P*1
+5 Finished-goods warehouse: warehouse SD*30
+5 Palletiser: packer P*1
+@fertilizer_granulation|Compound fertiliser granulation (NPK, DAP)|solid bulk=.95 solid=1 env=fertilizer_granulation staff=200:8/50/10 land=200:45000 build=2 inv=45@200 util=power,cooling,air,effluent bop=0.45
+> Raw material store|Weighing & mixing|Drum granulation|Drying|Cooling, screening & coating|Storage & bagging
+0 Raw material warehouse: warehouse FD*15
+0 Feed hoppers: hopper F*2 x4
+0 Belt conveyors: conveyor P*2 x3
+1 Weigh feeders: doser F*1
+1 Lump crusher: hammer F*0.4
+1 Pre-mixer: mix_paddle F*1
+2 Rotary drum granulator: drum_gran P*2.5
+3 Rotary dryer: dryer_rot P*9
+3 Hot-gas furnace: fired_heater P*110
+4 Rotary cooler: cooler P*1.3
+4 Double-deck screens: screen P*0.6
+4 Oversize crusher: hammer P*0.5
+4 Coating drum: drum_gran P*1
+4 Cyclones and wet scrubber: scrubber P*4500
+5 Bucket elevators: elevator P*1.5 x2
+5 Product warehouse: warehouse SD*20
+5 Bagging line: bagging P*1.2
+@bulk_blend|Dry blending of fertilisers and powders|solid bulk=1 solid=1 env=fertilizer_granulation staff=60:3/22/8 land=60:15000 build=1 inv=4.5@60 hours=16 util=power,air bop=0.05
+> Raw material store|Feeding|Weighing|Blending|Bagging|Warehouse & dispatch
+0 Raw material bays: warehouse FD*15
+1 Feed hoppers: hopper F*0.6 x4
+1 Belt conveyors: conveyor P*1.2 x2
+2 Weighing system: doser F*1
+3 Rotary blender: mix_paddle P*1.2
+3 Dust filter: bagfilter P*600
+4 Bagging line: bagging P*1.2
+5 Product warehouse: warehouse SD*15
+@superphosphate|Superphosphate fertilisers (acidulation and curing)|solid bulk=.95 solid=1 env=fertilizer_granulation staff=100:7/44/8 land=100:35000 build=2 inv=24@100 util=power,air,water,effluent bop=0.2
+> Rock store & grinding|Acid dilution|Den reaction|Curing|Granulation & drying|Storage & bagging
+0 Phosphate rock store: warehouse FD*15
+0 Rock mill: ball_mill P*0.6
+0 Rock conveyors and elevator: elevator P*1
+0 Rock bin: silo P*12
+1 Sulphuric acid tanks: tank_cs P*20 x2
+1 Acid dilution cooler: hx_ss P*2
+2 Cone mixer and continuous den: mix_paddle P*1.2
+2 Fluorine scrubber: scrubber P*1200
+2 Den exhaust fan: fan P*1200
+3 Curing warehouse: warehouse SD*20
+4 Drum granulator: drum_gran P*2
+4 Rotary dryer: dryer_rot P*7
+4 Screens: screen P*0.5
+4 Dust bag filter: bagfilter P*3500
+4 Granulation dryer burner: oil_heater P*250
+4 Product cooler: dryer_rot P*4
+4 Oversize crusher: hammer P*0.5
+5 Product warehouse: warehouse SD*15
+5 Bagging line: bagging P*1.2
+5 Product conveyors: conveyor P*2 x2
+@liquid_fertilizer|Liquid and water-soluble fertilisers|fluid rho=1.25 env=liquid_blending staff=20:4/24/8 land=20:9000 build=1 inv=4.5@20 hours=16 pct=.03 logi=8 util=power,water,air lines=1
+> Raw material store|Water treatment|Dissolving & reaction|Filtration|Storage|Filling & dispatch
+0 Raw material warehouse: warehouse FD*20
+0 Acid tank: tank_frp P*15
+1 Water treatment unit: ro_pack P*0.5
+2 Dissolving vessels: reactor_ss V*3 x2
+2 Bag tipping station: bagdump F*0.6
+3 Filter press: filterpress P*4
+4 Product tanks: tank_frp VD*4 x4
+5 Can and drum filling: fill_drum P*1
+5 Finished-goods warehouse: warehouse VD*20
+@compost|Compost and organic fertiliser|solid bulk=.6 solid=1 env=minerals staff=30:3/24/5 land=30:40000 build=1 inv=5@30 hours=12 util=power,water lines=1
+> Waste receiving|Shredding & mixing|Windrow composting|Curing|Screening & pelletising|Bagging & dispatch
+0 Receiving yard: yard FD*5
+1 Shredder: shredder F*0.5
+1 Mixer: mix_paddle F*2
+2 Windrows with turner: windrow PD*180
+3 Curing pad: stockpile PD*50
+4 Trommel screen: screen P*1
+4 Pellet mill: pelletmill P*0.6
+4 Dryer: dryer_rot P*4
+5 Bagging line: bagging P*1.5
+5 Product warehouse: warehouse SD*20
+@masterbatch|Plastic compounding and masterbatch|solid bulk=.6 solid=1 env=polymer_processing staff=15:5/36/8 land=15:9000 build=1 inv=11@15 pct=.03 logi=6 util=power,air,chiller
+> Raw material silos|Weighing & mixing|Twin-screw extrusion|Strand cooling & pelletising|Homogenising|Packing & store
+0 Polymer silos: silo FD*4 x3
+0 Additive bag store: warehouse FD*10
+1 Gravimetric dosing: doser F*1
+1 High-speed mixers: mix_paddle F*1
+2 Twin-screw extruders: extr_comp P*1 x2
+2 Fume extraction filter: bagfilter P*3000
+3 Water bath and pelletisers: cutter P*1
+4 Homogenising silo: silo SD*1 x2
+5 Bagging line: bagging P*1.5
+5 Finished-goods warehouse: warehouse SD*25

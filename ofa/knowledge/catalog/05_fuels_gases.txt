@@ -1,0 +1,55 @@
+# industry: Refining and fuels
+Crude oil topping refinery (fuels); oil refinery, petroleum refinery, crude distillation | refinery_crude | 1500 | crude:1.03 | 12,.9,.6 | 271019@620 | x=1.1
+Condensate splitter; naphtha, condensate splitting | refinery_crude | 1000 | condensate:1.02 | 10,.8,.5 | 271012@640 | x=.7
+Diesel hydrotreating (ultra-low-sulphur diesel); ulsd, low sulphur diesel | refinery_conv | 1500 | gasoil:1.01,h2:.004,catal:.00005 | 25,.5,.3 | 271019@760 | x=.45;by=sulphur:.008@150
+Vacuum gas-oil hydrocracking | refinery_conv | 1500 | fueloil:1.03,h2:.027,catal:.0001 | 60,1.3,.6 | 271019@740 | x=1.4
+Gasoline by catalytic reforming; gasoline, reformate | cat_reformer | 600 | naphtha:1.15 | 50,2.8,.5 | 271012@760 | by=LPG and fuel gas:.1@450
+Jet fuel and kerosene treating; jet fuel, kerosene, aviation fuel | refinery_conv | 800 | gasoil:1.01,h2:.003 | 20,.5,.2 | 271019@770 | x=.35
+Sustainable aviation fuel and renewable diesel (HVO); sustainable aviation fuel, saf, renewable diesel, hvo | refinery_conv | 300 | uco:1.2,h2:.038,catal:.0003 | 90,1.5,.8 | 271020@1900 | x=1.1;by=renewable naphtha and LPG:.12@900
+Delayed coking and petroleum coke; petroleum coke | delayed_coker | 1000 | fueloil:1.0 | 60,2,1 | 271312@420 |
+Calcined petroleum coke | calcine_pigment | 150 | petcoke_g:1.33 | 60,.3,.3 | 271312@430 | co2=.4;x=.85
+Lubricating base oils (group I and II); base oil refinery | refinery_conv | 400 | fueloil:1.6,h2:.015,solvent:.003 | 120,4,1 | 271019@1000 | by=fuel oil and wax:.55@400;x=1.3
+Base-oil re-refining (used oil); used oil recycling, used oil re-refining | used_oil | 30 | usedoil:1.35,h2:.002,bleach_earth:.02 | 90,2.5,.4 | 271019@850 | by=fuel oil and asphalt extender:.2@300
+Lubricating oils and engine oils; lubricants, engine oil, motor oil | lube_blend | 30 | baseoil:.87,lubadd:.12,masterb:.001 | 25,.2,.05 | 340319@2000 | L;pk=.35
+Industrial grease; grease, lubricating grease | grease | 6 | baseoil:.83,stearic:.1,li2co3:.012,lubadd:.04 | 180,2,.3 | 340319@2500 | D
+Brake fluid and radiator coolant; coolant, antifreeze, brake fluid | liquid_blend | 20 | meg:.45,antisc:.02 | 15,0,.55 | 382000@800 | L;pk=.4
+Diesel exhaust fluid (AdBlue); adblue, def | liquid_blend | 40 | urea:.327 | 12,.05,.68 | 310280@320 | D;x=.7
+Transformer and process oils; transformer oil | lube_blend | 15 | baseoil:.99,lubadd:.004 | 30,.4,.02 | 271019@1250 | D
+Hydraulic and metalworking fluids | lube_blend | 10 | baseoil:.85,lubadd:.08,nonionic:.05 | 20,.1,.05 | 340319@2100 | D
+Paraffin wax refining and candles; candles, paraffin wax | candles | 6 | wax:1.02 | 120,2,.2 | 340600@2300 | X;solid;bulk=.5
+Petroleum bitumen (paving grade); bitumen, paving bitumen | bitumen | 150 | fueloil:1.03 | 15,.5,.1 | 271320@460 |
+Oxidised and polymer-modified bitumen; polymer modified bitumen, pmb, oxidised bitumen | bitumen | 60 | bitumen:.95,bitemul:.045 | 45,.7,.05 | 271500@650 | D
+Bitumen emulsion | bitumen | 40 | bitumen:.6,cationic:.006,hcl:.002 | 12,.25,.4 | 271500@430 | D;x=.7
+Biodiesel (used cooking oil); biodiesel, fame | biodiesel | 50 | uco:1.03,methanol:.11,naoh:.006,h2so4:.01 | 45,1.8,.4 | 382600@1150 | rx=C57H104O6 + 3 CH3OH -> 3 C19H36O2 + C3H8O3;by=crude glycerine:.1@250
+Fuel ethanol (grain); bioethanol, fuel ethanol | ethanol_ferm | 80 | corn:3.1,culture:.0006,h2so4:.01 | 300,14,8 | 220720@800 | rx=C6H12O6 -> 2 C2H5OH + 2 CO2;by=distillers dried grains:.95@230
+Ethanol from date by-products; date ethanol | ethanol_ferm | 15 | datew:4.4,culture:.0008,h2so4:.02 | 280,12,10 | 220710@850 | rx=C6H12O6 -> 2 C2H5OH + 2 CO2;by=animal feed residue:.9@90
+Gas-to-liquids synthetic fuels; gtl, synthetic fuel | gas_to_liquid | 500 | ng:1.75,catal:.0002 | 60,4,3 | 271019@900 | rx=CO + 2 H2 -> CH2 + H2O;rawgas;co2=1
+E-methanol (green methanol); green methanol, e-methanol | green_fuel | 100 | h2:.19,co2:1.4,catal:.00005 | 700,0,2 | 290511@950 | rx=CO2 + 3 H2 -> CH3OH + H2O;x=.5
+LPG recovery from natural gas; lpg extraction, natural gas liquids, ngl | gas_processing | 300 | ng:1.12 | 90,2.5,.3 | 271112@560 | rawgas
+LPG cylinder filling plant; lpg bottling, cooking gas cylinders | lpg_bottling | 30 | lpg:1.005 | 12,0,.05 | 271113@720 |
+Liquefied natural gas (small scale); lng, small scale lng | lng | 100 | ng:1.05 | 480,.5,.3 | 271111@600 | rawgas
+Compressed natural gas station supply; cng | cng_station | 30 | ng:1.01 | 180,0,.05 | 271121@420 | rawgas
+Sulphur recovery from acid gas (Claus); claus sulphur, sulphur recovery | claus | 100 | acidgas:1.12,catal:.0001 | 60,.5,1 | 250300@185 | rx=2 H2S + O2 -> 2 S + 2 H2O;by=steam:2@12
+Refuse-derived and waste plastic pyrolysis oil; pyrolysis oil, plastic to fuel | pyrolysis | 15 | plw:1.35 | 250,2,.3 | 271019@600 | by=carbon residue:.12@60
+Biomass pellets (palm fronds); wood pellets, biomass pellets | wood_pellet | 30 | palmres:1.25 | 130,1,.05 | 440131@190 | B
+Charcoal briquettes; charcoal, bbq charcoal | wood_pellet | 10 | palmres:4,starch:.05 | 150,.3,.3 | 440290@480 | B;x=1.2
+Biogas and biomethane; biogas, biomethane | biogas | 5 | biowaste:14 | 350,1,2 | 271129@480 | by=digestate fertiliser:8@8
+Fuel oil blending and marine fuel; marine fuel, bunker fuel | lube_blend | 300 | fueloil:.8,gasoil:.2 | 4,.05,0 | 271019@560 | x=.8
+Electricity from solid waste (waste to energy); waste to energy|wte|100|msw:1.0,hlime:.012,actc:.0006|80,.2,.5|-@120|by=electricity (kWh-equivalent):.55@30;note=gate fee
+# industry: Industrial gases
+Oxygen and nitrogen (air separation); oxygen / nitrogen (air separation), oxygen, nitrogen, liquid oxygen, liquid nitrogen | air_separation | 300 | actc:.00001 | 420,0,1.5 | 280440@90 |
+Argon; liquid argon | air_separation | 10 | actc:.00001 | 1200,0,3 | 280421@420 | x=1.8;by=liquid nitrogen and oxygen:3@60
+Nitrogen (PSA generation) | psa_nitrogen | 40 | actc:.00005 | 350,0,.5 | 280430@110 |
+Medical oxygen (cylinders and liquid); medical oxygen | cylinder_gas | 10 | o2:1.05 | 180,0,.3 | 280440@320 |
+Hydrogen (steam reforming); blue hydrogen, steam reforming hydrogen, grey hydrogen | hydrogen | 50 | ng:2.8,catal:.0003 | 600,45,10 | 280410@2100 | rx=CH4 + 2 H2O -> CO2 + 4 H2
+Green hydrogen (water electrolysis); green hydrogen, electrolytic hydrogen | hydrogen_elec | 20 | koh:.002 | 54000,0,12 | 280410@5200 | rx=2 H2O -> 2 H2 + O2;by=oxygen:7.5@20
+Green hydrogen derivatives (e-ammonia, e-methanol); green hydrogen derivatives | green_ammonia | 100 | catal:.00004 | 10400,0,1.8 | 281410@680 | rx=N2 + 3 H2 -> 2 NH3
+Carbon dioxide (food grade, liquid); carbon dioxide, co2, liquid co2 | co2_recovery | 50 | mea:.0015,actc:.0003 | 180,2.6,1.5 | 281121@120 |
+Dry ice | co2_recovery | 15 | co2:1.6 | 220,0,.3 | 281121@330 | x=1.1;solid;bulk=.8
+Helium recovery and purification; helium|helium|.5|ng:60|15000,0,20|280429@42000|by=nitrogen:30@40;rawgas
+Nitrous oxide (medical); nitrous oxide | nitrous_oxide | 1 | an_n:1.95,naoh:.02 | 500,3,5 | 281129@2300 | rx=NH4NO3 -> N2O + 2 H2O
+Mixed and calibration gases; specialty gases, welding gas mixtures | cylinder_gas | 5 | n2:.6,co2:.2,o2:.22 | 250,0,.2 | 280429@650 |
+Synthesis gas and carbon monoxide; carbon monoxide, syngas | hydrogen | 50 | ng:.72 | 300,9,3 | 281129@380 | rx=CH4 + H2O -> CO + 3 H2;by=hydrogen:.2@1300;x=.65
+Compressed air and nitrogen for industry (pipeline)|psa_nitrogen|100|actc:.00001|140,0,.1|280430@85
+Refrigerant blending and cylinder filling; refrigerant filling | cylinder_gas | 3 | r134:1.01 | 60,0,.05 | 290345@6900 |
+Ozone-safe fire-fighting gases and extinguisher filling; fire extinguisher, fire extinguishers|cylinder_gas|2|co2:.35,map:.2,crc:.55,brass:0.08|250,.5,.3|842410@3200|x=1.4

@@ -59,13 +59,20 @@ def _basis(tag: str | None, reg: Registry) -> tuple[str, str, str, str]:
                 "Mixed grades, not a quotation", "UN Comtrade", date,
                 f"https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows={flow}&CommodityCodes={code}&Partners=0"
                 f"&Reporters=all&period={year}")
+    if tag.startswith("ai_draft_approved:") and "UN Comtrade" in tag:
+        return ("Price inside the usual import values of its HS code (mixed grades, several countries, 2023-2024), not a quotation",
+                "UN Comtrade", "2026-12-23", "https://comtradeplus.un.org")
     if tag.startswith("ai_draft_approved:"):
         return "AI-drafted, approved by the user: " + tag.split(":", 1)[1], "", "", ""
+    if tag.startswith("screening:"):
+        return ("Screening reference cost of this tool (no open published equation; size is an assumption to confirm). "
+                "Replace it with a quotation", "Engineering estimate, CEPCI-escalated", "", "")
     if tag.startswith("correlation:"):
         from ofa.costing.correlations import CORRELATIONS
         c = CORRELATIONS.get(tag.split(":", 1)[1])
         return ("Published cost correlation (size is an assumption to confirm), CEPCI-escalated",
-                c.source if c else tag, "", "https://github.com/BioSTEAMDevelopmentGroup/biosteam")
+                c.source if c else tag, "", "https://pypi.org/project/openpytea/" if c and "OpenPyTEA" in c.where + c.source else
+                "https://github.com/BioSTEAMDevelopmentGroup/biosteam")
     if tag.startswith("user_value:"):
         prm = reg.get(tag.split(":", 1)[1])
         return ("User-supplied value (no official figure available)", "Your quotation / estimate",

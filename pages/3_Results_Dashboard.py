@@ -171,15 +171,16 @@ with t5:
 with t6:
     from ofa.costing.equipment_list import cost_items
     from ofa.knowledge import equipment as eqk
-    from ofa.ui import process3d
+    from ofa.ui import plant3d
     _p = st.session_state["project"]
     proc = process_for(_p)
     _d = eqk.design_for(_p)
     _rows = cost_items(_d["items"], _d.get("target_ce", 797.9))
-    st.plotly_chart(process3d.figure(_rows, proc.get("steps") or eqk.FAMILIES[_d["family"]]["steps"],
-                                     f"3D process sketch: {eqk.FAMILIES[_d['family']]['name']}", height=520),
-                    use_container_width=True, config={"displaylogo": False})
-    st.caption("Rotatable sketch of the main equipment (drag to rotate, hover for size, cost and source). Edit the "
+    _fam = eqk.FAMILIES[eqk.route_of(_d["family"])]
+    _view = st.radio("3D view", ["Whole site", "Process area"], horizontal=True, key="dash_view")
+    st.plotly_chart(plant3d.figure(_rows, _fam["steps"], _fam["name"], height=600, view="site" if _view == "Whole site" else "process"),
+                    use_container_width=True, config={"displaylogo": False}, key="dash_plot")
+    st.caption("Main equipment at its listed size (drag to turn, hover for size, cost and source). Edit the "
                "equipment, sizes and quotations on the *Equipment costs & 3D plant* page.")
     try:
         st.page_link("pages/14_Equipment_and_3D.py", label="Open Equipment costs & 3D plant", icon="🏗️")

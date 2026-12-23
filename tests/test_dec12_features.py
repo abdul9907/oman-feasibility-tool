@@ -333,13 +333,13 @@ def test_marble_case_is_recognised_when_typed(typed):
 
 
 def test_ground_calcium_carbonate_keeps_the_mineral_route():
-    assert find_template("Ground calcium carbonate")[0] == "generic"
-    assert eq.recognize("Ground calcium carbonate")["family"] == "minerals"
+    assert find_template("Ground calcium carbonate")[0] == "cat_ground_calcium_carbonate"
+    assert eq.recognize("Ground calcium carbonate")["family"] == "mineral_grinding"
 
 
 def test_marble_case_is_not_a_listed_option_or_sample():
     listed = " ".join(x.lower() for ps in INDUSTRIES.values() for x in ps)
-    assert "calcium carbonate" not in listed and "marble" not in listed
+    assert "marble waste" not in listed                  # found by typing it, never offered in the list
     assert not any("marble" in f.name or "carbonate" in f.name for f in SAMPLES.glob("*.json"))
 
 
@@ -363,7 +363,7 @@ def test_marble_template_balance_and_draft(reg):
     assert design["family"] == "pcc_marble"
     from ofa.costing.equipment_list import cost_items
     rows = cost_items(design["items"])
-    assert all(r["status"] in ("Correlation", "Quotation needed") for r in rows)
+    assert all(r["status"] in ("Correlation", "Screening reference cost", "Allowance", "Inside the plant factors") for r in rows)
 
 
 # ------------------------------------------------------------------------------------------- UI

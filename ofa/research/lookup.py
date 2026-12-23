@@ -89,7 +89,7 @@ def match_hs(product: str, table: list[dict], n: int = 8) -> list[dict]:
             own = re.match(r"[a-z]+\s*(?:[;,(]|and |of |$)", r["text"].lower()) is not None and first == 0
             scored.append((-len(hit), r["text"].startswith("-"), not own, first, len(have), r))
     scored.sort(key=lambda x: x[:5])
-    return [dict(x[5], matched=-x[0]) for x in scored[:n]]
+    return [dict(x[5], matched=-x[0], own=not x[2]) for x in scored[:n]]
 
 
 def unit_value(code: str, flow: str = "M", get: Callable = _get, today: Optional[int] = None) -> dict:

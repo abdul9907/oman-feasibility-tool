@@ -1,7 +1,8 @@
 """AI-assisted input drafting: from industry, product, capacity and location to a complete draft.
 
-Works offline from the built-in process knowledge base (``ofa.knowledge.processes``). When an API key
-is configured, Claude can draft a template for a product the knowledge base does not cover; its output
+Works offline from the hand-written templates (``ofa.knowledge.processes``) and the process catalogue
+(``ofa.knowledge.catalog``), whose machines are sized and costed from their plant route. A product in neither is drafted
+from the closest library process, with its raw materials marked as placeholders. When an API key is configured, Claude can draft a template for a product the knowledge base does not cover; its output
 is validated and labelled as an unverified AI draft. Nothing enters the assessment until the user
 approves the proposal table (see ``apply_review``).
 """
@@ -17,13 +18,17 @@ from ..data import lpg
 from ..data.apply import CRT_THRESHOLD_KWH, annual_electricity_kwh, apply_location, unit_factor
 from ..data.registry import Registry
 from ..defaults import new_project
-from ..knowledge.processes import DRAFT, LPG_ROUTES, PLACEHOLDER, STOICH, find_template
+from ..knowledge import plant
+from ..knowledge.processes import DRAFT, LPG_ROUTES, PLACEHOLDER, STOICH, TEMPLATES, find_template
+from ..knowledge.routes import routes
 from ..models import CAPEX_FACTOR_PRESETS, ByProduct, EquipmentItem, MaterialLine, Project, StaffLine, set_path
 from ..units import OperatingSchedule, rate_to_annual
 
 CLAUDE_DRAFT = "AI (Claude) draft – unverified"
 WEB_DRAFT = "AI draft with a web source"      # the link was returned by the search tool; the figure is still to confirm
 USER_RECIPE = "Your recipe"
+ANALOG = "Placeholder – from the closest library process"
+SCREEN_COST = "Screening cost:"              # + equipment type: no open published equation, engineering estimate of this tool
 SOURCED = "Oman database (sourced)"
 FUEL_PRICE = "Fuel price"
 UTILITY_UNITS = {"Electricity": "kWh", "Natural gas": "MMBtu", "LPG": "t", "Water": "m3"}
@@ -38,6 +43,7 @@ class Draft:
     template_label: str
     missing: list[dict] = field(default_factory=list)   # Oman values the user must still supply
     warnings: list[str] = field(default_factory=list)
+    price_ref: Optional[dict] = None                    # reference selling price {omr, status, basis}, or None
 
 
 def _row(group, item, path, value, unit, status, basis, list_key=None, editable=True):
@@ -48,43 +54,41 @@ def _row(group, item, path, value, unit, status, basis, list_key=None, editable=
 def draft_project(industry: str, product: str, capacity_value: float, capacity_unit: str,
                   location_id: Optional[str], reg: Registry, name: Optional[str] = None,
                   template: Optional[dict] = None, family: Optional[str] = None, recipe: str = "",
-                  fuel: str = "Natural gas") -> Draft:
-    """Draft a full project. ``family`` overrides the recognised process family of a product without a
-    template (the "Recognised as" picker on Quick Start). ``recipe`` ("sulfur 80 %, kaolin 10 % @ 40")
-    replaces the drafted raw materials with the user's own, per tonne of product. ``fuel`` "LPG" drafts the
-    heat demand as LPG at equal heat, with its storage, instead of natural gas."""
+                  fuel: str = "Natural gas", process: Optional[str] = None) -> Draft:
+    """Draft a full project. For a product that is not in the library, ``process`` (a catalogue id, the "closest
+    process" picker on Quick Start) or ``family`` (a plant route or an equipment group) overrides the recognised
+    process. ``recipe`` ("sulfur 80 %, kaolin 10 % @ 40") replaces the drafted raw materials with the user's own, per
+    tonne of product. ``fuel`` "LPG" drafts the heat demand as LPG at equal heat, with its storage, instead of natural
+    gas."""
     if template is not None:
         tid, T, label = "claude", template, CLAUDE_DRAFT
     else:
         tid, T = find_template(product, industry)
-        label = "built-in template" if tid != "generic" else "generic template (product not in the knowledge base)"
+        from ..knowledge.equipment import route_of
+        if family and tid != "generic" and process is None and route_of(family) != T.get("route"):
+            tid = "generic"                              # the user wants another kind of plant than the library's
+        label = ("built-in template" if tid in TEMPLATES and tid != "generic" else "library process" if tid != "generic" else
+                 "generic template (product not in the knowledge base)")
     bas = (lambda b: b if template is None or b in (WEB_DRAFT, PLACEHOLDER) else CLAUDE_DRAFT)
     warnings = []
     rec = None
     if tid == "generic":
-        from ..knowledge import equipment as eq
-        rec = eq.recognize(product, industry)
-        if family and family in eq.FAMILIES and family != rec["family"]:
-            rec = dict(rec, family=family, name=eq.FAMILIES[family]["name"], how="chosen by the user")
-        F = eq.FAMILIES[rec["family"]]
-        if F.get("utilities"):
-            # the family's own utility figures replace the generic template's
-            mats = [m for m in T["materials"] if m["category"] not in UTILITY_UNITS]
-            mats += [dict(name=n, category=n, unit=u, sc=v, basis=DRAFT, note=note, price=0.0, price_basis=None,
-                          imported=False, step=2) for n, v, u, note in F["utilities"]]
-            T = dict(T, materials=mats)
-        heat = eq.heat_demand(rec["family"], product)
-        if heat and T["unit"] == "t" and not any(m["category"] == "Natural gas" for m in T["materials"]):
-            feed = rec["family"] in ("syngas_methanol", "ammonia")
-            T = dict(T, materials=T["materials"] + [dict(
-                name="Natural gas" + (" (feed + fuel)" if feed else " (process heat)"), category="Natural gas", unit="MMBtu",
-                sc=heat[0], basis=DRAFT, note=heat[1], price=0.0, price_basis=None, imported=False, step=2)])
+        rec, T = _closest(product, industry, family, process)
+        what = ("raw materials come from your recipe" if recipe and recipe.strip() else
+                "its raw materials are placeholders: type your own recipe or replace them with your process data")
+        if T.get("process_id"):
+            label = f"closest library process '{T['analog']}' (your product is not in the library)"
+            warnings.append(f"'{product}' is not in the process library. The draft uses the machines, energy use and staffing of the "
+                            f"closest library process, '{T['analog']}' ({rec['how']}); {what}.")
+        else:
+            warnings.append(f"'{product}' matches nothing in the process library. The draft uses a generic plant "
+                            f"('{rec['name']}'); {what}.")
     if recipe and recipe.strip():
         from ..knowledge.forms import parse_recipe
         lines, notes = parse_recipe(recipe)
         warnings += notes
         if lines:
-            utils = [m for m in T["materials"] if m["category"] in UTILITY_UNITS]
+            utils = [m for m in T["materials"] if m["category"] in UTILITY_UNITS or m["category"] == "Packaging"]
             raw = [dict(name=r["name"], category="Raw materials", unit="t", sc=r["sc"], basis=USER_RECIPE,
                         note=r["basis"], price=r["price"] if r["price"] is not None else 100.0,
                         price_basis=USER_RECIPE if r["price"] is not None else PLACEHOLDER, imported=False, step=0)
@@ -113,6 +117,13 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     p.capex.factor_preset = T["preset"]
     p.provenance["capex.factor_preset"] = "ai_draft"
     annual, base = rate_to_annual(s.capacity_value, capacity_unit, OperatingSchedule(s.hours_per_day, s.days_per_year))
+    if base == "m3" and T["unit"] == "t" and T.get("route") and "m3" not in (T.get("per_unit") or {}):
+        # liquid capacity typed in m³: the library works per tonne
+        rho = _density(T)
+        s.capacity_value, s.capacity_unit = float(f"{annual * rho / s.days_per_year:.4g}"), "t/day"
+        warnings.append(f"Your capacity of {capacity_value:,g} {capacity_unit} is {s.capacity_value:,g} t/day at a density of "
+                        f"{rho:g} t/m³. Costs and prices are per tonne.")
+        annual, base = rate_to_annual(s.capacity_value, s.capacity_unit, OperatingSchedule(s.hours_per_day, s.days_per_year))
     size = (T.get("per_unit") or {}).get(base)
     if base != T["unit"] and size:
         # a plant counted in pieces: turn the tonnes or m³ typed by the user into pieces per day
@@ -128,9 +139,12 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     if T.get("references"):
         p.notes["process_references"] = "\n".join(T["references"])
     scale = annual / T["ref_capacity"]
-    if not 0.1 <= scale <= 10:
-        warnings.append(f"Your capacity is {scale:.1f}× the template's reference size; the 0.6-power "
-                        "scaling of equipment cost is unreliable this far from the reference.")
+    typical = T.get("typical_t") or T["ref_capacity"]
+    if not 0.1 <= annual / typical <= 10:
+        warnings.append(f"Your capacity is {annual / typical:.2g}× a typical plant for this product ({typical:,.0f} {T['unit']}/yr). "
+                        "Equipment sizes, staff and costs are less reliable this far from the usual size.")
+    if T.get("note"):
+        warnings.append(f"Note on this process: {T['note']}.")
     rows = [
         _row("Schedule", "Operating hours per day", "spec.hours_per_day", s.hours_per_day, "h/day", bas(DRAFT),
              "Typical for this kind of plant"),
@@ -143,21 +157,34 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
         _row("Schedule", "Construction period", "spec.construction_years", s.construction_years, "years",
              bas(DRAFT), "Typical for the plant size"),
     ]
-    family = None
-    if tid == "generic":
-        # no built-in template: use the recognised process family for steps, preset and a typed,
-        # correlation-costed equipment list (so each product gets its own process, not one generic plant)
-        family = rec["family"]
-        F = eq.FAMILIES[family]
-        p.capex.factor_preset = "solid" if F.get("solid") else "fluid"
-        p.meta.technology = f"{F['name']} (process family recognised from the product name)"
-        what = ("Utilities are the family's screening figures" if F.get("utilities") else
-                "Utilities are generic placeholders")
-        what += "; raw materials come from your recipe." if recipe and recipe.strip() else \
-            "; raw materials are a generic placeholder: add a recipe or replace them with your process data."
-        warnings.append(f"No built-in template for '{product}': process steps and equipment were drafted from "
-                        f"the process family '{F['name']}' ({rec['how']}). {what}")
-        rows += _family_equipment(p, eq, family, rec, bas)
+    # materials and utilities (before the equipment, whose sizes follow them)
+    material_rows = []
+    for i, m in enumerate(T["materials"]):
+        util = m["category"] in UTILITY_UNITS
+        p.opex.materials.append(MaterialLine(m["name"], float(m["sc"]), m["unit"], 0.0 if util else float(m["price"]),
+                                             imported=bool(m.get("imported")), category=m["category"]))
+        material_rows.append(_row("Raw materials & utilities", f"{m['name']}: consumption",
+                         f"opex.materials[{i}].specific_consumption", m["sc"], f"{m['unit']}/{T['unit']}",
+                         bas(m["basis"]), m["note"], list_key=f"opex.materials[{i}]"))
+        if m["category"] in lpg.FUEL_PRICES:
+            material_rows.append(_row("Raw materials & utilities", f"{m['name']}: price", None, None, "", FUEL_PRICE,
+                             "The calculated, editable price in question 5" if m["category"] == fuel else
+                             "Shown below this table", list_key=f"opex.materials[{i}]", editable=False))
+        elif util:
+            material_rows.append(_row("Raw materials & utilities", f"{m['name']}: price", None, None, "", SOURCED,
+                             "Tariff for the chosen location from the Oman database", list_key=f"opex.materials[{i}]",
+                             editable=False))
+        else:
+            material_rows.append(_row("Raw materials & utilities", f"{m['name']}: price", f"opex.materials[{i}].price",
+                             m["price"], f"OMR/{m['unit']}", bas(m.get("price_basis") or PLACEHOLDER),
+                             m.get("price_note") or "Market price: replace with a supplier quotation", list_key=f"opex.materials[{i}]"))
+    if T.get("route") and not T.get("keep_costs"):
+        p.meta.technology = T["technology"]
+        p.capex.factor_preset = plant.factor_preset(routes()[T["route"]])
+        p.capex.wc_method, p.capex.wc_value = "months_cash_opex", WC_MONTHS
+        rows.append(_row("Schedule", "Working capital, months of cash operating cost", "capex.wc_value", WC_MONTHS, "months", DRAFT,
+                         "Stocks, receivables and cash less payables; screening assumption"))
+        rows += _route_equipment(p, T, rec, annual)
     else:
         for i, (nm, cost) in enumerate(T["equipment"]):
             # six-tenths rule from the template's reference size
@@ -170,26 +197,7 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
             rows.append(_row("Equipment (delivered cost)", nm, f"capex.equipment[{i}].cost", c, "USD",
                              WEB_DRAFT if url else bas(DRAFT), (f"{url} · " if url else "") + f"{cost:,.0f} USD at {T['ref_capacity']:,.0f} {T['unit']}/yr, scaled by "
                              f"(capacity ratio {scale:.2f})^0.6", list_key=f"capex.equipment[{i}]"))
-    # materials and utilities
-    for i, m in enumerate(T["materials"]):
-        util = m["category"] in UTILITY_UNITS
-        p.opex.materials.append(MaterialLine(m["name"], float(m["sc"]), m["unit"], 0.0 if util else float(m["price"]),
-                                             imported=bool(m.get("imported")), category=m["category"]))
-        rows.append(_row("Raw materials & utilities", f"{m['name']}: consumption",
-                         f"opex.materials[{i}].specific_consumption", m["sc"], f"{m['unit']}/{T['unit']}",
-                         bas(m["basis"]), m["note"], list_key=f"opex.materials[{i}]"))
-        if m["category"] in lpg.FUEL_PRICES:
-            rows.append(_row("Raw materials & utilities", f"{m['name']}: price", None, None, "", FUEL_PRICE,
-                             "The calculated, editable price in question 5" if m["category"] == fuel else
-                             "Shown below this table", list_key=f"opex.materials[{i}]", editable=False))
-        elif util:
-            rows.append(_row("Raw materials & utilities", f"{m['name']}: price", None, None, "", SOURCED,
-                             "Tariff for the chosen location from the Oman database", list_key=f"opex.materials[{i}]",
-                             editable=False))
-        else:
-            rows.append(_row("Raw materials & utilities", f"{m['name']}: price", f"opex.materials[{i}].price",
-                             m["price"], f"OMR/{m['unit']}", bas(m.get("price_basis") or PLACEHOLDER),
-                             "Market price: replace with a supplier quotation", list_key=f"opex.materials[{i}]"))
+    rows += material_rows
     # by-products
     for i, b in enumerate(T.get("byproducts", [])):
         p.revenue.byproducts.append(ByProduct(b["name"], float(b["yield_per_unit"]), b["unit"], float(b["price"])))
@@ -202,21 +210,23 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     # manpower
     soc = reg.get("employer_social_insurance_omani")
     on_cost = (soc["value"] + 1.0) / 100 if soc and soc.get("value") is not None else 0.145
+    exponent = T.get("staff_exponent", 0.25)
     for i, (role, n, sal) in enumerate(T["staff"]):
-        hc = max(1, round(n * scale ** 0.25))
+        hc = max(1, round(n * scale ** exponent))
         p.opex.staff.append(StaffLine(role, hc, float(sal), on_cost_pct=round(on_cost, 4)))
         rows.append(_row("Manpower", f"{role}: headcount", f"opex.staff[{i}].headcount", hc, "persons", bas(DRAFT),
-                         f"{n} at reference size, scaled by (capacity ratio)^0.25", list_key=f"opex.staff[{i}]"))
+                         f"{n} at {T['ref_capacity']:,.0f} {T['unit']}/yr, scaled by (capacity ratio)^{exponent:g}", list_key=f"opex.staff[{i}]"))
         rows.append(_row("Manpower", f"{role}: monthly salary", f"opex.staff[{i}].monthly_salary", float(sal),
                          "OMR/month", bas(PLACEHOLDER), "Replace with your salary scale; on-cost "
                          f"{on_cost:.1%} = employer social insurance (Oman database)", list_key=f"opex.staff[{i}]"))
-    land = round(T["land_m2"] * math.sqrt(scale), -2)
+    land_exp = T.get("land_exponent", 0.5)
+    land = max(round(T["land_m2"] * scale ** land_exp, -2), 500.0)
     p.opex.land_area_m2 = land
     p.opex.logistics_per_unit = float(T["logistics"])
     p.opex.variable_pct_revenue = float(T.get("pct_revenue", 0.0))
     rows += [
         _row("Site & logistics", "Plot area", "opex.land_area_m2", land, "m²", bas(DRAFT),
-             "Scaled by √(capacity ratio); land rent per m² comes from the Oman database"),
+             f"Scaled by (capacity ratio)^{land_exp:g}; land rent per m² comes from the Oman database"),
         _row("Site & logistics", "Delivery logistics", "opex.logistics_per_unit", float(T["logistics"]),
              f"OMR/{T['unit']}", bas(PLACEHOLDER), "Depends on customers and distance"),
         _row("Site & logistics", "Sales commissions / royalties", "opex.variable_pct_revenue",
@@ -236,11 +246,6 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     p.process = process_from_template(T, tid, label)
     if tid == "generic":
         p.process["product"] = product
-    if family:
-        from ..knowledge.equipment import FAMILIES
-        p.process["steps"] = list(FAMILIES[family]["steps"])
-        p.process["family"] = family
-        p.process["source"] = f"process family '{FAMILIES[family]['name']}' (no built-in template)"
     # location
     if location_id:
         s.location_id = location_id
@@ -248,7 +253,7 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     if fuel == "LPG":
         rows += _lpg_storage(p, reg)
     missing = missing_location_values(p, reg)
-    return Draft(p, rows, tid, label, missing, warnings)
+    return Draft(p, rows, tid, label, missing, warnings, reference_price(T))
 
 
 def _burn_lpg(T: dict, tid: str) -> tuple[dict, bool]:
@@ -283,47 +288,82 @@ def _lpg_storage(p: Project, reg: Registry) -> list[dict]:
     return rows
 
 
-GENERIC_ALLOWANCE_USD, GENERIC_ALLOWANCE_REF_T = 8_000_000, 50_000
+WC_MONTHS = 2.0
+SIZE_NOTE = plant.SIZE_DRAFT
 
 
-def _family_equipment(p: Project, eq, family: str, rec: dict, bas) -> list[dict]:
-    """Equipment rows for a product without a template: correlation costs where a published correlation
-    exists; otherwise a labelled placeholder (the generic template's allowance shared over the items)."""
-    from ..costing.equipment_list import STATUS_CORR, cost_items
+def _closest(product: str, industry: str, family: Optional[str], process: Optional[str]) -> tuple[dict, dict]:
+    """(recognition, template) for a product that is not in the library: the closest library process with its raw materials
+    marked as placeholders, or the generic template on a generic plant route."""
+    from ..knowledge import catalog
+    from ..knowledge import equipment as eq
+    rec = eq.recognize(product, industry)
+    pid = rec["process"]
+    family = eq.GROUPS[family]["route"] if family in eq.GROUPS else family
+    chosen = process if process in catalog.processes() else None
+    if chosen is None and family in eq.FAMILIES and family != rec["family"]:
+        rep = plant.representatives().get(family)
+        chosen = rep.id if rep else None
+        rec = dict(rec, family=family, name=eq.FAMILIES[family]["name"], how="chosen by the user", process=chosen)
+        pid = chosen
+    elif chosen and chosen != pid:
+        fam = catalog.processes()[chosen].route
+        rec = dict(rec, family=fam, name=eq.FAMILIES[fam]["name"], how="chosen by the user", process=chosen)
+        pid = chosen
+    if pid is None:
+        r = routes()[rec["family"]]
+        return rec, dict(TEMPLATES["generic"], route=r.id, technology=r.name, steps=list(r.steps))
+    T = plant.template(pid)
+    mats = [dict(m, basis=ANALOG, note=f"Used by the closest library process ({T['product']}), not by your product: replace it")
+            if m["category"] == "Raw materials" else m for m in T["materials"]]
+    return rec, dict(T, materials=mats, analog=T["product"], reaction="", byproducts=[], note="")
+
+
+def _density(T: dict) -> float:
+    from ..knowledge import catalog
+    q = catalog.processes().get(T.get("process_id") or "")
+    return (q.rho if q else 0) or routes()[T["route"]].rho or 1.0
+
+
+def reference_price(T: dict) -> Optional[dict]:
+    """Reference selling price of the drafted product in OMR per template unit, or None for a product drafted by analogy."""
+    from ..knowledge import catalog
+    q = catalog.processes().get(T.get("process_id") or "")
+    if q is None or T.get("analog"):
+        return None
+    ref = plant.product_price(q)
+    if T["unit"] == "unit":
+        ref = dict(ref, omr=float(f"{ref['omr'] * (T.get('per_unit') or {}).get('t', 0.0005):.3g}"))
+    return dict(ref, unit=T["unit"], tag="ai_draft_approved:" + ref["status"])
+
+
+def _route_equipment(p: Project, T: dict, rec: Optional[dict], annual: float) -> list[dict]:
+    """Sized and costed machines of the template's plant route; fills ``p.capex.equipment`` and ``p.equipment_design``."""
     from ..costing.cepci import DEFAULT_TARGET
-    t_yr = eq.annual_tonnes(p)
-    tph = eq.product_rate_tph(t_yr, p.spec.hours_per_day, p.spec.days_per_year)
-    items = eq.draft_equipment(family, tph)
-    costed = cost_items(items, DEFAULT_TARGET)
-    share = GENERIC_ALLOWANCE_USD * (max(t_yr, 1.0) / GENERIC_ALLOWANCE_REF_T) ** 0.6 / max(len(items), 1)
-    rows = []
-    for i, (it, r) in enumerate(zip(items, costed)):
-        q = r["quantity"]
-        if r["status"] == STATUS_CORR:
-            each = round(r["delivered_usd"] / q, -2)
-            status = f"Correlation:{r['correlation']}"
-            basis = f"{r['formula']}; {r['source']}. Size ({SIZE_NOTE}): {r['size_rule']}"
-        else:
-            each = round(share / q, -3)
-            status = PLACEHOLDER
-            basis = ("No published correlation for this item: generic placeholder (the generic template's "
-                     f"{GENERIC_ALLOWANCE_USD/1e6:g} M USD allowance at {GENERIC_ALLOWANCE_REF_T:,} t/yr, scaled ^0.6 "
-                     "and shared over the items). Replace it with a vendor quotation.")
-            it["placeholder_usd"] = each      # shown, never treated as a quotation
-        p.capex.equipment.append(EquipmentItem(it["name"], each, "USD", quantity=q, imported=True))
-        rows.append(_row("Equipment (delivered cost)", it["name"] + (f" (× {q}, cost per unit)" if q > 1 else ""),
-                         f"capex.equipment[{i}].cost", each, "USD", status, basis,
-                         list_key=f"capex.equipment[{i}]"))
-    p.equipment_design = dict(family=family, recognition=rec, tph=round(tph, 3), items=items,
-                              target_ce=DEFAULT_TARGET, applied=True)
+    from ..costing.equipment_list import STATUS_ALLOWANCE, STATUS_FACTOR, STATUS_SCREEN, cost_items
+    from ..knowledge import equipment as eq
+    p.process = dict(family=T["route"], process_id=T.get("process_id"))      # read by new_design; completed later
+    design = eq.new_design(p, T["route"], T.get("process_id"))
+    rows, i = [], 0
+    for r in cost_items(design["items"], DEFAULT_TARGET):
+        if r["status"] == STATUS_FACTOR:
+            continue
+        q, path = r["quantity"], f"capex.equipment[{i}]"
+        each = float(f"{r['delivered_usd'] / q:.3g}")
+        status = (SCREEN_COST + "allowance" if r["status"] == STATUS_ALLOWANCE else SCREEN_COST + r["correlation"] if
+                  r["status"] == STATUS_SCREEN else "Correlation:" + r["correlation"])
+        p.capex.equipment.append(EquipmentItem(r["name"], each, "USD", quantity=q, imported=True, ref_capacity=annual,
+                                               scaling_exponent=0.6))
+        rows.append(_row("Equipment (delivered cost)", r["name"] + (f" (× {q}, cost per unit)" if q > 1 else ""), path + ".cost", each,
+                         "USD", status, f"{r['formula']}; {r['source']}. Size ({SIZE_NOTE}): {r['size_rule']}", list_key=path))
+        i += 1
+    p.equipment_design = dict(design, recognition=rec or design["recognition"], target_ce=DEFAULT_TARGET, applied=True)
     return rows
-
-
-SIZE_NOTE = "AI draft – unverified size"
 
 
 def process_from_template(T: dict, tid: str, label: str = "built-in template") -> dict:
     return dict(template=tid, source=label, product=T["product"], reaction=T.get("reaction", ""),
+                family=T.get("route"), process_id=T.get("process_id"),
                 steps=list(T["steps"]),
                 feeds=[dict(name=m["name"], step=int(m.get("step", 0)),
                             kind="utility" if m["category"] in UTILITY_UNITS else "raw")
@@ -393,10 +433,13 @@ def apply_review(d: Draft, edited: list[dict], user_values: dict[str, float]) ->
             p.provenance[r["path"]] = "user_supplied"
         elif r["status"].startswith("Correlation:"):
             p.provenance[r["path"]] = "correlation:" + r["status"].split(":", 1)[1]
+        elif r["status"].startswith(SCREEN_COST):
+            p.provenance[r["path"]] = "screening:" + r["status"].split(":", 1)[1]
         else:
             p.provenance[r["path"]] = "ai_draft_approved:" + r["status"]
-    # keep a family equipment design in step with the reviewed equipment rows
-    items = (p.equipment_design or {}).get("items") or []
+    # keep the equipment design in step with the reviewed equipment rows (utility and civil items have no row)
+    from ..costing.equipment_list import has_cost
+    items = [x for x in (p.equipment_design or {}).get("items") or [] if has_cost(x)]
     for r in edited:
         mm = re.match(r"capex\.equipment\[(\d+)\]\.cost$", r["path"] or "")
         if mm and int(mm.group(1)) < len(items):

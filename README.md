@@ -11,6 +11,7 @@ AI-enabled techno-economic feasibility assessment for industrial projects in Oma
 Takes an investor from a project idea to a screening-level answer: capital and operating cost, cash flows, NPV,
 IRR, EBITDA, paybacks, minimum selling price, break-even, scenarios, sensitivity, a comparison of Omani
 locations, free-zone tax-holiday rules, an environmental check, and a report to download as PDF, Excel and PowerPoint.
+The library holds 909 industrial processes in 15 industries, each with its own machines, sizes, costs and 3D plant; other products can be typed.
 Every Oman-specific value shows its source, retrieval date and status. Results are preliminary estimates.
 
 **Try it in two minutes:** on the home page open *Sample D* (a feasible hydrated lime plant) or press
@@ -36,6 +37,7 @@ Tests: `pip install -r requirements-dev.txt`, then `python -m pytest`.
 ## More
 - [Features, AI settings, data gaps and code layout](docs/FEATURES.md)
 - [Methodology and formulas](docs/METHODOLOGY.md), [validation against the textbook example](docs/VALIDATION.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
 - [Data sources](docs/DATA_SOURCES.md), [architecture](docs/ARCHITECTURE.md), [deployment](docs/DISTRIBUTION.md)
 
 Saved projects on the hosted app are shared by all visitors and are cleared when the app restarts: download your

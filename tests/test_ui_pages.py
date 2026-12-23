@@ -44,5 +44,8 @@ def test_equipment_page_writes_costed_list_to_the_project():
     btn.click().run()
     assert not at.exception, [e.message for e in at.exception]
     q = at.session_state["project"]
-    assert len(q.capex.equipment) == len(p.equipment_design["items"])
+    # utility and building items are drawn but their cost is inside the plant factors: they are not written as cost lines
+    from ofa.costing.equipment_list import has_cost
+    assert [e.name for e in q.capex.equipment] == [i["name"] for i in p.equipment_design["items"] if has_cost(i)]
     assert any(v.startswith("correlation:") for v in q.provenance.values())
+    assert any(v.startswith("screening:") for v in q.provenance.values())

@@ -340,11 +340,12 @@ def similarity(a: str, b: str) -> float:
 
 def targets(p) -> list[dict]:
     """Equipment the quotation can update: assessment cost lines and the typed equipment list."""
+    from ofa.costing.equipment_list import has_cost
     out = []
     for i, e in enumerate(p.capex.equipment):
         out.append(dict(key=f"capex:{i}", label=f"Cost line · {e.name}", name=e.name))
     for i, it in enumerate((p.equipment_design or {}).get("items") or []):
-        if not any(e.name == it["name"] for e in p.capex.equipment):
+        if has_cost(it) and not any(e.name == it["name"] for e in p.capex.equipment):
             out.append(dict(key=f"design:{i}", label=f"Equipment list · {it['name']}", name=it["name"]))
     return out
 

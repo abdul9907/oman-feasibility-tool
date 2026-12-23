@@ -28,7 +28,7 @@ def classify(tag: Optional[str]) -> int:
         return 2
     if t.startswith(("sourced:", "document:", "published_reference", "incentive:")) or "Stoichiometric" in t:
         return 0
-    if t.startswith(("estimate:", "correlation:", "trade:")):
+    if t.startswith(("estimate:", "correlation:", "screening:", "trade:")):
         return 2
     return 1                     # user_supplied, user_value, a recipe, or typed without a note
 

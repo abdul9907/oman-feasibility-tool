@@ -190,8 +190,8 @@ with st.expander("How the assessment works, and the design principles behind it"
    input and a block flow diagram for you to approve, or use the detailed wizard.
 2. **Refine the cost model.** CAPEX, OPEX, revenue and financing, pre-filled from referenced Oman location data
    (including the 2026 bulk electricity tariff by season and time of day) and flagged where you must supply a value.
-3. **Cost the main equipment.** The process is recognised, its main equipment listed and costed with published
-   correlations (formula and source shown), and drawn as a rotatable 3D plant sketch.
+3. **Cost the main equipment.** The process is recognised, its machines sized and costed with the formula
+   and source shown, and the plant drawn in 3D with every machine at its own size.
 4. **Get the indicators.** TCI, operating costs, revenue, net profit, unit cost, minimum selling price, NPV, IRR,
    ROI, payback periods, break-even capacity and full end-of-year cash flows.
 5. **Stress-test it.** Scenarios, sensitivity and tornado charts, location comparison, feasibility gap and

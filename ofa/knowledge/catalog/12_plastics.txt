@@ -1,0 +1,45 @@
+# industry: Plastics and polymers
+PET preforms and bottles; pet preforms and bottles, pet preforms, pet bottles, plastic bottles | pet_bottle | 15 | petr:1.015,masterb:.004 | 850,0,.3 | 392330@1750 | X;pk=1.2
+HDPE pipes; hdpe pipes, hdpe pipe, pe pipe, polyethylene pipes | polymer_processing | 20 | hdpe:.985,masterb:.025 | 480,0,.4 | 391721@1650 |
+PVC pipes and fittings; pvc pipes, pvc pipe, upvc pipes, cpvc | polymer_processing | 25 | pvc:.87,limestone:.1,masterb:.04,tio2:.01 | 420,0,.4 | 391723@1250 |
+PPR, PEX and multilayer plumbing pipes; ppr pipes, pex pipes, plumbing pipes | polymer_processing | 8 | pp:.93,alfoil:.04,masterb:.04 | 650,0,.4 | 391722@2500 |
+GRP / GRE pipes; grp pipes, gre pipes, fiberglass pipes, fibreglass pipes | grp | 12 | upr:.36,gf:.42,silica:.25 | 260,.4,.3 | 391729@2600 |
+Corrugated drainage pipes and cable ducts; corrugated pipes, cable ducts | polymer_processing | 15 | hdpe:.7,plw:.3,masterb:.02 | 520,0,.4 | 391721@1500 |
+Drip irrigation pipes and fittings; drip irrigation, irrigation pipes | polymer_processing | 10 | ldpe:.93,masterb:.05,pp:.05 | 600,0,.4 | 391732@2300 | x=1.2
+uPVC window profiles; upvc profiles, window profiles, plastic profiles | polymer_processing | 12 | pvc:.8,limestone:.08,tio2:.05,masterb:.08 | 600,0,.4 | 391620@1700 | x=1.2;P
+Plastic film / bags; plastic film / bags, plastic bags, plastic film, garbage bags, shopping bags | film | 15 | ldpe:.62,hdpe:.36,masterb:.04 | 650,0,.2 | 392321@1850 | X
+Stretch film and shrink wrap; stretch film, shrink film | bopp | 20 | ldpe:1.02,masterb:.01 | 600,0,.2 | 392010@1650 | X;x=.55
+Agricultural and greenhouse film; greenhouse film, mulch film | film | 15 | ldpe:.95,masterb:.07 | 550,0,.2 | 392010@1850 | P;x=.85
+BOPP film; bopp, bopp film | bopp | 35 | pp:1.03,masterb:.02 | 900,1.5,.5 | 392020@1800 | X
+BOPET polyester film; bopet, polyester film | bopp | 30 | pet_chip:1.05,silica:.002 | 1100,2,.5 | 392062@2100 | X;x=1.1
+Flexible printed packaging (laminates); flexible packaging, food packaging film, laminates | bopp | 12 | bopetf:.35,ldpe:.45,alfoil:.06,inkp:.05,adh:.06,etac:.05 | 900,1,.3 | 392190@3500 | X;x=.8
+Geomembranes and pond liners; geomembrane, pond liner | bopp | 15 | hdpe:.96,masterb:.06 | 550,0,.2 | 392010@1750 | P;x=.5
+Adhesive tapes and labels; adhesive tape, packing tape, labels | bopp | 10 | bopetf:.62,acrylem:.35,inkp:.01 | 900,2,.3 | 391910@3000 | X;x=.7
+Polypropylene products (woven sacks); polypropylene products, woven sacks, pp bags, jumbo bags, fibc | woven_bag | 10 | pp:.94,limestone:.05,masterb:.03 | 950,0,.3 | 630533@2300 | P
+Injection-moulded household goods; plastic household goods, plastic products, plasticware, injection moulding | injection | 8 | pp:.98,masterb:.035 | 1500,0,.4 | 392490@3100 | X;pk=1.8
+Plastic crates, pallets and bins; plastic crates, plastic pallets, waste bins | injection | 12 | hdpe:.85,plw:.15,masterb:.02 | 1000,0,.3 | 392310@2100 | P;x=.85
+Caps and closures; bottle caps, closures, plastic caps | injection | 6 | hdpe:1.0,masterb:.02 | 1900,0,.4 | 392350@3400 | X;pk=1.2
+Pipe fittings (injection moulded); pvc fittings, plastic fittings | injection | 5 | pvc:.92,limestone:.05,masterb:.05 | 1400,0,.4 | 391740@3400 | X
+Plastic furniture and toys; plastic chairs, toys | injection | 6 | pp:.88,limestone:.1,masterb:.04 | 1300,0,.3 | 940370@3000 | X;pk=2
+Plastic automotive and appliance parts|injection|5|pp:.5,abs:.45,pa6:.06,masterb:.02|2200,0,.4|392690@5000|X
+Water tanks (rotational moulding); water tanks, plastic tanks, rotomoulding | rotomoulding | 6 | ldpe:1.03,masterb:.03 | 350,3.5,.1 | 392510@2300 |
+Jerrycans, drums and blow-moulded containers; jerrycans, plastic drums, blow moulding | pet_bottle | 10 | hdpe:1.01,masterb:.02 | 1300,0,.4 | 392330@2100 | P;x=.85
+Disposable cups, plates and trays; plastic cups, disposable cups, disposable plates, food containers | thermoform | 8 | ps:.35,pp:.68,masterb:.02 | 1500,0,.4 | 392410@2700 | X;pk=2.5
+Foam cups and food trays (EPS); foam trays, styrofoam | eps | 3 | eps:1.02 | 1000,20,8 | 392390@4300 | X;pk=6
+PVC and rigid sheets; pvc sheets, acrylic sheets, polycarbonate sheets, plastic sheets | thermoform | 10 | pvc:.55,pc_:.25,pmma:.15,masterb:.05 | 700,0,.3 | 392049@2900 | P
+Vinyl flooring and wall covering; vinyl flooring, spc flooring, wallpaper | vinyl_floor | 20 | pvc:.35,limestone:.55,dop_:.08,masterb:.02 | 350,.5,.2 | 391810@1150 | X;pk=.6
+Flexible polyurethane foam and mattresses; foam, mattresses, sponge, polyurethane foam, mattress | foam | 8 | polyol:.66,tdi:.35,mcl:.03,fabricp:.03 | 180,.1,.1 | 940429@3500 | P;pk=4
+Rigid insulation foam (PIR and spray foam systems); insulation foam, pir insulation | foam | 8 | polyol:.42,mdi:.58,condensp:.05 | 150,.4,.1 | 392113@3300 | P;pk=4
+Polyethylene foam and thermal insulation tubes; pe foam, rubber insulation, thermal insulation | foam | 5 | ldpe:.9,lpg:.12,talc:.02 | 700,0,.2 | 392119@3500 | P;pk=6
+Fibreglass boats, tanks and panels; fiberglass, boats, grp tanks, frp | grp | 3 | upr:.55,gf:.35,adh:.03,core:.05 | 350,.3,.3 | 392510@4700 | x=.9
+Recycled PET flakes; recycled pet flakes, rpet, pet recycling, pet flakes | plastic_recycle | 15 | petw:1.32,naoh:.012 | 320,1.6,2.5 | 391590@750 | J
+Food-grade rPET pellets | plastic_recycle | 20 | petw:1.35,naoh:.012,n2:.05 | 620,1.8,2.5 | 390769@1250 | J;x=1.6
+Recycled polyethylene and polypropylene pellets; recycled plastic, plastic recycling, recycled pellets | plastic_recycle | 15 | plw:1.28 | 650,.3,2 | 390120@800 | J
+Tyres (car and truck); tires, tyres, tyre manufacturing | tyre | 60 | nr:.26,sbr:.24,carbonblack:.27,steelc:.13,fabt:.05,zno:.015,sulphur:.01 | 1200,7,5 | 401110@3900 |
+Retreaded tyres; tyre retreading | rubber_goods | 5 | tyrew:.8,sbr:.15,nr:.1,carbonblack:.1 | 700,5,1 | 401212@2300 |
+Rubber hoses, belts and seals; rubber products, rubber hose, conveyor belts, rubber seals | rubber_goods | 8 | sbr:.3,nr:.15,carbonblack:.3,baseoil:.1,steelc:.08,zno:.02 | 1400,6,3 | 400922@4900 | X
+Rubber mats and flooring; rubber mats | rubber_goods | 8 | crumb:.75,sbr:.12,purr:.08 | 500,2,.5 | 401691@1700 | P;x=.6
+Polyurethane sandwich shoe soles and wheels | injection | 4 | purr:.35,polyol:.4,mdi:.3 | 900,.5,.3 | 640620@4600 | X
+Synthetic ropes and nets; ropes, fishing nets, nets | woven_bag | 4 | pp:.6,pa6:.42,masterb:.02 | 1500,0,.3 | 560749@5200 | X
+Plastic optical fibre conduits and cable accessories|injection|4|pvc:.5,pp:.45,masterb:.05,fasten:.03|1400,0,.3|392690@3700|X
+Carbon-fibre and composite parts; carbon fibre, composites|grp|.5|cfib:.62,epoxyr:.45|6000,8,1|681519@42000|X;x=1.7

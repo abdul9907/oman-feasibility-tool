@@ -1,0 +1,535 @@
+@bottled_water|Bottled drinking water|fluid rho=1 env=bottling staff=100:5/44/16 land=100:16000 build=1 inv=12@100 pct=.04 logi=5 util=power,air,water lines=1
+> Raw water intake & storage|Filtration|Reverse osmosis & minerals|Disinfection|Bottle blowing, filling & capping|Packing & warehouse
+0 Raw water tank: tank_cs VD*0.6
+0 Raw water pumps: pump V*1.4 x2
+1 Sand and carbon filters: sandfilter V*1.4 x2
+2 Reverse-osmosis units: ro_pack V*1.05
+2 Mineral dosing: doser P*0.02
+3 Ozone and UV skid: uf V*8
+3 Treated-water tank, stainless: tank_ss VD*0.3
+4 Bottle blowing, filling and capping line: fill_blow P*1
+4 PET preform moulding: preform P*0.018
+5 Shrink-wrapper and palletiser: packer P*1
+5 Finished-goods warehouse: warehouse VD*12
+@soft_drink|Soft drinks and carbonated beverages|fluid rho=1.03 env=bottling staff=80:7/60/20 land=80:20000 build=1 inv=24@80 pct=.06 logi=6 util=power,air,water,boiler,chiller,effluent lines=1 bop=0.2
+> Water treatment|Syrup making|Blending|Carbonation & cooling|Bottle / can filling|Packing & warehouse
+0 Reverse-osmosis units: ro_pack V*1.3
+0 Treated-water tank: tank_ss VD*0.4
+0 Sand and carbon filters: sandfilter V*1.4 x2
+1 Sugar silo: silo FD*2
+1 Syrup dissolving kettles: tank_day V*0.35 x2
+1 Syrup pasteuriser: pasteur V*0.2
+1 Syrup filter: filter_cart V*2
+2 Syrup and blend tanks: tank_ss V*2 x4
+2 Proportioning mixer: doser P*0.3
+2 Transfer pumps: pump V*1 x6
+3 Carbonator: vessel_ss V*0.12
+3 Refrigeration unit: refrig P*28
+3 Carbon dioxide storage and vaporiser: cryo_tank P*0.6
+4 PET blowing, filling and capping line: fill_blow P*0.6
+4 Can filling line: fill_can P*0.4
+4 Bottle conveyors: conveyor P*3 x2
+4 Cleaning-in-place station: tank_day V*0.3 x3
+4 Labelling and shrink-wrapping: converting P*0.03
+5 Case packer and palletiser: packer P*1
+5 Finished-goods warehouse: warehouse VD*12
+5 Preform and cap feeding: conveyor P*0.6
+@juice|Juices and nectars|fluid rho=1.04 env=bottling staff=30:6/52/16 land=30:15000 build=1 inv=18@30 pct=.06 logi=10 util=power,air,water,boiler,chiller,effluent lines=1 bop=0.2
+> Fruit / concentrate receiving|Washing & extraction|Blending|Pasteurising / UHT|Aseptic filling|Cold store & dispatch
+0 Fruit and concentrate cold store: cold_store PD*2
+0 Reception tanks: tank_ss V*4 x2
+1 Fruit washing and sorting line: prep_line P*0.5
+1 Juice extractors: juice_ext P*0.5
+1 Pulp decanter: decanter P*0.5
+1 Pulp finisher and strainer: filter_cart P*8
+2 Water treatment unit: ro_pack P*0.9
+2 Blending tanks: tank_day V*4 x3
+3 Deaerator and homogeniser: homogen V*1
+3 UHT steriliser: uht V*1
+3 Aseptic buffer tank: vessel_ss V*3
+3 Aseptic glycol cooler: hx_plate P*6
+3 Refrigeration unit: refrig P*35
+3 Cleaning-in-place station: tank_day V*1 x3
+4 Aseptic carton filling line: fill_carton P*0.6
+4 PET filling line: fill_blow P*0.5
+4 Bottle and carton conveyors: conveyor P*4 x2
+5 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse VD*12
+5 Palletiser: packer P*1
+@dairy_liquid|Milk, laban and flavoured milk|fluid rho=1.03 env=food_processing staff=50:8/80/20 land=50:22000 build=1 inv=32@50 pct=.05 logi=15 util=power,air,water,boiler,chiller,effluent bop=0.1
+> Milk receiving & cooling|Separation & standardising|Pasteurising & homogenising|Fermentation / flavouring|Filling|Cold store & dispatch
+0 Raw milk tanks, insulated: tank_ss VD*0.5 x3
+0 Plate cooler: hx_plate P*6
+1 Cream separator: separator_c V*1
+2 Pasteuriser: pasteur V*1
+2 Homogeniser: homogen V*1
+3 Culture and flavour tanks: tank_day V*3 x3
+3 Refrigeration plant: refrig P*55
+4 Bottle filling line: fill_bottle P*0.6
+4 Carton filling line: fill_carton P*0.4
+4 Cleaning-in-place station: tank_day V*1 x3
+5 Chilled store: cold_store VD*4
+5 Case packer: packer P*1
+@yoghurt|Yoghurt, labneh and dairy desserts|fluid rho=1.05 env=food_processing staff=20:7/60/16 land=20:14000 build=1 inv=20@20 pct=.06 logi=20 util=power,air,water,boiler,chiller,effluent bop=0.25
+> Milk receiving|Standardising & powder mixing|Heat treatment|Culturing & incubation|Cup filling|Cold store & dispatch
+0 Raw milk tanks: tank_ss VD*0.6 x2
+1 Powder mixing vessel: tank_day V*2 x2
+1 Separator: separator_c V*1
+2 Pasteuriser with holding tube: pasteur V*1
+2 Homogeniser: homogen V*1
+3 Incubation tanks: incubator V*6 x3
+3 Refrigeration plant: refrig P*80
+4 Cup filling and sealing machines: fill_jar P*1 x2
+5 Blast coolers: blast_fr P*0.5
+5 Chilled store: cold_store VD*6
+5 Case packer: packer P*1
+@cheese|Cheese|solid_fluid rho=1.05 bulk=.8 solid=1 env=food_processing staff=10:7/56/14 land=10:14000 build=1 inv=22@10 pct=.05 logi=25 util=power,air,water,boiler,chiller,effluent bop=0.15
+> Milk receiving|Pasteurising|Curd making|Moulding & pressing|Ripening / processing|Packing & cold store
+0 Raw milk tanks: tank_ss P*70 x3
+1 Separator: separator_c P*8
+1 Pasteuriser: pasteur P*8
+2 Cheese vats: cheese_vat P*8
+2 Whey tank: tank_ss P*50
+3 Moulding and pressing line: dough P*1
+3 Whey concentrator (reverse osmosis): ro_pack P*7
+4 Processing kettle: cooker P*0.7
+4 Ripening rooms: cold_store PD*40
+4 Refrigeration plant: refrig P*170
+5 Slicing and vacuum packing: fill_pouch P*1
+5 Chilled store: cold_store PD*10
+@butter_ghee|Butter, ghee, cream and margarine|solid_fluid rho=.93 bulk=.8 solid=1 env=food_processing staff=8:5/40/12 land=8:9000 build=1 inv=9@8 pct=.05 logi=20 util=power,air,water,boiler,chiller,effluent bop=0.05
+> Fat / cream receiving|Pasteurising|Crystallising / churning|Melting & clarifying|Filling|Cold store & dispatch
+0 Cream and oil tanks: tank_ss P*20 x3
+1 Pasteuriser: pasteur P*1.6
+2 Continuous butter maker / votator: churn P*1
+2 Refrigeration plant: refrig P*110
+3 Ghee kettles: cooker P*1 x2
+3 Clarifier separator: separator_c P*1.2
+4 Tub and tin filling: fill_jar P*1
+5 Chilled store: cold_store PD*12
+5 Case packer: packer P*1
+@milk_powder|Evaporated and spray-dried powders (milk, whey, coffee, starch sugars)|solid_fluid rho=1.03 bulk=.55 solid=1 env=food_processing staff=15:7/52/12 land=15:18000 build=2 inv=38@15 pct=.04 logi=12 util=power,air,water,boiler,chiller,effluent bop=0.2
+> Liquid receiving|Standardising & pasteurising|Evaporation|Spray drying|Agglomeration & cooling|Packing & store
+0 Liquid storage tanks: tank_ss P*60 x3
+0 Cooling plate exchanger: hx_plate P*25
+0 Transfer pumps: pump P*10 x4
+1 Separator: separator_c P*8
+1 Pasteuriser: pasteur P*8
+2 Falling-film evaporator: evap_film P*60
+2 High-pressure pump: pump_hp P*18
+2 Evaporator condenser: hx_ss P*40
+2 Concentrate tanks: tank_day P*3 x2
+3 Spray dryer: dryer_spray P*1050
+3 Bag filter: bagfilter P*18000
+3 Drying air fans: fan P*17000 x2
+3 Drying air heater: oil_heater H*0.7
+4 Fluid-bed cooler: dryer_fb P*80
+4 Powder silo: silo SD*1.5 x2
+4 Powder conveying: pneumatic P*1
+4 Powder sifter and metal detector: sifter P*1
+5 Can and sachet filling: fill_pouch P*0.7
+5 Bagging line: bagging P*0.7
+5 Finished-goods warehouse: warehouse SD*30
+5 Clean packing room air handling: isolator =250
+5 Cleaning-in-place station: tank_day P*3 x3
+@ice_cream|Ice cream and frozen desserts|solid_fluid rho=.6 bulk=.55 solid=1 env=food_processing staff=6:6/48/14 land=6:9000 build=1 inv=12@6 pct=.07 logi=35 util=power,air,water,boiler,chiller,effluent bop=0.15
+> Ingredient store|Mix preparation|Pasteurising & homogenising|Ageing|Freezing & moulding|Hardening & cold store
+0 Milk and syrup tanks: tank_ss P*15 x2
+0 Ingredient cold store: cold_store PD*5
+1 Mixing vessels: tank_day V*1.5 x2
+2 Pasteuriser: pasteur P*1.2
+2 Homogeniser: homogen P*1.2
+3 Ageing tanks: tank_day V*5 x3
+4 Continuous freezer and moulding line: ice_freezer P*1
+4 Hardening tunnel: iqf P*1
+4 Refrigeration plant: refrig P*350
+5 Wrapping and case packing: packer P*1
+5 Frozen store: cold_store PD*40
+@meat_poultry|Poultry and meat slaughter and cutting|solid_fluid rho=1 bulk=.6 solid=1 env=food_processing staff=20:8/130/20 land=20:30000 build=2 inv=32@20 hours=16 pct=.04 logi=25 util=power,air,water,boiler,chiller,effluent
+> Live receiving|Slaughter & bleeding|Scalding, plucking & evisceration|Chilling|Cutting & deboning|Packing & cold store
+0 Live receiving bay: yard PD*4
+1 Slaughter and evisceration line: slaughter P*1.3
+2 Scalding hot-water boiler tank: tank_day P*3
+2 Offal rendering cooker: cooker P*0.4
+3 Air chilling tunnel: iqf P*1
+3 Refrigeration plant: refrig P*220
+4 Cutting and deboning line: deboner P*0.7
+5 Tray packing: fill_pouch P*1 x2
+5 Blast freezers: blast_fr P*0.6
+5 Chilled and frozen store: cold_store PD*20
+@meat_products|Processed meat (burgers, sausages, nuggets, kebab)|solid_fluid rho=1 bulk=.5 solid=1 env=food_processing staff=10:6/70/16 land=10:12000 build=1 inv=14@10 hours=16 pct=.06 logi=25 util=power,air,water,boiler,chiller,effluent
+> Meat receiving & cold store|Mincing & mixing|Forming / stuffing|Coating & cooking|Freezing|Packing & cold store
+0 Raw meat cold store: cold_store PD*12
+1 Mincer, bowl cutter and mixer: deboner P*1
+2 Forming and stuffing machines: deboner P*1
+3 Coating line and fryer: fryer P*0.6
+3 Smoke and cooking chambers: smokehouse P*0.4
+4 Spiral freezer: iqf P*1
+4 Refrigeration plant: refrig P*230
+5 Vacuum and tray packing: fill_pouch P*1
+5 Metal detector and case packer: packer P*1
+5 Frozen store: cold_store PD*30
+@fish_frozen|Fish cleaning, filleting and freezing|solid_fluid rho=1 bulk=.6 solid=1 env=food_processing staff=15:6/90/14 land=15:14000 build=1 inv=13@15 hours=16 pct=.04 logi=25 util=power,air,water,chiller,effluent lines=1 bop=0.3
+> Fish receiving & icing|Washing & grading|Gutting & filleting|Freezing|Glazing & packing|Frozen store & dispatch
+0 Chilled receiving store: cold_store PD*3
+0 Ice machine: ice_mach P*0.8
+1 Washing and grading line: prep_line P*1.5
+2 Gutting and filleting line: fish_line P*1.4
+3 Plate and blast freezers: blast_fr P*1 x2
+3 Refrigeration plant: refrig P*210
+4 Glazing and packing table: fill_pouch P*1
+4 Case packer: packer P*1
+5 Frozen store: cold_store PD*35
+@canning|Canned foods (fish, beans, vegetables, fruit)|solid_fluid rho=1.05 bulk=.7 solid=1 env=food_processing staff=20:6/76/16 land=20:14000 build=1 inv=13@20 hours=16 pct=.05 logi=12 util=power,air,water,boiler,chiller,effluent
+> Raw material receiving|Washing & cutting|Pre-cooking|Can filling & seaming|Retort sterilising|Labelling & store
+0 Raw material cold store: cold_store PD*3
+1 Washing, sorting and cutting line: prep_line P*1.2
+2 Continuous cooker: cooker P*1
+2 Sauce / brine kettles: cooker P*0.4 x2
+3 Can filling and seaming line: fill_jar P*1.1
+4 Retort autoclaves: retort P*1.1 x2
+5 Can dryer and labeller: packer P*1
+5 Finished-goods warehouse: warehouse PD*35
+@fish_meal|Fish meal, fish oil and rendering|solid_fluid rho=1 bulk=.6 solid=1 env=food_processing staff=12:5/36/6 land=12:14000 build=1 inv=13@12 util=power,water,boiler,effluent bop=0.1
+> Raw fish receiving|Cooking|Pressing|Oil & water separation|Drying|Milling & packing
+0 Raw fish bins: hopper FD*0.4 x2
+1 Continuous cooker: cooker P*4.5
+2 Screw press: screwpress P*2.2
+3 Decanter: decanter P*2.4
+3 Oil separator: separator_c P*2.5
+3 Stickwater evaporator: evaporator P*18
+4 Rotary steam dryer: dryer_rot P*40
+4 Odour scrubber: scrubber P*7000
+5 Hammer mill: hammer P*1
+5 Fish-oil tanks: tank_cs P*20 x2
+5 Bagging line: bagging P*1.5
+5 Meal warehouse: warehouse SD*20
+@dates|Date processing (packed dates, paste)|solid bulk=.7 solid=1 env=food_processing staff=15:5/70/14 land=15:15000 build=1 inv=11@15 hours=16 pct=.05 logi=12 util=power,air,water,boiler,chiller lines=1 bop=0.35
+> Receiving & fumigation|Cold store|Washing & sorting|Pitting & drying|Paste / stuffing|Packing & store
+0 Fumigation chamber: autoclave_b =1
+1 Raw date cold store: cold_store PD*60
+1 Refrigeration plant: refrig P*45
+2 Washing, sorting and grading line: date_line P*1.1
+2 Optical sorter: sorter P*1.1
+3 Pitting machine: date_line P*0.5
+3 Belt dryer: dryer_belt P*120
+4 Paste mincer and cooker: deboner P*0.4
+5 Tray and vacuum packing: fill_pouch P*1
+5 Metal detector and case packer: packer P*1
+5 Finished-goods cold store: cold_store PD*25
+@syrup_extract|Syrups and concentrates (date syrup, tomato paste, fruit concentrate)|fluid rho=1.35 env=food_processing staff=10:5/40/10 land=10:11000 build=1 inv=11@10 pct=.05 logi=12 util=power,water,boiler,cooling,effluent lines=1 bop=0.1
+> Raw material receiving|Washing & crushing|Hot extraction|Filtration|Vacuum evaporation|Filling & store
+0 Raw material store: cold_store PD*6
+1 Washing and sorting line: prep_line P*2.5
+1 Pulper / depitter: juice_ext P*2.5
+1 Raw material conveyors: conveyor P*4 x2
+2 Extraction tanks with agitators: tank_day P*6 x3
+2 Extraction pumps and heaters: hx_ss P*14 x2
+3 Decanter: decanter P*4
+3 Polishing filter: filter_leaf P*8
+3 Clarified juice tanks: tank_ss P*4 x2
+4 Vacuum evaporator: evap_film P*45
+4 Condenser: hx_ss P*20
+4 Vacuum pump: vacuum P*60
+4 Condensate and product pumps: pump P*3 x3
+5 Product tanks: tank_ss VD*4 x2
+5 Jar, pouch and drum filling: fill_jar P*1
+5 Finished-goods warehouse: warehouse VD*30
+5 Syrup pasteuriser: pasteur V*1
+5 Cleaning-in-place station: tank_day P*1.5 x3
+5 Case packer: packer P*1
+@oil_refining|Edible oil refining and packing|fluid rho=.92 env=food_processing staff=100:8/64/14 land=100:28000 build=2 inv=26@100 pct=.03 logi=8 util=power,air,water,boiler,cooling,effluent lines=1
+> Crude oil storage|Degumming & neutralising|Bleaching|Deodorising|Winterising & storage|Bottle filling & store
+0 Crude oil tanks: tank_cs VD*12 x3
+1 Neutralising reactor and mixers: bleacher P*0.6
+1 Centrifugal separators: separator_c P*1.1 x2
+2 Vacuum bleacher: bleacher P*1
+2 Bleaching-earth leaf filters: filter_leaf P*4 x2
+3 Deodoriser column: deodoriser P*1
+3 Vacuum system: vacuum P*25
+3 Heat recovery exchangers: hx_ss P*7 x2
+4 Winterising crystalliser: tank_day V*3 x2
+4 Refined oil tanks: tank_ss VD*3 x4
+5 Bottle blowing and filling line: fill_bottle P*0.7
+5 Tin and jerrycan filling: fill_drum P*0.4
+5 Finished-goods warehouse: warehouse VD*10
+@oil_crushing|Oilseed crushing and solvent extraction|solid_fluid rho=1 bulk=.6 solid=1 env=food_processing staff=250:12/70/12 land=250:55000 build=2 inv=62@250 util=power,water,boiler,cooling,effluent lines=1 bop=0.1
+> Seed receiving & silos|Cleaning & cracking|Conditioning & flaking / pressing|Solvent extraction|Desolventising & distillation|Meal & oil storage
+0 Seed silos: silo_conc FD*12 x2
+0 Conveyors and elevators: elevator F*2 x3
+1 Seed cleaner and cracking mills: seed_prep F*0.5
+2 Conditioner and flaking mills: seed_prep F*0.6
+2 Expellers: screwpress F*0.3
+3 Solvent extractor: solvent_ext F*0.6
+4 Desolventiser toaster: solvent_ext F*0.35
+4 Miscella evaporators: evaporator P*2
+5 Meal cooler and mill: cooler P*0.9
+5 Meal silos: silo SD*4 x3
+5 Crude oil tanks: tank_cs P*50 x2
+5 Bulk loading: loadout P*2
+@olive_press|Cold-pressed oils (olive, sesame, moringa)|fluid rho=.92 env=food_processing staff=2:3/16/5 land=2:5000 build=1 inv=2.6@2 hours=16 pct=.06 logi=15 util=power,water,boiler,effluent lines=1
+> Fruit / seed receiving|Washing & crushing|Malaxing / roasting|Pressing or decanting|Settling & filtration|Bottling & store
+0 Receiving hoppers: hopper FD*0.3
+1 Washing line: prep_line P*4
+1 Crusher: hammer P*4
+2 Malaxer: ribbon P*8
+3 Decanter: decanter P*4
+3 Screw press: screwpress P*1
+4 Disc separator: separator_c P*2
+4 Stainless settling tanks: tank_ss VD*8 x3
+5 Bottling line: fill_bottle P*1
+5 Finished-goods warehouse: warehouse VD*40
+@flour|Flour, bran and semolina milling|solid bulk=.6 solid=1 env=food_processing staff=150:7/44/12 land=150:22000 build=2 inv=28@150 pct=.02 logi=6 util=power,air,water lines=1
+> Grain silos|Cleaning|Tempering|Roller milling|Sifting & purifying|Flour silos & packing
+0 Grain silos: silo_conc FD*20 x2
+0 Bucket elevators: elevator F*3 x3
+1 Cleaning separators and sorter: sorter F*1 
+1 Aspiration bag filter: bagfilter P*2500
+2 Tempering bins: silo FD*0.6 x3
+3 Roller mills: mill_roller F*1
+4 Plansifters: sifter F*1 x3
+4 Pneumatic lifts: pneumatic P*1
+5 Flour silos: silo SD*3 x4
+5 Bagging line: bagging P*1.3
+5 Finished-goods warehouse: warehouse SD*8
+@rice|Rice, pulses and grain hulling, cleaning and packing|solid bulk=.75 solid=1 env=food_processing staff=50:4/30/10 land=50:15000 build=1 inv=8@50 hours=16 pct=.02 logi=8 util=power,air lines=1
+> Paddy / grain silos|Cleaning|Hulling|Whitening & polishing|Sorting & grading|Packing & store
+0 Grain silos: silo FD*10 x3
+0 Bucket elevators: elevator F*2 x3
+1 Pre-cleaner and destoner: sifter F*1
+2 Hulling and whitening machines: rice_mill F*1
+3 Polishers: rice_mill P*0.6
+3 Dust bag filter: bagfilter P*2200
+4 Optical sorters: sorter P*1.1
+4 Length graders: sifter P*1
+5 Bag packing machines: fill_pouch P*0.7
+5 Bagging line: bagging P*0.8
+5 Finished-goods warehouse: warehouse SD*20
+@bakery|Bread and flat bread|solid bulk=.25 solid=1 env=food_processing staff=12:5/60/20 land=12:9000 build=1 inv=9@12 hours=20 pct=.05 logi=30 util=power,air,water,boiler,oilheat lines=1 bop=0.25
+> Flour silos|Dough mixing|Dividing & moulding|Proofing|Baking & cooling|Slicing, packing & dispatch
+0 Flour silos: silo FD*4 x2
+0 Minor ingredients store: warehouse PD*8
+1 Dough mixers: dough P*0.7
+2 Divider and moulder: dough P*0.8
+3 Final proofer: dryer_belt P*80
+4 Tunnel oven: oven P*1
+4 Spiral cooler: iqf P*0.6
+5 Slicing and bagging machines: fill_pouch P*1
+5 Crate dispatch area: warehouse PD*8
+@biscuit|Biscuits, cakes, wafers and crackers|solid bulk=.35 solid=1 env=food_processing staff=12:5/60/16 land=12:11000 build=1 inv=12@12 hours=20 pct=.06 logi=12 util=power,air,oilheat lines=1 bop=0.25
+> Ingredient store|Mixing|Forming|Baking|Cooling & cream / coating|Packing & store
+0 Flour and sugar silos: silo FD*4 x3
+0 Fat tank: tank_ss P*15
+1 Mixers: dough P*0.8
+2 Sheeting and forming line: dough P*1
+3 Tunnel oven: oven P*1.05
+4 Cooling conveyor: conveyor P*8
+4 Creaming / enrobing machine: candy P*0.4
+5 Flow-pack machines: fill_pouch P*1 x2
+5 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse SD*20
+@pasta|Pasta, noodles and vermicelli|solid bulk=.4 solid=1 env=food_processing staff=25:5/36/10 land=25:12000 build=1 inv=13@25 pct=.04 logi=10 util=power,air,boiler,water lines=1 bop=0.25
+> Semolina silos|Dosing & mixing|Extrusion|Pre-drying|Drying & cooling|Packing & store
+0 Semolina silos: silo FD*4 x3
+1 Dosing and mixing: doser F*1
+2 Vacuum pasta extruder: pasta_ext P*1.05
+3 Pre-dryer: dryer_belt P*180
+4 Main dryer: dryer_pasta P*1
+4 Cooler and stacker: conveyor P*8
+5 Weighing and pouch packing: fill_pouch P*1
+5 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse SD*20
+@snack|Fried and extruded snacks (chips, puffs, nuts)|solid bulk=.12 solid=1 env=food_processing staff=8:5/52/16 land=8:11000 build=1 inv=11@8 hours=20 pct=.07 logi=20 util=power,air,oilheat,water,effluent bop=0.25
+> Raw material store|Peeling & slicing / mixing|Frying / extrusion|De-oiling & drying|Seasoning|Packing & store
+0 Raw material cold store: cold_store FD*5
+0 Frying-oil tank: tank_ss P*20
+1 Washing, peeling and slicing line: prep_line F*1
+2 Continuous fryer: fryer P*0.7
+2 Snack extruder: pasta_ext P*0.4
+3 Belt dryer: dryer_belt P*150
+4 Seasoning drum: drum_gran P*1
+5 Multihead weighers and pouch machines: fill_pouch P*1 x3
+5 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse PD*60
+@frozen_fries|Frozen vegetables, fries and ready meals|solid bulk=.45 solid=1 env=food_processing staff=30:7/70/14 land=30:22000 build=2 inv=36@30 pct=.05 logi=25 util=power,air,water,boiler,chiller,effluent bop=0.4
+> Raw material store|Washing & cutting|Blanching / cooking|Frying / assembly|Freezing|Packing & frozen store
+0 Raw material cold store: cold_store FD*8
+1 Washing, peeling and cutting line: prep_line F*1
+1 Optical sorter: sorter F*1
+2 Blancher: cooker P*1.2
+3 Continuous fryer: fryer P*1
+4 IQF tunnel freezer: iqf P*1
+4 Refrigeration plant: refrig P*230
+5 Pouch packing: fill_pouch P*1 x2
+5 Case packer: packer P*1
+5 Frozen store: cold_store PD*50
+@sugar|Raw sugar refining|solid_fluid rho=1.3 bulk=.85 solid=1 env=food_processing staff=500:18/110/20 land=500:90000 build=2 life=25 inv=190@500 pct=.01 logi=5 util=power,water,boiler,cooling,effluent bop=0.4
+> Raw sugar store|Affination & melting|Clarification|Decolourising|Crystallisation|Drying, silos & packing
+0 Raw sugar warehouse: warehouse FD*30
+0 Belt conveyors: conveyor F*3 x3
+1 Affination centrifuges: sugar_pan F*0.3
+1 Melters: vat_wood F*1 x2
+2 Carbonatation tanks: vat_wood P*1.5 x3
+2 Leaf filters: filter_leaf P*6 x2
+3 Ion-exchange / carbon columns: ionex P*2 x3
+4 Multiple-effect evaporator: evaporator P*18
+4 Vacuum pans and centrifuges: sugar_pan P*1
+5 Sugar dryer and cooler: dryer_rot P*2.4
+5 Conditioning silo: silo_conc SD*10
+5 Bagging line: bagging P*1
+@confectionery|Confectionery (candy, chocolate, halwa, honey products)|solid bulk=.6 solid=1 env=food_processing staff=6:4/50/14 land=6:7000 build=1 inv=8@6 hours=16 pct=.08 logi=15 util=power,air,boiler,chiller,water lines=1 bop=0.1
+> Ingredient store|Dissolving / melting|Cooking / refining|Forming & depositing|Cooling|Wrapping & store
+0 Sugar silo: silo FD*5
+0 Fat and syrup tanks: tank_ss P*20 x2
+1 Dissolving kettles: cooker P*1 x2
+2 Refiner and conche: conche P*0.6
+2 Vacuum cooker: cooker P*1
+3 Depositing and forming line: candy P*1
+4 Cooling tunnel: iqf P*0.5
+4 Chilled-water unit: chiller P*120
+5 Wrapping machines: fill_pouch P*1 x2
+5 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse SD*30
+@roast_grind|Coffee, tea, spices and nuts (roasting, grinding, packing)|solid bulk=.4 solid=1 env=food_processing staff=5:4/30/10 land=5:6000 build=1 inv=5@5 hours=16 pct=.07 logi=12 util=power,air
+> Raw material store|Cleaning & sorting|Roasting / drying|Grinding & blending|Packing|Finished-goods store
+0 Raw material store: warehouse FD*30
+0 Silos: silo FD*5 x3
+1 Cleaner and sorter: sorter F*1
+2 Roaster: roaster P*1.2
+2 Smoke afterburner: oxidiser P*1200
+3 Grinding mills: mill_pin P*1
+3 Tumbling blender: vblend P*2.5
+4 Vacuum and pouch packing machines: fill_pouch P*1 x2
+4 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse SD*30
+@dry_mix_food|Dry food mixes, instant drinks and seasonings|solid bulk=.55 solid=1 env=food_processing staff=6:4/32/10 land=6:6500 build=1 inv=5@6 hours=16 pct=.06 logi=12 util=power,air bop=0.1
+> Ingredient store|Sieving & weighing|Blending|Granulating & drying|Sachet and jar filling|Finished-goods store
+0 Ingredient store: warehouse FD*30
+0 Bag tipping stations: bagdump F*1 x2
+1 Sieve and dosing system: doser F*1
+2 Ribbon blenders: ribbon P*2 x2
+3 Fluid-bed granulator: dryer_fb P*80
+3 Bag filter: bagfilter P*3000
+4 Sachet and pouch machines: fill_pouch P*1 x3
+4 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse SD*30
+@sauce|Sauces, ketchup, jam, mayonnaise, vinegar and pickles|fluid rho=1.1 env=food_processing staff=15:4/40/12 land=15:10000 build=1 inv=8.5@15 hours=16 pct=.06 logi=12 util=power,air,water,boiler,effluent lines=1 bop=0.45
+> Ingredient store|Preparation|Cooking / emulsifying|Homogenising & deaeration|Filling & pasteurising|Labelling & store
+0 Paste, oil and vinegar tanks: tank_ss P*15 x3
+0 Ingredient store: warehouse FD*12
+1 Washing and cutting line: prep_line P*0.3
+2 Cooking kettles: cooker P*1 x2
+2 Vacuum emulsifying vessels: emulsifier V*1.2 x2
+3 Homogeniser: homogen V*1
+3 Holding tanks: tank_day V*3 x2
+4 Jar and bottle filling line: fill_jar P*0.9
+4 Sachet machines: fill_pouch P*0.15
+5 Case packer: packer P*1
+5 Finished-goods warehouse: warehouse VD*25
+@feed_mill|Animal, poultry and fish feed (milling and pelleting)|solid bulk=.6 solid=1 env=food_processing staff=100:5/36/10 land=100:22000 build=1 inv=16@100 pct=.02 logi=6 util=power,air,boiler lines=1 bop=0.1
+> Grain silos|Grinding|Weighing & mixing|Conditioning & pelleting|Cooling & screening|Feed silos & bagging
+0 Grain silos: silo_conc FD*15 x2
+0 Bucket elevators: elevator F*2.5 x4
+1 Hammer mills: hammer F*0.8
+2 Dosing bins and scales: doser F*1
+2 Batch mixer: mix_paddle P*1.2
+2 Molasses / oil tank: tank_cs P*8
+3 Pellet mills with conditioners: pelletmill P*1.1
+4 Counter-flow cooler: cooler P*1
+4 Screens: screen P*0.25
+4 Cyclones and bag filter: bagfilter P*1800
+5 Feed silos: silo SD*1.5 x4
+5 Bagging line: bagging P*1.2
+5 Finished-goods warehouse: warehouse SD*8
+@starch|Starch, glucose, gluten and protein isolates (wet milling)|solid_fluid rho=1.1 bulk=.6 solid=1 env=food_processing staff=100:10/70/12 land=100:45000 build=2 inv=85@100 util=power,water,boiler,cooling,effluent lines=1 bop=0.15
+> Grain silos|Steeping|Milling & separation|Starch washing / conversion|Drying / refining|Storage & packing
+0 Grain silos: silo_conc FD*12 x2
+0 Grain cleaning and conveying: elevator P*1.4
+1 Steeping and degermination section: steeping P*1.1
+1 Steep-water evaporator: evaporator P*7
+2 Wet mills: ball_mill P*1.3
+2 Starch and gluten separators: separator_c P*8 x3
+2 Germ and fibre screens: screen P*0.7 x4
+2 Fibre press: screwpress P*0.3
+3 Hydrocyclone washing: decanter P*1.5
+3 Conversion reactors: reactor_ss P*3 x2
+3 Vacuum filters: filter_rvd P*5
+4 Flash dryer: dryer_flash P*500
+4 Evaporator: evaporator P*10
+4 By-product dryer: dryer_rot P*14
+4 Flash dryer air heater: oil_heater H*0.5
+4 Dryer bag filter: bagfilter P*3500
+4 Process pumps: pump P*4 x8
+5 Product silos: silo SD*4 x3
+5 Bagging line: bagging P*1.2
+5 By-product warehouse: warehouse PD*8
+5 Pneumatic conveying: pneumatic P*1
+@yeast_ferment|Aerobic fermentation products (yeast, citric acid, amino acids, enzymes)|solid_fluid rho=1.1 bulk=.7 solid=1 env=fermentation staff=20:9/60/10 land=20:28000 build=2 inv=60@20 util=power,water,boiler,cooling,chiller,air,effluent bop=0.25
+> Molasses / glucose storage|Media sterilising|Seed & main fermentation|Cell / product separation|Purification & concentration|Drying & packing
+0 Substrate tanks: tank_cs P*150 x2
+1 Continuous steriliser: uht P*10
+1 Media tank: tank_ss P*30
+2 Seed fermenters: fermenter P*6 x2
+2 Main fermenters: fermenter_big P*160 x3
+2 Air compressors: comp_centr P*550
+3 Disc separators: separator_c P*12 x2
+3 Rotary vacuum filter: filter_rvd P*8
+4 Ion-exchange columns: ionex P*8 x2
+4 Evaporator: evaporator P*30
+4 Crystalliser: crystalliser P*1
+5 Fluid-bed dryer: dryer_fb P*350
+5 Bagging and vacuum packing: fill_pouch P*0.6
+5 Product store: cold_store PD*15
+@brew_malt|Fermented and brewed beverages (malt drinks, vinegar, kombucha)|fluid rho=1.02 env=bottling staff=40:7/50/14 land=40:18000 build=2 inv=26@40 pct=.06 logi=8 util=power,air,water,boiler,chiller,effluent lines=1 bop=0.1
+> Malt / raw material silos|Mashing & filtering|Boiling|Fermentation / maturation|Filtration & carbonation|Filling & store
+0 Malt silos: silo FD*8 x2
+0 Malt mill: mill_roller F*1
+0 Malt conveying and cleaning: elevator F*1.2
+1 Mash tun and lauter tun: vat_wood V*4 x2
+1 Hot and cold liquor tanks: tank_ss V*8 x2
+2 Wort kettle: cooker P*1
+2 Wort cooler: hx_plate P*8
+2 Whirlpool: vessel_ss V*1.5
+2 Kettle steam heater: hx_ss P*7
+3 Fermentation / maturation tanks: fermenter_big VD*8 x4
+3 Refrigeration plant: refrig P*60
+3 Yeast and culture tanks: tank_day V*1 x2
+4 Filter: filter_leaf P*6
+4 Carbonator: vessel_ss V*0.2
+4 Bright beverage tanks: tank_ss V*10 x3
+4 Transfer pumps: pump V*2 x6
+5 Can and bottle filling line: fill_can P*1
+5 Finished-goods warehouse: warehouse VD*12
+5 Tunnel pasteuriser: pasteur V*1
+5 Case packer and palletiser: packer P*1
+@eggs|Egg grading and liquid egg|fluid rho=1.03 env=food_processing staff=6:4/28/8 land=6:7000 build=1 inv=5@6 hours=16 pct=.04 logi=15 util=power,air,water,boiler,chiller,effluent lines=1
+> Egg receiving|Washing & candling|Breaking & separating|Pasteurising|Filling / drying|Cold store
+0 Shell-egg cold store: cold_store FD*5
+1 Egg washer and grader: egg_line P*1
+2 Egg breaking machine: egg_line P*1.1
+2 Shell centrifuge: centrifuge P*0.9
+3 Pasteuriser: pasteur P*1
+3 Storage tanks, chilled: tank_ss VD*0.6 x3
+4 Carton and pail filling: fill_jar P*1
+5 Refrigeration unit: refrig P*90
+5 Chilled store: cold_store VD*8
+@salt_ice|Ice (block and tube)|solid bulk=.55 solid=1 env=food_processing staff=30:2/16/5 land=30:4500 build=1 inv=3.5@30 logi=5 util=power,water lines=1
+> Water treatment|Pre-cooling|Freezing|Harvesting & crushing|Bagging|Cold store & dispatch
+0 Reverse-osmosis unit: ro_pack P*1.4
+0 Water tank: tank_frp P*6
+1 Pre-cooler: chiller P*25
+2 Tube and block ice machines: ice_mach P*1 x2
+2 Ammonia refrigeration plant: refrig P*105
+3 Crusher and conveyor: conveyor P*3
+4 Bagging machine: fill_pouch P*1
+5 Ice store: cold_store PD*5
+@honey|Honey and small-pack natural products|fluid rho=1.4 env=food_processing staff=1:2/14/5 land=1:3000 build=1 inv=1.2@1 hours=8 pct=.08 logi=15 util=power,air,boiler lines=1 bop=0.1
+> Drum receiving|Warming|Filtration|Homogenising|Jar filling|Finished-goods store
+0 Drum store: warehouse FD*40
+0 Drum tipper and pump: pump V*2
+1 Warming room: dryer_tray =30
+2 Mesh and pressure filter: filter_cart P*60
+3 Homogenising tanks: tank_day V*8 x2
+4 Jar filling and labelling line: fill_jar P*1
+4 Label and case packer: packer P*1
+5 Finished-goods warehouse: warehouse VD*60

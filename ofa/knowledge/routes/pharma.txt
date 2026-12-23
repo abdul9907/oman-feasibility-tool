@@ -1,0 +1,215 @@
+@pharma_solid|Tablets (granulation, compression, coating, blistering)|solid bulk=.5 solid=1 env=pharma_solid staff=.5:22/70/20 land=.5:14000 build=2 inv=24@.5 hours=16 pct=.08 logi=60 util=power,air,water,boiler,chiller,effluent
+> Quarantine & dispensing|Wet granulation|Drying & milling|Final blending|Compression & coating|Blister packing & store
+0 Raw material quarantine store: warehouse FD*60
+0 Dispensing booths: isolator =300
+1 High-shear granulator: granulator_hs P*1000
+1 Purified water unit: ro_pack =3
+2 Fluid-bed dryer: fbd_gmp P*1000
+2 Milling and sieving: mill_pin P*1
+2 Dust extraction filter: bagfilter =8000
+3 Bin blender: vblend P*8
+4 Rotary tablet presses: tablet P*1000 x3
+4 Film-coating pans: coater P*1000
+4 Clean-room air handling: isolator =2500
+5 Blister packing lines: blister P*1000
+5 Cartoning and case packing: packer =0.2
+5 Finished-goods store: warehouse SD*60
+@pharma_capsule|Capsules, effervescent and powder sachets|solid bulk=.45 solid=1 env=pharma_solid staff=.3:16/52/16 land=.3:10000 build=2 inv=17@.3 hours=16 pct=.08 logi=60 util=power,air,water,chiller,effluent
+> Quarantine & dispensing|Sieving & blending|Granulation & drying|Capsule / sachet filling|Polishing & inspection|Blister packing & store
+0 Raw material quarantine store: warehouse FD*60
+0 Dispensing booths: isolator =250
+1 Sieve: sifter P*1
+1 Bin blender: vblend P*8
+2 Fluid-bed granulator: fbd_gmp P*1000
+3 Capsule filling machines: capsule P*600 x2
+3 Sachet and bottle filling: fill_pouch P*1
+4 Checkweigher and inspection: assembly_med =0.05
+4 Clean-room air handling: isolator =1800
+5 Blister packing lines: blister P*700
+5 Finished-goods store: warehouse SD*60
+@pharma_liquid|Syrups, suspensions and oral liquids|fluid rho=1.15 env=liquid_blending staff=2:12/44/14 land=2:8000 build=1 inv=10@2 hours=16 pct=.08 logi=30 util=power,air,water,boiler,effluent lines=1 bop=0.1
+> Quarantine & dispensing|Purified water|Syrup preparation|Mixing & homogenising|Filtration|Bottle filling & store
+0 Raw material quarantine store: warehouse FD*40
+0 Dispensing booths: isolator =200
+1 Purified water system: ro_pack V*4
+1 Purified water loop tank: tank_day V*5
+1 Ultraviolet and electro-deionisation unit: ionex V*3
+2 Sugar syrup vessel: tank_day V*3
+2 Syrup filter: filter_cart V*15
+3 Manufacturing vessels: tank_day V*5 x2
+3 Homogeniser: homogen V*1.5
+3 Transfer pumps and piping skid: pump V*4 x3
+3 Finished-syrup holding tanks: tank_day V*5 x2
+4 Filter press / cartridge filters: filter_cart V*20
+4 Clean-room air handling: isolator =900
+5 Bottle washing, filling and capping line: fill_jar P*2
+5 Cartoning and case packing: packer P*1
+5 Finished-goods store: warehouse VD*50
+5 Laboratory and stability testing: test_bay P*0.3
+5 Labelling and serialisation line: packer P*1
+@pharma_cream|Ointments, creams, gels and suppositories|fluid rho=1 env=liquid_blending staff=1:10/36/12 land=1:7000 build=1 inv=8.5@1 hours=16 pct=.08 logi=50 util=power,air,water,boiler,effluent lines=1 bop=0.25
+> Quarantine & dispensing|Purified water|Phase melting|Vacuum emulsifying|Tube filling|Cartoning & store
+0 Raw material quarantine store: warehouse FD*60
+0 Dispensing booths: isolator =200
+1 Purified water system: ro_pack =2
+2 Wax and water phase vessels: tank_day V*3 x2
+3 Vacuum emulsifying vessels: emulsifier V*5 x2
+3 Storage bins: tank_day V*6 x2
+4 Tube filling and crimping machines: fill_tube P*1
+4 Clean-room air handling: isolator =900
+5 Cartoning machine: assembly_med P*0.3
+5 Finished-goods store: warehouse VD*60
+@sterile_liquids|Intravenous fluids and large-volume sterile solutions|fluid rho=1 env=sterile_liquids staff=20:22/76/18 land=20:18000 build=2 inv=30@20 pct=.05 logi=12 util=power,air,water,boiler,chiller,effluent lines=1 bop=0.1
+> Quarantine & dispensing|Water for injection|Solution preparation|Sterile filtration|Form-fill-seal / bag filling|Terminal sterilising & packing
+0 Raw material quarantine store: warehouse FD*20
+0 Polymer granule silo: silo =40
+1 Purified water unit: ro_pack V*3
+1 Water-for-injection still: wfi V*1.5
+1 Hot WFI storage tank: tank_ss V*4
+1 Clean-steam generator: evaporator V*6
+2 Solution preparation vessels: tank_day V*4 x2
+2 Transfer pumps: pump V*3 x4
+3 Sterile filter skid: filter_cart V*15
+3 Buffer vessels: vessel_ss V*2 x2
+4 Form-fill-seal machines: ffs_ster P*1000
+4 Clean-room air handling: isolator =1500
+4 Cartridge clean compressed-air unit: comp_screw P*60
+5 Steam sterilisers: eto V*12
+5 Inspection and case packing: packer P*1
+5 Finished-goods store: warehouse VD*30
+5 Steriliser loading conveyors: conveyor P*5 x2
+5 Leak detection and labelling: packer P*1
+5 Quality control laboratory equipment: test_bay P*0.02
+@sterile_vial|Injectables, vaccines and biosimilars (vials, ampoules, syringes)|fluid rho=1 env=sterile_liquids staff=.2:30/64/20 land=.2:12000 build=2 inv=38@.2 hours=16 pct=.08 logi=200 util=power,air,water,boiler,chiller,effluent lines=1 bop=0.25
+> Quarantine & dispensing|Water for injection|Formulation|Sterile filtration|Aseptic filling & freeze drying|Inspection, packing & cold store
+0 Raw material cold store: cold_store =200
+0 Dispensing isolators: isolator =200
+1 Purified water unit: ro_pack =4
+1 Water-for-injection still: wfi =1.5
+1 Clean-steam generator: evaporator =20
+1 Hot water-for-injection loop tank: tank_ss =12
+2 Formulation vessels: tank_day V*20 x2
+2 Holding vessels: tank_day V*20 x2
+3 Ultrafiltration and sterile filter skid: chroma P*1000*.02
+4 Vial washing, filling and closing line: vial_line P*3000
+4 Freeze dryer: dryer_freeze =60
+4 Clean-room air handling: isolator =2500
+4 Depyrogenation tunnel: dryer_tray =40
+4 Steam steriliser for parts: eto =3
+5 Automatic inspection and labelling: assembly_med =0.15
+5 Cartoning: packer =0.3
+5 Finished-goods cold store: cold_store =1500
+5 Quality control laboratory equipment: test_bay =0.1
+@biopharma|Biopharmaceutical active substance (cell culture and purification)|fluid rho=1 env=sterile_liquids staff=.01:36/64/22 land=.01:12000 build=3 inv=70@.01 pct=.08 logi=1000 util=power,air,water,boiler,chiller,effluent bop=0.1
+> Media preparation|Seed train|Production bioreactor|Clarification|Chromatography & UF|Formulation & cold store
+0 Media and buffer vessels: tank_day =8 x4
+0 Water-for-injection still: wfi =2
+1 Seed bioreactors: fermenter =0.5 x3
+2 Production bioreactors: fermenter =5 x4
+2 Clean-in-place skid: tank_day =3 x2
+3 Disc centrifuge: separator_c =3
+3 Depth filters: filter_cart =40
+4 Chromatography and UF skids: chroma =1 x3
+4 Clean-room air handling: isolator =4000
+5 Filling isolator: vial_line =60
+5 Freeze dryer: dryer_freeze =40
+5 Ultra-cold store: cold_store =300
+@api_synth|Active pharmaceutical ingredients (chemical synthesis)|solid_fluid rho=1 bulk=.5 solid=1 env=pharma_solid staff=.3:20/70/14 land=.3:18000 build=2 inv=36@.3 pct=.06 logi=60 util=power,air,water,boiler,chiller,nitrogen,effluent
+> Solvent & raw material store|Reaction steps|Work-up & crystallisation|Centrifuging|Vacuum drying & milling|Clean packing
+0 Solvent tanks: tank_ss =40 x5
+0 Raw material quarantine store: warehouse FD*20
+1 Glass-lined reactors: reactor_gl P*250 x4
+1 Stainless reactors: reactor_ss P*150 x4
+1 Reactor condensers: hx_ss =25 x6
+1 Low-temperature chiller: chiller =400
+2 Crystallisers: crystalliser_b P*100 x3
+2 Solvent recovery columns: column_ss =12 x2
+3 Pharma centrifuges: centrifuge =0.9 x3
+4 Vacuum dryers: dryer_vac =80 x3
+4 Micronising mill: mill_jet =0.3
+4 Vent scrubber and thermal oxidiser: oxidiser =6000
+5 Clean-room air handling: isolator =800
+5 Drum filling: fill_drum =0.2
+@api_ferment|Antibiotics and vitamins by fermentation|solid_fluid rho=1 bulk=.6 solid=1 env=fermentation staff=1:22/90/14 land=1:35000 build=2 inv=70@1 pct=.05 logi=40 util=power,air,water,boiler,cooling,chiller,effluent bop=0.45
+> Media preparation|Seed & main fermentation|Broth filtration|Solvent extraction|Crystallisation & drying|Milling & packing
+0 Glucose and media tanks: tank_ss P*250 x2
+0 Continuous steriliser: uht P*40
+0 Sterile air filters: filter_cart P*400 x2
+1 Seed fermenters: fermenter P*100 x2
+1 Main fermenters: fermenter_big P*2200 x4
+1 Air compressors: comp_centr P*6000
+1 Broth holding tanks: tank_ss P*800 x2
+1 Fermenter cooling exchangers: hx_ss P*500 x2
+2 Rotary vacuum filters: filter_rvd P*100
+2 Broth pre-treatment tanks: vessel_ss P*150 x2
+2 Mycelium sludge decanter: decanter P*12
+3 Centrifugal extractors: separator_c P*60 x2
+3 Solvent recovery column: column_ss P*100
+3 Solvent tanks: tank_ss P*200 x3
+3 Mother-liquor evaporator: evap_film P*250
+4 Crystalliser: crystalliser_b P*60 x2
+4 Vacuum dryer: dryer_vac P*600
+4 Agitated crystal filter: filter_leaf P*50
+4 Solvent condensers: hx_ss P*300 x2
+4 Vent thermal oxidiser: oxidiser P*15000
+5 Mill and sieve: mill_pin P*1
+5 Clean-room air handling: isolator =800
+5 Drum filling: fill_drum P*1
+5 Purified water unit: wfi P*8
+@herbal|Herbal extracts, essential oils and nutraceuticals|solid_fluid rho=.95 bulk=.5 solid=1 env=pharma_solid staff=.5:8/36/12 land=.5:9000 build=1 inv=7@.5 hours=16 pct=.08 logi=40 util=power,air,water,boiler,chiller,effluent bop=0.35
+> Botanical store|Cutting & grinding|Extraction / distillation|Filtration & concentration|Drying|Filling & packing
+0 Botanical store: warehouse FD*30
+1 Cutting mill: cutter F*1
+2 Extraction vessels: vessel_ss F*8 x3
+2 Solvent tank: tank_ss =20
+2 Condensers: hx_ss =20 x2
+3 Filter press: filterpress P*50
+3 Falling-film concentrator: evap_wiped P*25
+4 Vacuum / spray dryer: dryer_vac P*1200
+5 Capsule and tablet machine: capsule P*400
+5 Bottle filling line: fill_tube P*0.5
+5 Finished-goods store: warehouse SD*60
+@med_device|Medical disposables (moulding, assembly, sterilisation)|solid bulk=.15 solid=1 env=pharma_solid staff=2:14/80/18 land=2:14000 build=1 inv=20@2 pct=.06 logi=60 util=power,air,water,chiller lines=1 bop=0.5
+> Polymer & component store|Injection moulding|Extrusion of tubing|Automatic assembly|Blister packing|Sterilising & store
+0 Polymer silos: silo FD*8 x2
+1 Injection moulding machines: imm P*0.7
+1 Moulds: moulds P*0.7
+2 Tube extrusion line: extr_pipe P*0.3
+3 Automatic assembly machines: assembly_med P*1
+3 Clean-room air handling: isolator P*8000
+4 Blister packing machines: fill_pouch P*1 x2
+5 Ethylene-oxide sterilisers: eto PD*4
+5 Aeration room: warehouse PD*30
+5 Finished-goods store: warehouse PD*150
+@med_nonwoven|Masks, gowns, wipes, gauze and hygiene products|solid bulk=.1 solid=1 env=textiles staff=5:7/60/14 land=5:12000 build=1 inv=13@5 pct=.06 logi=50 util=power,air lines=1
+> Fabric roll store|Unwinding & bonding|Cutting & folding|Automatic assembly|Packing|Sterilising & store
+0 Roll store: warehouse FD*60
+1 Unwinding and laminating: converting P*1
+2 Cutting and folding machines: converting P*1
+3 Automatic product machines: assembly_med P*1
+3 Clean-room air handling: isolator =1500
+4 Pouch packing: fill_pouch P*1 x2
+4 Case packer: packer P*1
+5 Ethylene-oxide steriliser: eto PD*1.5
+5 Finished-goods store: warehouse PD*150
+@diagnostic|Test kits, reagents and small medical assembly|fluid rho=1 env=pharma_solid staff=.05:14/36/14 land=.05:5000 build=1 inv=7@.05 hours=8 pct=.1 logi=300 util=power,air,water,chiller lines=1
+> Component store|Purified water|Reagent preparation|Dispensing / coating|Assembly & packing|Cold store
+0 Component store: warehouse =400
+1 Purified water unit: ro_pack =1
+2 Reagent vessels: tank_day =0.5 x3
+2 Laboratory isolators: isolator =200
+3 Dispensing and lateral-flow coating line: vial_line =60
+4 Automatic kit assembly: assembly_med =0.05
+4 Clean-room air handling: isolator =800
+4 Pouch packing: fill_pouch =0.05
+5 Reagent cold store: cold_store =300
+@dental_optic|Precision small devices (implants, lenses, instruments)|solid bulk=1 solid=1 env=assembly staff=.05:12/40/12 land=.05:5000 build=1 inv=6@.05 hours=16 pct=.08 logi=300 util=power,air,water,chiller
+> Material store|Precision machining|Heat treatment|Polishing & cleaning|Inspection|Sterile packing
+0 Bar and blank store: warehouse =150
+1 CNC machining centres: cnc P*1.2
+2 Vacuum furnace: heat_treat =0.05
+3 Polishing and ultrasonic cleaning line: assembly_med =0.03
+4 Measuring room: test_bay =0.05
+5 Clean-room air handling: isolator =500
+5 Pouch packing: fill_pouch =0.03
+5 Steriliser: eto =1

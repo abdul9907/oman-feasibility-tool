@@ -79,7 +79,10 @@ def test_lower_case_words_are_not_read_as_codes():
 
 
 def test_industry_only_match_is_flagged_weak():
-    assert "weak" in eq.recognize("Activated carbon", "Chemicals and petrochemicals")["how"]
+    r = eq.recognize("Unobtainium", "Cement")
+    assert "weak" in r["how"] and r["sure"] is False
+    # a word for the form alone (powder, flakes) is no evidence for a process
+    assert eq.recognize("Widget flakes")["family"] == "generic_solid" and not eq.recognize("Widget flakes")["sure"]
 
 
 def test_recipe_parsing():
@@ -105,7 +108,7 @@ def test_recipe_and_family_choice_reach_the_draft(reg):
     assert d.project.process["family"] == "agro_dry_formulation"
     assert any(f["name"] == "Sulfur" for f in d.project.process["feeds"])
     d2 = draft_project("Other", "Sulfur 80 WDG", 15000, "t/year", "sohar_ic", reg, family="minerals")
-    assert d2.project.process["family"] == "minerals"
+    assert d2.project.process["family"] == "mineral_grinding"
 
 
 def test_quick_start_with_other_industry_and_typed_product_runs():
@@ -113,7 +116,6 @@ def test_quick_start_with_other_industry_and_typed_product_runs():
     at.run()
     at.selectbox(key="qs_ind").set_value("Other (type it)").run()
     at.text_input(key="qs_prod_txt").set_value("Sulfur 80 WDG").run()
-    assert at.selectbox(key="qs_family").value == "agro_dry_formulation"
     at.text_area(key="qs_recipe").set_value("sulfur 81 % @ 185, kaolin 19 % @ 40").run()
     at.number_input(key="qs_cap").set_value(15000.0).run()
     at.selectbox(key="qs_unit").set_value("t/year").run()
@@ -139,3 +141,28 @@ def test_tariff_estimates_are_labelled_and_overridable(reg):
 
 def _approve_untouched(d):
     return apply_review(d, [dict(r, include=True) for r in d.proposals], {})
+
+
+def _hs(code, text, matched=1, own=True):
+    return dict(code=code, text=text, matched=matched, own=own)
+
+
+def test_a_shared_word_does_not_hide_a_different_substance():
+    """Titanium sponge is not foam rubber and coffee capsules are not a medicine: customs puts them with their substance."""
+    from ofa.knowledge import catalog
+    from ofa.research.investigate import closest
+    P = catalog.processes()
+    first = closest("Titanium sponge", "", None, (_hs("810820", "Titanium; unwrought, powders"),))[0]
+    assert P[first["id"]].hs[:2] == "81" and "customs" in first["why"]
+    assert closest("Coffee capsules", "", None, (_hs("090122", "Coffee; roasted, decaffeinated"),))[0]["name"] == "Coffee roasting"
+    # a code that agrees with the recognised process changes nothing
+    vaccine = closest("Cattle vaccine", "", None, (_hs("300230", "Vaccines; for veterinary medicine"),))[0]
+    assert vaccine["why"] == "the product name" and "Vaccines" in vaccine["name"]
+    # chapters as broad as organic chemicals give no neighbour of their own
+    assert not [x for x in closest("Zorblanium", "", None, (_hs("299999", "Zorblanium; and its salts"),)) if "customs" in x["why"]]
+
+
+@pytest.mark.parametrize("name,sure", [("Lithium iron phosphate cathode", False), ("Ceramic membranes", False), ("Copper nanowires", False),
+                                       ("Camel milk powder", True), ("Mancozeb 80 WP", True), ("Cattle vaccine", True)])
+def test_half_known_names_are_reported_as_weak(name, sure):
+    assert eq.recognize(name)["sure"] is sure

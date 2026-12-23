@@ -62,7 +62,7 @@ def test_draft_runs_through_engine_and_needs_no_price(case, reg):
     p2, _ = apply_location(p, reg, case[3])
     r = evaluate(p2)
     assert r.value("tci") > 0 and r.value("msp") > 0
-    assert all(v.startswith(("ai_draft_approved", "default", "user_supplied", "user_value", "ai_draft", "sourced", "incentive", "correlation:"))
+    assert all(v.startswith(("ai_draft_approved", "default", "user_supplied", "user_value", "ai_draft", "sourced", "incentive", "correlation:", "screening:"))
                for v in p.provenance.values())
     assert bfd.png(p.process)[:4] == b"\x89PNG"
 
@@ -138,8 +138,8 @@ def test_quick_start_page_end_to_end():
     at = AppTest.from_file(str(ROOT / "pages" / "0_Quick_Start.py"), default_timeout=180)
     at.run()
     at.selectbox(key="qs_ind").set_value("Metals and minerals").run()
-    at.selectbox(key="qs_prod").set_value("Limestone / lime").run()
-    at.button[0].click().run()
+    at.selectbox(key="qs_prod").set_value("Limestone / lime (quicklime)").run()
+    next(b for b in at.button if b.label == "Draft my assessment").click().run()
     assert not at.exception, [e.message for e in at.exception]
     at.number_input(key="qs_uv_elec_cost_reflective").set_value(0.03).run()
     at.number_input(key="qs_uv_natural_gas_industrial").set_value(3.0).run()

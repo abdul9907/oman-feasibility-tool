@@ -1,0 +1,64 @@
+# industry: Paints, detergents and specialty chemicals
+Paints and coatings (solvent-based alkyd); paint, paints, paints and coatings, painting & coating, painting and coating, solvent paint, alkyd paint, enamel | paint_solvent | 12 | alkyd:.42,tio2:.18,limestone:.13,solvent:.26,addit:.02 | 130,.3,.3 | 320890@2300 | C
+Water-based emulsion paint; emulsion paint, latex paint, wall paint, water based paint | paint_water | 25 | acrylem:.28,tio2:.14,limestone:.27,talc:.05,cmc:.004,addit:.02 | 70,0,.4 | 320910@1350 | C;pk=.45
+Epoxy and protective coatings; epoxy paint, marine paint, protective coating, floor coating | paint_solvent | 10 | epoxyr:.4,tio2:.12,barite:.22,solvent:.22,addit:.03 | 140,.3,.3 | 320890@3300 | C
+Polyurethane coatings and varnish; polyurethane paint, varnish, wood coating | paint_solvent | 8 | purr:.36,tio2:.1,solvent:.45,addit:.03,talc:.08 | 130,.3,.3 | 320890@3500 | C
+Automotive and industrial finishes; car paint, automotive paint | paint_solvent | 6 | acrylem:.42,pigorg:.06,tio2:.1,solvent:.38,addit:.04 | 160,.4,.3 | 320820@4400 | C
+Road marking paint and thermoplastic; road marking paint | bulk_blend | 10 | phr:.16,limestone:.52,tio2:.06,glassb:.22,wax:.03 | 60,.2,0 | 320890@850 | B
+Powder coatings; powder coating, powder paint | paint_powder | 5 | polyesterr:.62,tio2:.2,barite:.16,addit:.03 | 550,0,.5 | 390799@3200 | X
+Textured plasters and wall putty (ready-mixed); wall putty, texture paint, ready mixed plaster | paint_water | 40 | acrylem:.09,limestone:.68,cmc:.004,addit:.004 | 35,0,.22 | 321410@520 | C;pk=.3;x=.8
+Thinners and paint removers; thinner, paint thinner | liquid_blend | 15 | toluene:.35,acetone:.2,buac:.15,solvent:.31 | 10,0,.02 | 381400@1300 | C;pk=.5
+Printing inks; ink, printing ink | adhesive | 5 | pigorg:.13,phr:.18,etac:.42,ethanol:.25,addit:.03 | 260,.2,.3 | 321519@4600 | C
+Adhesives (contact, construction); adhesive, glue, contact adhesive | adhesive | 8 | sbr:.18,phr:.08,toluene:.4,hexane:.2,limestone:.15 | 120,.3,.2 | 350691@2500 | C
+Hot-melt adhesives; hot melt | masterbatch | 6 | ldpe:.35,phr:.3,wax:.25,bitemul:.1 | 300,0,.5 | 350691@2800 | B
+Tile adhesive (paste) and grout; paste tile adhesive | paint_water | 15 | acrylem:.18,limestone:.62,cmc:.006 | 35,0,.2 | 350699@750 | C;pk=.3;x=.8
+Silicone and acrylic sealants; sealant, silicone sealant | adhesive | 8 | silox:.45,limestone:.35,solvent:.17,addit:.03 | 220,.2,.3 | 321410@2700 | L
+Detergents and surfactants; surfactants / detergents, detergent, surfactant, detergents, laundry detergent powder, washing powder | detergent_powder | 40 | labsa:.16,soda:.25,silicate:.1,na2so4:.35,detchem:.012,fragr:.002,nonionic:.02 | 75,2.4,.4 | 340250@800 | U;pk=.45
+Linear alkylbenzene sulphonic acid (LABSA); labsa, sulphonic acid, sulfonation, surfactant base | sulfonation | 40 | lab:.77,sulphur:.105 | 160,.2,.4 | 340231@1500 | rx=C18H30 + SO3 -> C18H30O3S;D
+Sodium lauryl ether sulphate (SLES); sles, sodium lauryl ether sulphate | sulfonation | 40 | nonionic:.52,sulphur:.06,naoh:.075 | 130,.3,.6 | 340239@1250 | D
+Liquid laundry detergent; laundry liquid | liquid_blend | 25 | labsa:.08,sles:.1,nonionic:.05,naoh:.012,fragr:.004,detchem:.006 | 15,.1,.8 | 340250@950 | L
+Dishwashing liquid; dish soap, dishwashing liquid | liquid_blend | 25 | labsa:.12,sles:.06,naoh:.018,salt:.015,fragr:.002 | 12,.05,.82 | 340250@800 | L
+Fabric softener | liquid_blend | 15 | cationic:.06,fragr:.008,cacl2:.002 | 12,.15,.95 | 380991@850 | L
+Household and floor cleaners; floor cleaner, all purpose cleaner, disinfectant cleaner | liquid_blend | 20 | nonionic:.03,cationic:.012,pineoil:.01,fragr:.004 | 10,0,.95 | 340250@680 | L
+Glass cleaner | liquid_blend | 10 | ipa:.08,sles:.005 | 10,0,.92 | 340250@620 | L
+Household bleach (5 %); bleach, household bleach | bleach_fill | 25 | cl2:.053,naoh:.062 | 12,0,.9 | 380894@420 | L;pk=.75
+Hand sanitiser gel; hand sanitizer | liquid_blend | 5 | ethanol:.62,glycerine:.015,cmc:.004 | 20,0,.38 | 380894@1700 | L
+Dishwasher tablets and powder | tablet_chem | 6 | soda:.35,stpp:.3,na2so4:.2,detchem:.03,nonionic:.03 | 120,.3,.1 | 340250@2100 | U
+Liquid hand soap and shower gel; liquid hand soap, hand wash, shower gel | cosmetic_cream | 12 | sles:.11,betaine:.04,glycerine:.01,fragr:.006,salt:.015 | 25,.2,.9 | 340130@1350 | L
+Toilet soap bars; soap, soap bar, toilet soap | soap_bar | 15 | palm:.62,coconut:.16,naoh:.12,fragr:.01,tio2:.003 | 150,2.5,.6 | 340111@1900 | X;pk=2.2;by=glycerine:.07@700
+Laundry soap; laundry soap bar | soap_bar | 15 | palmst:.55,naoh:.09,silicate:.12,talc:.08 | 110,1.8,.4 | 340119@1150 | X;by=glycerine:.05@700
+Olive oil soap (Aleppo type); natural soap, olive soap | soap_bar | 1 | oliveo:.65,coconut:.1,naoh:.12 | 120,2,.4 | 340111@6500 | X;pk=3
+Shampoo and conditioner; shampoo, hair conditioner | cosmetic_cream | 8 | sles:.14,betaine:.05,silox:.01,cationic:.008,fragr:.008 | 40,.25,.85 | 330510@2300 | L
+Skin creams and lotions; cosmetics, skin cream, body lotion, cream|cosmetic_cream|3|baseoil:.08,glycerine:.06,stearic:.04,emuls:.03,fragr:.006|90,.5,.85|330499@5000|L;pk=3
+Sunscreen | cosmetic_cream | 1 | zno:.1,coconut:.12,emuls:.05,fragr:.004,silox:.04 | 120,.6,.7 | 330499@8500 | L;pk=4
+Toothpaste | cosmetic_cream | 8 | sorbitol:.4,silgel:.2,sles:.02,cmc:.012,flavour:.01,naf:.002 | 90,.2,.35 | 330610@3300 | L;pk=2.4
+Hair colour and styling products; hair dye, hair gel | cosmetic_cream | 2 | fattyalc:.08,h2o2:.1,dyes:.02,acrylem:.03,fragr:.006 | 90,.4,.8 | 330590@5600 | L;pk=3.5
+Make-up products; makeup, lipstick | cosmetic_cream | .3 | talc:.35,wax:.15,pigorg:.05,silox:.15,fragr:.01,baseoil:.2 | 300,.5,.3 | 330410@26000 | L;pk=20
+Perfumes and body sprays; perfume, perfumes, cologne | perfume | 1.5 | ethanol:.72,fragr:.14 | 150,0,.12 | 330300@16500 | L;pk=14
+Incense, bakhoor and frankincense products; bakhoor, incense, frankincense products | perfume | .5 | frank:.4,charp:.35,fragr:.1,sugar:.15 | 200,.5,.1 | 330741@7800 | X;pk=8;solid;bulk=.5
+Air fresheners | aerosol | 5 | ethanol:.15,fragr:.01,lpg:.3 | 60,0,.5 | 330749@3100 | C;pk=2.3
+Insecticide and disinfectant aerosols; insecticide spray | aerosol | 5 | solvent:.25,insect:.008,lpg:.35 | 60,0,.4 | 380891@3600 | C;pk=2.3
+Shaving foam and deodorant sprays; deodorant, shaving foam|aerosol|4|stearic:.06,ethanol:.3,lpg:.25,fragr:.012|70,.1,.4|330720@4400|C;pk=2.6
+Car care products; car shampoo, car polish, car wax | liquid_blend | 8 | sles:.06,wax:.03,silox:.03,solvent:.1 | 15,.1,.78 | 340530@1600 | L
+Swimming pool chemicals (tablets) | tablet_chem | 5 | poolc:1.01 | 60,0,0 | 380894@2300 | D
+Concrete admixtures (superplasticiser); superplasticizer, concrete admixture | liquid_blend | 25 | pce:.32,lignos:.08,sorbitol:.03,biocide:.001 | 12,0,.58 | 382440@820 | D
+Curing compounds and mould-release agents; form release oil, curing compound | liquid_blend | 8 | wax:.12,baseoil:.25,emuls:.02 | 20,.2,.62 | 382440@950 | D
+Textile auxiliaries | liquid_blend | 6 | nonionic:.18,silox:.05,acrylem:.15 | 20,.1,.62 | 380991@1500 | D
+Leather chemicals | liquid_blend | 5 | phenol:.18,formalin:.2,h2so4:.12,soyoil:.12 | 40,.3,.4 | 380993@1500 | D;x=1.3
+Reactive and disperse dyes; dyes, textile dyes | batch_chem | 5 | aniline:.45,naphthalene:.35,h2so4:.9,naoh:.45,cl2:.2 | 1200,28,40 | 320416@5600 |
+Organic pigments; pigments | batch_chem | 4 | aniline:.7,pa_:.6,urea:.35,hcl:.6,naoh:.4 | 1300,30,45 | 320417@7800 | x=1.1
+Optical brighteners and fluorescent agents | batch_chem | 3 | aniline:.6,melamine:.35,naoh:.4,h2so4:.5 | 1200,28,35 | 320420@4800 |
+Rubber chemicals (accelerators and antioxidants); rubber accelerators | batch_chem | 15 | aniline:.75,cs2:.35,sulphur:.18,acetone:.2 | 700,14,15 | 381239@2900 | x=.9
+Antioxidants for plastics (BHT) ; bht, antioxidant | batch_chem | 8 | cresol:.52,isobutylene:.56 | 500,10,8 | 290719@3000 | rx=C7H8O + 2 C4H8 -> C15H24O;x=.8
+Flame retardants | batch_chem | 8 | br2:.55,bpa:.42,cl2:.25 | 500,9,10 | 382499@3300 | x=.8
+Flavours and fragrances compounding; flavours, fragrances, flavors | perfume | 1 | flavour:.35,mpg:.35,ethanol:.2,fragr:.12 | 180,0,.05 | 330290@13500 | D
+Photographic and electroplating chemicals; electroplating chemicals | batch_chem | 2 | cuso4:.15,niso4:.25,h2so4:.12,nonionic:.03 | 150,2,2 | 382499@3300 | x=.4
+Oilfield biocides (glutaraldehyde, THPS); oilfield biocide | liquid_blend | 8 | biocide:.35 | 12,0,.65 | 380894@2500 | D
+Citric acid descalers and food-plant cleaners; descaler, cip chemicals | liquid_blend | 10 | citric:.12,h3po4:.18,nonionic:.02 | 12,0,.68 | 340250@850 | D
+Refractory and foundry chemicals; foundry coatings | adhesive | 5 | graphite:.25,ethanol:.35,phr:.1,zircon:.25 | 60,.1,.1 | 382499@1600 | D;x=.7
+Catalyst manufacturing (supported metal oxides); catalysts|catalyst|3|alumina_cal:.8,niso4:.35,cuso4:.1,naoh:.2|900,18,15|381511@9500|U
+Expansive demolition mortar; expansive mortar, demolition mortar | mineral_grinding | 5 | quicklime:.92,cement:.08,pce:.01 | 90,.2,0 | 382440@620 | B;x=.6
+Chewing-gum base and food waxes | adhesive | 3 | pvaem:.25,wax:.25,limestone:.25,emuls:.05,butylr:.2 | 260,.6,.2 | 382499@3200 | X
+Shoe polish and household waxes; shoe polish | cosmetic_cream | 2 | wax:.3,solvent:.55,dyes:.01,emuls:.04 | 60,.4,.1 | 340510@3900 | C;pk=3
+Mosquito coils and mats | coil_match | 3 | starch:.25,palmres:.7,insect:.003 | 250,2.5,.4 | 380891@2000 | X
+Matches and fire lighters; firelighters | coil_match | 3 | wax:.55,palmres:.45,ufr:.1 | 120,.8,.1 | 360690@1600 | X

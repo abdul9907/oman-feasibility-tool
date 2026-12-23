@@ -139,7 +139,7 @@ architecture and assigned to parts P2-P7.
 | ID | Request | Feature | Module | Verification |
 |---|---|---|---|---|
 | R12.1 | Wider equipment cost database; no costs without a verified source | 25 published correlations (Seider et al. 2017 via BioSTEAM 2.56.1) with formula, numbers, source, file/function, valid range and CEPCI escalation; quote-only items get no cost | `ofa/costing/` | `tests/test_costing.py` (hand calculations) |
-| R12.2 | Interactive rotatable 3D process sketch with the main equipment | Plotly 3D solids per equipment type, process order, pipe rack, hover with size/cost/source; Equipment page and dashboard Process tab (block diagram kept) | `ofa/ui/process3d.py`, `pages/14_Equipment_and_3D.py` | `tests/test_equipment_intelligence.py`, browser check |
+| R12.2 | Interactive rotatable 3D process sketch with the main equipment | Plotly 3D solids per equipment type, process order, pipe rack, hover with size/cost/source; Equipment page and dashboard Process tab (block diagram kept) | `ofa/ui/plant3d.py`, `ofa/ui/machines.py`, `pages/14_Equipment_and_3D.py` | `tests/test_equipment_intelligence.py`, browser check |
 | R12.3 | Recognise diverse processes, generate equipment layouts, traceable costs | 20 process families by keyword rules (offline), typed equipment lists sized from the product rate (labelled drafts), optional validated Claude list | `ofa/knowledge/equipment.py`, `ofa/costing/equipment_list.py` | `tests/test_equipment_intelligence.py` |
 | R12.4 | Nama electricity tariffs, seasonal or annual average by capacity and consumption | OPWP 2026 bulk supply tariff by month and time band (MIS, DPS), weighted over the plant's operating hours; CRT from the user or labelled estimate | `ofa/data/electricity.py`, `ofa/data/apply.py` | `tests/test_electricity.py` |
 | R12.5 | Theme and interface after the author's reference image | Teal and sand theme, sidebar brand and fort artwork, hero homepage with projects, core tools, learn & explore and feature strip; Guides & help page | `.streamlit/config.toml`, `ofa/ui/theme.py`, `pages/00_Welcome.py`, `pages/15_Guides_and_Help.py` | browser check, page smoke tests |
@@ -151,6 +151,14 @@ architecture and assigned to parts P2-P7.
 | Report in more formats than PDF | `ofa/reporting/excel_export.py`, `ofa/reporting/pptx_report.py`, page *Report & export* |
 | Typed products must not give misleading results | `ofa/analysis/evidence.py`, `ofa/research/`, page *Evidence & price search*; METHODOLOGY 4c |
 | Stronger environmental assessment | `ofa/environment/`, page *Environmental assessment*, section in all three reports |
+
+### Improvement request of 23 December 2026
+| Request | Where | Verification |
+|---|---|---|
+| Every listed project works, with a realistic 3D layout and reasonable economics | `ofa/knowledge/routes/`, `ofa/knowledge/plant.py`, `ofa/ui/machines.py`, `ofa/ui/plant3d.py` | `tests/test_catalogue.py`, `tests/test_product_sweep.py`, `tests/test_equipment_intelligence.py` |
+| 800+ industrial processes, each implemented | `ofa/knowledge/catalog/` (909 processes, 277 plant types) | `tests/test_catalogue.py` |
+| Costs and prices from identified sources, search when a process is not in the library | `ofa/costing/`, `ofa/data/trade_prices.py`, `ofa/research/investigate.py` | `tests/test_costing.py`, `tests/test_dec23_features.py` |
+| Plant picture and equipment list in the reports | `ofa/ui/plant_image.py`, `ofa/reporting/plant.py` | `tests/test_catalogue.py` |
 
 ## Final delivery check (4 December 2026)
 | Guideline item | Delivered in |

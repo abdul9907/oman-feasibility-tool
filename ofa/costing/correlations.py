@@ -2,7 +2,7 @@
 
 Source of every coefficient: Seider, W. D.; Lewin, D. R.; Seader, J. D.; Widagdo, S.; Gani, R.; Ng, K. M. (2017).
 *Product and Process Design Principles*, 4th ed., Wiley, chapter 16 (cost accounting and capital cost estimation),
-as implemented and cited in the open-source, peer-reviewed BioSTEAM package (v2.56.1, MIT licence; Cortes-Pena et
+as implemented and cited in the open-source, peer-reviewed BioSTEAM package (v2.56.1, UIUC/NCSA open source licence; Cortes-Pena et
 al., ACS Sustainable Chem. Eng. 2020, 8, 3302). The file and function given for each entry can be opened to check
 the numbers. Units inside each correlation are the textbook's (ft², gpm, ft, hp, lb, gal); the user enters SI units
 and the conversion is shown.
@@ -21,6 +21,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
+from . import equipment_types
 from .cepci import DEFAULT_TARGET
 
 SEIDER = ("Seider et al. (2017) Product and Process Design Principles, 4th ed., ch. 16; "
@@ -52,6 +53,9 @@ class Correlation:
     size_range: Optional[tuple] = None   # (min, max) of the correlation's size variable, its units
     size_unit: str = ""
     notes: str = ""
+    basis: str = "published"        # published | screening | factor (inside the plant factors, no cost of its own)
+    dims: str = ""                  # overall dimensions for the 3D layout, see equipment_types
+    unit_range: Optional[tuple] = None   # smallest and largest single unit, in the first parameter's unit
 
 
 def _hx(c0, c1, c2):
@@ -250,15 +254,12 @@ _C = [
                 [("area", "Settling area", "m²", 200.0)], _power_law(2720, 0.58, M2_TO_FT2, "ft²", "A"), 567, SEIDER,
                 "biosteam/units/_clarifier.py", None, "ft²", ""),
 ]
-CORRELATIONS: dict[str, Correlation] = {c.id: c for c in _C}
+_BASE = {c.id: c for c in _C}
+TYPES: list = equipment_types.build(Correlation, _vertical, _horizontal, _column, _BASE)
+CORRELATIONS: dict[str, Correlation] = {**_BASE, **{c.id: c for c in TYPES}}
 
 # Equipment kinds the 3D sketch can draw but for which no published correlation is in the database.
-QUOTE_ONLY_KINDS = {
-    "kiln": "Rotary or shaft kiln", "cooling_tower": "Cooling tower", "boiler": "Steam boiler package",
-    "electrolyser": "Electrolyser", "extruder": "Extruder", "packaging": "Filling / packaging line",
-    "silo": "Silo", "filter": "Filter / centrifuge", "membrane": "Membrane / RO unit",
-    "granulator": "Granulator / prilling tower", "other": "Other equipment",
-}
+QUOTE_ONLY_KINDS = {"other": "Other equipment (not in the cost database)"}
 
 
 @dataclass
@@ -311,4 +312,4 @@ def catalogue():
              "Valid range": ("—" if not c.size_range else
                              f"{c.size_range[0] or '…'} – {c.size_range[1] or '…'} {c.size_unit}"),
              "Cost basis": f"CE {c.base_ce:g}", "Source": c.source, "Check in": c.where, "Notes": c.notes}
-            for c in _C]
+            for c in CORRELATIONS.values() if c.basis != "factor"]

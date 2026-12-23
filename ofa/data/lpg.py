@@ -204,7 +204,8 @@ def storage_design(p: Project, days: float = STORAGE_DAYS) -> dict | None:
     if t_day <= 0:
         return None
     vol = t_day * days / 0.51 / 0.85                 # 0.51 t/m³ liquid, vessels filled to 85 %
-    D, L_max = (3.0, 14.0) if vol <= 1000 else (5.0, 40.0)      # road-delivered vessels, or large ones built on site
+    # one small tank, road-delivered vessels, or large ones built on site
+    D, L_max = (1.8, 10.0) if vol <= 25 else (3.0, 14.0) if vol <= 1000 else (5.0, 40.0)
     one = math.pi / 4 * D ** 2 * L_max
     n = max(1, math.ceil(vol / one))
     L = max(vol / n / (math.pi / 4 * D ** 2), 3.0)
@@ -212,11 +213,11 @@ def storage_design(p: Project, days: float = STORAGE_DAYS) -> dict | None:
     area = max(kw / (0.5 * 40), 14.0)                # U = 0.5 kW/m²K, ΔT = 40 K; 14 m² = correlation minimum
     basis = "AI draft – unverified size"
     return dict(t_per_day=t_day, days=days, volume_m3=vol, n=n, items=[
-        dict(name=STORAGE_NAME, kind="vessel_horizontal", correlation="vessel_horizontal", quantity=n, step=0,
+        dict(name=STORAGE_NAME, kind="bullet", correlation="vessel_horizontal", quantity=n, step=0,
              params=dict(diameter=D, length=round(L, 1), pressure=17.0), size_basis=basis, include=True,
              quote_usd=None, note="Add fire protection and safety distances in detailed design",
              size_rule=f"{days:g} days × {t_day:,.1f} t/day ÷ 0.51 t/m³ ÷ 85 % fill = {vol:,.0f} m³ in {n} vessel(s)"),
-        dict(name=VAPORISER_NAME, kind="heat_exchanger", correlation="hx_kettle", quantity=1, step=0,
+        dict(name=VAPORISER_NAME, kind="heat_exchanger", correlation="hx_kettle", quantity=1, step=-1,
              params=dict(area=round(area, 1)), size_basis=basis, include=True, quote_usd=None, note="",
              size_rule=f"{kw:,.0f} kW at U = 0.5 kW/m²K and 40 K (at least 14 m²)")])
 
@@ -253,7 +254,7 @@ def add_storage(p: Project, days: float = STORAGE_DAYS) -> dict | None:
         p.provenance[f"capex.equipment[{i}].cost"] = f"correlation:{r['correlation']}"
         p.notes[f"capex.equipment[{i}].cost"] = f"{r['formula']}. {r['source']}. Size: {it['size_basis']} ({it['size_rule']})."
         if (p.equipment_design or {}).get("items"):
-            p.equipment_design["items"].append(dict(it))
+            p.equipment_design["items"].append(dict(it, complete=True))
     d["cost_usd"] = sum(e.cost * e.quantity for e in p.capex.equipment if e.name in (STORAGE_NAME, VAPORISER_NAME))
     p.fuel = dict(p.fuel or {}, storage_days=days)
     return d

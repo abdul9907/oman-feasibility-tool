@@ -1,0 +1,624 @@
+@syngas_methanol|Steam reforming and synthesis (methanol type)|fluid rho=.79 env=syngas_methanol staff=1000:25/110/20 land=1000:200000 build=3 life=25 inv=650@1000 util=power,cooling,water,flare,nitrogen,effluent bop=0.2
+> Gas desulphurisation|Steam reforming|Syngas cooling & compression|Synthesis loop|Distillation|Storage & export
+0 Desulphuriser vessels: reactor_fix P*0.6 x2
+1 Steam reformer furnace: reformer H*0.55
+1 Waste-heat boiler: boiler_wh H*0.25
+2 Syngas coolers: hx P*45 x2
+2 Syngas compressor: comp_centr P*230
+3 Methanol converter: reactor_hp P*0.9
+3 Loop feed / effluent exchanger: hx P*60
+3 Crude methanol separator: drum_hp P*0.3
+4 Topping column: column P*2.2
+4 Refining column: column P*5 
+4 Reboilers: reboiler P*25 x2
+4 Condensers: hx_air P*40
+5 Methanol storage tanks: tank_float VD*12 x2
+5 Export pumps: pump V*3 x2
+@ammonia|Ammonia synthesis (reforming and Haber-Bosch)|fluid rho=.68 env=ammonia staff=660:25/110/20 land=660:200000 build=3 life=25 inv=950@660 util=power,cooling,water,flare,nitrogen,effluent bop=0.45
+> Desulphurisation|Reforming|Shift & CO₂ removal|Syngas compression|Ammonia synthesis|Refrigeration & storage
+0 Desulphuriser vessels: reactor_fix P*0.5 x2
+0 Feed gas compressor: comp_centr P*25
+1 Primary reformer: reformer H*0.5
+1 Secondary reformer: reactor_fix P*0.6
+1 Waste-heat boiler: boiler_wh H*0.3
+1 Combustion air fans: fan P*1100 x2
+2 Shift converters: reactor_fix P*0.9 x2
+2 CO₂ absorber: column_hp P*4
+2 CO₂ stripper: column P*4.5
+2 Amine heat exchangers: hx P*60 x2
+2 Synthesis gas cooling exchangers: hx P*30 x3
+2 Methanator: reactor_fix P*0.4
+2 Amine solution pumps: pump P*12 x3
+3 Process air compressor: comp_centr P*110
+3 Syngas compressor: comp_centr P*330
+3 Steam turbine for the compressors: turbine_st P*420
+3 Compressor intercoolers: hx_ss P*20 x3
+4 Ammonia converter: reactor_hp P*0.8
+4 Loop heat exchangers: hx P*70 x2
+4 Ammonia separator: drum_hp P*0.25
+4 Loop start-up heater: fired_heater P*100
+4 Loop waste-heat boiler: boiler_wh P*450
+5 Refrigeration compressor: comp_centr P*90
+5 Refrigerated ammonia storage tank: refrig_tank VD*15
+5 Ammonia loading pumps: pump V*4 x2
+5 Ammonia condensers: hx P*45 x3
+5 Refrigerant receivers: drum P*0.5 x3
+@green_ammonia|Green ammonia (water electrolysis + air separation + Haber-Bosch loop)|fluid rho=.68 env=green_ammonia staff=330:20/80/15 land=330:300000 build=3 life=25 inv=1500@330 util=power,cooling,water,flare,nitrogen
+> Water treatment|Electrolysis (hydrogen)|Air separation (nitrogen)|Syngas compression|Ammonia synthesis loop|Refrigeration & storage
+0 Water treatment (reverse osmosis and polishing): ro_pack P*2.2
+0 Demineralised water tank: tank_ss P*24
+1 Electrolyser stacks: electrolyser P*178
+1 Transformers and rectifiers: rectifier P*9000
+1 Hydrogen gas separators: drum P*0.6 x2
+1 Hydrogen buffer vessels: bullet P*3 x2
+2 ASU main air compressor: comp_centr P*210
+2 ASU cold box (nitrogen column and exchanger): coldbox P*0.85
+3 Hydrogen / syngas compressor: comp_centr P*420
+4 Ammonia converter (reactor): reactor_hp P*0.8
+4 Loop feed / effluent exchanger: hx P*70 x2
+4 Ammonia separator: drum_hp P*0.25
+5 Refrigeration compressor: comp_centr P*90
+5 Refrigerated ammonia storage: refrig_tank VD*20
+5 Ammonia loading pumps: pump V*4 x2
+@urea|Urea synthesis and granulation|solid_fluid rho=1.2 bulk=.75 solid=1 env=urea staff=330:15/70/12 land=330:100000 build=3 life=25 inv=260@330 util=power,cooling,boiler,effluent bop=0.6
+> Ammonia & CO₂ receiving|Urea synthesis|Decomposition & recovery|Evaporation|Granulation|Cooling, screening & storage
+0 CO₂ compressor: comp_centr P*110
+0 High-pressure ammonia pump: pump_hp P*7 x2
+0 Ammonia day storage: sphere P*20
+0 Carbon dioxide compressor steam turbine: turbine_st P*115
+0 Refrigerated ammonia tank: refrig_tank P*24*7*1.47
+0 Ammonia preheater: hx_ss P*8
+1 Urea reactor (high pressure): reactor_hp P*1.6
+1 High-pressure stripper and condenser: reactor_hp P*0.9 x2
+1 High-pressure carbamate scrubber: reactor_hp P*0.3
+1 High-pressure carbamate pumps: pump_hp P*3 x2
+2 Low-pressure decomposer: drum P*0.5
+2 Recovery absorber: column_ss P*1.2
+2 Decomposer heaters: hx_ss P*14 x2
+2 Carbamate condensers: hx_ss P*16 x2
+2 Desorber and hydrolyser columns: column_ss P*0.9 x2
+2 Urea solution tank: tank_ss P*8
+3 Vacuum evaporators: evaporator P*9
+3 Urea melt pumps: pump P*2 x2
+3 Evaporator condensers and ejectors: hx_ss P*20 x2
+4 Fluid-bed granulator: dryer_fb P*70
+4 Granulator dust scrubber: scrubber P*2200
+4 Fluidising air fans: fan P*1100 x2
+5 Product screens: screen P*0.35 x2
+5 Oversize crusher: hammer P*0.2
+5 Product conveyors: conveyor P*1.4 x2
+5 Urea bulk warehouse: warehouse SD*20
+5 Bagging and loading: bagging P*0.6
+5 Fluid-bed product cooler: dryer_fb P*50
+@sulfuric_acid|Sulphuric acid (contact process, double absorption)|fluid rho=1.83 env=sulfuric_acid staff=330:8/40/8 land=330:50000 build=2 life=25 inv=75@330 util=power,cooling,water,air
+> Sulphur melting|Sulphur burning|Catalytic conversion|Absorption|Acid cooling|Storage & dispatch
+0 Sulphur storage shed: warehouse FD*20
+0 Sulphur melter and filter: tank_day P*0.6
+1 Main air blower: comp_centr P*45
+1 Sulphur furnace: fired_heater P*700
+1 Waste-heat boiler: boiler_wh P*750
+2 Converter, four catalyst beds: reactor_fix P*4
+2 Gas-gas heat exchangers: hx P*60 x2
+3 Drying tower: absorber P*2
+3 Intermediate absorption tower: absorber P*2.6
+3 Final absorption tower: absorber P*2.6
+4 Acid coolers: hx_ss P*9 x2
+4 Acid circulation pumps: pump V*25 x3
+5 Acid storage tanks: tank_cs VD*12 x2
+5 Loading pumps: pump V*3
+@nitric_acid|Nitric acid (ammonia oxidation, dual pressure)|fluid rho=1.35 env=ammonia staff=200:10/36/8 land=200:45000 build=2 life=25 inv=130@200 util=power,cooling,water,nitrogen bop=0.05
+> Ammonia vaporising|Catalytic oxidation|Heat recovery|NOx compression|Absorption|Storage & dispatch
+0 Ammonia storage bullet: bullet P*4 x2
+0 Ammonia vaporiser and filter: reboiler P*3
+1 Air compressor: comp_centr P*180
+1 Ammonia burner with platinum gauzes: reactor_mt P*0.6
+2 Waste-heat boiler: boiler_wh P*1600
+2 Tail-gas heat exchangers: hx_ss P*25 x3
+3 NOx compressor with expander: comp_centr P*90
+3 Cooler condensers: hx_ss P*20 x2
+4 Absorption column: column_ss P*7
+4 Bleaching column: column_ss P*1
+4 NOx abatement reactor: reactor_fix P*0.5
+5 Acid storage tanks: tank_ss VD*8 x2
+5 Loading pumps: pump V*4
+@phosphoric_acid|Phosphoric acid (wet process)|solid_fluid rho=1.6 env=sulfuric_acid staff=150:10/60/10 land=150:120000 build=2 life=25 inv=190@150 util=power,cooling,water,boiler,effluent bop=0.6
+> Rock receiving & grinding|Reaction with sulphuric acid|Gypsum filtration|Concentration|Fluorine scrubbing|Storage & dispatch
+0 Phosphate rock store: warehouse FD*20
+0 Rock ball mill: ball_mill P*3.3
+0 Rock conveyors: conveyor P*3 x2
+0 Rock slurry tank and pumps: vat_wood P*3 x2
+1 Sulphuric acid tanks: tank_cs P*30 x2
+1 Reaction tanks with agitators: vat_wood P*45 x3
+1 Flash cooler: vessel_ss P*2 x2
+1 Slurry circulation pumps: pump P*40 x3
+2 Tilting-pan / belt gypsum filter: filter_belt P*7
+2 Vacuum pumps: vacuum P*60 x2
+2 Filtrate and wash receivers: vessel_ss P*1 x3
+2 Gypsum conveyors: conveyor P*4 x2
+3 Vacuum evaporators: evaporator P*22
+3 Barometric condensers: hx P*10
+3 Evaporator axial circulation pumps: pump P*60 x2
+3 Acid heat exchangers, graphite: hx_ss P*20 x2
+4 Fluorine scrubber: scrubber P*2500
+5 Acid storage tanks: tank_ss VD*8 x3
+5 Phosphogypsum stack area: landfill PD*200
+5 Acid clarifier: clarifier P*12
+5 Acid transfer pumps: pump V*3 x3
+@hcl_synthesis|Hydrochloric acid (hydrogen-chlorine synthesis or by-product absorption)|fluid rho=1.18 env=chlor_alkali staff=30:4/16/4 land=30:9000 build=1 inv=11@30 util=power,cooling,water bop=0.2
+> Gas supply|Combustion|Absorption|Tail-gas scrubbing|Cooling|Storage & dispatch
+0 Chlorine evaporator: reboiler P*3
+0 Gas mixing and flame arrestors: drum P*0.2
+1 Graphite synthesis furnace: reactor_gl P*1.5
+2 Falling-film absorber (graphite): hx_ss P*14
+2 Acid receiver: tank_frp P*2
+3 Tail-gas scrubber: scrubber P*400
+4 Acid coolers: hx_ss P*8
+4 Acid pumps: pump V*3 x2
+5 Acid storage tanks: tank_frp VD*10 x3
+5 Tanker and drum filling: fill_drum P*0.5
+@hf_kiln|Hydrogen fluoride and fluorides (fluorspar and acid kiln)|solid_fluid rho=1 env=sulfuric_acid staff=20:8/40/8 land=20:30000 build=2 inv=55@20 util=power,cooling,water,boiler,effluent bop=0.6
+> Fluorspar drying|Acid mixing|Rotary kiln reaction|Gas washing & condensation|Distillation|Storage & dispatch
+0 Fluorspar store: warehouse FD*20
+0 Fluorspar dryer: dryer_rot P*8
+0 Feed screws: screwconv P*2 x2
+0 Fluorspar silo: silo F*24
+0 Dryer bag filter: bagfilter P*4000
+1 Sulphuric acid / oleum tanks: tank_cs P*40 x2
+1 Pre-reactor kneader: kneader P*0.5
+1 Sulphuric acid preheater: hx_ss P*14
+2 Rotary reaction kiln: kiln_rot P*2.2
+2 Kiln combustion chamber: oil_heater H*0.8
+2 Anhydrite neutraliser and conveyor: screwconv P*4 x2
+3 Gas washing tower: absorber P*3
+3 Condensers: hx_ss P*30 x2
+3 Refrigeration unit: refrig P*150
+3 Crude acid tanks: vessel_ss P*6 x2
+4 HF distillation column: column_ss P*5
+4 Reboiler and coolers: hx_ss P*18 x2
+4 Tail-gas scrubber: scrubber P*900
+4 Hydrogen fluoride pumps: pump P*3 x3
+4 Acid absorption column: absorber P*3
+5 HF storage bullets: bullet VD*10 x2
+5 Anhydrite residue silo: silo P*60
+5 Emergency scrubber: scrubber P*1500
+5 Drum and tanker filling: fill_drum P*0.5
+@chlor_alkali|Brine electrolysis, membrane cells (chlor-alkali)|fluid rho=1.5 env=chlor_alkali staff=100:10/45/8 land=100:60000 build=2 life=25 inv=170@100 util=power,cooling,water,boiler,effluent
+> Salt dissolving|Brine purification|Membrane electrolysis|Chlorine drying & compression|Caustic evaporation|Storage
+0 Salt store: warehouse FD*20
+0 Salt saturators: saturator P*6 x2
+1 Brine clarifier: clarifier P*9
+1 Brine polishing filters: filter_leaf P*5
+1 Brine ion-exchange columns: ionex P*9
+2 Membrane electrolysis cells: cells_ca P*1
+2 Transformers and rectifiers: rectifier P*2400
+3 Chlorine cooler: hx_ss P*10
+3 Chlorine drying tower: absorber P*2
+3 Chlorine compressor and liquefier: comp_centr P*45
+3 Hydrogen compressor: comp_screw P*20
+4 Caustic evaporator: evaporator P*14
+5 Caustic storage tanks: tank_cs VD*10 x2
+5 Chlorine storage bullets: bullet P*20 x3
+5 Loading pumps: pump V*4 x2
+@electrochem_salt|Electrochemical salts (chlorate, hypochlorite, permanganate)|fluid rho=1.3 solid=1 bulk=1.2 env=chlor_alkali staff=20:6/28/6 land=20:16000 build=2 inv=32@20 util=power,cooling,water,boiler lines=1 bop=0.1
+> Brine preparation|Purification|Electrolysis|Crystallisation|Centrifuging & drying|Packing
+0 Salt store: warehouse FD*15
+0 Dissolving tank: saturator P*5
+1 Brine filters: filter_leaf P*6
+1 Ion-exchange columns: ionex P*5
+2 Electrolysis cells: cells_ca P*1.2
+2 Transformer and rectifier: rectifier P*5000
+3 Reaction and holding tanks: vat_wood P*25 x2
+3 Crystalliser: crystalliser P*1.1
+4 Centrifuge: centrifuge P*1.1
+4 Fluid-bed dryer: dryer_fb P*40
+5 Product silo: silo SD*3
+5 Bagging line: bagging P*1.5
+@hydrogen_peroxide|Hydrogen peroxide (anthraquinone process)|fluid rho=1.2 env=hydrogen_peroxide staff=50:10/36/8 land=50:35000 build=2 inv=95@50 util=power,cooling,water,nitrogen,effluent bop=0.55
+> Hydrogen supply|Hydrogenation|Oxidation|Extraction|Concentration|Storage
+0 Hydrogen compressor: comp_recip P*60
+0 Hydrogen buffer vessels: bullet P*4
+0 Hydrogen purification: reactor_fix P*0.4 x2
+1 Hydrogenator, palladium catalyst: reactor_fix P*3
+1 Catalyst polishing filters: filter_cart P*12
+1 Hydrogenator feed heat exchangers: hx_ss P*25 x2
+1 Hydrogenation separator: drum P*2
+2 Air compressor: comp_centr P*140
+2 Oxidation column: column_ss P*8
+2 Activated-carbon solvent recovery: carbon_bed P*3500
+2 Second oxidation column: column_ss P*8
+2 Air filters and coolers: hx P*20 x2
+2 Oxidised solution coalescer: vessel_ss P*2 x2
+3 Extraction column: extractor P*7
+3 Working-solution coolers: hx_ss P*30 x2
+3 Working-solution tanks: tank_ss P*25 x2
+3 Working-solution purifying beds: reactor_fix P*2 x2
+3 Working-solution circulation pumps: pump P*60 x3
+3 Working-solution dryer column: column_ss P*3
+4 Concentration evaporator and column: column_ss P*5
+4 Reboiler and condensers: hx_ss P*25 x2
+4 Vacuum system: vacuum P*50 x2
+4 Purification evaporator: evaporator P*20
+5 Peroxide storage tanks, passivated: tank_ss VD*8 x2
+5 Drum and tanker filling: fill_drum P*0.4
+5 Crude product tank: tank_ss VD*2
+@liq_rxn_distill|Liquid-phase reaction and distillation (esters, ethers, alcohols, glycols)|fluid rho=.9 env=refining_distillation staff=50:9/36/8 land=50:35000 build=2 inv=48@50 util=power,cooling,boiler,flare,nitrogen,effluent bop=0.45
+> Feed storage|Reaction|Catalyst & light-ends removal|Product distillation|Recovery & recycle|Storage & dispatch
+0 Feed storage tanks: tank_float VD*10 x2
+0 Feed pumps: pump V*1.5 x2
+0 Feed preheater: hx P*8
+1 Catalytic reactors in series: reactor_ss V*2 x2
+1 Reactor cooler: hx P*12
+1 Catalyst preparation tank: vessel_ss V*0.2
+2 Flash drum: drum V*0.25
+2 Light-ends column: column P*2.5
+2 Catalyst removal filter: filter_cart P*8
+3 Product column: column P*4.5
+3 Reboilers: reboiler P*15 x2
+3 Condensers: hx P*20 x2
+3 Reflux drum and pumps: drum V*0.2
+3 Column pumps: pump V*3 x4
+3 Heavies column: column P*1.5
+4 Solvent / excess reactant recovery column: column P*2.5
+4 Vacuum system: vacuum P*20
+4 Recovery column condensers: hx P*15 x2
+4 Vent scrubber: scrubber P*200
+5 Product storage tanks: tank_float VD*12 x2
+5 Loading pumps: pump V*4
+5 Product check tanks: tank_cs VD*1 x2
+@gas_ox|Gas-phase catalytic oxidation (formaldehyde, anhydrides, acids, oxides)|fluid rho=1.1 env=syngas_methanol staff=50:9/36/8 land=50:35000 build=2 inv=75@50 util=power,cooling,water,flare,effluent bop=0.15
+> Feed evaporation|Air compression & mixing|Catalytic oxidation|Absorption / condensation|Purification|Storage & dispatch
+0 Feed storage tanks: tank_float VD*10 x2
+0 Feed vaporiser: reboiler P*8
+1 Process air compressor: comp_centr P*160
+1 Gas preheater: hx P*15
+2 Multitubular catalytic reactor: reactor_mt P*6
+2 Steam drum and heat recovery: boiler_wh P*2200
+3 Gas cooler / switch condensers: hx_ss P*35 x2
+3 Absorption column: column_ss P*7
+4 Dehydration / light-ends column: column_ss P*3
+4 Product column: column_ss P*4
+4 Reboilers and condensers: hx_ss P*20 x2
+4 Off-gas thermal oxidiser: oxidiser P*4000
+5 Product storage tanks: tank_ss VD*8 x2
+5 Loading pumps: pump V*4
+@gas_cat_distill|Gas-phase catalytic conversion and distillation (alkylation, dehydrogenation)|fluid rho=.88 env=refining_distillation staff=200:15/60/12 land=200:90000 build=3 life=25 inv=230@200 util=power,cooling,boiler,flare,nitrogen,effluent bop=0.6
+> Feed storage & drying|Feed heating|Catalytic reaction|Cooling & separation|Fractionation|Storage & dispatch
+0 Feed storage tanks: tank_float VD*8 x2
+0 Feed pressurised storage: sphere P*20
+0 Feed treater vessels: reactor_fix P*0.4 x2
+0 Feed pumps: pump V*3 x3
+1 Feed heater: fired_heater P*650
+1 Feed / effluent exchanger: hx P*35 x2
+1 Interheaters: fired_heater P*350
+2 Catalytic reactors: reactor_fix P*1.5 x2
+2 Recycle gas compressor: comp_centr P*110
+2 Reactor steam generator: boiler_wh P*250
+2 Catalyst regeneration unit: reactor_fix P*0.5
+3 Effluent coolers: hx_air P*45
+3 Three-phase separator: drum V*0.5
+3 Recycle gas knock-out drums: drum V*0.4 x2
+3 Trim coolers: hx P*30 x2
+4 Recycle column: column P*3.5
+4 Product column: column P*4.5
+4 Heavies column: column P*1.8
+4 Reboilers: reboiler P*22 x3
+4 Condensers: hx P*25 x3
+4 Column reflux drums: drum V*0.3 x3
+4 Reflux and bottoms pumps: pump V*3 x6
+4 Clay treaters: reactor_fix P*0.4 x2
+5 Product storage tanks: tank_float VD*12 x3
+5 Loading pumps: pump V*4 x2
+5 Day check tanks: tank_cs VD*1 x3
+@steam_cracker|Steam cracking to olefins|fluid rho=.6 env=refining_distillation staff=1000:60/220/40 land=1000:600000 build=4 life=25 inv=1900@1000 util=power,cooling,boiler,flare,nitrogen,effluent
+> Feed preparation|Cracking furnaces|Quench & heat recovery|Cracked-gas compression|Cold separation|Storage & export
+0 Feed storage spheres: sphere P*40 x2
+0 Feed vaporiser and superheater: hx P*15
+1 Cracking furnaces: cracker P*4200 x4
+2 Transfer-line exchangers and steam drums: boiler_wh P*1800
+2 Quench tower: column P*8
+3 Cracked-gas compressor: comp_centr P*330
+3 Caustic wash tower: column_hp P*2
+3 Molecular-sieve dryers: reactor_fix P*0.8 x2
+4 Cold box: coldbox P*1.2
+4 Demethaniser and deethaniser: column_hp P*7 x2
+4 Ethylene and propylene splitters: column_hp P*14 x2
+4 Refrigeration compressors: comp_centr P*220 x2
+4 Acetylene converters: reactor_fix P*0.4 x2
+5 Refrigerated product tank: refrig_tank VD*8
+5 Product spheres: sphere P*30 x2
+@aromatics|Aromatics extraction and fractionation|fluid rho=.87 env=refining_distillation staff=300:20/80/15 land=300:120000 build=3 life=25 inv=260@300 util=power,cooling,boiler,flare,nitrogen,effluent bop=0.45
+> Feed storage|Reforming / hydrotreating|Extraction|Fractionation|Isomerisation & finishing|Storage & dispatch
+0 Naphtha tanks: tank_float VD*12 x3
+1 Charge heater: fired_heater P*700
+1 Catalytic reactors: reactor_fix P*1 x3
+1 Recycle hydrogen compressor: comp_centr P*70
+2 Extractor: extractor P*6
+2 Extractive distillation column: column P*4
+2 Solvent recovery column: column P*3
+3 Benzene column: column P*4
+3 Toluene column: column P*4
+3 Xylene column: column P*6
+3 Reboilers: reboiler P*25 x4
+3 Condensers: hx_air P*45 x3
+4 Clay treaters: reactor_fix P*0.6 x2
+5 Product tanks: tank_float VD*12 x3
+5 Loading pumps: pump V*4 x2
+@chlorination|Chlorination of organics and product separation|fluid rho=1.2 env=chlor_alkali staff=100:14/56/10 land=100:60000 build=2 inv=75@100 util=power,cooling,water,boiler,flare,effluent bop=0.55
+> Feed storage|Chlorination|Quench & washing|Distillation|Cracking / recycle|Storage & dispatch
+0 Hydrocarbon feed storage: sphere P*30
+0 Chlorine vaporiser: reboiler P*5
+1 Chlorination reactors: reactor_fix V*1.2*1.5 x2
+1 Reactor heat exchangers: hx_ss P*22 x2
+1 Catalyst and additive tanks: vessel_ss P*0.2 x2
+2 Quench column: column_ss P*3
+2 Caustic wash column: column P*2
+2 Dryer vessels: drum P*0.4 x2
+2 Water scrubber for hydrogen chloride: absorber P*3
+2 Refrigeration unit: refrig P*60
+3 Light-ends column: column P*3
+3 Product column: column P*5
+3 Reboilers and condensers: hx P*20 x4
+3 Reflux drums: drum P*0.5 x3
+3 Column pumps: pump V*3 x6
+3 Heavies stripper: column P*1.5
+4 Cracking furnace: cracker P*600
+4 Acid-gas scrubber: scrubber P*900
+4 Vent thermal oxidiser: oxidiser P*800
+4 Furnace quench exchangers: hx_ss P*15 x2
+4 Recycle compressor: comp_recip P*20
+4 Hydrogen chloride column: column_ss P*3
+5 Product storage tanks: tank_float VD*12 x2
+5 HCl storage: tank_frp P*8 x2
+5 Loading pumps: pump V*4 x2
+@batch_chem|Multipurpose batch synthesis (fine chemicals, dyes, additives)|solid_fluid rho=1 bulk=.6 solid=1 env=liquid_blending staff=3:8/40/8 land=3:14000 build=2 inv=22@3 util=power,cooling,boiler,chiller,nitrogen,effluent
+> Raw material storage|Reaction|Work-up & crystallisation|Filtration|Drying & milling|Packing
+0 Solvent storage tanks: tank_ss P*200 x3
+0 Drum and bag store: warehouse FD*30
+1 Glass-lined reactors: reactor_gl P*45 x3
+1 Stainless reactors: reactor_ss P*30 x2
+1 Reactor condensers: hx_ss P*30 x3
+2 Crystallisers: crystalliser_b P*30 x2
+2 Solvent recovery column: column_ss P*8
+3 Centrifuges: centrifuge P*2 x2
+3 Mother-liquor tanks: tank_day P*20 x2
+4 Vacuum dryers: dryer_vac P*500 x2
+4 Mill and sifter: mill_pin P*1.2
+4 Vent scrubber: scrubber =4000
+5 Drum and bag filling: fill_drum P*1.5
+@inorg_precip|Inorganic salts by reaction, precipitation and drying|solid_fluid rho=1.1 bulk=.9 solid=1 env=fertilizer_granulation staff=20:6/30/6 land=20:16000 build=2 inv=20@20 util=power,cooling,water,boiler,effluent bop=0.1
+> Raw material storage|Dissolving & reaction|Precipitation & ageing|Filtration & washing|Drying & milling|Packing
+0 Raw material warehouse: warehouse FD*20
+0 Acid / alkali storage tanks: tank_frp P*30 x2
+0 Solids feeding system: doser F*1
+1 Dissolving tank: saturator P*8
+1 Reaction vessels: reactor_ss P*8 x2
+2 Precipitation and ageing tanks: vat_wood P*25 x3
+3 Filter press: filterpress P*22 x2
+3 Wash-water and liquor pumps: pump P*12 x3
+4 Flash dryer: dryer_flash P*550
+4 Product mill and classifier: air_class P*1.1
+4 Bag filter: bagfilter P*6000
+5 Product silos: silo SD*4 x2
+5 Bagging line: bagging P*1.2
+@crystal_salt|Salts by evaporation and crystallisation|solid_fluid rho=1.2 bulk=.9 solid=1 env=ammonium_sulphate staff=50:6/30/6 land=50:22000 build=2 inv=25@50 util=power,cooling,water,boiler bop=0.2
+> Feed receiving|Dissolving / neutralisation|Purification|Crystallisation|Centrifuging & drying|Screening & packing
+0 Raw material store: warehouse FD*15
+0 Liquid feed tanks: tank_cs P*30 x2
+1 Neutraliser / dissolver: reactor_ss P*1.5
+2 Clarifying filter: filter_leaf P*6
+3 Evaporator: evaporator P*20
+3 Crystalliser: crystalliser P*1.1
+3 Vapour condenser: hx P*15
+3 Vacuum pump: vacuum P*20
+4 Centrifuges: centrifuge P*1.1
+4 Rotary dryer: dryer_rot P*6
+4 Dust scrubber: scrubber P*2500
+5 Product screens: screen P*0.4
+5 Product warehouse: warehouse SD*20
+5 Bagging line: bagging P*1.2
+@solar_salt|Salt and brine chemicals from solar ponds|solid_fluid rho=1.2 bulk=1.1 solid=1 env=minerals staff=200:5/40/6 land=200:4000000 build=2 inv=28@200 hours=16 util=power,water lines=1 bop=0.2
+> Brine intake|Evaporation ponds|Harvesting|Washing|Drying & refining|Storage & packing
+0 Seawater / brine intake: intake P*30
+0 Brine pumps: pump P*45 x3
+1 Concentration and crystalliser ponds: pond_salt PD*4500
+2 Harvest conveyors: conveyor P*1.5 x2
+3 Salt washer: washer P*1.2
+3 Centrifuges: centrifuge P*1.05
+4 Rotary / fluid-bed dryer: dryer_fb P*35
+4 Crusher and screens: screen P*0.4
+5 Covered stockpile: stockpile SD*30
+5 Bagging line: bagging P*0.8
+@calcine_pigment|Calcined oxides and pigments (roasting, milling)|solid bulk=1 solid=1 env=lime_calcination staff=20:6/34/6 land=20:18000 build=2 inv=24@20 util=power,cooling,air bop=0.4
+> Raw material receiving|Mixing & feeding|Calcination|Cooling & washing|Milling & classifying|Packing
+0 Raw material silos: silo FD*8 x3
+0 Feed elevator: elevator F*1.1
+1 Weighing and mixing: mix_paddle F*1.1
+2 Rotary calciner: kiln_rot P*1.3
+2 Off-gas cyclone and bag filter: bagfilter P*9000
+2 Off-gas scrubber: scrubber P*5000
+3 Rotary cooler: cooler P*1.1
+4 Micronising mill: mill_vrm P*1.1
+4 Air classifier: air_class P*1.1
+5 Product silos: silo SD*4 x2
+5 Bagging line: bagging P*1.2
+@carbothermic|Carbon black and reduction furnace products|solid_fluid rho=1 bulk=.4 solid=1 env=syngas_methanol staff=50:10/50/8 land=50:40000 build=2 inv=80@50 util=power,cooling,water lines=1 bop=0.15
+> Feedstock storage|Furnace reaction|Quench & heat recovery|Bag filtration|Pelletising & drying|Storage & packing
+0 Feedstock oil tanks: tank_cs FD*15 x2
+0 Feed pumps and preheater: hx P*6
+1 Furnace reactors: smelter P*1.4
+1 Combustion air blower: blower P*60
+2 Waste-heat boiler: boiler_wh P*2500
+3 Process bag filters: bagfilter P*16000
+4 Wet pelletiser: drum_gran P*1.6
+4 Rotary dryer: dryer_rot P*28
+4 Tail-gas combustor: oxidiser P*6000
+5 Product silos: silo SD*4 x3
+5 Bagging line: bagging P*1.2
+@activated_carbon|Carbonisation and steam activation|solid bulk=.45 solid=1 env=lime_calcination staff=5:4/26/4 land=5:12000 build=1 inv=12@5 util=power,water,boiler
+> Raw material receiving|Crushing & drying|Carbonisation|Activation|Washing & sizing|Packing
+0 Raw material stockpile: stockpile FD*20
+1 Crusher: hammer F*1.2
+1 Rotary dryer: dryer_rot P*30
+2 Carbonisation kiln: kiln_rot P*2.2
+2 Volatiles afterburner: oxidiser P*9000
+3 Steam activation kiln: kiln_rot P*1.6
+3 Waste-heat boiler: boiler_wh P*1800
+4 Acid wash tank: vat_wood P*10
+4 Product dryer: dryer_fb P*600
+4 Screens: screen P*2
+5 Product silos: silo SD*5
+5 Bagging line: bagging P*1.5
+@soda_ash|Soda ash (ammonia-soda process)|solid_fluid rho=1.1 bulk=.6 solid=1 env=lime_calcination staff=300:20/140/20 land=300:300000 build=3 life=25 inv=290@300 util=power,cooling,water,boiler,effluent bop=0.35
+> Brine & limestone preparation|Lime burning|Ammoniation|Carbonation|Filtration & ammonia recovery|Calcination & storage
+0 Brine purification clarifiers: clarifier P*9 x2
+0 Limestone stockpile: stockpile FD*10
+1 Lime shaft kilns: kiln_shaft P*0.75
+1 Lime slaker: vat_wood P*2
+2 Ammonia absorber: column P*5
+3 CO₂ compressors: comp_centr P*110 x2
+3 Carbonation towers: column P*9 x3
+4 Rotary vacuum filters: filter_rvd P*3 x2
+4 Ammonia distillation column: column P*7 x2
+5 Bicarbonate calciners: dryer_rot P*18 x2
+5 Soda-ash cooler: cooler P*1.05
+5 Product silos: silo SD*6 x3
+5 Bagging and bulk loading: bagging P*0.6
+@silicate|Sodium silicate and silica chemicals|solid_fluid rho=1.4 env=glass staff=40:5/24/6 land=40:16000 build=2 inv=17@40 util=power,water,boiler lines=1 bop=0.25
+> Batch preparation|Melting furnace|Dissolving|Filtration|Adjustment & drying|Storage & packing
+0 Sand and soda-ash silos: silo FD*6 x2
+0 Batch weighing and mixing: doser F*1.1
+1 Silicate melting furnace: furnace_glass P*0.42
+2 Pressure dissolver: autoclave_r V*1
+2 Steam boiler (waste heat): boiler_wh P*400
+3 Pressure leaf filter: filter_leaf P*4
+4 Adjustment tanks: tank_cs V*12 x2
+5 Storage tanks: tank_cs VD*7 x3
+5 Drum and tanker filling: fill_drum P*0.6
+@sulfonation|Sulphonation with SO₃ (surfactant actives)|fluid rho=1.03 env=sulfuric_acid staff=30:6/26/6 land=30:15000 build=2 inv=20@30 util=power,cooling,water,effluent lines=1 bop=0.4
+> Raw material storage|SO₃ generation|Film sulphonation|Ageing & neutralisation|Off-gas treatment|Storage & filling
+0 Organic feed tanks: tank_ss VD*10 x2
+0 Sulphur melter: tank_day P*0.4
+1 Air dryer and blower: blower P*45
+1 Sulphur burner: fired_heater P*400
+1 SO₂/SO₃ converter: reactor_fix P*0.9
+2 Falling-film sulphonation reactor: reactor_mt P*1
+3 Ageing vessel: reactor_ss V*0.4
+3 Neutralisation loop: reactor_ss V*0.4
+4 Electrostatic mist filter: esp =17000
+4 SO₂ scrubber: scrubber P*2200
+5 Product tanks: tank_ss VD*7 x3
+5 Drum filling: fill_drum P*0.8
+@detergent_powder|Detergent powder (spray tower)|solid_fluid rho=1.1 bulk=.45 solid=1 env=fertilizer_granulation staff=40:8/50/14 land=40:22000 build=2 inv=25@40 pct=.04 logi=8 util=power,air,oilheat,effluent
+> Raw material storage|Slurry making|Spray drying|Cooling & screening|Post-dosing & perfuming|Packing
+0 Liquid raw material tanks: tank_ss P*40 x3
+0 Powder silos: silo FD*3 x4
+1 Crutcher (slurry mixer): reactor_ss P*0.8 x2
+1 High-pressure slurry pumps: pump_hp P*6 x2
+2 Spray-drying tower: spray_tower P*110
+2 Hot-air furnace: fired_heater P*450
+2 Bag filter: bagfilter P*7000
+3 Air-lift and sifter: sifter P*1.05
+4 Post-dosing and mixing drum: drum_gran P*1.05
+4 Base powder silos: silo SD*1
+5 Sachet, pouch and carton lines: fill_pouch P*1 x4
+5 Case packer and palletiser: packer P*1
+@soap_bar|Soap making and finishing|solid_fluid rho=1 bulk=.7 solid=1 env=biodiesel staff=15:6/34/8 land=15:12000 build=1 inv=12@15 pct=.04 logi=8 util=power,boiler,cooling,effluent lines=1
+> Oil storage|Saponification|Vacuum drying|Mixing & milling|Plodding & stamping|Wrapping & packing
+0 Oils and fats tanks: tank_ss P*120 x3
+0 Caustic tank: tank_cs P*20
+1 Continuous saponification reactor: reactor_ss P*1
+1 Soap-lye separator: centrifuge P*0.9
+2 Vacuum spray dryer: evap_wiped P*3
+3 Amalgamator (additives mixer): ribbon P*1.4 
+3 Refining roll mill: roll_press P*1
+4 Plodder: extr_comp P*1
+4 Bar cutter and stamper: assembly_med P*0.12 
+5 Wrapping machines: fill_pouch P*1 x3
+5 Case packer: packer P*1
+@acetylene|Acetylene from calcium carbide, cylinder filling|solid_fluid rho=1 env=hydrogen staff=1:3/12/4 land=1:6000 build=1 inv=3.5@1 hours=16 util=power,water bop=0.25
+> Carbide storage|Gas generation|Purification & drying|Compression|Cylinder filling|Dispatch
+0 Carbide drum store: warehouse FD*30
+1 Acetylene generator: reactor P*8
+1 Gas holder: gas_holder P*600
+2 Purifier and dryer vessels: drum P*4 x3
+3 Acetylene compressor: comp_screw P*120
+4 Cylinder filling racks: fill_cyl P*1
+4 Acetone dosing: tank_day P*3
+5 Cylinder store: warehouse PD*15
+1 Lime-sludge settling pit: aer_basin P*200
+@absorb_solution|Gas absorption into solution|fluid rho=.95 env=liquid_blending staff=20:3/14/4 land=20:7000 build=1 inv=4@20 util=power,cooling,water lines=1
+> Gas receiving & storage|Vaporising|Absorption with cooling|Strength adjustment|Vent scrubbing|Storage & filling
+0 Pressurised raw-material storage: bullet P*20 x2
+0 Demineralised water unit: ro_pack P*0.9
+1 Vaporiser: reboiler P*3
+2 Absorption column: column_ss P*1
+2 Circulation coolers: hx_ss P*12
+2 Circulation pumps: pump V*8 x2
+3 Mixing tank: tank_day V*2
+4 Vent scrubber: scrubber P*500
+5 Solution storage tanks: tank_ss VD*8 x2
+5 Drum and tanker filling: fill_drum P*0.5
+@bromine|Bromine from brine (steaming-out process)|fluid rho=3.1 env=chlor_alkali staff=10:8/32/7 land=10:30000 build=2 inv=30@10 util=power,cooling,water,boiler,effluent bop=0.5
+> Brine intake & preheating|Acidification & chlorination|Steam stripping|Condensing & phase separation|Bromine distillation & drying|Storage & drumming
+0 Brine feed pumps: pump P*420 x2
+0 Brine preheater, titanium plates: hx_plate P*420 x2
+1 Acid dosing tank: tank_frp P*20
+1 Chlorine drums and evaporator: bullet P*25
+2 Bromine stripping tower, glass-lined: column_ss P*40
+3 Bromine condensers: hx_ss P*60 x2
+3 Bromine / water separator: settler P*2
+4 Bromine purification column: column_ss P*4
+4 Sulphuric acid drying tower: absorber P*3
+5 Bromine storage tanks, lead-lined: bullet VD*8 x2
+5 Drum and ISO-tank filling: fill_drum P*1.2
+5 Vent-gas scrubber: scrubber P*2500
+@salt_refine|Salt refining, iodising and packing|solid bulk=1.1 solid=1 env=minerals staff=50:4/34/7 land=50:14000 build=1 inv=9@50 util=power,water,air lines=1
+> Raw salt store|Washing & grinding|Centrifuging|Drying & cooling|Iodising & screening|Packing
+0 Raw salt stockpile: stockpile FD*20
+0 Feed conveyor: conveyor F*1.4
+1 Salt washing screw classifier: washer F*1
+1 Wet grinding mill: hammer F*1
+2 Brine clarifier: clarifier P*4
+2 Pusher centrifuge: centrifuge P*1.05
+3 Fluid-bed dryer / cooler: dryer_fb P*40
+3 Cyclone and bag filter: bagfilter P*1500
+4 Iodate and anti-caking dosing: doser P*1
+4 Vibrating screens: screen P*0.6
+4 Bucket elevator: elevator P*1.2
+5 Refined salt silo: silo SD*2
+5 Pouch and carton packing machines: fill_pouch P*0.5
+5 Bagging and palletising line: bagging P*0.6
+5 Finished-goods warehouse: warehouse SD*15
+@sw_magnesia|Seawater magnesia (dolomite and sea water)|solid_fluid rho=1.2 bulk=1.1 solid=1 env=lime_calcination staff=40:10/60/10 land=40:60000 build=2 inv=65@40 util=power,cooling,water,air bop=0.3
+> Dolomite store & sea-water intake|Dolomite calcining|Reaction with sea water|Settling & washing|Filtration|Calcining & bagging
+0 Dolomite silos: silo FD*3 x3
+0 Sea-water intake: intake P*300
+0 Sea-water pumps: pump P*150 x3
+1 Dolomite rotary kiln: kiln_rot P*1.7
+1 Kiln bag filter: bagfilter P*9000
+2 Slaker and reaction tanks: vat_wood P*25 x3
+3 Magnesium hydroxide thickeners: clarifier P*110 x4
+3 Washing thickener: clarifier P*90 x2
+4 Vacuum drum filters: filter_rvd P*14 x2
+5 Magnesia rotary kiln: kiln_rot P*1.1
+5 Clinker cooler: cooler P*1.05
+5 Product mill: hammer P*1
+5 Product silos: silo SD*4 x2
+5 Bagging line: bagging P*1
+@mannheim|Mannheim furnace (sulphate salts and hydrochloric acid)|solid_fluid bulk=1.2 solid=1 env=sulfuric_acid staff=50:7/45/8 land=50:22000 build=2 inv=26@50 util=power,cooling,water,boiler bop=0.4
+> Salt & acid store|Mannheim furnace reaction|Cooling & neutralising|Hydrochloric acid absorption|Crushing & screening|Storage & packing
+0 Salt silo: silo FD*5 x2
+0 Sulphuric acid tanks: tank_cs P*30 x2
+0 Weigh feeders: screwconv F*1.4 x2
+1 Mannheim muffle furnaces: mannheim_f P*0.5 x2
+2 Cooling drums: cooler P*0.6 x2
+2 Neutralising mixer: mix_paddle P*1.05
+3 Graphite gas coolers: hx_ss P*8 x2
+3 Falling-film HCl absorbers: absorber P*2.5 x2
+3 Hydrochloric acid tanks: tank_frp P*45 x3
+3 Tail-gas scrubber: scrubber P*900
+4 Hammer mill: hammer P*1.05
+4 Vibrating screen: screen P*0.6
+4 Bucket elevator: elevator P*1.2
+5 Product silos: silo SD*4 x2
+5 Bagging line: bagging P*1.1
