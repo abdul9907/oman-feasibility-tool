@@ -144,6 +144,14 @@ architecture and assigned to parts P2-P7.
 | R12.4 | Nama electricity tariffs, seasonal or annual average by capacity and consumption | OPWP 2026 bulk supply tariff by month and time band (MIS, DPS), weighted over the plant's operating hours; CRT from the user or labelled estimate | `ofa/data/electricity.py`, `ofa/data/apply.py` | `tests/test_electricity.py` |
 | R12.5 | Theme and interface after the author's reference image | Teal and sand theme, sidebar brand and fort artwork, hero homepage with projects, core tools, learn & explore and feature strip; Guides & help page | `.streamlit/config.toml`, `ofa/ui/theme.py`, `pages/00_Welcome.py`, `pages/15_Guides_and_Help.py` | browser check, page smoke tests |
 
+### Professor's changes of December 2026
+| Requirement | Where |
+|---|---|
+| LPG with tariffs as an alternative to natural gas | `ofa/data/lpg.py`, pages *Fuel: gas or LPG*, Quick Start, Setup Wizard; METHODOLOGY 4a-bis |
+| Report in more formats than PDF | `ofa/reporting/excel_export.py`, `ofa/reporting/pptx_report.py`, page *Report & export* |
+| Typed products must not give misleading results | `ofa/analysis/evidence.py`, `ofa/research/`, page *Evidence & price search*; METHODOLOGY 4c |
+| Stronger environmental assessment | `ofa/environment/`, page *Environmental assessment*, section in all three reports |
+
 ## Final delivery check (4 December 2026)
 | Guideline item | Delivered in |
 |---|---|

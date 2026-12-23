@@ -18,7 +18,7 @@ The repository is public, so no GitHub access settings are needed.
    test suite and the Windows build use). Optional: under *Secrets* add `ANTHROPIC_API_KEY = "sk-ant-..."`
    for the Claude chat; without it the AI features run offline.
 3. Deploy (first build takes a few minutes). Under *Share*, check the app is **public** so anyone with the link can open it without signing in.
-4. Send the `https://<name>.streamlit.app` link.
+4. Send the link. The live app is https://oman-feasibility-tool.streamlit.app/
 
 Notes: `requirements.txt` (runtime packages only, no OCR) is read by the platform; no `packages.txt` is needed. The Oman database is rebuilt from `ofa/data/seed/oman_parameters.json` on every start, so the
 published data can never be lost; projects saved on the hosted app are not permanent and are visible to

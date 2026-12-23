@@ -40,9 +40,25 @@ def _basis(tag: str | None, reg: Registry) -> tuple[str, str, str, str]:
         from ofa.data.estimates import gas_estimate
         g = gas_estimate()
         return (g["basis"], "Gulf News / Reuters (2012, 2014)", "2026-12-13", g["url"])
+    if tag == "estimate:lpg_filler_2017":
+        return ("Dated 2017 price to cylinder-filling companies, not an industrial tariff (low case)",
+                "Ministry of Oil and Gas, via Al Watan", "2026-12-23", "https://alwatan.om/details/190851")
+    if tag == "estimate:lpg_aramco_cp":
+        from ofa.data.lpg import CP_URL
+        return ("Estimate: Gulf export reference price (50/50 propane and butane). Oman publishes no industrial LPG "
+                "tariff. Replace with a supplier's quotation", "Saudi Aramco contract price, December 2026",
+                "2026-12-23", CP_URL)
     if tag.startswith("estimate:crt"):
         return ("Estimate: OPWP 2026 bulk supply tariff for your operating hours (published) + your network and "
                 "supply charge", "OPWP Bulk Supply Tariff 2026", "2026-12-07", "https://omanpwp.om/public/BST/MISen.html")
+    if tag.startswith("trade:"):
+        _, code, flow, country, year, date = (tag.split(":") + [""] * 6)[:6]
+        return (f"Trade statistics: average {'import' if flow == 'M' else 'export'} value of {country} in {year}, HS {code}. "
+                "Mixed grades, not a quotation", "UN Comtrade", date,
+                f"https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows={flow}&CommodityCodes={code}&Partners=0"
+                f"&Reporters=all&period={year}")
+    if tag.startswith("ai_draft_approved:"):
+        return "AI-drafted, approved by the user: " + tag.split(":", 1)[1], "", "", ""
     if tag.startswith("correlation:"):
         from ofa.costing.correlations import CORRELATIONS
         c = CORRELATIONS.get(tag.split(":", 1)[1])
@@ -75,7 +91,7 @@ def register(p: Project, reg: Registry) -> pd.DataFrame:
     if "USD" in p.fx_rates:
         add("Exchange rate", p.fx_rates["USD"], "OMR per USD", "fx_rates.USD")
     for i, m in enumerate(p.opex.materials):
-        if m.category in ("Electricity", "Water", "Natural gas") or i < 3:
+        if m.category in ("Electricity", "Water", "Natural gas", "LPG") or i < 3:
             add(f"{m.name} price", m.price, f"OMR/{m.unit}", f"opex.materials[{i}].price")
     if p.opex.land_area_m2:
         add("Land rent", p.opex.land_rent_omr_m2_yr, "OMR/m²/yr", "opex.land_rent_omr_m2_yr")

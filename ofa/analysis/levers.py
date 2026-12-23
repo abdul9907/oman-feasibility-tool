@@ -13,6 +13,7 @@ LEVERS = {
     "raw_material_price": "Raw material prices",
     "electricity_price": "Electricity tariff",
     "gas_price": "Natural gas price",
+    "lpg_price": "LPG price",
     "water_price": "Water tariff",
     "utilization": "Capacity utilization (capped at 100 %)",
     "labour_cost": "Salaries",
@@ -20,6 +21,19 @@ LEVERS = {
     "interest_rate": "Loan interest rate",
     "discount_rate": "Project discount rate",
 }
+
+
+def with_fuels(p: Project, levers: list[str]) -> list[str]:
+    """Lever list for this project: the LPG price is tested only when the plant burns LPG, and takes the gas
+    price's place when no natural gas is used."""
+    cats = {m.category for m in p.opex.materials}
+    out = []
+    for k in levers:
+        if k == "gas_price" and "LPG" in cats:
+            out += (["gas_price"] if "Natural gas" in cats else []) + ["lpg_price"]
+        else:
+            out.append(k)
+    return out
 
 
 def _scale_materials(p: Project, category: str, f: float) -> None:
@@ -59,6 +73,8 @@ def apply_lever(project: Project, lever: str, change: float) -> Project:
         _scale_materials(p, "Electricity", f)
     elif lever == "gas_price":
         _scale_materials(p, "Natural gas", f)
+    elif lever == "lpg_price":
+        _scale_materials(p, "LPG", f)
     elif lever == "water_price":
         _scale_materials(p, "Water", f)
     elif lever == "utilization":

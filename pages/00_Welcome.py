@@ -141,7 +141,7 @@ with c1, st.container(key="card_projects"):
             st.switch_page(target)
 
     a, b = st.columns([3.2, 1], vertical_alignment="center")
-    a.markdown('<div class="proj-name">New assessment</div><div class="proj-sub">Four questions, the AI drafts the '
+    a.markdown('<div class="proj-name">New assessment</div><div class="proj-sub">Five questions, the AI drafts the '
                'rest for you to approve</div>', unsafe_allow_html=True)
     if b.button("", icon=":material/add:", key="new_from_card", help="Start a new assessment"):
         _start_new()
@@ -196,7 +196,8 @@ with st.expander("How the assessment works, and the design principles behind it"
    ROI, payback periods, break-even capacity and full end-of-year cash flows.
 5. **Stress-test it.** Scenarios, sensitivity and tornado charts, location comparison, feasibility gap and
    make-vs-trade.
-6. **Report.** Download a preliminary feasibility report (PDF) and the full calculation workbook (Excel).
+6. **Report.** Download a preliminary feasibility report (PDF), a slide deck (PowerPoint) and the full
+   calculation workbook (Excel).
             """)
     with right:
         for line in [

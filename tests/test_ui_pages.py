@@ -25,8 +25,8 @@ def test_report_page_generates_files():
     at.run()
     at.button[0].click().run()
     assert not at.exception, [e.message for e in at.exception]
-    pdf, xlsx = at.session_state["report_files"]
-    assert pdf[:5] == b"%PDF-" and xlsx[:2] == b"PK"
+    pdf, xlsx, pptx = at.session_state["report_files"]
+    assert pdf[:5] == b"%PDF-" and xlsx[:2] == b"PK" and pptx[:2] == b"PK"
 
 
 def test_equipment_page_writes_costed_list_to_the_project():

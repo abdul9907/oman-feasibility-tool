@@ -1,4 +1,4 @@
-"""Quick start: four questions, then the AI drafts the full set of inputs for one-step approval."""
+"""Quick start: five questions, then the AI drafts the full set of inputs for one-step approval."""
 import pandas as pd
 import streamlit as st
 
@@ -7,15 +7,17 @@ from ofa import freshness
 freshness.refresh_if_changed()   # never run a new page with modules from before an update
 
 from ofa.ai.assistant import configured_key
-from ofa.ai.drafter import CLAUDE_DRAFT, apply_review, claude_template, draft_project
+from ofa.ai.drafter import CLAUDE_DRAFT, WEB_DRAFT, apply_review, draft_project
 from ofa.data.guidance import how_to_obtain
 from ofa.defaults import INDUSTRIES
 from ofa.knowledge.processes import PLACEHOLDER, find_template
 from ofa.reporting import bfd
+from ofa.research import lookup
+from ofa.research.claude_research import research_template
 from ofa.units import CAPACITY_UNITS
 from ofa.ui.state import go, page, registry, set_project
 
-page("Quick start with AI", "Answer four questions. The AI assistant drafts everything else (process steps, raw "
+page("Quick start with AI", "Answer five questions. The AI assistant drafts everything else (process steps, raw "
      "materials, utilities, equipment, staffing, site) from its process knowledge base and the Oman database. "
      "You review the draft once, edit anything, and approve it.", "🚀")
 reg = registry()
@@ -44,6 +46,9 @@ cap = c3.number_input("3 ● Production capacity", min_value=0.0, value=600.0, s
 unit = c4.selectbox("Unit", CAPACITY_UNITS, index=CAPACITY_UNITS.index("t/day"), key="qs_unit")
 locs = {l["id"]: l["name"] for l in reg.locations()}
 loc = c5.selectbox("4 ● Location in Oman", list(locs), format_func=locs.get, key="qs_loc")
+fuel = st.radio("5 ● Fuel for heat, if the process needs any", ["Natural gas", "LPG"], horizontal=True, key="qs_fuel",
+                help="LPG replaces natural gas at equal heat, with on-site storage added to the equipment. You can change "
+                     "this later on the Fuel page.")
 fam_choice = None
 if product and tid == "generic":
     from ofa.knowledge import equipment as eq
@@ -63,14 +68,32 @@ recipe = st.text_area(
     help="One ingredient per comma or line: name, amount and unit (% of product, kg or t per t of product). "
          "Add '@ price' for a delivered price in OMR/t; prices left out stay labelled placeholders.")
 use_claude = bool(key) and tid == "generic" and st.checkbox(
-    "Ask Claude to draft a process for this product (uses your API key; result is labelled as an unverified AI draft)")
+    "Let Claude search the web and draft a process for this product (uses your API key, takes one to three minutes)",
+    help="Every figure keeps its link only if the search really returned that page. Figures without a page stay labelled as "
+         "unverified AI drafts, prices without a page as placeholders.")
+if product and tid == "generic":
+    with st.expander("🔎 Look this product up before drafting (no key needed)"):
+        st.caption("Searches Wikipedia and OpenAlex for the product name only. Use what you find to fill in the recipe above. "
+                   "No numbers are taken automatically.")
+        if st.button("Search", key="qs_lookup"):
+            with st.spinner("Searching..."):
+                st.session_state["qs_found"] = (product, *lookup.reading(product))
+        hit = st.session_state.get("qs_found")
+        if hit and hit[0] == product:
+            for m in hit[2]:
+                st.warning(m)
+            for x in hit[1]:
+                title = x["title"].replace("[", "(").replace("]", ")")
+                st.markdown(f"- [{title}]({x['url']}) · {x['kind']}{', ' + str(x['year']) if x['year'] else ''}")
+            if not hit[1]:
+                st.info("Nothing found that names this product. Check the spelling or use its chemical name.")
 
 if st.button("Draft my assessment", type="primary", disabled=not (industry and product and cap > 0)):
     template = None
     if use_claude:
-        with st.spinner("Claude is drafting the process..."):
+        with st.spinner("Claude is searching and drafting. This can take a few minutes..."):
             try:
-                template = claude_template(industry, product, api_key=key)
+                template = research_template(industry, product, api_key=key)
             except Exception as e:  # noqa: BLE001 - fall back to the offline draft
                 st.warning(f"Claude's draft could not be used ({e}); using the offline generic template.")
     try:
@@ -111,12 +134,16 @@ with right:
         "- *Stoichiometric*: from the reaction equation, traceable.\n"
         "- *Oman database (sourced)*: tariff with source and date for your location.\n"
         "- *AI draft – unverified* / *" + CLAUDE_DRAFT + "*: engineering estimate to confirm.\n"
+        f"- *{WEB_DRAFT}*: Claude took it from a page it found; open the link and check it.\n"
         f"- *Placeholder – replace with a quote*: market prices ({n_ph} in this draft); they only let the model run.")
     st.info("The selling price is not drafted. Leave it empty and the tool calculates the minimum selling price "
             "(the price at which NPV = 0); enter your market price to get NPV and IRR.")
     price = st.number_input(f"Your expected selling price (OMR per {d.project.process.get('product', 'unit')} unit, optional)",
                             min_value=0.0, value=None, step=1.0, key="qs_price")
 
+if st.session_state.get("qs_fuel") == "LPG":
+    st.info("You chose LPG: when you approve, the natural-gas fuel lines below become LPG at equal heat, priced from the "
+            "labelled LPG reference, and storage vessels are added to the equipment.")
 st.markdown("**Drafted inputs**: edit any value; untick an item to leave it out.")
 view = rows.copy()
 view.insert(0, "include", True)
@@ -164,6 +191,14 @@ if st.button("Approve draft and calculate", type="primary"):
     if price:
         p.revenue.price = float(price)
         p.provenance["revenue.price"] = "user_supplied"
+    if st.session_state.get("qs_fuel") == "LPG":
+        from ofa.data import lpg
+        if lpg.uses(p, "Natural gas"):
+            p, notes, _ = lpg.to_lpg(p, reg)
+            st.session_state["fuel_notes"] = notes
+    if (st.session_state.get("qs_found") or [None])[0] == p.meta.product and st.session_state["qs_found"][1]:
+        p.research = dict(p.research or {}, product=p.meta.product, reading=st.session_state["qs_found"][1],
+                          retrieved=pd.Timestamp.today().date().isoformat())
     set_project(p, reapply_location=True)
     st.session_state.pop("qs_draft", None)
     go("pages/3_Results_Dashboard.py")

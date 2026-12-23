@@ -6,7 +6,7 @@ from ofa import freshness
 freshness.refresh_if_changed()   # never run a new page with modules from before an update
 
 from ofa.analysis import sensitivity
-from ofa.analysis.levers import LEVERS
+from ofa.analysis.levers import LEVERS, with_fuels
 from ofa.ui import charts
 from ofa.ui.state import page, require_results
 
@@ -17,6 +17,7 @@ p = st.session_state["project"]
 
 default = [k for k in ["selling_price", "capex", "raw_material_price", "utilization",
                        "electricity_price", "gas_price", "interest_rate"] if k in LEVERS]
+default = with_fuels(p, default)
 c1, c2 = st.columns([3, 1])
 levers = c1.multiselect("Parameters to investigate", list(LEVERS), default=default,
                         format_func=LEVERS.get)

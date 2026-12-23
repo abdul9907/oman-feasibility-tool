@@ -13,7 +13,7 @@ from ..models import Project
 from ..units import OperatingSchedule, rate_to_annual
 from .estimates import crt_initial, gas_estimate
 from .electricity import crt_estimate, pattern_label
-from . import zone_rules
+from . import lpg, zone_rules
 from .registry import STATUS_LABEL, Registry
 
 CRT_THRESHOLD_KWH = 100_000      # APSR: non-residential > 100 MWh/yr use the Cost Reflective Tariff
@@ -40,6 +40,8 @@ def _value(reg: Registry, p: Project, pid: str):
 UNIT_FACTORS = {
     "Electricity": {"kwh": 1.0, "mwh": 1000.0, "gwh": 1e6, "gj": 277.778, "mj": 0.277778},
     "Natural gas": {"mmbtu": 1.0, "gj": 0.947817, "mwh": 3.41214, "therm": 0.1},
+    # tariff unit: tonne; energy units on net calorific value (IPCC 2006: 47.3 GJ/t)
+    "LPG": {"t": 1.0, "kg": 0.001, "gj": 1 / 47.3, "mmbtu": 1.055056 / 47.3, "mwh": 3.6 / 47.3},
     "Water": {"m3": 1.0, "m³": 1.0, "t": 1.0, "l": 0.001, "litre": 0.001, "kl": 1.0},
 }
 
@@ -186,6 +188,7 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
     wv, wprm, wtag = _value(reg, p, "water_commercial")
     gv, gprm, gtag = _value(reg, p, "natural_gas_industrial")
     gas_note = ""
+    lp = lpg.price(p, reg) if lpg.uses(p, "LPG") else None
     if gv is None:
         g = gas_estimate()
         gv, gtag, gas_note = g["value"], "estimate:gas_2015_escalated", g["basis"]
@@ -207,6 +210,9 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
                 p.provenance[path] = gtag
             else:
                 m.price = None
+        elif m.category == "LPG":
+            m.price = lp["value"] * fct if (lp["value"] is not None and fct) else None
+            p.provenance[path] = lp["tag"]
         if m.category in UNIT_FACTORS and fct is None:
             log(f"{m.name}: unit", None, m.unit, "unit_not_convertible", None,
                 f"Use one of {', '.join(UNIT_FACTORS[m.category])} for {m.category.lower()} so the tariff can be applied")
@@ -220,4 +226,6 @@ def apply_location(project: Project, reg: Registry, location_id: str | None) -> 
     if any(m.category == "Natural gas" for m in p.opex.materials):
         log("Natural gas price", gv, (gprm or {}).get("unit", "USD/MMBtu"), gtag, gprm,
             (gas_note + " " if gas_note else "") + "Gas lines may use MMBtu, GJ, MWh or therm")
+    if lp:
+        log("LPG price", lp["value"], "OMR/t", lp["tag"], lp["param"], lp["note"])
     return p, report

@@ -21,6 +21,7 @@ from ..models import CAPEX_FACTOR_PRESETS, ByProduct, EquipmentItem, MaterialLin
 from ..units import OperatingSchedule, rate_to_annual
 
 CLAUDE_DRAFT = "AI (Claude) draft – unverified"
+WEB_DRAFT = "AI draft with a web source"      # the link was returned by the search tool; the figure is still to confirm
 USER_RECIPE = "Your recipe"
 SOURCED = "Oman database (sourced)"
 UTILITY_UNITS = {"Electricity": "kWh", "Natural gas": "MMBtu", "Water": "m3"}
@@ -53,7 +54,7 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     else:
         tid, T = find_template(product, industry)
         label = "built-in template" if tid != "generic" else "generic template (product not in the knowledge base)"
-    bas = (lambda b: CLAUDE_DRAFT if template is not None else b)
+    bas = (lambda b: b if template is None or b in (WEB_DRAFT, PLACEHOLDER) else CLAUDE_DRAFT)
     warnings = []
     rec = None
     if tid == "generic":
@@ -86,6 +87,8 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     p.meta.technology = T["technology"]
     p.meta.description = (f"Inputs drafted by the AI assistant from the {label} "
                           f"'{T['product']}' and approved by the user. Drafted values are unverified.")
+    if T.get("sources") or T.get("not_found"):
+        p.research = dict(p.research or {}, sources=T.get("sources", []), not_found=T.get("not_found", []))
     s = p.spec
     s.capacity_value, s.capacity_unit = float(capacity_value), capacity_unit
     s.hours_per_day, s.days_per_year = float(T["hours"]), float(T["days"])
@@ -141,8 +144,9 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
             # from the drafted size with the same exponent instead of leaving a stale cost
             p.capex.equipment.append(EquipmentItem(nm, c, "USD", imported=True, ref_capacity=annual,
                                                    scaling_exponent=0.6))
-            rows.append(_row("Equipment (delivered cost)", nm, f"capex.equipment[{i}].cost", c, "USD", bas(DRAFT),
-                             f"{cost:,.0f} USD at {T['ref_capacity']:,.0f} {T['unit']}/yr, scaled by "
+            url = (T.get("equipment_sources") or [""] * (i + 1))[i]
+            rows.append(_row("Equipment (delivered cost)", nm, f"capex.equipment[{i}].cost", c, "USD",
+                             WEB_DRAFT if url else bas(DRAFT), (f"{url} · " if url else "") + f"{cost:,.0f} USD at {T['ref_capacity']:,.0f} {T['unit']}/yr, scaled by "
                              f"(capacity ratio {scale:.2f})^0.6", list_key=f"capex.equipment[{i}]"))
     # materials and utilities
     for i, m in enumerate(T["materials"]):
@@ -204,6 +208,8 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     p.revenue.price = None
     # process description for the block flow diagram
     p.process = process_from_template(T, tid, label)
+    if tid == "generic":
+        p.process["product"] = product
     if family:
         from ..knowledge.equipment import FAMILIES
         p.process["steps"] = list(FAMILIES[family]["steps"])

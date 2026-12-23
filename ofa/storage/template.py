@@ -69,6 +69,8 @@ SCALARS: list[tuple[str, str, str, bool, str]] = [
      "not published in the database; needed when the plant uses > 100 MWh/yr"),
     ("user_values.natural_gas_industrial", "Natural gas price (your offer)", "USD/MMBtu", False,
      "not published; from your gas-supply offer"),
+    ("user_values.lpg_industrial", "LPG price, delivered (your quotation)", "OMR/t", False,
+     "only if a material line has category LPG; blank = labelled estimate from the Aramco contract price"),
     ("incentives", "Incentives you expect to qualify for", "comma list: tax_holiday, customs", False,
      "applied only for the chosen location; eligibility must be confirmed"),
     ("revenue.price", "Selling price of main product", "OMR per unit", False,
@@ -98,9 +100,9 @@ LISTS = {
     "By-products": (ByProduct, ["name", "yield_per_unit", "unit", "price"], "revenue.byproducts"),
 }
 LIST_HELP = {
-    "Materials and utilities": "category: Raw materials | Electricity | Water | Natural gas | Other utilities | "
+    "Materials and utilities": "category: Raw materials | Electricity | Water | Natural gas | LPG | Other utilities | "
                                "Packaging | Other variable. specific_consumption is per unit of product. Leave "
-                               "price blank for Electricity / Water / Natural gas to use the Oman database.",
+                               "price blank for Electricity / Water / Natural gas / LPG to use the Oman database.",
     "Equipment": "cost = purchased, delivered cost per item, ex-VAT; currency OMR or USD.",
     "Staff": "monthly_salary in OMR; on_cost_pct = employer social insurance etc. as a fraction.",
     "Other fixed costs": "annual_cost in OMR/yr.",
@@ -168,7 +170,7 @@ def build_template(p: Project | None = None, locations: list[dict] | None = None
         for i in range(1, len(cols) + 1):
             ws.column_dimensions[ws.cell(row=1, column=i).column_letter].width = 22
         if sheet == "Materials and utilities":
-            dv = DataValidation(type="list", formula1='"Raw materials,Electricity,Water,Natural gas,'
+            dv = DataValidation(type="list", formula1='"Raw materials,Electricity,Water,Natural gas,LPG,'
                                 'Other utilities,Packaging,Other variable"', allow_blank=True)
             ws.add_data_validation(dv)
             dv.add("B2:B200")

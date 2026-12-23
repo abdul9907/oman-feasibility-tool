@@ -157,12 +157,32 @@ Accounts at or below 100 MWh/yr get the flat 25 baisa/kWh non-residential tariff
 converted to the tariff unit (1 MWh = 1,000 kWh, 1 GJ = 277.8 kWh; gas 1 GJ = 0.9478 MMBtu); a unit that cannot be
 converted leaves the price empty and the location report says so, instead of mispricing.
 
+### 4a-bis. LPG instead of natural gas (Fuel page)
+* Equal heat: 1 t LPG = 47.3 GJ = 44.8 MMBtu (IPCC 2006 net calorific value); CO₂ 63.1 against 56.1 kg/GJ for gas. Gas used
+  as a feedstock (methanol, ammonia, hydrogen) is not replaced.
+* Price: a supplier's quotation if entered. Otherwise the Saudi Aramco contract price (December 2026: propane 730, butane
+  790 USD/t, 50/50 mix), an export reference. **Oman publishes no LPG tariff for factories**; the database says so. The 2017 price of
+  61 OMR/t to cylinder-filling companies is offered as a dated low case.
+* Storage: vessels for the chosen days of use plus a vaporiser allowance are added to the equipment cost and removed again
+  when the plant returns to gas.
+
 ### 4b. Products without a built-in template
 The process family is recognised from the product name (word match, product > technology > industry). Its six
 steps become the block flow diagram, the CAPEX preset follows the family (solid or fluid), and each main item is
 costed with its published correlation (tag `correlation:<id>`). Items with no correlation get a labelled placeholder
 (the generic template's 8 M USD allowance at 50,000 t/yr, scaled ^0.6 and shared over the items) and stay marked
 *quotation needed* on the Equipment page. Materials remain generic placeholders.
+
+### 4c. Evidence grade and price search (Evidence & price search page)
+* Every cost item is classed by its provenance tag: published or quoted, entered by the user, estimate, or placeholder. Shares are
+  of the annual cost, with the investment spread by the capital recovery factor.
+* Placeholders above 40 % of the cost: no verdict is given. Below that, NPV is recalculated with placeholder costs 30 % lower and
+  50 % higher; if its sign changes, the result is "undecided". An IRR above 50 % on mostly unconfirmed costs also gets no verdict.
+* Prices can be looked up in UN Comtrade: customs value ÷ net weight for a six-digit HS code the user picks, for Oman, else
+  the UAE or Saudi Arabia, latest of the last four years. The value is tagged with code, country and year and stays an estimate.
+* Studies (OpenAlex) and Wikipedia pages are linked for reading only; no number is taken from them.
+* With an API key Claude can search the web and draft the process. A figure keeps its link only if the search tool returned that page
+  in the same call; otherwise it is labelled as an unverified draft.
 
 ## 5. Profit, tax and cash flows
 | Line | Formula |
@@ -223,7 +243,13 @@ operating life. Without a licence date and Omanisation the older behaviour (clai
 * CO₂ from natural gas = MMBtu × 1.055056 GJ/MMBtu × 56.1 kg/GJ (IPCC 2006 Vol. 2 Table 2.2 default), minus carbon
   bound in the product where the template states it (methanol: 44.01/32.04 t CO₂ per t). Process CO₂ from the
   template (e.g. calcination 44.01/56.08 t/t CaO, stoichiometric); CO₂ already counted from gas is not added again.
-* Indirect CO₂ from electricity only with a grid factor entered by the user (no verified Oman value is stored).
+* Indirect CO₂ uses 0.386 t/MWh, the 2024 generation figure in Nama PWP's 7-Year Statement 2025-2031 (p. 25), unless
+  the user enters another factor.
+* Permit route: the activity is matched to the lists in MD 48/2017 (Annex 1) or, in OPAZ zones, Decision 17/2021. No match
+  is reported as "not determined", never guessed.
+* Impact register: likelihood (1-5) × severity (1-5) before and after mitigation; the rule behind each score is shown. It is a
+  screening judgement, not an EIA. "With proposed control" applies a typical removal efficiency (AI draft).
+* What is not known (process emissions of a product without a template, stack height, wastes) is listed on the page.
 * Air limits: MD 118/2004 Annex, chosen by process family and fuel. Value checked = user design value, else a typical
   uncontrolled concentration (AI draft – unverified). Exceedance gives the removal needed, 1 − limit/value, and a
   rule-based corrective measure. The Annex CO₂ value (5 g/m³) is shown as *confirm with authority* because any
