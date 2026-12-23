@@ -24,6 +24,8 @@ TABLE_6_9 = {
     "solid": [0.45, 0.18, 0.16, 0.10, 0.25, 0.15, 0.40, 0.33, 0.39, 0.04, 0.17, 0.35, 0.70],
     "solid_fluid": [0.39, 0.26, 0.31, 0.10, 0.29, 0.12, 0.55, 0.32, 0.34, 0.04, 0.19, 0.37, 0.75],
     "fluid": [0.47, 0.36, 0.68, 0.11, 0.18, 0.10, 0.70, 0.33, 0.41, 0.04, 0.22, 0.44, 0.89],
+    # ready-built machinery lines: this tool's own screening factors, not in Peters
+    "lines": [0.15, 0.05, 0.08, 0.08, 0.30, 0.05, 0.15, 0.08, 0.08, 0.02, 0.04, 0.12, 0.35],
 }
 # order: installation, instrumentation, piping, electrical, buildings, yard, service facilities,
 #        engineering, construction expenses, legal, contractor fee, contingency, working capital

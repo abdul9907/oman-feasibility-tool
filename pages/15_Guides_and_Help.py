@@ -28,7 +28,7 @@ if sec == "guide":
 **1 · Define the project.** *New assessment (quick start)* asks five questions (fuel, industry, product, capacity,
 location). The assistant drafts every other input from the process knowledge base, each row labelled with its basis
 (stoichiometric, draft, placeholder or sourced Oman data); you approve the table. The *Detailed setup wizard*
-asks the 16 questions one by one instead. *Upload template or PDF* reads an Excel template or quotation PDFs
+asks the questions one by one instead and can also start from the library. *Upload template or PDF* reads an Excel template or quotation PDFs
 (with OCR and page numbers) for you to approve.
 
 **2 · Check the inputs.** *Review and edit inputs* shows every value with a badge for where it came from
@@ -36,8 +36,8 @@ asks the 16 questions one by one instead. *Upload template or PDF* reads an Exce
 2026 electricity tariff for your plant and asks for the values Oman sources do not publish.
 
 **3 · Cost the main equipment.** *Equipment costs & 3D plant* recognises the process, lists its main equipment,
-costs each item with a published correlation (formula, numbers and source shown) and draws a rotatable 3D
-sketch. Items the database cannot cost need your quotation. Press *Use these costs in the assessment* when the
+costs each item with its formula, numbers and source shown (a published equation where one exists, otherwise a
+labelled screening estimate) and draws the plant in 3D with every machine at its size. Press *Use these costs in the assessment* when the
 list is right.
 
 **4 · Read the results.** The *Results dashboard* gives TCI, OPEX, revenue, profit, unit cost, minimum selling
@@ -110,23 +110,28 @@ directly, or enter a network and supply charge and let the tool add the BST weig
                "Mazunah are in Dhofar (DPS).")
 
 else:
+    from ofa.knowledge import catalog
+    by = {b: sum(c.basis == b for c in CORRELATIONS.values()) for b in ("published", "screening")}
     st.markdown(f"""
-**Recognition.** The product, industry, technology and description are matched against {len(eq.FAMILIES) - 2}
-process families (plus two generic fallbacks) by keyword rules, so it works offline; the page shows how the match
-was made and lets you change it. With an API key, Claude can also propose an equipment list; its answer is checked
-against the database and costed here, never by the model.
+**Process library.** {len(catalog.processes())} industrial processes in {len(catalog.by_industry())} industries. Each one has its own raw
+materials, energy and water use, chemistry or yield, trade code and price, and is made in one of {len(eq.FAMILIES)} plant types with their
+real machines. Consumptions are engineering estimates written for this tool from stoichiometry, usual yields and published ranges; they are
+not measured plant data. Product prices are checked against UN Comtrade import values.
 
-**Sizes.** Each item's size (area, volume, power, diameter...) is a screening rule from the product rate, written
-next to the item and labelled *AI draft – unverified size*. Change any size; if a size is above a correlation's range
-the duty is split over parallel units.
+**Recognition.** The product, industry, technology and description are matched against the library by name and by shared words, so it works
+offline; the page shows how the match was made and lets you change the plant type. With an API key, Claude can also propose an equipment
+list; its answer is checked against the database and costed here, never by the model.
 
-**Costs.** {len(CORRELATIONS)} correlations from Seider et al. (2017), *Product and Process Design Principles*, 4th
-ed., chapter 16, as coded in BioSTEAM 2.56.1, give the purchase cost at their CEPCI basis (567, or 500 for columns);
-the tool escalates to CEPCI {cepci.DEFAULT_TARGET:g} ({cepci.LATEST_YEAR} annual average) and adds 10 % delivery.
-Kilns, electrolysers, packaging lines, silos and other items without a correlation show **no cost** until you enter
-a quotation. Accuracy is screening level (about ±25-40 %), US Gulf Coast basis, no Oman location factor (none
-published was found).
+**Sizes.** Each machine is sized from the duties of your plant (product, raw materials, heat, power, water, days of storage) with the rule
+written next to it, labelled *{eq.SIZE_DRAFT}*. If a duty is larger than the largest machine of its kind, it is split over parallel units;
+if it is smaller than the smallest standard machine, that one is taken.
 
-**3D sketch.** Items are drawn in process order, one bay per step, joined by an overhead pipe rack. Columns, vessels,
-reactors and tanks use their size inputs; other items use nominal shapes. Sand-coloured items still need a quotation.
+**Costs.** {by['published']} types of equipment have a published purchase-cost equation (Seider et al. 2017, chapter 16, as coded in BioSTEAM
+2.56.1, and Turton, Towler, Perry, Ulrich and others as collected in OpenPyTEA 3.2.3). {by['screening']} special machines without an open
+equation have a **screening reference cost**, an engineering estimate marked as such: ask a vendor for the large ones. All costs are moved to
+CEPCI {cepci.DEFAULT_TARGET:g} ({cepci.LATEST_YEAR} annual average) and get 10 % delivery. Accuracy is ±25-40 % for the equations and about
+±50 % for the screening costs, US Gulf Coast basis, no Oman location factor (none published was found).
+
+**3D plant.** Every machine has its own drawing at the size in the list. The process area shows the machines in process order, light ones in
+a hall and tall or hot ones outdoors; the whole site adds stores, utilities, road and office. Sand-coloured machines still need a quotation.
 """)

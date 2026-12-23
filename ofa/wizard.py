@@ -7,7 +7,8 @@ guarantees that the worked wizard example document and the saved sample hold ide
 Answer keys (``W``): industry, product, name, description, cap_unit, capacity, density, location,
 compare, hours, days, util, ramp, life, construction, plant_type, technology, equipment, materials,
 elec, water, gas, staff, land_m2, land_class, infra, price, saleable, byproducts, disc, debt, rate,
-tenor, grace, ke, claimed.
+tenor, grace, ke, claimed; and ``lib``, written by ``library_answers``: the figures taken from the process library with
+their labels, so that a line the user left unchanged keeps its "unverified draft" label in the project.
 """
 from __future__ import annotations
 
@@ -16,6 +17,70 @@ from .models import ByProduct, EquipmentItem, MaterialLine, Project, StaffLine
 
 RAMP_OPTIONS = {"None": [], "2 years (60 %, 80 %)": [0.6, 0.8],
                 "3 years (50 %, 70 %, 85 %)": [0.5, 0.7, 0.85]}
+
+
+def library_answers(W: dict, reg) -> tuple[dict, str]:
+    """(answers for the equipment, materials, utilities, manpower and site steps from the process library, a message).
+
+    The same draft as on Quick Start, for the wizard's product, capacity and location. Every figure is an unverified
+    estimate for the user to correct in the following steps."""
+    from .ai.drafter import draft_project
+    d = draft_project(W.get("industry") or "Other", W["product"], float(W["capacity"]), W["cap_unit"], W.get("location"), reg)
+    p = d.project
+    tag = {r["path"]: r["status"] for r in d.proposals if r.get("path")}
+
+    def label(path):
+        status = tag.get(path, "")
+        for prefix, new in (("Correlation:", "correlation:"), ("Screening cost:", "screening:")):
+            if status.startswith(prefix):
+                return new + status.split(":", 1)[1]
+        return "ai_draft_approved:" + (status or "AI draft – unverified")
+    raw = [(i, m) for i, m in enumerate(p.opex.materials) if m.category not in ("Electricity", "Water", "Natural gas", "LPG")]
+    use = {c: round(sum(m.specific_consumption for m in p.opex.materials if m.category == c), 5) for c in ("Electricity", "Water", "Natural gas")}
+    out = dict(
+        plant_type=p.capex.factor_preset, technology=p.meta.technology,
+        equipment=[dict(name=e.name, cost=float(e.cost), currency=e.currency, quantity=int(e.quantity), imported=bool(e.imported))
+                   for e in p.capex.equipment],
+        materials=[dict(name=m.name, consumption=float(m.specific_consumption), unit=m.unit, price=float(m.price), imported=bool(m.imported))
+                   for _, m in raw],
+        elec=use["Electricity"], water=use["Water"], gas=use["Natural gas"],
+        staff=[dict(role=s.role, headcount=float(s.headcount), salary=float(s.monthly_salary), oncost=float(s.on_cost_pct)) for s in p.opex.staff],
+        land_m2=float(p.opex.land_area_m2),
+        byproducts=[{"name": b.name, "yield": float(b.yield_per_unit), "unit": b.unit, "price": float(b.price)} for b in p.revenue.byproducts],
+        lib=dict(product=W["product"], logistics=float(p.opex.logistics_per_unit), wc=[p.capex.wc_method, p.capex.wc_value],
+                 equipment={e.name: [float(e.cost), label(f"capex.equipment[{i}].cost"), p.notes.get(f"capex.equipment[{i}].cost", "")]
+                            for i, e in enumerate(p.capex.equipment)},
+                 materials={m.name: [float(m.specific_consumption), float(m.price), label(f"opex.materials[{i}].specific_consumption"),
+                                     label(f"opex.materials[{i}].price")] for i, m in raw}))
+    s, note = p.spec, ""
+    if s.capacity_unit != W["cap_unit"]:                          # a plant counted in pieces, or a volume turned into tonnes
+        out.update(capacity=float(s.capacity_value), cap_unit=s.capacity_unit)
+        note = f" Your capacity is now written as {s.capacity_value:,g} {s.capacity_unit}, because the library counts this product that way."
+    out["lib"]["size"] = f"{s.capacity_value:g} {s.capacity_unit}"
+    source = (p.process or {}).get("source", "")
+    if source == "library process":
+        source = f"library process '{p.meta.technology}'"
+    return out, f"Filled in from: {source}.{note} All figures are unverified drafts: check them in the next steps."
+
+
+def _library_labels(p: Project, lib: dict) -> None:
+    """Keep the label of every library figure the user did not change; add the two the wizard does not ask for."""
+    p.opex.logistics_per_unit = lib.get("logistics", 0.0)
+    p.capex.wc_method, p.capex.wc_value = lib.get("wc", [p.capex.wc_method, p.capex.wc_value])
+    for path in ("opex.logistics_per_unit", "capex.wc_value"):
+        p.provenance[path] = "ai_draft"
+    for i, e in enumerate(p.capex.equipment):
+        cost, tag, note = lib.get("equipment", {}).get(e.name, (None, "", ""))
+        path = f"capex.equipment[{i}].cost"
+        p.provenance[path] = tag if cost == e.cost else "user_supplied"
+        if cost == e.cost and note:
+            p.notes[path] = note
+    for i, m in enumerate(p.opex.materials):
+        use, price, tag_use, tag_price = lib.get("materials", {}).get(m.name, (None, None, "", ""))
+        if use == m.specific_consumption:
+            p.provenance[f"opex.materials[{i}].specific_consumption"] = tag_use
+        if price == m.price:
+            p.provenance[f"opex.materials[{i}].price"] = tag_price
 
 
 def project_from_answers(W: dict) -> Project:
@@ -43,6 +108,8 @@ def project_from_answers(W: dict) -> Project:
                         for r in W.get("materials", [])]
     for i, _ in enumerate(p.opex.materials):
         p.provenance[f"opex.materials[{i}].price"] = "user_supplied"
+    if W.get("lib"):
+        _library_labels(p, W["lib"])
     for cat, key, unit in [("Electricity", "elec", "kWh"), ("Water", "water", "m3"),
                            ("Natural gas", "gas", "MMBtu")]:
         if W.get(key, 0) > 0:

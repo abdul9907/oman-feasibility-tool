@@ -23,7 +23,7 @@ from xml.sax.saxutils import escape  # noqa: E402
 from .. import APP_NAME, __version__  # noqa: E402
 from ..data import lpg  # noqa: E402
 from ..data.registry import STATUS_LABEL  # noqa: E402
-from ..models import CAPEX_FACTOR_REFERENCE  # noqa: E402
+from ..costing.factors import PRESET_NAMES, reference as factor_reference  # noqa: E402
 from ..ai.drafter import process_for  # noqa: E402
 from . import bfd  # noqa: E402
 from ..analysis.evidence import recommendation  # noqa: E402
@@ -240,7 +240,7 @@ def build_pdf(b: ReportBundle) -> bytes:
                         ["Maintenance", f"{p.opex.maintenance_pct_fci:.1%} of FCI/yr"],
                         ["Insurance", f"{p.opex.insurance_pct_fci:.2%} of FCI/yr"],
                         ["Plant overheads", f"{p.opex.overhead_pct_labour_maint:.0%} of labour + maintenance"],
-                        ["CAPEX factor preset", f"{p.capex.factor_preset} ({CAPEX_FACTOR_REFERENCE})"],
+                        ["CAPEX factor preset", f"{PRESET_NAMES.get(p.capex.factor_preset, p.capex.factor_preset)} ({factor_reference(p.capex.factor_preset)})"],
                         ["Working capital method", p.capex.wc_method],
                         ["Depreciation (plant / buildings)", f"{p.tax.dep_method_plant} / {p.tax.dep_method_buildings}"],
                         ["Price / cost escalation", f"{p.revenue.price_escalation:.1%} / {p.revenue.cost_escalation:.1%} per yr"]],
@@ -314,7 +314,7 @@ def build_pdf(b: ReportBundle) -> bytes:
     for t in [
         f"Timeline: discrete end-of-year (EOY) cash flows (Sullivan et al., Engineering Economy). EOY 0 = project start; construction year k spends at EOY k (k = 1…c); working capital at start-up (EOY c); operating year j at EOY c + j; salvage and working-capital recovery at the last EOY. NPV is the present worth at EOY 0.",
         "Production: nameplate (capacity × schedule) → actual (× utilization) → saleable (× saleable share).",
-        f"CAPEX: ratio-factor method on delivered equipment cost ({CAPEX_FACTOR_REFERENCE}); customs duty and non-recoverable VAT capitalised; recoverable VAT excluded from TCI.",
+        f"CAPEX: ratio-factor method on delivered equipment cost ({factor_reference(p.capex.factor_preset)}); customs duty and non-recoverable VAT capitalised; recoverable VAT excluded from TCI.",
         "Profit: EBITDA − depreciation (non-cash) − interest = EBT; corporate tax with tax holiday and loss carry-forward; net profit = EBT − tax.",
         "Project cash flow (unlevered): revenue − OPEX − tax on EBIT − capital spend − Δworking capital − recoverable VAT paid + VAT refunded + salvage. Used for NPV, IRR, paybacks and MSP.",
         "Equity cash flow (levered): project CF + interest tax shield − interest − principal + debt drawn. Loan principal is never an expense; incentives reduce tax or cost, never add revenue.",
@@ -467,7 +467,7 @@ def build_pdf(b: ReportBundle) -> bytes:
                          f"{prm['source_org']} – {prm['source_url']}", prm["date_retrieved"],
                          STATUS_LABEL.get(prm["status"], prm["status"])])
     story.append(table(rows, [4 * cm, 2.6 * cm, 6.2 * cm, 1.8 * cm, 2.4 * cm], font=6.5))
-    story.append(P(f"Engineering cost factors: {CAPEX_FACTOR_REFERENCE}. Estimate classification: "
+    story.append(P(f"Engineering cost factors: {factor_reference(p.capex.factor_preset)}. Estimate classification: "
                    "AACE International Recommended Practice 18R-97.", SM))
 
     # ---- 18 Conclusion

@@ -11,7 +11,7 @@ from ofa.data import electricity as elec
 from ofa.data import lpg, zone_rules
 from ofa.data.apply import annual_electricity_kwh
 from ofa.defaults import DEFAULT_ASSUMPTIONS
-from ofa.models import (CAPEX_FACTOR_PRESETS, CAPEX_FACTOR_REFERENCE, ByProduct, CostLine,
+from ofa.models import (CAPEX_FACTOR_PRESETS, ByProduct, CostLine,
                         EquipmentItem, MaterialLine, StaffLine, get_path, set_path)
 from ofa.ui.fuel import price_field
 from ofa.ui.state import badge, get_project, num, page, registry, require_project, results, set_project
@@ -172,10 +172,12 @@ with tabs[1]:
     if [vars(e) for e in new_eq] != [vars(e) for e in p.capex.equipment]:
         p.capex.equipment = new_eq
         changed.add("capex.equipment")
-    st.markdown(f"**Capital-cost factors** (fraction of delivered equipment cost). Source: "
-                f"{CAPEX_FACTOR_REFERENCE}.")
+    from ofa.costing.factors import PRESET_NAMES, reference
+    st.markdown("**Capital-cost factors** (fraction of delivered equipment cost). Source: "
+                + (reference(p.capex.factor_preset) if p.capex.factor_preset != "custom" else "your own factors") + ".")
     presets = list(CAPEX_FACTOR_PRESETS) + ["custom"]
-    pr = st.radio("Preset", presets, index=presets.index(p.capex.factor_preset), horizontal=True)
+    pr = st.radio("Preset", presets, index=presets.index(p.capex.factor_preset), horizontal=True,
+                  format_func=lambda k: PRESET_NAMES.get(k, k))
     if pr != p.capex.factor_preset:
         p.capex.factor_preset = pr
         changed.add("capex.factor_preset")
