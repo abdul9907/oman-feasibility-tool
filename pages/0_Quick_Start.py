@@ -68,15 +68,12 @@ def closest_process() -> str | None:
         cand = [x["id"] for x in found["processes"]]
         why = {x["id"]: x["why"] for x in found["processes"]}
         rest = sorted((pid for pid in lib if pid not in cand), key=lambda pid: lib[pid].name)
-        rec = eq.recognize(product, industry)
         if not cand:
             cand = [None]
             st.warning("Nothing in the library is close enough to be proposed. Pick the process that works most like yours, or "
                        "keep the generic plant, whose machines and consumptions are only placeholders.")
-        elif not rec["sure"]:
+        elif why[cand[0]] != "the product name":
             st.warning("The match is weak for this product: check the process below before you draft.")
-        elif rec["process"] in lib and rec["process"] in cand:          # the tool's own recognition goes first
-            cand = [rec["process"]] + [c for c in cand if c != rec["process"]]
         pid = st.selectbox(
             "Closest process in the library (change it if it is wrong)", cand + rest, key="qs_process_" + str(abs(hash(product)) % 10**8),
             format_func=lambda x: "Generic plant (no similar process)" if x is None else

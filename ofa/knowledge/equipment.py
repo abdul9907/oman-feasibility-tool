@@ -186,13 +186,14 @@ def recognize(product: str = "", industry: str = "", technology: str = "", descr
         near = _nearest(words, gid, solid)[0] or _nearest(words, gid)[0]
         fid = near.route if near and not form["code"] else GROUPS[gid]["route"]
         rep = near if near and near.route == fid else plant.representatives().get(fid)
-        return result(fid, "keyword match" + note, hits, s, [GROUPS[g]["route"] for _, g, _, _ in scores[1:4]], rep and rep.id)
+        sure = bool(form["code"] or (rep and catalog.coverage(product or words, rep, " ".join(hits), form_words) >= 0.5))
+        return result(fid, "keyword match" + note, hits, s, [GROUPS[g]["route"] for _, g, _, _ in scores[1:4]], rep and rep.id, sure=sure)
     near, close = _nearest(words, None, solid)
     if near and _nearest(" ".join(w for w in words.split() if w not in form_words))[0] is None:
         near = None                                  # only a word for the form (powder, flakes) is shared: no evidence
     if near:
         return result(near.route, f"closest process of the library: {near.name}" + note, [near.name], 1.0,
-                      [GROUPS[g]["route"] for _, g, _, _ in scores[:3]], near.id, sure=close >= 0.6)
+                      [GROUPS[g]["route"] for _, g, _, _ in scores[:3]], near.id, sure=close >= 0.6 and catalog.coverage(product or words, near, skip=form_words) >= 0.5)
     if scores:
         s, gid, hits, _ = scores[0]
         fid = GROUPS[gid]["route"]

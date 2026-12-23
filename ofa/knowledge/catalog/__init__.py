@@ -235,6 +235,16 @@ def scored(text: str) -> list:
     return out
 
 
+def coverage(text: str, p: Process, also: str = "", skip=frozenset()) -> float:
+    """Share (0-1) of what the typed name says that this process, or the words ``also``, says too. "Titanium sponge" is covered
+    less than half by a sponge factory: the metal is missing. Words in ``skip`` (powder, tablets...) do not count."""
+    q = {_sing(w) for w in norm(text).split() if len(w) > 2 and not w.isdigit() and w not in skip}
+    rare, unseen = _rarity(), math.log(2 * len(processes()))
+    known = {_sing(w) for a in [p.name, also] + p.aliases for w in norm(a).split()}
+    total = sum(rare.get(w, unseen) for w in q)
+    return sum(rare.get(w, unseen) for w in q & known) / total if total else 0.0
+
+
 def search(text: str, limit: int = 6) -> list:
     """The catalogue processes closest to a typed text."""
     return [p for _, p in scored(text)[:limit]]

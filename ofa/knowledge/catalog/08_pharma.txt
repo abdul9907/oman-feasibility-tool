@@ -36,7 +36,7 @@ Surgical masks; face masks, surgical mask | med_nonwoven | 3 | nonw:.85,pp:.1,al
 Surgical gowns and drapes; surgical gowns | med_nonwoven | 3 | nonw:.95,ldpe:.05,cotton:.01 | 700,.1,.5 | 621010@8200 | X;pk=4
 Gauze, bandages and cotton wool; gauze, bandages, cotton wool | med_nonwoven | 3 | gauze:.7,cotton:.35,h2o2:.05 | 900,3,8 | 300590@9800 | X;pk=4
 Examination gloves (nitrile); medical gloves, latex gloves, nitrile gloves, gloves | dip_goods | 8 | nbrl:2.05,tio2:.02,zno:.015,sulphur:.012,koh:.01 | 900,16,18 | 401512@4300 | X;pk=3
-Orthopaedic and dental devices; orthopaedic implants, dental products | dental_optic | .05 | titan:1.4,ssteel:.4 | 15000,4,30 | 902110@265000 | X
+Orthopaedic and dental devices; orthopaedic implants, dental products, dental implants, bone implants | dental_optic | .05 | titan:1.4,ssteel:.4 | 15000,4,30 | 902110@265000 | X
 Contact lenses and spectacle lenses; lenses, spectacles | dental_optic | .05 | pc_:1.4,pmma:.3 | 14000,2,40 | 900150@88000 | X
 Hospital furniture and beds; hospital beds | sheet_metal | 3 | crc:.6,ssteel:.2,abs:.15,motors:.03,fasten:.05 | 550,1,1 | 940290@6800 | X
 Medical oxygen concentrators and respiratory devices | electronics | .3 | elecpart:.2,compressor:.35,abs:.3,elec:.04,motors:.1 | 1600,0,1 | 901920@36000 | X

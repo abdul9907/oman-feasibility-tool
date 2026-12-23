@@ -141,3 +141,28 @@ def test_tariff_estimates_are_labelled_and_overridable(reg):
 
 def _approve_untouched(d):
     return apply_review(d, [dict(r, include=True) for r in d.proposals], {})
+
+
+def _hs(code, text, matched=1, own=True):
+    return dict(code=code, text=text, matched=matched, own=own)
+
+
+def test_a_shared_word_does_not_hide_a_different_substance():
+    """Titanium sponge is not foam rubber and coffee capsules are not a medicine: customs puts them with their substance."""
+    from ofa.knowledge import catalog
+    from ofa.research.investigate import closest
+    P = catalog.processes()
+    first = closest("Titanium sponge", "", None, (_hs("810820", "Titanium; unwrought, powders"),))[0]
+    assert P[first["id"]].hs[:2] == "81" and "customs" in first["why"]
+    assert closest("Coffee capsules", "", None, (_hs("090122", "Coffee; roasted, decaffeinated"),))[0]["name"] == "Coffee roasting"
+    # a code that agrees with the recognised process changes nothing
+    vaccine = closest("Cattle vaccine", "", None, (_hs("300230", "Vaccines; for veterinary medicine"),))[0]
+    assert vaccine["why"] == "the product name" and "Vaccines" in vaccine["name"]
+    # chapters as broad as organic chemicals give no neighbour of their own
+    assert not [x for x in closest("Zorblanium", "", None, (_hs("299999", "Zorblanium; and its salts"),)) if "customs" in x["why"]]
+
+
+@pytest.mark.parametrize("name,sure", [("Lithium iron phosphate cathode", False), ("Ceramic membranes", False), ("Copper nanowires", False),
+                                       ("Camel milk powder", True), ("Mancozeb 80 WP", True), ("Cattle vaccine", True)])
+def test_half_known_names_are_reported_as_weak(name, sure):
+    assert eq.recognize(name)["sure"] is sure

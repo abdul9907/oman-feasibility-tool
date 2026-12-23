@@ -90,7 +90,7 @@ Liquid sugar and invert syrup | liquid_blend | 30 | sugar:.69,citric:.0005 | 12,
 Glucose syrup and maize starch; glucose syrup, starch, corn starch, maltodextrin | starch | 100 | corn:1.55,h2so4:.004,culture:.0005 | 230,4.5,2.5 | 170230@560 | by=corn gluten feed and oil:.42@260
 Wheat starch and gluten; wheat gluten | starch | 60 | flour:1.45 | 350,5.5,3 | 110811@600 | by=vital gluten:.16@1700;by=feed solids:.25@180
 Soy and pea protein isolate; protein isolate, pea protein | starch | 15 | soymeal:2.3,naoh:.03,hcl:.04 | 900,13,20 | 350400@3500 | by=fibre feed:1.1@180;x=1.4
-Salt (food grade, packed); food salt, cooking salt|salt_refine|40|salt:1.06,i2:.00004|60,.8,1|250100@180|U;pk=.12
+Salt (food grade, packed); food salt, cooking salt, salt tablets, water softener salt|salt_refine|40|salt:1.06,i2:.00004|60,.8,1|250100@180|U;pk=.12
 Baker's yeast; yeast | yeast_ferment | 20 | molasses:4.2,nh3:.05,as_:.06,h2so4:.03 | 1900,9,40 | 210210@1900 | X;x=1.05
 Citric acid; citric acid|yeast_ferment|30|glucose:1.45,hlime:.6,h2so4:.75|1300,14,30|291814@1250|B;x=1.0
 Monosodium glutamate and lysine; monosodium glutamate, lysine, amino acids | yeast_ferment | 30 | glucose:2.1,nh3:.28,naoh:.22,h2so4:.4 | 1700,18,35 | 292242@1450 | B
