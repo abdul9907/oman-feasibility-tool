@@ -110,6 +110,13 @@ def _text(*parts) -> str:
     return " ".join(p for p in parts if p).lower()
 
 
+def route_of(family: str) -> str:
+    """The plant route of a family id, also for the group names used in projects saved by earlier versions."""
+    if family in FAMILIES:
+        return family
+    return GROUPS[family]["route"] if family in GROUPS else "generic_solid"
+
+
 def group_of(family: str) -> str:
     """The group (environment and keyword class) of a plant route; an old group id stays as it is."""
     r = routes().get(family)
@@ -136,8 +143,9 @@ def recognize(product: str = "", industry: str = "", technology: str = "", descr
     industry name, so an industry word cannot turn a granule plant into a liquid one. Inside the group the closest library
     process gives the route. ``process`` is that library process (None for the generic fallback). A match that rests only
     on the industry name is reported as weak. ``sure`` is False when the user should check the process."""
-    from ofa.knowledge.forms import product_form
+    from ofa.knowledge.forms import FLUID_WORDS, SOLID_WORDS, product_form
     from ofa.knowledge.processes import find_template
+    form_words = set(FLUID_WORDS) | set(SOLID_WORDS)
     form = product_form(product, technology, description)
 
     def result(fid, how, matched, score, alternatives=(), process=None, sure=True):
@@ -180,6 +188,8 @@ def recognize(product: str = "", industry: str = "", technology: str = "", descr
         rep = near if near and near.route == fid else plant.representatives().get(fid)
         return result(fid, "keyword match" + note, hits, s, [GROUPS[g]["route"] for _, g, _, _ in scores[1:4]], rep and rep.id)
     near, close = _nearest(words, None, solid)
+    if near and _nearest(" ".join(w for w in words.split() if w not in form_words))[0] is None:
+        near = None                                  # only a word for the form (powder, flakes) is shared: no evidence
     if near:
         return result(near.route, f"closest process of the library: {near.name}" + note, [near.name], 1.0,
                       [GROUPS[g]["route"] for _, g, _, _ in scores[:3]], near.id, sure=close >= 0.6)
@@ -308,8 +318,8 @@ def validate_items(raw: list) -> list[dict]:
                         params[k] = v
                     kind = kind if kind != "other" else CORRELATIONS[cid].kind
             out.append(dict(name=name, kind=kind, correlation=cid, params=params,
-                            quantity=int(_clamp(int(it.get("quantity", 1)), 1, 50)),
-                            step=int(_clamp(int(it.get("step", 0)), 0, 5)),
+                            quantity=min(max(int(it.get("quantity", 1)), 1), 50),
+                            step=min(max(int(it.get("step", 0)), 0), 8),
                             size_basis=CLAUDE_SIZE_DRAFT if cid else "", size_rule=str(it.get("size_rule", ""))[:200],
                             note="", include=True, quote_usd=None))
         except (KeyError, TypeError, ValueError):

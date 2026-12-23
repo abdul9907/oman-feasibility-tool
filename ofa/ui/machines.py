@@ -1725,7 +1725,9 @@ def other(m, L, W, H):
     m.vcyl(L * 0.25, 0, H * 0.85, min(L, W) * 0.14, H * 0.15, GREY)
 
 
-ALIAS = {"heat_exchanger": "hx", "vessel_vertical": "vessel_v", "vessel_horizontal": "bullet_s", "dryer": "spray", "motor": "pump",
+# names used by the older published equations and by projects saved with earlier versions
+ALIAS = {"cooling_tower": "cooling", "packaging": "packline", "filter": "filterpress", "membrane": "ro", "granulator": "kiln_s",
+         "heat_exchanger": "hx", "vessel_vertical": "vessel_v", "vessel_horizontal": "bullet_s", "dryer": "spray", "motor": "pump",
          "coater": "drumblend"}
 
 

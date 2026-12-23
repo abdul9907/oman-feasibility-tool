@@ -259,12 +259,7 @@ TYPES: list = equipment_types.build(Correlation, _vertical, _horizontal, _column
 CORRELATIONS: dict[str, Correlation] = {**_BASE, **{c.id: c for c in TYPES}}
 
 # Equipment kinds the 3D sketch can draw but for which no published correlation is in the database.
-QUOTE_ONLY_KINDS = {
-    "kiln": "Rotary or shaft kiln", "cooling_tower": "Cooling tower", "boiler": "Steam boiler package",
-    "electrolyser": "Electrolyser", "extruder": "Extruder", "packaging": "Filling / packaging line",
-    "silo": "Silo", "filter": "Filter / centrifuge", "membrane": "Membrane / RO unit",
-    "granulator": "Granulator / prilling tower", "other": "Other equipment",
-}
+QUOTE_ONLY_KINDS = {"other": "Other equipment (not in the cost database)"}
 
 
 @dataclass

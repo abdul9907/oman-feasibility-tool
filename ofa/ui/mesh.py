@@ -73,7 +73,9 @@ class Mesh:
     def tube(self, p0, p1, r0, r1, color, n=16, caps=True, edge=True):
         """Cylinder or cone between two points."""
         d = [p1[i] - p0[i] for i in range(3)]
-        ln = math.sqrt(sum(q * q for q in d)) or 1e-6
+        ln = math.sqrt(sum(q * q for q in d))
+        if ln < 1e-6:                                    # nothing to draw
+            return
         d = [q / ln for q in d]
         ref = (0.0, 0.0, 1.0) if abs(d[2]) < 0.9 else (1.0, 0.0, 0.0)
         u = (d[1] * ref[2] - d[2] * ref[1], d[2] * ref[0] - d[0] * ref[2], d[0] * ref[1] - d[1] * ref[0])

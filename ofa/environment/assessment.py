@@ -296,6 +296,9 @@ def gaps(p) -> list[str]:
     if _template(p) is None:
         out.append(f"Process emissions of '{p.meta.product or 'this product'}' are not in the knowledge base. Only "
                    "fuel and electricity are counted: add the process emissions and wastes from your process data.")
+    elif not (_template(p).get("emissions") or p.revenue.byproducts):
+        out.append(f"The library lists no process emission or waste for '{p.meta.product}' beyond fuel and electricity. That means none "
+                   "was recorded for this screening, not that there is none: check solvent vapour, dust, washings and rejects.")
     if not st.get("design"):
         out.append("No design values for stack concentrations: the air check uses typical uncontrolled values.")
     if st.get("stack_height_m") is None:

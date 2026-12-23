@@ -141,6 +141,9 @@ def test_no_natural_gas_in_any_lpg_project(reg, industry, product):
     text = json.dumps([d.proposals, d.warnings, d.missing, d.project.process, p.meta.technology, s, ea.reduction_options(p, summ=s),
                        ea.impact_register(p, s), register(p, reg).to_dict("records")], default=str, ensure_ascii=False).lower()
     text = text.replace("emission factor for natural gas 56,100", "")          # title of the IPCC reference
+    if "natural gas" in product.lower():                                       # the product itself (LNG, CNG, LPG recovery)
+        for name in (product.lower(), "liquefied natural gas", "compressed natural gas"):
+            text = text.replace(name, "")
     i = text.find("natural gas")
     assert i < 0, text[max(0, i - 150):i + 100]
     assert not lpg.uses(p, "Natural gas") and evaluate(p).value("msp") > 0
@@ -358,7 +361,7 @@ def test_environment_summary_and_register(reg):
     assert s["co2_t_yr"] == pytest.approx(s["co2_direct"] + s["co2_indirect"]) and s["co2_indirect"] > 0
     for r in ea.impact_register(case("a", reg), s):
         assert 1 <= r["residual"] <= r["score"] <= 25 and r["mitigation"]
-    unknown = ea.summary(typed(reg))
+    unknown = ea.summary(typed(reg, "Camel leather shoes"))
     assert any("not in the knowledge base" in g for g in unknown["gaps"])
 
 

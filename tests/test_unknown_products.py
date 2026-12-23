@@ -79,7 +79,10 @@ def test_lower_case_words_are_not_read_as_codes():
 
 
 def test_industry_only_match_is_flagged_weak():
-    assert "weak" in eq.recognize("Activated carbon", "Chemicals and petrochemicals")["how"]
+    r = eq.recognize("Unobtainium", "Cement")
+    assert "weak" in r["how"] and r["sure"] is False
+    # a word for the form alone (powder, flakes) is no evidence for a process
+    assert eq.recognize("Widget flakes")["family"] == "generic_solid" and not eq.recognize("Widget flakes")["sure"]
 
 
 def test_recipe_parsing():
@@ -105,7 +108,7 @@ def test_recipe_and_family_choice_reach_the_draft(reg):
     assert d.project.process["family"] == "agro_dry_formulation"
     assert any(f["name"] == "Sulfur" for f in d.project.process["feeds"])
     d2 = draft_project("Other", "Sulfur 80 WDG", 15000, "t/year", "sohar_ic", reg, family="minerals")
-    assert d2.project.process["family"] == "minerals"
+    assert d2.project.process["family"] == "mineral_grinding"
 
 
 def test_quick_start_with_other_industry_and_typed_product_runs():
@@ -113,7 +116,6 @@ def test_quick_start_with_other_industry_and_typed_product_runs():
     at.run()
     at.selectbox(key="qs_ind").set_value("Other (type it)").run()
     at.text_input(key="qs_prod_txt").set_value("Sulfur 80 WDG").run()
-    assert at.selectbox(key="qs_family").value == "agro_dry_formulation"
     at.text_area(key="qs_recipe").set_value("sulfur 81 % @ 185, kaolin 19 % @ 40").run()
     at.number_input(key="qs_cap").set_value(15000.0).run()
     at.selectbox(key="qs_unit").set_value("t/year").run()

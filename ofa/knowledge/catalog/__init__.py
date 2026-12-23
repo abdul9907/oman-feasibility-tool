@@ -7,7 +7,7 @@ One line per process in the ``NN_sector.txt`` files::
 ``options`` (separated by ``;``): ``rx=`` reaction; ``by=name:t per t@USD/t`` by-product; ``co2=`` process CO₂ t/t;
 ``rho=``/``bulk=`` density; ``solid``; ``x=`` multiplier on the size of special machines (a simpler or heavier plant than
 the route's reference); ``st=`` multiplier on the operators; ``pk=`` packaging multiplier; one capital letter = packaging type; ``logi=`` delivery OMR/t;
-``note=`` remark; ``tolling`` service price.
+``note=`` remark; ``tolling`` service price; ``unlisted`` found by typing only, not shown in the lists.
 
 Consumptions are screening figures written for this tool from general process knowledge (stoichiometry, typical yields and
 published ranges). They are engineering estimates, labelled as such in the app, never measured plant data. Prices come from
@@ -241,9 +241,11 @@ def search(text: str, limit: int = 6) -> list:
 
 
 def by_industry() -> dict:
+    """Processes to choose from, per industry. One flagged ``unlisted`` is only found by typing its name."""
     out: dict = {}
     for p in processes().values():
-        out.setdefault(p.industry, []).append(p)
+        if "unlisted" not in p.flags:
+            out.setdefault(p.industry, []).append(p)
     return out
 
 

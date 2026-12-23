@@ -64,6 +64,9 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
         tid, T, label = "claude", template, CLAUDE_DRAFT
     else:
         tid, T = find_template(product, industry)
+        from ..knowledge.equipment import route_of
+        if family and tid != "generic" and process is None and route_of(family) != T.get("route"):
+            tid = "generic"                              # the user wants another kind of plant than the library's
         label = ("built-in template" if tid in TEMPLATES and tid != "generic" else "library process" if tid != "generic" else
                  "generic template (product not in the knowledge base)")
     bas = (lambda b: b if template is None or b in (WEB_DRAFT, PLACEHOLDER) else CLAUDE_DRAFT)

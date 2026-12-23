@@ -369,7 +369,7 @@ digester|Anaerobic digester|dome|v|m³|50|8000|R:3000,1.3e6,.68
 daf|Dissolved-air flotation unit|clar_rect|7,2.8,3@40|m³/h|1|400|R:40,190e3,.6
 intake|Sea or raw water intake|basin|b|m³|50|20000|R:1000,350e3,.65
 windrow|Composting windrows with turner|windrow|w|m³|100|100000|R:5000,420e3,.55
-incinerator|Incinerator with flue-gas cleaning|furnace|18,8,14@2|t/h|0.05|30|R:2,6.5e6,.7
+incinerator|Incinerator with flue-gas cleaning|furnace_s|18,8,14@2|t/h|0.05|30|R:2,6.5e6,.7
 pyrolyser|Pyrolysis reactor with condensers|kiln_s|14,4,5@1|t/h|0.1|6|R:1,950e3,.7
 baler|Baler|baler|8,2.6,3@8|t/h|0.3|40|R:8,230e3,.55
 sort_line|Waste sorting line|conveyor_f|32,6,6@15|t/h|0.5|80|R:15,1.7e6,.66

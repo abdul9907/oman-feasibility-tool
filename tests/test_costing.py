@@ -12,6 +12,9 @@ def test_every_correlation_runs_with_defaults_and_names_its_source():
     assert len(CORRELATIONS) >= 25
     for cid, c in CORRELATIONS.items():
         e = estimate(cid, {})
+        if c.basis == "factor":                         # utilities and buildings: their cost is inside the plant factors
+            assert e.usd == 0 and "factors" in c.source
+            continue
         assert e.usd > 0 and e.delivered_usd == pytest.approx(e.usd * DELIVERY_FACTOR)
         assert c.source and c.where, cid
         assert e.target_ce == cepci.DEFAULT_TARGET
@@ -93,7 +96,7 @@ def test_invalid_sizes_raise():
 
 def test_catalogue_lists_every_correlation_and_quote_only_kinds_are_separate():
     rows = catalogue()
-    assert {r["id"] for r in rows} == set(CORRELATIONS)
+    assert {r["id"] for r in rows} == {c.id for c in CORRELATIONS.values() if c.basis != "factor"}
     assert all(r["Source"] for r in rows)
     kinds = {c.kind for c in CORRELATIONS.values()}
     assert not (set(QUOTE_ONLY_KINDS) & kinds)
