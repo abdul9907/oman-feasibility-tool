@@ -18,7 +18,7 @@ Detailed feature list, AI settings, data gaps and code layout of the Oman Indust
 5. **AI Assistant**: automatic insights and a chat that works offline (answers built from the
    engine results); with an API key, Claude answers open-ended questions.
 6. **Report**: download the PDF report, the Excel workbook (with charts and an NPV check formula) and an editable
-   PowerPoint deck. **Fuel: gas or LPG** (Step 1) switches the fuel and compares both; **Evidence & price search** (Step 2)
+   PowerPoint deck. Choosing LPG or natural gas (Quick Start, Setup Wizard or Project Inputs > OPEX) shows one calculated, editable price for that fuel. **Evidence & price search** (Step 2)
    shows what supports the result and looks up prices in trade statistics.
 7. **Projects**: save, reopen, download or upload assessments; open the four sample projects (A quicklime,
    B bottled water, C integrated hydrated lime: initially infeasible with five alternatives, D hydrated lime

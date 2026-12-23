@@ -78,8 +78,8 @@ with st.expander("What the PDF contains"):
 with st.expander("What the Excel workbook and the PowerPoint contain"):
     st.markdown("""
 **Excel:** summary with charts, indicators, inputs, assumptions with their sources, evidence behind the costs, CAPEX, OPEX,
-cash flows with an NPV check formula, scenarios, sensitivity, locations, gas or LPG, environment, impact register, data sources.
+cash flows with an NPV check formula, scenarios, sensitivity, locations, fuel price, environment, impact register, data sources.
 
 **PowerPoint:** up to 12 slides with editable tables and charts: result, process, evidence, costs, cash flow, sensitivity and
-scenarios, locations, gas or LPG, environment, risks and next steps, sources.
+scenarios, locations, fuel price, environment, risks and next steps, sources.
 """)

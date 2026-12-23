@@ -147,7 +147,7 @@ architecture and assigned to parts P2-P7.
 ### Professor's changes of December 2026
 | Requirement | Where |
 |---|---|
-| LPG with tariffs as an alternative to natural gas | `ofa/data/lpg.py`, pages *Fuel: gas or LPG*, Quick Start, Setup Wizard; METHODOLOGY 4a-bis |
+| LPG with tariffs as an alternative to natural gas | `ofa/data/lpg.py`, `ofa/ui/fuel.py`; fuel question with an editable price in Quick Start, Setup Wizard and Project Inputs (OPEX); METHODOLOGY 4a-bis |
 | Report in more formats than PDF | `ofa/reporting/excel_export.py`, `ofa/reporting/pptx_report.py`, page *Report & export* |
 | Typed products must not give misleading results | `ofa/analysis/evidence.py`, `ofa/research/`, page *Evidence & price search*; METHODOLOGY 4c |
 | Stronger environmental assessment | `ofa/environment/`, page *Environmental assessment*, section in all three reports |

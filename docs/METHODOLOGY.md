@@ -157,13 +157,15 @@ Accounts at or below 100 MWh/yr get the flat 25 baisa/kWh non-residential tariff
 converted to the tariff unit (1 MWh = 1,000 kWh, 1 GJ = 277.8 kWh; gas 1 GJ = 0.9478 MMBtu); a unit that cannot be
 converted leaves the price empty and the location report says so, instead of mispricing.
 
-### 4a-bis. LPG instead of natural gas (Fuel page)
+### 4a-bis. LPG instead of natural gas (fuel question)
 * Equal heat: 1 t LPG = 47.3 GJ = 44.8 MMBtu (IPCC 2006 net calorific value); CO₂ 63.1 against 56.1 kg/GJ for gas. Gas used
   as a feedstock (methanol, ammonia, hydrogen) is not replaced.
-* Price: a supplier's quotation if entered. Otherwise the Saudi Aramco contract price (December 2026: propane 730, butane
+* Only the chosen fuel is priced. The price field next to the fuel question (Quick Start, Setup Wizard, Project Inputs >
+  OPEX) starts at the calculated value and can be typed over.
+* Price: your own price if entered. Otherwise the Saudi Aramco contract price (December 2026: propane 730, butane
   790 USD/t, 50/50 mix), an export reference. **Oman publishes no LPG tariff for factories**; the database says so. The 2017 price of
-  61 OMR/t to cylinder-filling companies is offered as a dated low case.
-* Storage: vessels for the chosen days of use plus a vaporiser allowance are added to the equipment cost and removed again
+  61 OMR/t to cylinder-filling companies is listed in the database for reference and is not used.
+* Storage: vessels for 7 days of use plus a vaporiser allowance are added to the equipment cost and removed again
   when the plant returns to gas.
 
 ### 4b. Products without a built-in template

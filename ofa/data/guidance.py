@@ -78,7 +78,6 @@ HOW_TO_OBTAIN: dict[str, tuple[str, str]] = {
     "lpg_cp_butane": ("Saudi Aramco contract price (monthly)", "As above, butane."),
     "lpg_filler_2017": ("Ministry of Energy and Minerals", "Ask whether the 2017 price to cylinder-filling companies "
                         "still applies and whether factories can buy at it."),
-    "lpg_delivery": ("Licensed LPG distributors in Oman", "Ask for the delivery charge per tonne to your site."),
     "land_sezad_heavy": ("SEZAD (Duqm)", "Ask the zone for the current land lease rate for your "
                          "land-use class and plot size; the published figure is dated."),
     "land_sezad_medium": ("SEZAD (Duqm)", "As above, medium-industry class."),

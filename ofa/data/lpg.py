@@ -8,7 +8,7 @@ What is published and used here (retrieved 23 Dec 2026):
 * IPCC 2006 defaults for LPG: 47.3 GJ/t net calorific value, 63.1 kg CO₂/GJ.
 
 What is NOT published: an LPG tariff for industrial users in Oman. The tool says so, starts from the CP (what the
-gas would cost on the export market) as a labelled estimate, and lets the user enter a supplier's quotation.
+gas would cost on the export market) as a labelled estimate, and lets the user enter a supplier's price.
 """
 from __future__ import annotations
 
@@ -21,8 +21,6 @@ from ..models import EquipmentItem, MaterialLine, Project
 RETRIEVED = "2026-12-23"
 CP_URL = "https://gazewire.com/energy-climate/oil-gas-petrochemicals/aramco-lifts-december-lpg-prices-as-sonatrach-slashes-rates"
 CP_URL_2 = "https://www.argaam.com/en/reports/propane-butane-prices/63647?preview=true"
-CP_HISTORY_URL = "https://sgltrading.com/market/"
-FILLER_URL = "https://alwatan.om/details/190851"
 IPCC_URL = "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf"
 
 GJ_PER_MMBTU = 1.055056
@@ -31,55 +29,46 @@ MMBTU_PER_T = LPG_NCV_GJ_T / GJ_PER_MMBTU            # 44.83 MMBtu (net) per ton
 LPG_TCO2_PER_T = LPG_NCV_GJ_T * 63.1 / 1000          # 2.985 t CO₂ per tonne burnt
 PROPANE_SHARE = 0.5                                  # commercial propane-butane mix, screening assumption
 
-# Monthly Aramco CP, USD/t (propane, butane); trading-company table at CP_HISTORY_URL. July 2026 is left out:
-# the page's own propane, butane and average figures for that month contradict each other.
-CP_HISTORY = [
-    ("2025-01", 625, 615), ("2025-02", 635, 625), ("2025-03", 615, 605), ("2025-04", 615, 605),
-    ("2025-05", 610, 590), ("2025-06", 600, 570), ("2025-07", 575, 545), ("2025-08", 520, 490),
-    ("2025-09", 520, 490), ("2025-10", 495, 475), ("2025-11", 475, 460), ("2025-12", 495, 485),
-    ("2026-01", 525, 520), ("2026-02", 545, 540), ("2026-03", 545, 540), ("2026-04", 750, 800),
-    ("2026-05", 750, 800), ("2026-06", 760, 820), ("2026-08", 620, 640), ("2026-09", 625, 660),
-    ("2026-10", 680, 730), ("2026-11", 720, 780), ("2026-12", 730, 790)]
-
-BASES = {
-    "aramco_cp": "Export-market reference: Saudi Aramco contract price, December 2026",
-    "filler_2017": "Domestic price to cylinder fillers, 2017 (61 OMR/t): dated, not an industrial tariff",
-}
-PRICE_PARAMS = ("lpg_industrial", "lpg_delivery", "lpg_cp_propane", "lpg_cp_butane", "lpg_filler_2017")
+STORAGE_DAYS = 7.0                                   # on-site storage added to the equipment when LPG is chosen
+FUEL_PRICES = {"Natural gas": ("natural_gas_industrial", "USD/MMBtu"), "LPG": ("lpg_industrial", "OMR/t")}
 STORAGE_NAME, VAPORISER_NAME = "LPG storage vessels", "LPG vaporiser"
 
 
-def cp_history() -> pd.DataFrame:
-    df = pd.DataFrame(CP_HISTORY, columns=["month", "propane", "butane"])
-    df["mix"] = PROPANE_SHARE * df.propane + (1 - PROPANE_SHARE) * df.butane
-    return df
-
-
 def price(p: Project, reg) -> dict:
-    """LPG price for the project: {value (OMR/t), tag, note, status, param}. Priority: the user's own quotation,
-    then the basis chosen on the fuel page (default: Aramco CP + any delivery charge entered)."""
-    quote = p.user_values.get("lpg_industrial")
-    if quote is not None:
-        return dict(value=float(quote), tag="user_value:lpg_industrial", param=reg.get("lpg_industrial"),
-                    note="Your supplier's price, used as entered (delivered)")
-    extra = float(p.user_values.get("lpg_delivery") or 0.0)
-    add = f" + {extra:,.1f} OMR/t delivery (yours)" if extra else ""
-    basis = (p.fuel or {}).get("lpg_basis", "aramco_cp")
-    if basis == "filler_2017":
-        prm = reg.get("lpg_filler_2017")
-        if prm and prm["value"] is not None:
-            return dict(value=prm["value"] + extra, tag="estimate:lpg_filler_2017", param=prm,
-                        note=f"{prm['value']:g} OMR/t (2017 price to cylinder-filling companies){add}. Dated, and "
-                             "not an industrial tariff: use it only as a low case")
-    c3, c4, fx = reg.get("lpg_cp_propane"), reg.get("lpg_cp_butane"), p.fx_rates.get("USD")
+    """LPG price for the project: {value (OMR/t), tag, note, param}: the user's own price when entered,
+    otherwise the calculated estimate."""
+    own = p.user_values.get("lpg_industrial")
+    if own is not None:
+        return dict(value=float(own), tag="user_value:lpg_industrial", param=reg.get("lpg_industrial"),
+                    note="Your LPG price, used as entered")
+    c3, c4 = reg.get("lpg_cp_propane"), reg.get("lpg_cp_butane")
+    fx = p.fx_rates.get("USD") or (reg.get("fx_usd_omr") or {}).get("value")
     if not (c3 and c4 and fx) or c3["value"] is None or c4["value"] is None:
         return dict(value=None, tag="unavailable", param=reg.get("lpg_industrial"), note="Enter a supplier's price")
     usd = PROPANE_SHARE * c3["value"] + (1 - PROPANE_SHARE) * c4["value"]
-    note = (f"Estimate: mean of propane {c3['value']:g} and butane {c4['value']:g} USD/t ({c3['effective']}) = "
-            f"{usd:g} USD/t × {fx:g} OMR/USD = {usd * fx:,.1f} OMR/t{add}. ")
-    note += ("" if extra else "Export price at the loading port: delivery to your site is not included. ")
-    note += "Oman publishes no LPG tariff for factories: replace it with a supplier's quotation"
-    return dict(value=usd * fx + extra, tag="estimate:lpg_aramco_cp", param=c3, note=note)
+    value = round(usd * fx, 2)
+    return dict(value=value, tag="estimate:lpg_aramco_cp", param=c3, note=(
+        f"Estimate from the Saudi Aramco contract price, {c3['effective']}: mean of propane {c3['value']:g} and butane "
+        f"{c4['value']:g} USD/t = {usd:g} USD/t × {fx:g} OMR/USD = {value:,.2f} OMR/t, before delivery to your site. Oman "
+        "publishes no LPG tariff for factories: replace it with your supplier's price."))
+
+
+def tariff(fuel: str, reg, p: Project | None = None) -> dict:
+    """The calculated starting price of one fuel, ignoring any price the user entered:
+    {pid, unit, value, basis}. LPG in OMR/t, natural gas in USD/MMBtu."""
+    from ..defaults import new_project
+    from .estimates import gas_estimate
+    pid, unit = FUEL_PRICES[fuel]
+    if fuel == "LPG":
+        q = (p or new_project("")).copy()
+        q.user_values.pop(pid, None)
+        r = price(q, reg)
+        return dict(pid=pid, unit=unit, value=r["value"], basis=r["note"])
+    db = (reg.get(pid) or {})
+    if db.get("value") is not None:
+        return dict(pid=pid, unit=unit, value=float(db["value"]), basis=f"Oman database: {db['source_org']}")
+    g = gas_estimate()
+    return dict(pid=pid, unit=unit, value=g["value"], basis=g["basis"])
 
 
 # --------------------------------------------------------------------------------------- fuel switching
@@ -153,7 +142,7 @@ def annual_lpg_t(p: Project, utilization: float | None = None) -> float:
                for m in p.opex.materials if m.category == "LPG")
 
 
-def storage_design(p: Project, days: float = 7.0) -> dict | None:
+def storage_design(p: Project, days: float = STORAGE_DAYS) -> dict | None:
     """Horizontal storage vessels and a vaporiser for ``days`` of use at full capacity, sized for screening."""
     t_day = annual_lpg_t(p, 1.0) / max(p.spec.days_per_year, 1)
     if t_day <= 0:
@@ -193,7 +182,7 @@ def remove_storage(p: Project) -> None:
         p.equipment_design["items"] = [x for x in p.equipment_design["items"] if x["name"] not in names]
 
 
-def add_storage(p: Project, days: float = 7.0) -> dict | None:
+def add_storage(p: Project, days: float = STORAGE_DAYS) -> dict | None:
     """Put the LPG storage and vaporiser (published cost correlations) into the project's equipment, in place."""
     from ..costing.cepci import DEFAULT_TARGET
     from ..costing.equipment_list import cost_items
@@ -214,10 +203,13 @@ def add_storage(p: Project, days: float = 7.0) -> dict | None:
     return d
 
 
-def to_lpg(project: Project, reg, days: float = 7.0) -> tuple[Project, list[str], dict | None]:
+def to_lpg(project: Project, reg, days: float = STORAGE_DAYS) -> tuple[Project, list[str], dict | None]:
     """Switch to LPG, price it and add storage. Returns (project, notes, storage design)."""
     from .apply import apply_location
     p, notes = switch_fuel(project, "LPG")
+    fx = (reg.get("fx_usd_omr") or {}).get("value")
+    if fx is not None:
+        p.fx_rates.setdefault("USD", fx)         # a new project has no exchange rate until its location is applied
     st = add_storage(p, days) if days and uses(p, "LPG") else None
     p, _ = apply_location(p, reg, p.spec.location_id)
     return p, notes, st
@@ -229,33 +221,38 @@ def to_gas(project: Project, reg) -> tuple[Project, list[str]]:
     return apply_location(p, reg, p.spec.location_id)[0], notes
 
 
-def compare(project: Project, reg, days: float = 7.0) -> pd.DataFrame:
-    """The same plant on natural gas and on LPG, evaluated by the engine (storage included for LPG)."""
-    from ..engine import evaluate
-    from ..environment.assessment import fuel_co2
-    from ..models import InputError
-    from .apply import apply_location, unit_factor
-    if uses(project, "LPG"):
-        lpg = project.copy()
-        if days:
-            add_storage(lpg, days)
-        lpg = apply_location(lpg, reg, lpg.spec.location_id)[0]
-        gas = to_gas(project, reg)[0]
-    else:
-        gas = project.copy()
-        lpg = to_lpg(project, reg, days)[0]
-    rows = []
-    for name, q in (("Natural gas", gas), ("LPG", lpg)):
-        fuel = [m for m in q.opex.materials if m.category == name]
-        pr = next((m.price / unit_factor(name, m.unit) for m in fuel if m.price is not None and unit_factor(name, m.unit)), None)
-        row = {"Fuel": name, "Price (OMR/MMBtu)": None if pr is None else (pr / MMBTU_PER_T if name == "LPG" else pr)}
-        try:
-            r = evaluate(q)
-            row.update({"Fuel cost (OMR/yr)": r.opex_breakdown.get(name, 0.0), "TCI (OMR)": r.value("tci"),
-                        "Annual OPEX (OMR/yr)": r.value("opex_total"), "MSP (OMR/unit)": r.value("msp"),
-                        "NPV (OMR)": r.value("npv"), "IRR": r.value("irr")})
-        except InputError as exc:
-            row["error"] = str(exc)
-        row["Fuel CO₂ (t/yr)"] = sum(x["amount"] for x in fuel_co2(q))
-        rows.append(row)
-    return pd.DataFrame(rows)
+def fuel_summary(p: Project, result) -> pd.DataFrame | None:
+    """What the project's own fuel costs: price in use, yearly use and yearly cost, one row per fuel line."""
+    from ..environment.assessment import actual_output
+    from .apply import unit_factor
+    out, rows = actual_output(p)[0], []
+    for i in fuel_lines(p):
+        m = p.opex.materials[i]
+        f = unit_factor(m.category, m.unit)
+        if m.price is None or not f:
+            continue
+        use = m.specific_consumption * out + m.fixed_annual_consumption
+        per = m.price / f                                  # OMR per t of LPG or per MMBtu of gas
+        rows.append({"Fuel": m.name, "Price": per, "Price unit": "OMR/t" if m.category == "LPG" else "OMR/MMBtu",
+                     "Price (OMR/MMBtu)": per / MMBTU_PER_T if m.category == "LPG" else per,
+                     "Use per year": use * f, "Use unit": "t" if m.category == "LPG" else "MMBtu",
+                     "Cost (OMR/yr)": use * m.price,
+                     "Share of operating cost": use * m.price / result.value("opex_total")})
+    return pd.DataFrame(rows) if rows else None
+
+
+def price_basis(p: Project, reg) -> list[str]:
+    """One line per fuel on where its price comes from."""
+    out = []
+    for i in fuel_lines(p):
+        m, tag = p.opex.materials[i], p.provenance.get(f"opex.materials[{i}].price", "")
+        text = (f"{m.category} price: " + (tariff(m.category, reg, p)["basis"] if tag.startswith("estimate:") else
+                "entered by the user." if tag.startswith(("user", "document:")) else "see the assumptions register."))
+        if text not in out:
+            out.append(text)
+    return out
+
+
+def relevant_parameters(p: Project, reg) -> list[dict]:
+    """The Oman database without the prices of a fuel this project does not burn (for the report appendices)."""
+    return [x for x in reg.parameters() if x["category"] not in FUEL_PRICES or uses(p, x["category"])]

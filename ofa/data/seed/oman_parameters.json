@@ -385,24 +385,6 @@
       "engine_key": null
     },
     {
-      "id": "lpg_delivery",
-      "name": "LPG delivery charge to the site",
-      "value": null,
-      "unit": "OMR/t",
-      "currency": "OMR",
-      "location": "oman",
-      "category": "LPG",
-      "source_org": "LPG distributors in Oman (by quotation)",
-      "source_url": "",
-      "date_retrieved": "",
-      "effective": "",
-      "conditions": "Freight, storage and delivery added to the export reference price.",
-      "limitations": "UNAVAILABLE: not published. Leave empty if you enter a delivered LPG price.",
-      "status": "unavailable",
-      "secondary_sources": [],
-      "engine_key": null
-    },
-    {
       "id": "lpg_cp_propane",
       "name": "Propane, Saudi Aramco contract price (Gulf export reference)",
       "value": 730,

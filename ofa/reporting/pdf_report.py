@@ -21,6 +21,7 @@ from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, Simpl
 from xml.sax.saxutils import escape  # noqa: E402
 
 from .. import APP_NAME, __version__  # noqa: E402
+from ..data import lpg  # noqa: E402
 from ..data.registry import STATUS_LABEL  # noqa: E402
 from ..models import CAPEX_FACTOR_REFERENCE  # noqa: E402
 from ..ai.drafter import process_for  # noqa: E402
@@ -274,16 +275,12 @@ def build_pdf(b: ReportBundle) -> bytes:
     story.append(fig_img(_hbar(r.opex_breakdown, "OPEX breakdown", "OMR/yr"), 15 * cm))
 
     if b.fuel_table is not None:
-        story.append(P("Natural gas against LPG", H2))
-        ft = b.fuel_table
-        story.append(table([["Fuel case", "Price (OMR/MMBtu)", "Fuel cost (OMR/yr)", "TCI (OMR)", "MSP (OMR/" + u + ")",
-                             "NPV (OMR)"]] +
-                           [[x["Fuel"], num(x["Price (OMR/MMBtu)"]), num(x.get("Fuel cost (OMR/yr)"), 0),
-                             num(x.get("TCI (OMR)"), 0), num(x.get("MSP (OMR/unit)")), num(x.get("NPV (OMR)"), 0)]
-                            for x in ft.astype(object).where(ft.notna(), None).to_dict("records")], font=7.5))
-        story.append(P("Same heat in both cases; the LPG case includes storage vessels and a vaporiser allowance. Oman "
-                       "publishes no industrial LPG tariff, so unless a quotation was entered the LPG price is a Gulf "
-                       "export reference.", SM))
+        story.append(P("Fuel price and cost", H2))
+        story.append(table([["Fuel", "Price", "Price (OMR/MMBtu)", "Use per year", "Cost (OMR/yr)", "% of OPEX"]] +
+                           [[x["Fuel"], f"{num(x['Price'])} {x['Price unit']}", num(x["Price (OMR/MMBtu)"]),
+                             f"{num(x['Use per year'], 0)} {x['Use unit']}", num(x["Cost (OMR/yr)"], 0),
+                             f"{x['Share of operating cost']:.1%}"] for x in b.fuel_table.to_dict("records")], font=8))
+        story += [P(t, SM) for t in b.fuel_basis]
 
     # ---- 8 Revenue
     story += [P("8. Revenue estimation", H1),
@@ -464,7 +461,7 @@ def build_pdf(b: ReportBundle) -> bytes:
     story += [P("17. Oman-specific economic and regulatory references", H1)]
     used = {x["url"]: x for x in b.location_report if x.get("url")}
     rows = [["Parameter", "Value", "Source", "Retrieved", "Status"]]
-    for prm in b.registry.parameters():
+    for prm in lpg.relevant_parameters(p, b.registry):
         if prm["location"] in ("oman", p.spec.location_id, "madayn") or prm["source_url"] in used:
             rows.append([prm["name"], "n/a" if prm["value"] is None else f"{prm['value']:g} {prm['unit']}",
                          f"{prm['source_org']} – {prm['source_url']}", prm["date_retrieved"],

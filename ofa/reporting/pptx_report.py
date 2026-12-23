@@ -318,21 +318,17 @@ def build_pptx(b: ReportBundle) -> bytes:
 
     # 9 fuel
     if b.fuel_table is not None:
-        ft = b.fuel_table
-        recs = ft.astype(object).where(ft.notna(), None).to_dict("records")
-        a, c = recs[0].get("MSP (OMR/unit)"), recs[1].get("MSP (OMR/unit)")
-        s = d.slide("Natural gas or LPG" if not a or c is None else
-                    f"LPG would {'raise' if c > a else 'lower'} the minimum selling price by {abs(c / a - 1):.0%}")
-        rows = [["Item"] + [x["Fuel"] for x in recs]]
-        for k in ("Price (OMR/MMBtu)", "Fuel cost (OMR/yr)", "TCI (OMR)", "Annual OPEX (OMR/yr)", "MSP (OMR/unit)",
-                  "NPV (OMR)", "Fuel CO₂ (t/yr)"):
-            rows.append([k] + ["n/a" if x.get(k) is None else f"{x[k]:,.2f}" if abs(x[k]) < 1000 else f"{x[k]:,.0f}"
-                               for x in recs])
-        d.table(s, rows, LEFT, 1.6, 7.6, [2.4, 1.6, 1.6], 14, 0.46)
-        d.text(s, 8.6, 1.65, 4.13, 4.5, ["Both cases supply the same heat. The LPG case includes storage and vaporiser cost.",
-                                          "Oman publishes no LPG tariff for factories. Unless a quotation was entered, the "
-                                          "LPG price is the Gulf export reference (Saudi Aramco contract price).",
-                                          "Ask a licensed distributor for a delivered bulk price."], 14, bullet=True)
+        recs = b.fuel_table.to_dict("records")
+        s = d.slide(f"{'LPG' if recs[0]['Use unit'] == 't' else 'Natural gas'} costs "
+                    f"{sum(x['Cost (OMR/yr)'] for x in recs):,.0f} OMR per year, "
+                    f"{sum(x['Share of operating cost'] for x in recs):.0%} of the operating cost" if len({x['Use unit'] for x in recs}) == 1
+                    else "Fuel prices and yearly cost")
+        rows = [["Fuel", "Price", "Per unit of heat", "Use per year", "Cost per year"]]
+        for x in recs:
+            rows.append([_short(x["Fuel"], 32), f"{x['Price']:,.2f} {x['Price unit']}", f"{x['Price (OMR/MMBtu)']:,.2f} OMR/MMBtu",
+                         f"{x['Use per year']:,.0f} {x['Use unit']}", f"{x['Cost (OMR/yr)']:,.0f} OMR"])
+        d.table(s, rows, LEFT, 1.6, WIDTH, [2.4, 1.8, 1.8, 1.8, 1.8], 14, 0.46)
+        d.text(s, LEFT, 2.5 + 0.46 * len(rows), WIDTH, 3, b.fuel_basis, 14, bullet=True)
 
     # 10 environment
     pm = E["permit"]

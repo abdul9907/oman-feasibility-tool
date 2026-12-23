@@ -408,14 +408,7 @@ def reduction_options(p, solar_share: float = 0.3, fuel_saving: float = 0.1, sum
     if fuel > 0:
         rows.append(dict(option=f"{fuel_saving:.0%} less fuel (heat recovery, insulation, burner tuning)",
                          saving=-fuel_saving * fuel, note="Applied to the fuel burnt"))
-    from ..data.lpg import is_feedstock
-    out, _ = actual_output(p)
-    gas = sum((m.specific_consumption * out + m.fixed_annual_consumption) * (unit_factor("Natural gas", m.unit) or 0)
-              for m in p.opex.materials if m.category == "Natural gas" and not is_feedstock(m))
     k_lpg = LPG_TCO2_PER_T / MMBTU_PER_T
-    if gas > 0:
-        rows.append(dict(option="LPG instead of natural gas as fuel", saving=gas * (k_lpg - NG_TCO2_PER_MMBTU),
-                         note="LPG releases about 12 % more CO₂ per unit of heat (IPCC factors)"))
     lp = _annual_use(p, "LPG") * MMBTU_PER_T
     if lp > 0:
         rows.append(dict(option="Natural gas instead of LPG", saving=-lp * (k_lpg - NG_TCO2_PER_MMBTU),
