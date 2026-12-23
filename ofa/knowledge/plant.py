@@ -13,6 +13,7 @@ from functools import lru_cache
 from ..data import trade_prices
 from . import catalog
 from .routes import Route, evaluate, routes
+from .variants import route_for
 
 FX = 0.3845                     # OMR per USD (the rial is pegged)
 KW_PER_MMBTU_H = 293.07
@@ -120,7 +121,7 @@ def process_context(p: catalog.Process, tpy: float, hours: float = 0, days: floa
 
 
 def process_items(p: catalog.Process, tpy: float, hours: float = 0, days: float = 0) -> list[dict]:
-    return items(routes()[p.route], process_context(p, tpy, hours, days), p.x)
+    return items(route_for(p.id), process_context(p, tpy, hours, days), p.x)
 
 
 # ------------------------------------------------------------------------------------------------ prices
@@ -160,7 +161,7 @@ def factor_preset(r: Route) -> str:
 def template(pid: str) -> dict:
     """A catalogue process in the shape of ``processes.TEMPLATES``. All consumptions are screening figures (DRAFT)."""
     p = catalog.processes()[pid]
-    r = routes()[p.route]
+    r = route_for(pid)
     M = catalog.materials()
     heat_step = next((e[0] for e in r.equipment if any(k in e[3] for k in ("H*", "H")) and e[3][0] == "H"), 2)
     mats = []
@@ -195,6 +196,8 @@ def template(pid: str) -> dict:
     if p.water:
         mats.append(dict(name="Water", category="Water", unit="m3", sc=p.water, basis=DRAFT, note="Process and make-up water", price=0.0,
                          price_basis=None, imported=False, step=1))
+    for m in mats:
+        m["step"] = min(m["step"], len(r.steps) - 1)
     ref, eng, ops, adm = r.staff
     ops *= p.st
     land_exp = 1.0 if any(e[2].startswith("pond") for e in r.equipment) else 0.5        # ponds grow with the output
