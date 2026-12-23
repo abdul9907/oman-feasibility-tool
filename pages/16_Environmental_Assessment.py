@@ -137,7 +137,7 @@ with t2:
                  hide_index=True, use_container_width=True)
     st.caption("*With proposed control* applies a typical removal efficiency to the uncontrolled value (AI draft, unverified). "
                "It shows whether one treatment stage could be enough; the vendor's guarantee decides."
-               + (" MD 118/2004 names natural gas; LPG is checked against the same limits, to be confirmed with the authority."
+               + (" MD 118/2004 has no separate limits for LPG: the limits for gas firing are used, to be confirmed with the authority."
                   if any(m.category == "LPG" for m in p.opex.materials) else ""))
     with st.expander("Add the cost of emission control equipment to the project"):
         st.caption("The tool has no published correlation for bag filters or scrubbers, so it does not guess. Enter a "

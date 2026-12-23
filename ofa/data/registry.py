@@ -14,6 +14,7 @@ from __future__ import annotations
 import datetime as _dt
 import json
 import sqlite3
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -63,13 +64,45 @@ def check_integrity(p: dict) -> None:
         raise DataIntegrityError(f"{p['id']}: unavailable parameters must not carry a value")
 
 
+class _Rows(list):
+    def fetchone(self):
+        return self[0] if self else None
+
+
+class _SharedConnection:
+    """One SQLite connection used by every visitor's session thread. A lock keeps two visitors from using it at the
+    same moment, which SQLite answers with "bad parameter or other API misuse"."""
+
+    def __init__(self, path: str):
+        self._con, self._lock = sqlite3.connect(path, check_same_thread=False), threading.RLock()
+        self._con.row_factory = sqlite3.Row
+
+    def execute(self, sql: str, args=()) -> _Rows:
+        with self._lock:
+            return _Rows(self._con.execute(sql, args).fetchall())
+
+    def executescript(self, sql: str) -> None:
+        with self._lock:
+            self._con.executescript(sql)
+
+    def __enter__(self):
+        self._lock.acquire()
+        self._con.__enter__()
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            return self._con.__exit__(*exc)
+        finally:
+            self._lock.release()
+
+
 class Registry:
     def __init__(self, path: Optional[Path | str] = None, seed: Path = SEED):
         self.path = Path(path) if path else DEFAULT_DB
         if str(self.path) != ":memory:":
             self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.con = sqlite3.connect(str(self.path), check_same_thread=False)
-        self.con.row_factory = sqlite3.Row
+        self.con = _SharedConnection(str(self.path))
         self.con.executescript(_SCHEMA)
         if self.con.execute("SELECT COUNT(*) FROM parameters").fetchone()[0] == 0:
             self.load_seed(seed)

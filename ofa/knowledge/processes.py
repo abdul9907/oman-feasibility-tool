@@ -76,7 +76,7 @@ TEMPLATES: dict[str, dict] = {
         land_m2=60_000, logistics=3.0, pct_revenue=0.0),
 
     "bottled_water": dict(
-        product="Bottled drinking water (0.5 L)", unit="unit", aliases=["bottled drinking water", "bottled water"],
+        product="Bottled drinking water (0.5 L)", unit="unit", per_unit={"t": 0.000525, "m3": 0.0005}, aliases=["bottled drinking water", "bottled water"],
         technology="RO treatment, ozonation, blow-fill-cap PET line", preset="fluid",
         hours=16, days=300, lifetime=15, construction_years=1, reaction="Physical treatment and packaging",
         steps=["Raw water intake", "Filtration & reverse osmosis", "Ozonation / UV", "Preform blow moulding",
@@ -433,3 +433,20 @@ def find_template(product: str, industry: str = "") -> tuple[str, dict]:
 
 def covered_products() -> list[str]:
     return [t["product"] for k, t in TEMPLATES.items() if k != "generic"]
+
+
+# Texts that change when LPG replaces natural gas as raw material and fuel. LPG is an established reformer feed with a
+# pre-reformer in front (Johnson Matthey, Principles of pre-reforming technology, 2024).
+LPG_ROUTES = {
+    "methanol": dict(
+        product="Methanol", technology="Pre-reforming and steam reforming of LPG, low-pressure methanol synthesis",
+        reaction="C₃H₈ + 3H₂O → 3CO + 7H₂ (butane alike) ; CO + 2H₂ → CH₃OH",
+        steps=["LPG vaporising & desulphurisation", "Pre-reforming & steam reforming", "Syngas cooling & compression",
+               "Methanol synthesis loop", "Distillation", "Storage & export"]),
+    "ammonia": dict(
+        product="Ammonia (LPG based)",
+        technology="Pre-reforming and steam reforming of LPG, shift and CO₂ removal, Haber-Bosch synthesis loop",
+        reaction="C₃H₈ + 3H₂O → 3CO + 7H₂ (butane alike) ; CO + H₂O → CO₂ + H₂ ; N₂ + 3H₂ → 2NH₃",
+        steps=["LPG vaporising & desulphurisation", "Pre-reforming, primary & secondary reforming", "Shift & CO₂ removal",
+               "Syngas compression", "Ammonia synthesis loop", "Refrigeration & storage"]),
+}

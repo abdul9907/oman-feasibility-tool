@@ -1,6 +1,7 @@
 """LPG fuel option, PowerPoint/Excel exports, evidence grade, sourced price search and environmental additions."""
 import io
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace as NS
 
@@ -14,6 +15,7 @@ from ofa.analysis import evidence
 from ofa.data import lpg
 from ofa.data.apply import apply_location
 from ofa.data.registry import Registry
+from ofa.defaults import INDUSTRIES
 from ofa.engine import evaluate
 from ofa.environment import assessment as ea
 from ofa.knowledge.processes import PLACEHOLDER
@@ -26,6 +28,9 @@ from ofa.research import lookup
 from ofa.research.claude_research import check_sources, research_template
 from ofa.storage.projects import load
 from ofa.storage.template import build_template, read_template
+
+sys.path.insert(0, str(Path(__file__).parent))
+from test_unknown_products import UNKNOWN  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CASE = {k: next((ROOT / "samples").glob(f"case_{k}*.json")) for k in "abcd"}
@@ -61,11 +66,12 @@ def test_lpg_replaces_gas_at_equal_heat_and_back(reg):
     assert evaluate(back).value("npv") == pytest.approx(evaluate(p).value("npv"), rel=1e-9)
 
 
-def test_lpg_price_is_never_called_an_oman_tariff(reg):
+def test_lpg_price_is_never_called_an_official_tariff(reg):
     q = lpg.to_lpg(case("a", reg), reg)[0]
     row = register(q, reg).set_index("Input").filter(like="price", axis=0)
     basis = " ".join(row.Basis)
-    assert "Oman publishes no industrial LPG tariff" in basis
+    assert "National Gas Company" in basis and "not an official tariff" in basis
+    assert "not an official tariff" in lpg.tariff("LPG", reg)["basis"] and "292" in lpg.tariff("LPG", reg)["basis"]
     assert reg.get("lpg_industrial")["value"] is None and reg.get("lpg_industrial")["status"] == "unavailable"
 
 
@@ -97,7 +103,7 @@ def test_lpg_draft_shows_no_natural_gas(reg, industry, product):
     text = " ".join(f"{r['item']} {r['status']}" for r in d.proposals)
     ids = {m["id"]: m for m in d.missing}
     assert "LPG" in text and "Natural gas" not in text and "natural_gas_industrial" not in ids
-    assert ids["lpg_industrial"]["estimate"] == lpg.tariff("LPG", reg)["value"] == pytest.approx(292.22, abs=0.01)
+    assert ids["lpg_industrial"]["estimate"] == lpg.tariff("LPG", reg)["value"] == 75.0
     assert lpg.STORAGE_NAME in text
     # same plant and same result as switching a natural-gas project to LPG afterwards
     rows = lambda x: [dict(r, include=True) for r in x.proposals]  # noqa: E731
@@ -120,10 +126,87 @@ def test_lpg_price_the_user_types_is_used(reg):
     assert lpg.price_basis(q, reg) == ["LPG price: entered by the user."]
 
 
-def test_gas_that_is_a_raw_material_stays_gas(reg):
-    d = draft_project("Petrochemicals", "Methanol", 1000, "t/day", "sohar_ic", reg, fuel="LPG")
-    assert any("raw material" in w for w in d.warnings)
-    assert lpg.uses(d.project, "Natural gas")
+ALL_PRODUCTS = [(i, p) for i, v in INDUSTRIES.items() for p in v] + [
+    ("Other", x) for x in ["Marble PCC", "Quicklime", "Hydrated lime", "Hydrogen", "Precipitated calcium carbonate", "DME"]
+    + [u[0] for u in UNKNOWN]]
+
+
+@pytest.mark.parametrize("industry, product", ALL_PRODUCTS)
+def test_no_natural_gas_in_any_lpg_project(reg, industry, product):
+    """Every product of the library: choosing LPG leaves no natural gas in the draft, the results or the assessment."""
+    d = draft_project(industry, product, 100, "t/day" if "ottled" not in product else "units/day", "sohar_ic", reg, fuel="LPG")
+    p = apply_review(d, [dict(x, include=True) for x in d.proposals], {m["id"]: 1.0 for m in d.missing if m["estimate"] is None})
+    p = apply_location(p, reg, "sohar_ic")[0]
+    s = ea.summary(p)
+    text = json.dumps([d.proposals, d.warnings, d.missing, d.project.process, p.meta.technology, s, ea.reduction_options(p, summ=s),
+                       ea.impact_register(p, s), register(p, reg).to_dict("records")], default=str, ensure_ascii=False).lower()
+    text = text.replace("emission factor for natural gas 56,100", "")          # title of the IPCC reference
+    i = text.find("natural gas")
+    assert i < 0, text[max(0, i - 150):i + 100]
+    assert not lpg.uses(p, "Natural gas") and evaluate(p).value("msp") > 0
+
+
+def test_methanol_can_run_on_lpg_and_back(reg):
+    d = draft_project("Chemicals and petrochemicals", "Methanol", 600, "t/day", "sohar_ic", reg, fuel="LPG")
+    assert lpg.FEED_NOTE in d.warnings and "LPG" in d.project.process["steps"][0] and "C₃H₈" in d.project.process["reaction"]
+    g = draft_project("Chemicals and petrochemicals", "Methanol", 600, "t/day", "sohar_ic", reg)
+    p = apply_location(apply_review(g, [dict(x, include=True) for x in g.proposals], {}), reg, "sohar_ic")[0]
+    q, notes, storage = lpg.to_lpg(p, reg)
+    assert notes == [lpg.FEED_NOTE] and q.process["steps"] == d.project.process["steps"] and storage["n"] < 20
+    back = lpg.to_gas(q, reg)[0]
+    assert back.process == p.process and back.meta.technology == p.meta.technology
+    assert evaluate(back).value("msp") == pytest.approx(evaluate(p).value("msp"))
+    # carbon that leaves in the methanol is not counted as CO₂
+    burnt = lpg.annual_lpg_t(q) * lpg.LPG_TCO2_PER_T
+    assert ea.fuel_co2(q)[0]["amount"] == pytest.approx(burnt - 1.374 * ea.actual_output(q)[0], rel=1e-3)
+
+
+@pytest.mark.parametrize("product", ["Cement", "Glass", "Ceramic tiles", "Steel rebar", "Gypsum board", "Dairy products", "Carbon dioxide"])
+def test_plants_that_burn_fuel_are_drafted_with_it(reg, product):
+    d = draft_project("Building materials", product, 600, "t/day", "sohar_ic", reg, fuel="LPG")
+    assert lpg.uses(d.project, "LPG") and any("process heat" in r["item"] for r in d.proposals)
+
+
+def test_fuel_can_be_added_to_a_project_without_any(reg):
+    at = AppTest.from_file(str(ROOT / "pages" / "2_Project_Inputs.py"), default_timeout=120)
+    p = case("b", reg)
+    assert not lpg.fuel_lines(p)
+    at.session_state["project"] = p
+    at.run()
+    at.number_input(key="in_heat").set_value(0.5).run()
+    at.radio(key="in_heat_fuel").set_value("LPG").run()
+    next(b for b in at.button if b.label == "Add fuel").click().run()
+    q = at.session_state["project"]
+    assert not at.exception and lpg.uses(q, "LPG") and not lpg.uses(q, "Natural gas") and evaluate(q).value("msp") > 0
+
+
+def test_bottled_water_in_tonnes_is_counted_in_bottles(reg):
+    t = draft_project("Food and beverage", "Bottled drinking water", 600, "t/day", "sohar_ic", reg)
+    u = draft_project("Food and beverage", "Bottled drinking water", 600 / 0.000525, "units/day", "sohar_ic", reg)
+    assert t.project.spec.capacity_unit == "units/day" and any("pieces per day" in w for w in t.warnings)
+    msp = [evaluate(apply_location(apply_review(d, [dict(x, include=True) for x in d.proposals], {}), reg, "sohar_ic")[0]).value("msp")
+           for d in (t, u)]
+    assert msp[0] == pytest.approx(msp[1], rel=1e-3) and 0.01 < msp[0] < 0.1
+
+
+def test_two_visitors_can_read_the_database_at_once(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    r = Registry(tmp_path / "oman.sqlite")
+
+    def work(_):
+        for p in r.parameters():
+            assert r.get(p["id"])["id"] == p["id"]
+        return len(r.locations())
+    with ThreadPoolExecutor(8) as pool:
+        assert len(set(pool.map(work, range(60)))) == 1
+
+
+def test_warning_only_when_gas_is_more_feasible(reg):
+    q = lpg.to_lpg(case("a", reg), reg)[0]
+    assert "Natural gas would be more feasible" in lpg.gas_check(q, reg) and "continue with LPG" in lpg.gas_check(q, reg)
+    q.user_values.update(lpg_industrial=20.0, natural_gas_industrial=9.0)
+    assert lpg.gas_check(apply_location(q, reg, q.spec.location_id)[0], reg) is None
+    assert lpg.gas_check(case("a", reg), reg) is None
 
 
 # ------------------------------------------------------------------ evidence
@@ -290,8 +373,9 @@ def test_quick_start_shows_the_price_of_the_chosen_fuel_only():
     assert not at.exception
     labels = [n.label for n in at.number_input]
     assert "LPG price (OMR/t)" in labels and not any("atural gas" in x for x in labels)
-    assert at.number_input(key="qs_uv_lpg_industrial").value == pytest.approx(292.22, abs=0.01)
+    assert at.number_input(key="qs_uv_lpg_industrial").value == 75.0
     at.number_input(key="qs_uv_lpg_industrial").set_value(200.0).run()
+    assert any("Natural gas would be more feasible" in w.value for w in at.warning)
     next(b for b in at.button if b.label.startswith("Approve")).click().run()
     p = at.session_state["project"]
     assert not lpg.uses(p, "Natural gas")
