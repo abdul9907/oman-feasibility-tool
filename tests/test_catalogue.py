@@ -4,6 +4,7 @@ import math
 import re
 from collections import Counter
 from fractions import Fraction
+from pathlib import Path
 
 import pytest
 from openpyxl import load_workbook
@@ -20,6 +21,8 @@ from ofa.reporting import bundle
 from ofa.reporting.excel_export import build_xlsx
 from ofa.reporting.pdf_report import build_pdf
 from ofa.reporting.pptx_report import build_pptx
+
+ROOT = Path(__file__).resolve().parents[1]
 
 P = catalog.processes()
 USER = {"elec_cost_reflective": 0.03, "natural_gas_industrial": 4.15, "lpg_industrial": 75, "land_salalah_fz": 1.0}
@@ -162,3 +165,17 @@ def test_lpg_vessels_stand_outside_the_process_hall(reg):
     tank = next(b for b in lay["blocks"] if b.row["name"] == lpg.STORAGE_NAME)
     assert tank in lay["raw"] and tank.l > tank.w and lay["hall"]
     assert next(b for b in lay["blocks"] if b.row["name"] == lpg.VAPORISER_NAME) in lay["utility"]
+
+
+def test_a_second_assessment_starts_from_its_own_plant_size():
+    """Leaving Quick Start empties its fields: the next product takes its own usual size, never a general default."""
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "pages" / "0_Quick_Start.py"), default_timeout=120).run()
+    first = at.session_state["qs_typical"]
+    assert (at.number_input(key="qs_cap").value, at.selectbox(key="qs_unit").value) == first
+    again = AppTest.from_file(str(ROOT / "pages" / "0_Quick_Start.py"), default_timeout=120)
+    again.session_state["qs_typical"] = (12345.0, "t/day")            # left over from the previous product
+    again.run()
+    assert (again.number_input(key="qs_cap").value, again.selectbox(key="qs_unit").value) == first
+    again.number_input(key="qs_cap").set_value(77.0).run()            # a typed size stays
+    assert again.number_input(key="qs_cap").value == 77.0

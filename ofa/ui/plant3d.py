@@ -403,7 +403,7 @@ _H = math.hypot(EYE[0], EYE[1])
 RIGHT = (-EYE[1] / _H, EYE[0] / _H, 0.0)
 _E = math.sqrt(sum(q * q for q in EYE))
 UP = (-EYE[0] / _H * EYE[2] / _E, -EYE[1] / _H * EYE[2] / _E, _H / _E)
-VISIBLE = (3.2, 1.95)          # width and height of the drawing in scene units at this eye distance
+VISIBLE = (2.55, 1.95)         # width and height of the drawing in scene units at this eye distance, on a 1300-pixel screen
 PX_PER_UNIT = 320.0
 
 

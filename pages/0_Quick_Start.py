@@ -103,7 +103,8 @@ base = known or lib.get(process or "")
 if base:                                    # start from the usual plant size until the user types another one
     size = catalog.typical_capacity(base)
     old = st.session_state.get("qs_typical")
-    if old is None or (st.session_state.get("qs_cap"), st.session_state.get("qs_unit")) == old:
+    # the fields are empty again after a visit to another page: the next product must not inherit a default size
+    if old is None or "qs_cap" not in st.session_state or (st.session_state["qs_cap"], st.session_state.get("qs_unit")) == old:
         st.session_state["qs_cap"], st.session_state["qs_unit"] = size
     st.session_state["qs_typical"] = size
 c3, c4, c5 = st.columns([1, 1, 2])

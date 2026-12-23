@@ -237,6 +237,9 @@ imm|Injection moulding machines|imm|6,1.7,2.3@.08|t/h|0.005|0.3|R:.08,115e3,.8
 blow_mould|Blow moulding machines|blowm|4,3,3.4@.12|t/h|0.01|0.6|R:.12,190e3,.75
 preform|PET preform moulding system|imm|11,3,3.2@.8|t/h|0.05|1.8|R:.8,1.8e6,.8
 moulds|Moulds and dies|box_s|2,1.5,1.2@.5|t/h|0.005|100|R:.5,600e3,.75
+rotomould|Rotational moulding machines with oven|furnace_s|9,6,4.5@.3|t/h|0.03|0.6|R:.3,420e3,.65
+stamp_form|Stamping and forming machines|press_line|8,2.6,2.6@.3|t/h|0.02|3|R:.3,120e3,.7
+pulp_mould|Pulp moulding machines|press_line|9,4.5,4@.4|t/h|0.05|1.5|R:.4,430e3,.7
 print_flexo|Printing press|printer|12,5,4.5@.5|t/h|0.03|3|R:.5,900e3,.7
 converting|Slitting, bag-making and converting machines|converting|10,3,2.2@.4|t/h|0.02|4|R:.4,260e3,.75
 loom|Circular / flat looms|loom|3.4,3.2,3@.02|t/h|0.002|0.06|R:.02,32e3,.9

@@ -22,12 +22,12 @@ Caps and closures; bottle caps, closures, plastic caps | injection | 6 | hdpe:1.
 Pipe fittings (injection moulded); pvc fittings, plastic fittings | injection | 5 | pvc:.92,limestone:.05,masterb:.05 | 1400,0,.4 | 391740@3400 | X
 Plastic furniture and toys; plastic chairs, toys | injection | 6 | pp:.88,limestone:.1,masterb:.04 | 1300,0,.3 | 940370@3000 | X;pk=2
 Plastic automotive and appliance parts|injection|5|pp:.5,abs:.45,pa6:.06,masterb:.02|2200,0,.4|392690@5000|X
-Water tanks (rotational moulding); water tanks, plastic tanks, rotomoulding | grp | 6 | ldpe:1.03,masterb:.03 | 350,3.5,.1 | 392510@2300 | x=.6
+Water tanks (rotational moulding); water tanks, plastic tanks, rotomoulding | rotomoulding | 6 | ldpe:1.03,masterb:.03 | 350,3.5,.1 | 392510@2300 |
 Jerrycans, drums and blow-moulded containers; jerrycans, plastic drums, blow moulding | pet_bottle | 10 | hdpe:1.01,masterb:.02 | 1300,0,.4 | 392330@2100 | P;x=.85
 Disposable cups, plates and trays; plastic cups, disposable cups, disposable plates, food containers | thermoform | 8 | ps:.35,pp:.68,masterb:.02 | 1500,0,.4 | 392410@2700 | X;pk=2.5
 Foam cups and food trays (EPS); foam trays, styrofoam | eps | 3 | eps:1.02 | 1000,20,8 | 392390@4300 | X;pk=6
 PVC and rigid sheets; pvc sheets, acrylic sheets, polycarbonate sheets, plastic sheets | thermoform | 10 | pvc:.55,pc_:.25,pmma:.15,masterb:.05 | 700,0,.3 | 392049@2900 | P
-Vinyl flooring and wall covering; vinyl flooring, spc flooring, wallpaper | thermoform | 20 | pvc:.35,limestone:.55,dop_:.08,masterb:.02 | 350,.5,.2 | 391810@1150 | X;pk=.6
+Vinyl flooring and wall covering; vinyl flooring, spc flooring, wallpaper | vinyl_floor | 20 | pvc:.35,limestone:.55,dop_:.08,masterb:.02 | 350,.5,.2 | 391810@1150 | X;pk=.6
 Flexible polyurethane foam and mattresses; foam, mattresses, sponge, polyurethane foam, mattress | foam | 8 | polyol:.66,tdi:.35,mcl:.03,fabricp:.03 | 180,.1,.1 | 940429@3500 | P;pk=4
 Rigid insulation foam (PIR and spray foam systems); insulation foam, pir insulation | foam | 8 | polyol:.42,mdi:.58,condensp:.05 | 150,.4,.1 | 392113@3300 | P;pk=4
 Polyethylene foam and thermal insulation tubes; pe foam, rubber insulation, thermal insulation | foam | 5 | ldpe:.9,lpg:.12,talc:.02 | 700,0,.2 | 392119@3500 | P;pk=6

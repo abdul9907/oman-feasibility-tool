@@ -7,7 +7,7 @@ Corrugated boxes; corrugated boxes, carton boxes, cardboard boxes, cartons | cor
 Folding cartons and labels; folding cartons, printed cartons | carton_print | 10 | board:1.2,inkp:.02,adh:.012 | 350,.1,.1 | 481920@2300 | X;by=waste board:.17@170
 Paper bags and sacks; paper bags, cement bags | carton_print | 10 | kraft:1.06,adh:.02,inkp:.01 | 250,.1,.1 | 481930@1750 | X
 Paper cups and food containers; paper cups | carton_print | 6 | board:1.12,ldpe:.05,inkp:.01 | 600,.1,.1 | 482369@2900 | X;pk=2
-Egg trays and moulded pulp; egg trays, moulded pulp | tissue | 6 | wastep:1.1 | 500,8,8 | 482370@1050 | X;x=.7
+Egg trays and moulded pulp; egg trays, moulded pulp | moulded_pulp | 6 | wastep:1.1 | 500,8,8 | 482370@1050 | X
 Notebooks and stationery; notebooks, stationery, exercise books | carton_print | 6 | printp:1.08,board:.06,inkp:.01 | 220,0,.1 | 482020@1900 | X
 Books and commercial printing; printing press, commercial printing, books, printing | carton_print | 4 | printp:1.1,inkp:.025,alsh:.02 | 450,.1,.2 | 490199@4300 | X
 Diapers and sanitary pads; diapers, baby diapers, sanitary pads, hygiene products | hygiene_conv | 12 | fluff:.38,saP:.3,nonw:.2,ldpe:.08,hotmelt:.05 | 500,0,.1 | 961900@3100 | U;pk=.8
@@ -15,15 +15,15 @@ Wet wipes; wet wipes, baby wipes | hygiene_conv | 8 | nonw:.26,glycerine:.01,cat
 Wax, thermal and coated paper rolls; thermal paper, paper rolls | carton_print | 8 | printp:.95,acrylem:.05,bpa:.02 | 300,1,.2 | 481190@1700 | X
 Paper tubes, cores and honeycomb panels; paper cores | carton_print | 8 | fluting:1.05,adh:.05 | 120,.6,.2 | 482290@1100 | P
 Date-palm and wood pulp; pulp, wood pulp, date palm pulp | pulp | 100 | palmres:2.6,naoh:.09,h2o2:.05,o2:.03 | 750,9,25 | 470329@720 |
-Moulded-fibre bagasse and palm-leaf tableware; biodegradable tableware, palm leaf plates | tissue | 5 | pulp:.55,palmres:.8 | 900,10,8 | 482370@2700 | X;x=.7
+Moulded-fibre bagasse and palm-leaf tableware; biodegradable tableware, palm leaf plates | moulded_pulp | 5 | pulp:.55,palmres:.8 | 900,10,8 | 482370@2700 | X
 Particleboard; particleboard, chipboard | wood_panel | 60 | palmres:1.35,ufr:.14,wax:.006 | 160,1.8,.3 | 441011@330 |
 MDF and laminated board; mdf, mdf board | wood_panel | 80 | palmres:1.5,ufr:.17,wax:.01,melpap:.01 | 330,3.4,.6 | 441112@430 | x=1.15
-Plywood and veneered doors; plywood | wood_panel | 20 | veneer:1.05,phr:.09 | 220,2.2,.3 | 441233@950 | x=.7
-Laminate flooring and melamine boards; laminate flooring | wood_panel | 25 | panelb:.95,melpap:.07,phr:.02 | 180,.7,.1 | 441113@820 | X;x=.7
+Plywood and veneered doors; plywood | plywood | 20 | veneer:1.05,phr:.09 | 220,2.2,.3 | 441233@950 |
+Laminate flooring and melamine boards; laminate flooring | plywood | 25 | panelb:.95,melpap:.07,phr:.02 | 180,.7,.1 | 441113@820 | X
 Wooden furniture; furniture, wooden furniture, office furniture | furniture | 6 | panelb:.75,timber:.3,hardware:.05,adh:.02,alkyd:.02 | 320,.3,.2 | 940360@2900 | X;pk=2.5
 Kitchen cabinets and wardrobes; kitchen cabinets, kitchens | furniture | 5 | panelb:.95,hardware:.07,adh:.02 | 300,.1,.1 | 940340@3100 | X;pk=2.5
 Upholstered furniture and sofas; sofas, sofa | furniture | 4 | timber:.45,fabricp:.09,purr:.12,panelb:.25,hardware:.03 | 250,0,.1 | 940161@4900 | X;pk=3
 Wooden doors and windows; wooden doors, doors | furniture | 6 | timber:.7,panelb:.4,hardware:.03,alkyd:.03 | 280,.4,.1 | 441829@2600 | P
 Wooden pallets and crates; wooden pallets, pallets|furniture|15|timber:1.08,fasten:.015|40,.5,0|441520@720|x=.3;st=.35
-Timber treatment and sawn wood; sawmill, treated wood, timber | wood_pellet | 20 | logs:1.7,cuso4:.006 | 70,.9,.1 | 440719@520 | x=1.1
-Wood shavings and animal bedding | wood_pellet | 10 | palmres:1.2 | 80,.9,0 | 440149@230 | B;x=.7
+Timber treatment and sawn wood; sawmill, treated wood, timber | sawmill | 20 | logs:1.7,cuso4:.006 | 70,.9,.1 | 440719@520 |
+Wood shavings and animal bedding | shavings | 10 | palmres:1.2 | 80,.9,0 | 440149@230 | B

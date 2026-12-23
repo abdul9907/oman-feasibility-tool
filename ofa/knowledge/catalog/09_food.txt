@@ -21,7 +21,7 @@ Ghee and margarine; ghee, margarine, vegetable ghee, shortening | butter_ghee | 
 Milk powder; milk powder | milk_powder | 15 | milk:8.1 | 420,11,6 | 040221@4500 | U;pk=.5;x=1.1
 Whey powder and lactose | milk_powder | 15 | wheyl:16 | 450,13,5 | 040410@1250 | B
 Infant formula and cereal; infant formula, baby food|milk_powder|8|smp:.35,wheyd:.4,sunoil:.25,vitamins:.006|600,9,5|190110@8500|C;pk=2;x=1.3
-Condensed and evaporated milk; evaporated milk, condensed milk | canning | 20 | smp:.2,palm:.08,sugar:.2,emuls:.002 | 130,1.6,2 | 040291@1500 | C;pk=.55
+Condensed and evaporated milk; evaporated milk, condensed milk | condensed_milk | 20 | smp:.2,palm:.08,sugar:.2,emuls:.002 | 130,1.6,2 | 040291@1500 | C;pk=.55
 Ice cream; ice cream, frozen dessert | ice_cream | 6 | smp:.1,sugar:.14,coconut:.1,emuls:.006,flavour:.003 | 650,1,4 | 210500@3400 | X;pk=3
 Camel milk products; camel milk | dairy_liquid | 3 | milkc:1.05,culture:.0003 | 250,1.5,4 | 040120@4600 | pk=.8
 Date processing / date syrup; date processing / date syrup, dates, date processing, packed dates | dates | 15 | dates:1.12 | 160,.5,2 | 080410@1750 | X;pk=2
@@ -39,7 +39,7 @@ Fish processing (frozen fillets); fish processing, frozen fish, fish fillets, fi
 Shrimp and lobster freezing; shrimp processing, frozen shrimp | fish_frozen | 5 | shrimp:1.35 | 550,.3,15 | 030617@8900 | X;pk=1.5
 Canned tuna and sardines; canned tuna, tuna canning, canned fish | canning | 15 | tuna:1.35,soyoil:.12,salt:.012 | 250,3,12 | 160414@5100 | C;pk=2.2
 Fish meal and fish oil; fish meal, fish oil | fish_meal | 12 | fishl:4.4 | 230,8,3 | 230120@1650 | B;by=fish oil:.2@2500
-Smoked and dried fish; dried fish | meat_products | 3 | fish:2.6,salt:.12 | 500,4,8 | 030559@7600 | U
+Smoked and dried fish; dried fish | dried_fish | 3 | fish:2.6,salt:.12 | 500,4,8 | 030559@7600 | U
 Surimi and breaded fish products; fish fingers | meat_products | 6 | fish:1.05,flour:.15,sunoil:.08,starch:.06 | 550,2,8 | 160420@4300 | X;pk=2
 Poultry processing (fresh and frozen chicken); poultry, chicken processing, poultry slaughterhouse | meat_poultry | 20 | live:1.38 | 260,.7,12 | 020712@2350 | U;by=offal for rendering:.2@60
 Red meat slaughter and cutting; slaughterhouse, abattoir, meat processing | meat_poultry | 8 | cattle:1.75 | 300,.9,10 | 020422@6300 | U;by=hides and offal:.25@350
@@ -78,7 +78,7 @@ Pickles and olives; pickles | sauce | 8 | veg:.95,salt:.08,vineg:.1 | 70,.8,3 | 
 Spices and seasoning blends; spices, spice grinding, curry powder | roast_grind | 5 | spices:.85,turmeric:.2 | 220,.3,.1 | 091099@4400 | U
 Turmeric, ginger and garlic powders; garlic powder, ginger powder | roast_grind | 3 | cabbage:4.6,turmeric:.1 | 450,9,3 | 071290@4900 | B
 Coffee roasting; coffee, roasted coffee | roast_grind | 5 | coffee:1.19 | 260,2,.05 | 090121@8800 | U;pk=1.3
-Instant coffee; soluble coffee | milk_powder | 4 | coffee:2.5 | 2600,38,25 | 210111@13500 | L;pk=2;x=1.2
+Instant coffee; soluble coffee | instant_coffee | 4 | coffee:2.5 | 2600,38,25 | 210111@13500 | L;pk=2
 Tea blending and packing; tea, tea bags | roast_grind | 5 | teal:1.02 | 150,.1,.02 | 090230@5600 | X;pk=5
 Chocolate; chocolate, chocolate products | confectionery | 6 | cocoa:.32,sugar:.45,wmp:.18,emuls:.005 | 700,1,.5 | 180632@6900 | X;pk=3
 Sugar confectionery and halwa; candy, sweets, confectionery, omani halwa, halwa | confectionery | 6 | sugar:.62,glucose:.35,flavour:.004,gelatin:.02 | 320,3,.8 | 170490@2700 | X;pk=3
@@ -111,6 +111,6 @@ Seaweed products (agar, carrageenan); agar, carrageenan, seaweed processing|syru
 Pectin and dietary fibre from fruit waste; pectin|syrup_extract|2|citrusw:12,hcl:.3,ethanol:1.2|2500,70,80|130220@9000|B;x=2
 Guar gum and food thickeners; guar gum | mineral_grinding | 8 | guarseed:1.4 | 350,2,.8 | 130232@2000 | B;x=.7
 Aloe vera and natural extracts; aloe vera | syrup_extract | 2 | veg:9,citric:.01 | 500,14,12 | 130219@6800 | D
-Dried fruit, vegetables and lime; dried fruit, dried vegetables, dried lime | frozen_fries | 3 | fruit:4.5 | 350,9,6 | 081340@4600 | U;x=.7
+Dried fruit, vegetables and lime; dried fruit, dried vegetables, dried lime | dried_produce | 3 | fruit:4.5 | 350,9,6 | 081340@4600 | U
 Frozen and dried sea cucumber and abalone; abalone, sea cucumber | fish_frozen | .3 | abalone:3.2,salt:.1 | 1500,6,30 | 030783@78000 | X
 Catering and central kitchen (chilled meals); central kitchen, catering | frozen_fries | 4 | chicken:.25,riceb:.25,veg:.45,sunoil:.05,spices:.02 | 500,2,8 | 210690@3900 | X;pk=2;x=.8

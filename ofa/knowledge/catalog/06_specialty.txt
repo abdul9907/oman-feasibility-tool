@@ -4,7 +4,7 @@ Water-based emulsion paint; emulsion paint, latex paint, wall paint, water based
 Epoxy and protective coatings; epoxy paint, marine paint, protective coating, floor coating | paint_solvent | 10 | epoxyr:.4,tio2:.12,barite:.22,solvent:.22,addit:.03 | 140,.3,.3 | 320890@3300 | C
 Polyurethane coatings and varnish; polyurethane paint, varnish, wood coating | paint_solvent | 8 | purr:.36,tio2:.1,solvent:.45,addit:.03,talc:.08 | 130,.3,.3 | 320890@3500 | C
 Automotive and industrial finishes; car paint, automotive paint | paint_solvent | 6 | acrylem:.42,pigorg:.06,tio2:.1,solvent:.38,addit:.04 | 160,.4,.3 | 320820@4400 | C
-Road marking paint and thermoplastic; road marking paint | agro_dust | 10 | phr:.16,limestone:.52,tio2:.06,glassb:.22,wax:.03 | 60,.2,0 | 320890@850 | B
+Road marking paint and thermoplastic; road marking paint | bulk_blend | 10 | phr:.16,limestone:.52,tio2:.06,glassb:.22,wax:.03 | 60,.2,0 | 320890@850 | B
 Powder coatings; powder coating, powder paint | paint_powder | 5 | polyesterr:.62,tio2:.2,barite:.16,addit:.03 | 550,0,.5 | 390799@3200 | X
 Textured plasters and wall putty (ready-mixed); wall putty, texture paint, ready mixed plaster | paint_water | 40 | acrylem:.09,limestone:.68,cmc:.004,addit:.004 | 35,0,.22 | 321410@520 | C;pk=.3;x=.8
 Thinners and paint removers; thinner, paint thinner | liquid_blend | 15 | toluene:.35,acetone:.2,buac:.15,solvent:.31 | 10,0,.02 | 381400@1300 | C;pk=.5
@@ -23,7 +23,7 @@ Household and floor cleaners; floor cleaner, all purpose cleaner, disinfectant c
 Glass cleaner | liquid_blend | 10 | ipa:.08,sles:.005 | 10,0,.92 | 340250@620 | L
 Household bleach (5 %); bleach, household bleach | bleach_fill | 25 | cl2:.053,naoh:.062 | 12,0,.9 | 380894@420 | L;pk=.75
 Hand sanitiser gel; hand sanitizer | liquid_blend | 5 | ethanol:.62,glycerine:.015,cmc:.004 | 20,0,.38 | 380894@1700 | L
-Dishwasher tablets and powder | dry_mix_food | 6 | soda:.35,stpp:.3,na2so4:.2,detchem:.03,nonionic:.03 | 120,.3,.1 | 340250@2100 | U
+Dishwasher tablets and powder | tablet_chem | 6 | soda:.35,stpp:.3,na2so4:.2,detchem:.03,nonionic:.03 | 120,.3,.1 | 340250@2100 | U
 Liquid hand soap and shower gel; liquid hand soap, hand wash, shower gel | cosmetic_cream | 12 | sles:.11,betaine:.04,glycerine:.01,fragr:.006,salt:.015 | 25,.2,.9 | 340130@1350 | L
 Toilet soap bars; soap, soap bar, toilet soap | soap_bar | 15 | palm:.62,coconut:.16,naoh:.12,fragr:.01,tio2:.003 | 150,2.5,.6 | 340111@1900 | X;pk=2.2;by=glycerine:.07@700
 Laundry soap; laundry soap bar | soap_bar | 15 | palmst:.55,naoh:.09,silicate:.12,talc:.08 | 110,1.8,.4 | 340119@1150 | X;by=glycerine:.05@700
@@ -40,7 +40,7 @@ Air fresheners | aerosol | 5 | ethanol:.15,fragr:.01,lpg:.3 | 60,0,.5 | 330749@3
 Insecticide and disinfectant aerosols; insecticide spray | aerosol | 5 | solvent:.25,insect:.008,lpg:.35 | 60,0,.4 | 380891@3600 | C;pk=2.3
 Shaving foam and deodorant sprays; deodorant, shaving foam|aerosol|4|stearic:.06,ethanol:.3,lpg:.25,fragr:.012|70,.1,.4|330720@4400|C;pk=2.6
 Car care products; car shampoo, car polish, car wax | liquid_blend | 8 | sles:.06,wax:.03,silox:.03,solvent:.1 | 15,.1,.78 | 340530@1600 | L
-Swimming pool chemicals (tablets) | agro_dust | 5 | poolc:1.01 | 60,0,0 | 380894@2300 | D
+Swimming pool chemicals (tablets) | tablet_chem | 5 | poolc:1.01 | 60,0,0 | 380894@2300 | D
 Concrete admixtures (superplasticiser); superplasticizer, concrete admixture | liquid_blend | 25 | pce:.32,lignos:.08,sorbitol:.03,biocide:.001 | 12,0,.58 | 382440@820 | D
 Curing compounds and mould-release agents; form release oil, curing compound | liquid_blend | 8 | wax:.12,baseoil:.25,emuls:.02 | 20,.2,.62 | 382440@950 | D
 Textile auxiliaries | liquid_blend | 6 | nonionic:.18,silox:.05,acrylem:.15 | 20,.1,.62 | 380991@1500 | D
@@ -56,9 +56,9 @@ Photographic and electroplating chemicals; electroplating chemicals | batch_chem
 Oilfield biocides (glutaraldehyde, THPS); oilfield biocide | liquid_blend | 8 | biocide:.35 | 12,0,.65 | 380894@2500 | D
 Citric acid descalers and food-plant cleaners; descaler, cip chemicals | liquid_blend | 10 | citric:.12,h3po4:.18,nonionic:.02 | 12,0,.68 | 340250@850 | D
 Refractory and foundry chemicals; foundry coatings | adhesive | 5 | graphite:.25,ethanol:.35,phr:.1,zircon:.25 | 60,.1,.1 | 382499@1600 | D;x=.7
-Catalyst manufacturing (supported metal oxides); catalysts|calcine_pigment|3|alumina_cal:.8,niso4:.35,cuso4:.1,naoh:.2|900,18,15|381511@9500|x=2.2;U
+Catalyst manufacturing (supported metal oxides); catalysts|catalyst|3|alumina_cal:.8,niso4:.35,cuso4:.1,naoh:.2|900,18,15|381511@9500|U
 Expansive demolition mortar; expansive mortar, demolition mortar | mineral_grinding | 5 | quicklime:.92,cement:.08,pce:.01 | 90,.2,0 | 382440@620 | B;x=.6
 Chewing-gum base and food waxes | adhesive | 3 | pvaem:.25,wax:.25,limestone:.25,emuls:.05,butylr:.2 | 260,.6,.2 | 382499@3200 | X
 Shoe polish and household waxes; shoe polish | cosmetic_cream | 2 | wax:.3,solvent:.55,dyes:.01,emuls:.04 | 60,.4,.1 | 340510@3900 | C;pk=3
-Mosquito coils and mats | agro_dust | 3 | starch:.25,palmres:.7,insect:.003 | 250,2.5,.4 | 380891@2000 | X
-Matches and fire lighters; firelighters | agro_dust | 3 | wax:.55,palmres:.45,ufr:.1 | 120,.8,.1 | 360690@1600 | X
+Mosquito coils and mats | coil_match | 3 | starch:.25,palmres:.7,insect:.003 | 250,2.5,.4 | 380891@2000 | X
+Matches and fire lighters; firelighters | coil_match | 3 | wax:.55,palmres:.45,ufr:.1 | 120,.8,.1 | 360690@1600 | X

@@ -19,7 +19,7 @@ Talc powder; talc | mineral_grinding | 40 | talc_l:1.05 | 90,.1,0 | 252620@290 |
 Feldspar powder; feldspar | mineral_grinding | 60 | felds_l:1.1 | 55,.1,.1 | 252910@95 | J
 Magnesite and dead-burned magnesia; dead burned magnesia, magnesite | lime_calcination | 80 | magnesite:2.15 | 110,8,.1 | 251990@490 | rx=MgCO3 -> MgO + CO2;co2=0;x=1.1
 Marble and granite slabs and tiles; marble, granite, marble tiles, marble slabs | stone_cutting | 40 | marble_block:1.45,upr:.004 | 110,.05,1.2 | 680221@430 | by=marble rubble:.35@12
-Engineered quartz stone; quartz countertops, engineered stone | stone_cutting | 25 | quartzpw:.9,upr:.09,tio2:.01 | 220,.5,.8 | 681099@1150 | x=2
+Engineered quartz stone; quartz countertops, engineered stone | quartz_slab | 25 | quartzpw:.9,upr:.09,tio2:.01 | 220,.5,.8 | 681099@1150 |
 Dimension stone paving and mosaics | stone_cutting | 25 | marble_block:1.5 | 130,0,1.3 | 680210@750 |
 Perlite and vermiculite (expanded); perlite, vermiculite | foam_mineral | 15 | perlite:1.06 | 60,3.2,0 | 680620@420 | J
 Lightweight expanded clay aggregate; leca, expanded clay | foam_mineral | 60 | clay:1.35 | 45,2.4,.1 | 680620@125 | x=1.2;co2=.1
@@ -33,7 +33,7 @@ Grinding wheels and abrasive paper; grinding wheels, sandpaper|powder_metal|4|si
 Salt blocks and Himalayan-type salt products | stone_cutting | 5 | salt:1.1 | 60,0,.1 | 250100@330 | X
 Basalt fibre; basalt fiber | mineral_wool | 10 | basalt:1.12,epoxyr:.01 | 2200,9,1 | 681599@2700 | X;x=1.6
 Zeolite and natural mineral cat litter; cat litter | mineral_grinding | 30 | benton_l:1.25 | 45,1,.02 | 382499@280 | U;pk=.35
-Graphite electrodes and carbon blocks; graphite electrodes, carbon electrodes|calcine_pigment|20|petcoke:1.0,pitch:.28|5500,9,2|854511@3500|x=2.6;co2=.6
+Graphite electrodes and carbon blocks; graphite electrodes, carbon electrodes|carbon_products|20|petcoke:1.0,pitch:.28|5500,9,2|854511@3500|co2=.6
 # industry: Building materials
 Cement (Portland); cement, portland cement, opc|cement|1000|limestone:1.35,clay:.18,gypsum:.045,feo_l:.02|95,2.95,.2|252329@72|rx=5 CaO + 2 SiO2 -> Ca3SiO5 + Ca2SiO4;co2=.48;B
 White cement; white cement | cement | 200 | limestone:1.45,kaolin:.16,gypsum:.045 | 130,5.2,.2 | 252321@175 | co2=.5;x=1.35;B

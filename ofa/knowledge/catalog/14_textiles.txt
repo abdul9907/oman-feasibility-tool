@@ -11,7 +11,7 @@ Garments and uniforms; garments, clothing, uniforms, t-shirts, readymade garment
 Knitwear and underwear; knitwear, underwear, socks | garments | 1.5 | yarnc:1.15,label:.01 | 2500,8,5 | 610910@19500 | X;pk=6
 Dishdasha and traditional clothing; dishdasha, abaya, traditional clothing | garments | .5 | fabricp:.7,fabricc:.45,label:.01 | 1500,5,3 | 620312@27500 | X;pk=8
 Protective workwear and safety vests; workwear, safety clothing | garments | 1.5 | fabricc:.75,fabricp:.4,fasten:.02 | 1400,5,2 | 621133@19000 | X;pk=5
-Technical and coated fabrics (tarpaulin, tents); tarpaulin, tents, coated fabric, canvas | carpet | 8 | yarnp:.4,pvc:.4,dop_:.22 | 900,3,1 | 630612@4100 | P;x=.8
+Technical and coated fabrics (tarpaulin, tents); tarpaulin, tents, coated fabric, canvas | coated_fabric | 8 | yarnp:.4,pvc:.4,dop_:.22 | 900,3,1 | 630612@4100 | P
 Nonwoven fabric; nonwoven fabric, nonwoven, spunbond | nonwoven_line | 15 | pp:1.03,masterb:.01 | 1100,0,.5 | 560312@2700 | P
 Geotextiles; geotextile, geotextiles | nonwoven_line | 15 | pp:.9,psf:.12,masterb:.01 | 800,.5,.2 | 560314@2300 | P;x=.85
 Filter bags and industrial filters; filter bags, air filters, oil filters|hygiene_conv|2|nonw:.55,crc:.4,adh:.03,fasten:.03|1200,.5,.2|842139@8500|X

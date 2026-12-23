@@ -44,5 +44,5 @@ Herbal medicines and essential oils; essential oils, herbal medicine, herbal ext
 Rose water and floral waters; rose water|herbal|3|roses:.12,ethanol:.01|120,2.5,1.2|330190@2600|L;x=.35;st=.5
 Psyllium, senna and plant powders; medicinal plant powders, moringa powder | roast_grind | 1 | herbs:1.15 | 300,1.5,.5 | 121190@5200 | U
 Gelatine capsules (empty); empty capsules | pharma_capsule | .8 | gelatin:1.02,mpg:.05 | 6000,10,8 | 960200@21000 | X;x=.8
-Gelatine and collagen; gelatin, collagen | milk_powder | 5 | hides:4.5,hlime:.15,h2so4:.2 | 1800,32,60 | 350300@6800 | B
+Gelatine and collagen; gelatin, collagen | gelatine | 5 | hides:4.5,hlime:.15,h2so4:.2 | 1800,32,60 | 350300@6800 | B
 Pharmaceutical glass vials; glass vials|glass_container|5|silica:.72,borax:.18,feldspar:.1,soda:.06|1800,14,3|701090@3000|X;x=2.6
