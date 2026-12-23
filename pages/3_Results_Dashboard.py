@@ -178,7 +178,7 @@ with t6:
     _rows = cost_items(_d["items"], _d.get("target_ce", 797.9))
     _fam = eqk.FAMILIES[eqk.route_of(_d["family"])]
     _view = st.radio("3D view", ["Whole site", "Process area"], horizontal=True, key="dash_view")
-    st.plotly_chart(plant3d.figure(_rows, _fam["steps"], _fam["name"], height=600, view="site" if _view == "Whole site" else "process"),
+    st.plotly_chart(plant3d.figure(_rows, eqk.steps_of(_d), _fam["name"], height=600, view="site" if _view == "Whole site" else "process"),
                     use_container_width=True, config={"displaylogo": False}, key="dash_plot")
     st.caption("Main equipment at its listed size (drag to turn, hover for size, cost and source). Edit the "
                "equipment, sizes and quotations on the *Equipment costs & 3D plant* page.")

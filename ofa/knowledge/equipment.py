@@ -117,6 +117,14 @@ def route_of(family: str) -> str:
     return GROUPS[family]["route"] if family in GROUPS else "generic_solid"
 
 
+def steps_of(design: dict) -> list:
+    """Process steps of a stored equipment design: those of its library process, else of its plant type."""
+    ref = catalog.processes().get(design.get("process") or "")
+    if ref is not None and ref.route == design.get("family"):
+        return list(plant.route_for(ref.id).steps)
+    return FAMILIES[route_of(design.get("family") or "")]["steps"]
+
+
 def group_of(family: str) -> str:
     """The group (environment and keyword class) of a plant route; an old group id stays as it is."""
     r = routes().get(family)
@@ -221,7 +229,7 @@ def draft_equipment(family: str, tph: float) -> list[dict]:
     rep = plant.representatives().get(family)
     if rep is None:
         return plant.items(r, plant.context(tpy, r.hours, r.days, raw=1.1, kwh=150, mmbtu=1.0, rho=r.rho, bulk=r.bulk))
-    return plant.items(r, plant.process_context(rep, tpy), rep.x)
+    return plant.process_items(rep, tpy)
 
 
 def design_for(p) -> dict:
@@ -284,7 +292,8 @@ def new_design(p, family: Optional[str] = None, process: Optional[str] = None) -
     if ref is None or ref.route != fam:
         ref = plant.representatives().get(fam)
     tph = product_rate_tph(annual_tonnes(p), p.spec.hours_per_day, p.spec.days_per_year)
-    items = plant.items(routes()[fam], project_context(p, fam, ref and ref.id), ref.x if ref else 1.0)
+    route = plant.route_for(ref.id) if ref else routes()[fam]
+    items = plant.items(route, project_context(p, fam, ref and ref.id), ref.x if ref else 1.0)
     return dict(family=fam, recognition=rec, process=ref and ref.id, tph=round(tph, 3), items=items)
 
 

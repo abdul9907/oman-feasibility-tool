@@ -104,7 +104,7 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | `ofa/data/` | Oman database (SQLite + JSON seed), location application, free-zone rules (`zone_rules.py`), update files (`updates.py`), source listing |
 | `ofa/analysis/` | Scenarios, sensitivity, location comparison |
 | `ofa/ai/` | Input drafter, offline assistant, Claude assistant with read-only tools, insights |
-| `ofa/knowledge/` | Process library (`catalog/`), plant types (`routes/`), sizing and prices (`plant.py`), recognition (`equipment.py`), hand-written templates (`processes.py`) |
+| `ofa/knowledge/` | Process library (`catalog/`), plant types (`routes/`), what a product changes in its plant type (`variants.py`), sizing and prices (`plant.py`), recognition (`equipment.py`), hand-written templates (`processes.py`) |
 | `ofa/costing/` | Equipment cost equations (`correlations.py`), machine types (`equipment_types.py`), capital factors and CEPCI |
 | `ofa/ui/` | Theme, 3D plant (`machines.py` shapes, `plant3d.py` layout, `plant_image.py` picture for the reports) |
 | `ofa/reporting/` | PDF report, Excel workbook, PowerPoint deck, block flow diagrams |

@@ -125,7 +125,8 @@ def test_costs_and_prices_are_in_a_sensible_range(reg, industry, fuel):
         r = evaluate(q)
         tci, msp = r.value("tci") / plant.FX / 1e6, r.value("msp")
         kty, usual = routes()[p.route].inv
-        assert 0.4 < tci / (usual * (p.kty / kty) ** 0.65) < 15, (p.name, tci)
+        reference = usual * (p.kty / kty) ** 0.65
+        assert 0.4 * min(p.x, 1.0) < tci / reference < 15, (p.name, tci)       # x < 1: a simpler plant than the type's reference
         assert msp and math.isfinite(msp) and msp > 0
         price = q.revenue.price
         if price:

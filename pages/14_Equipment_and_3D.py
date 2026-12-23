@@ -254,7 +254,7 @@ with tab_list:
 
 # ------------------------------------------------------------------------------------- 3D
 with tab_3d:
-    steps = eq.FAMILIES[eq.route_of(design.get("family") or rec["family"])]["steps"]
+    steps = eq.steps_of(design if design.get("family") else rec)
     c1, c2 = st.columns([2, 1])
     view = c1.radio("View", ["Process area", "Whole site"], horizontal=True, key="eq_view",
                     help="The process area shows the machines close up. The whole site adds stores, utilities, road and office.")

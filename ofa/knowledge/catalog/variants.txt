@@ -1,0 +1,1271 @@
+# What a product changes in the machine list of the plant type it shares with others.
+#
+# = product (name as in the catalogue, without the text in brackets); several in a row share the lines below them
+# - machine; machine                      not used for this product
+# ~ machine => new name                   same size, other name; "=> new name: type size [xN]" also changes the machine
+# + step machine name: type size [xN]     added
+# > step new name of the step
+
+# ---- chemicals
+= Phosphorus trichloride
+- Cracking furnace; Furnace quench exchangers; Recycle compressor; Hydrogen chloride column; HCl storage; Caustic wash column; Dryer vessels; Water scrubber for hydrogen chloride
+~ Hydrocarbon feed storage => Molten phosphorus tanks: tank_ss P*30
+~ Quench column => Product vapour condensing column
+> 4 Vent treatment
+= Phosphorus oxychloride
+- Cracking furnace; Furnace quench exchangers; Recycle compressor; Hydrogen chloride column; HCl storage; Caustic wash column; Dryer vessels; Water scrubber for hydrogen chloride; Chlorine vaporiser
+~ Hydrocarbon feed storage => Phosphorus trichloride tanks: tank_ss P*30
+~ Chlorination reactors => Oxidation reactors
+~ Quench column => Product vapour condensing column
+> 1 Oxidation
+> 4 Vent treatment
+= Chlorobenzene
+= Benzyl chloride
+= Chloroacetic acid
+= Chlorinated paraffin
+- Cracking furnace; Furnace quench exchangers; Recycle compressor
+~ Hydrocarbon feed storage => Organic feed tanks: tank_cs P*24 x2
+> 4 Hydrogen chloride recovery
+= Chloromethanes
+= Perchloroethylene and trichloroethylene
+- Cracking furnace; Furnace quench exchangers
+~ Hydrocarbon feed storage => Organic feed tanks: tank_cs P*24 x2
+> 4 Hydrogen chloride recovery
+= Ethylene dichloride
+- Cracking furnace; Furnace quench exchangers; Water scrubber for hydrogen chloride; Hydrogen chloride column; HCl storage
+~ Hydrocarbon feed storage => Ethylene storage sphere
+> 4 Vent recovery
+= Vinyl chloride monomer
+~ Hydrocarbon feed storage => Ethylene storage sphere
+= Epichlorohydrin
+- Cracking furnace; Furnace quench exchangers; Recycle compressor; Dryer vessels; Hydrogen chloride column
+~ Hydrocarbon feed storage => Glycerine tanks: tank_cs P*24 x2
+~ Chlorine vaporiser => Hydrogen chloride feed heater
+~ Chlorination reactors => Hydrochlorination reactors
+~ Caustic wash column => Dehydrochlorination column
+> 1 Hydrochlorination
+> 2 Dehydrochlorination & washing
+> 4 Vent treatment
+= Refrigerant gas R-134a
+- Cracking furnace; Furnace quench exchangers
+~ Hydrocarbon feed storage => Organic feed tanks: bullet P*20 x2
+~ Chlorine vaporiser => Hydrogen fluoride vaporiser
+~ Chlorination reactors => Fluorination reactors
+> 1 Fluorination
+> 4 Acid recovery
+= Aluminium fluoride
+- HF distillation column; Reboiler and coolers; HF storage bullets; Refrigeration unit; Condensers
+~ Drum and tanker filling => Bagging line: bagging P*1
++ 4 Aluminium hydroxide dryer: dryer_rot P*6
++ 4 Fluidised-bed fluorination reactor: reactor_fluid P*7
++ 5 Product cooler: cooler P*1
++ 5 Product silos: silo SD*4 x2
+> 4 Fluorination of aluminium hydroxide
+= Potassium hydroxide
+~ Salt store => Potassium chloride store
+~ Caustic evaporator => Potash evaporator
+~ Caustic storage tanks => Potash storage tanks
+= Sodium chlorite
+- Crystalliser; Transformer and rectifier
+~ Electrolysis cells => Chlorine dioxide generators: reactor_gl P*8 x2
+~ Reaction and holding tanks => Chlorite absorption and holding tanks
++ 1 Chlorate feed tanks: tank_ss P*24 x2
++ 2 Air blower for gas dilution: blower P*60
++ 3 Chlorine dioxide absorption columns: column_ss P*8 x2
++ 3 Chilled-water unit: chiller P*110
++ 3 Vent scrubber: scrubber P*7000
+> 2 Chlorine dioxide generation
+= Potassium permanganate
+~ Salt store => Manganese ore and potash store
+~ Ion-exchange columns => Oxidation roasting drum: roaster P*1.2
+= Manganese dioxide
+- Crystalliser; Ion-exchange columns
+~ Salt store => Manganese ore store
+~ Dissolving tank => Acid leaching tank
+~ Centrifuge => Deposit crusher and washing: ball_mill P*0.6
+= Paraformaldehyde
+~ Product column => Formaldehyde stripping column
+~ Product storage tanks => Product silos: silo SD*4 x2
+~ Loading pumps => Bagging line: bagging P*1
++ 4 Vacuum evaporator: evap_film P*60
++ 4 Flaker: flaker P*1
++ 4 Vacuum dryer: dryer_vac P*150
+= Monoethylene glycol
++ 4 Hydration reactor: reactor_fix P*0.6
++ 4 Glycol evaporators: evaporator P*22
+= Sodium bicarbonate
+= Ammonium bicarbonate
+- Evaporator; Vapour condenser; Vacuum pump
+~ Crystalliser => Carbonation and crystallising column: column_ss P*8
+~ Rotary dryer => Flash dryer: dryer_flash P*120
++ 1 Carbon dioxide compressor: comp_screw P*110
+> 3 Carbonation
+= Sodium tripolyphosphate
+- Crystalliser; Vapour condenser; Vacuum pump; Centrifuges
+~ Rotary dryer => Rotary drying and calcining kiln: kiln_rot P*1.1
++ 4 Product cooler: cooler P*1
++ 4 Hammer mill: hammer P*1
+> 3 Evaporation
+> 4 Drying & calcining
+= Aluminium sulphate
+- Crystalliser; Vapour condenser; Vacuum pump; Centrifuges; Rotary dryer; Evaporator
++ 3 Solidifying flaker: flaker P*1
++ 4 Crusher: hammer P*1
+> 3 Solidification
+> 4 Crushing
+= Polyaluminium chloride
+- Crystalliser; Vapour condenser; Vacuum pump; Centrifuges; Evaporator
+~ Neutraliser / dissolver => Glass-lined digestion reactors: reactor_gl V*3 x2
+~ Rotary dryer => Spray dryer: dryer_spray P*1050
+> 3 Ageing
++ 3 Ageing tanks: tank_frp P*30 x2
+= Calcium chloride
+= Sodium sulphide
+- Crystalliser; Centrifuges
++ 3 Flaker: flaker P*1
+> 3 Evaporation & flaking
+= Zinc oxide
+- Off-gas scrubber; Micronising mill; Air classifier; Rotary cooler; Weighing and mixing
+~ Raw material silos => Zinc ingot store: warehouse FD*20
+~ Feed elevator => Melting furnace: furnace_al P*1.02
+~ Rotary calciner => Vaporising and oxidation furnaces: smelter P*0.5
+~ Off-gas cyclone and bag filter => Product collecting bag filter
++ 3 Cooling ducts and cyclone: cyclone P*6000
+> 1 Melting
+> 2 Vaporising & oxidation
+> 3 Cooling & collection
+> 4 Sieving
++ 4 Sieve: sifter P*1
+= Calcined petroleum coke
+= Bauxite calcination and refractory aggregates
+- Weighing and mixing; Micronising mill; Air classifier
++ 1 Crusher: jaw F*1.5
++ 4 Product screens: screen P*0.5
+> 1 Crushing
+> 4 Screening
+= Biochar soil improver
+- Steam activation kiln; Acid wash tank; Product dryer
++ 3 Biochar cooler: cooler P*1.05
+> 3 Cooling
+> 4 Screening
+= Linear alkylbenzene sulphonic acid
+- Neutralisation loop
+= Olive oil soap
+- Vacuum spray dryer; Soap-lye separator; Amalgamator (additives mixer); Refining roll mill; Plodder
+~ Continuous saponification reactor => Soap kettles: vessel_ss P*8 x2
+~ Bar cutter and stamper => Bar cutting and stamping table
++ 2 Casting and curing racks: cure_ch P*1
+> 2 Casting & curing
+> 3 Ageing
+= Precipitated calcium carbonate
+~ Marble stockpile => Limestone stockpile
+= Paracetamol API
+~ Solvent storage tanks => Feed and solvent tanks
+= Bisphenol A
+- Process gas compressor; Dryer gas scrubber
+~ Reactors in series => Condensation reactors with ion-exchange resin
+~ Rotary dryer => Prilling tower: prill P*1
+= Fumaric acid
+- Process gas compressor; Solvent recovery column; Water removal column
+~ Reactors in series => Isomerisation reactors
+= Aluminium hydroxide
+~ Calciners and hydrate dryers => Hydrate dryer: dryer_rot P*4
+- Electrostatic precipitators
+= Alumina
+~ Calciners and hydrate dryers => Alumina calciners
+= Synthesis gas and carbon monoxide
+- High-temperature shift converter; Shift gas coolers
+~ Hydrogen compressor => Syngas compressor
+~ Hydrogen buffer vessels => Syngas buffer vessels
+> 3 Gas cooling & condensate removal
+= Dry ice
+~ Cylinder and tanker filling => Dry-ice pelletisers and block presses: roll_press P*1
++ 5 Insulated dispatch store: cold_store PD*2
+= Refrigerant blending and cylinder filling
+= Ozone-safe fire-fighting gases and extinguisher filling
+- Ambient vaporisers
+~ Cryogenic storage tanks => Liquefied-gas pressure tanks: bullet P*30 x2
+~ Cryogenic pumps => Transfer pumps
+= Petroleum bitumen
+- High-shear mill; Emulsion mixing tanks
+= Oxidised and polymer-modified bitumen
+- Emulsion mixing tanks
+= Bitumen emulsion
+- Oxidation / modification reactor; Air blower; Off-gas incinerator
++ 4 Emulsifier water-phase tanks: tank_ss P*4 x2
+> 2 Emulsifying mill
+> 3 Quality control
+= Fuel oil blending and marine fuel
+- Bottle and pail filling line; Drum filling line; Case packer and palletiser; Finished-goods warehouse; Additive tanks and dosing
+~ Base-oil storage tanks => Fuel-oil and cutter tanks
+~ Finished-oil tanks => Finished-fuel tanks
++ 4 Loading arms and metering: loadout P*1.5
+> 4 Metering & loading
+> 5 Dispatch
+= Oily sludge treatment and oil recovery
+- Thin-film evaporators; Vacuum system; Hydrofinishing / clay reactor; Clay filter; Blending tank
+~ Used-oil tanks => Sludge receiving tanks
+~ Dehydration flash column => Heated conditioning tanks: vessel_ss F*2 x2
+~ Base-oil product tanks => Recovered-oil tanks
++ 2 Three-phase decanter: decanter F*1
++ 3 Disc separator for the oil: separator_c F*0.5
++ 4 Solids thermal dryer: dryer_rot F*2
+> 1 Heating & conditioning
+> 2 Centrifuging
+> 3 Oil polishing
+> 4 Solids drying
+= Refuse-derived and waste plastic pyrolysis oil
+~ Carbon and steel bagging => Char bagging
+= Condensate splitter
+- Vacuum heater; Vacuum column; Vacuum system
+~ Crude oil tanks => Condensate tanks
+~ Crude charge pumps => Condensate charge pumps
+~ Crude charge heater => Charge heater
+> 3 Side-stream stripping
+
+# ---- polymers
+= General-purpose and high-impact polystyrene
+= SAN resin
+- Crystalliser / solid-state reactor; Nitrogen fluid-bed preheater; Powder raw-material silos
+~ Glycol / diamine tanks => Styrene and comonomer tanks
+~ Paste mixing vessel => Feed and rubber dissolving vessel
+~ Esterification reactors => Prepolymerisation reactors
+~ Glycol recovery column => Monomer recovery column
+~ Polycondensation reactors under vacuum => Main polymerisation reactors
++ 3 Falling-strand devolatilisers: vessel_ss P*2 x2
+> 1 Feed preparation
+> 2 Prepolymerisation
+> 3 Polymerisation & devolatilising
+> 4 Pelletising
+= Polyester chips
+- Crystalliser / solid-state reactor; Nitrogen fluid-bed preheater
+= Polyamide 6
+- Powder raw-material silos; Paste mixing vessel
+~ Glycol / diamine tanks => Molten caprolactam tanks
+~ Esterification reactors => Hydrolytic prepolymerisers
+~ Glycol recovery column => Caprolactam recovery column
+~ Polycondensation reactors under vacuum => Polymerisation columns
+~ Crystalliser / solid-state reactor => Hot-water extraction tower
+~ Nitrogen fluid-bed preheater => Chip dryer
+> 2 Prepolymerisation
+> 3 Polymerisation
+> 4 Pelletising, extraction & drying
+= Polyamide 6,6
+~ Powder raw-material silos => Adipic acid silos
+~ Glycol / diamine tanks => Hexamethylenediamine tanks
+~ Paste mixing vessel => Nylon-salt vessel
+~ Esterification reactors => Salt evaporator and pressure reactors
+~ Glycol recovery column => Diamine recovery column
+~ Crystalliser / solid-state reactor => Chip conditioning silo
+~ Nitrogen fluid-bed preheater => Chip dryer
+> 1 Salt preparation
+> 2 Pressure polymerisation
+= Polycarbonate resin
+- Crystalliser / solid-state reactor; Nitrogen fluid-bed preheater
+~ Powder raw-material silos => Bisphenol A silos
+~ Glycol / diamine tanks => Solvent and phosgene-solution tanks
+~ Paste mixing vessel => Bisphenolate solution vessel
+~ Esterification reactors => Interfacial phosgenation reactors
+~ Glycol recovery column => Solvent recovery column
+~ Polycondensation reactors under vacuum => Polymerisation and washing vessels
++ 4 Phosgene destruction scrubber: scrubber P*2500
+> 2 Phosgenation
+> 3 Polymerisation & washing
+= Polyoxymethylene
+- Powder raw-material silos; Paste mixing vessel; Crystalliser / solid-state reactor; Nitrogen fluid-bed preheater
+~ Glycol / diamine tanks => Formalin tanks
+~ Esterification reactors => Trioxane reactors
+~ Glycol recovery column => Trioxane purification column: column_ss P*8
+~ Polycondensation reactors under vacuum => Kneader polymerisation reactors: kneader P*1.4 x2
++ 1 Formaldehyde concentrator: evap_film P*60
++ 4 Powder dryer: dryer_vac P*500
+> 1 Concentration
+> 2 Trioxane synthesis & purification
+> 3 Polymerisation
+= Polyisobutylene and polybutenes
+- Powder raw-material silos; Paste mixing vessel; Melt filter and strand pelletiser; Crystalliser / solid-state reactor; Nitrogen fluid-bed preheater
+~ Glycol / diamine tanks => Isobutylene storage bullets: bullet P*20 x2
+~ Esterification reactors => Chilled polymerisation reactors
+~ Glycol recovery column => Light-ends column
+~ Polycondensation reactors under vacuum => Catalyst washing and stripping vessels
+~ Chip silos => Heated product tanks: tank_cs VD*10 x2
+~ Bagging line => Drum and tanker filling: fill_drum P*1
++ 1 Feed dryers: drum P*0.5 x2
++ 2 Refrigeration unit: refrig P*90
++ 4 Product filter: filter_leaf P*5
+> 1 Feed drying
+> 2 Polymerisation
+> 3 Washing & stripping
+> 4 Filtration
+= PLA bioplastic
+~ Powder raw-material silos => Glucose and lime silos
+~ Glycol / diamine tanks => Lactic acid tanks
+~ Paste mixing vessel => Lactic acid fermenters: fermenter_big P*100 x4
+~ Esterification reactors => Prepolymer and lactide reactors
+~ Glycol recovery column => Lactide purification column
+~ Polycondensation reactors under vacuum => Ring-opening polymerisation reactors
++ 1 Fermentation broth filters: filter_rvd P*8 x2
++ 1 Lactic acid evaporator: evaporator P*22
+> 1 Fermentation & purification
+> 2 Lactide synthesis
+> 3 Polymerisation
+> 4 Pelletising & crystallising
+= LDPE resin
+= Ethylene-vinyl acetate copolymer
+- Second reactor; Purification beds
+~ Catalyst preparation vessel => Peroxide initiator vessel
+~ Fluidised-bed polymerisation reactor => High-pressure tubular reactor: reactor_hp P*0.8
+~ Cycle gas compressor => Primary compressor
+~ Second cycle gas compressor => High-pressure secondary compressor
+~ Purge bin => High- and low-pressure separators
+= Expandable polystyrene beads
+= PMMA resin
+- Blowdown vessel; Monomer stripping column; Vent gas recovery compressor; Stripper slurry heat exchangers; Recovered monomer condensers; Recovered monomer vessels
+~ Monomer storage bullets => Monomer storage tanks: tank_cs P*20 x3
+> 2 Cooling & blowing-agent impregnation
+= Superabsorbent polymer
+= Polyacrylamide
+- Blowdown vessel; Monomer stripping column; Vent gas recovery compressor; Stripper slurry heat exchangers; Recovered monomer condensers; Recovered monomer vessels; Decanter centrifuges
+~ Monomer storage bullets => Monomer storage tanks: tank_ss P*20 x3
+~ Polymerisation reactors => Kneader and belt polymerisers: kneader P*1.4 x2
+~ Slurry tank => Gel hopper and cutter: cutter P*1.5
+~ Fluid-bed dryer => Belt dryer for the gel: dryer_belt P*1000
++ 2 Neutralisation vessel: vessel_ss P*2
++ 4 Powder mill: mill_pin P*1
+> 2 Neutralisation
+> 3 Gel cutting
+= Polyvinyl alcohol
+- Blowdown vessel; Vent gas recovery compressor
+~ Monomer storage bullets => Vinyl acetate and methanol tanks: tank_cs P*20 x3
+~ Polymerisation reactors => Solution polymerisation reactors
+~ Slurry tank => Saponification kneader: kneader P*1.4
++ 3 Methanol recovery column: column P*8
+> 3 Saponification & centrifuging
+= ABS resin
+~ Product storage tanks => Resin silos: silo SD*4 x3
+~ Drum and IBC filling => Bagging line: bagging P*1
++ 4 Coagulation tanks: vessel_ss P*2 x2
++ 4 Dewatering centrifuge: centrifuge P*1.1
++ 4 Fluid-bed dryer: dryer_fb P*400
++ 4 Compounding extruder: extr_big P*1.02
+> 4 Coagulation, drying & compounding
+
+# ---- fermentation
+= Lactic acid
+- Beer column; Rectifier column; Reboilers and condensers; Column pumps; Reflux drums; Molecular-sieve dehydration; Stillage decanters; Residue dryer; Stillage evaporator; Regeneration vacuum system; Jet cooker and coolers; Hammer mill
+~ Feedstock silos => Glucose and lime silos
+~ Slurry and liquefaction tanks => Media tanks
+~ Yeast propagation tanks => Seed culture tanks
+~ CO₂ scrubber => Vent scrubber
+~ Product tanks => Lactic acid tanks: tank_ss VD*8 x2
++ 3 Biomass and gypsum filters: filter_rvd P*14 x2
++ 3 Acidification tanks: vessel_ss P*4 x2
++ 4 Ion-exchange columns: ionex P*8 x2
++ 4 Evaporators: evaporator P*30
++ 4 Vacuum still: evap_wiped P*3
+> 1 Media preparation
+> 3 Acidification & filtration
+> 4 Purification & concentration
+= Ethanol from date by-products
+- Hammer mill; Residue dryer
+~ Feedstock silos => Date store: warehouse FD*20
+~ Slurry and liquefaction tanks => Date pulping and juice tanks
+~ Jet cooker and coolers => Juice pasteuriser and coolers
+= Baker's yeast
+- Ion-exchange columns; Evaporator; Crystalliser
+> 4 Pressing & extruding
++ 4 Yeast cake extruder: extr_comp P*0.5
+= Food enzymes and starter cultures
+- Crystalliser; Ion-exchange columns
+~ Evaporator => Ultrafiltration concentrator: uf P*200
+> 4 Concentration
+
+# ---- agro and fertiliser
+= Mancozeb 80 WP
+= Copper oxychloride 50 WP
+- Paste kneader; Extruder / pan granulators; Binder and dispersant solution tanks; Fluid-bed dryer and cooler; Dryer hot-air heater; Dryer exhaust bag filter; Granule cooler and conveying
+~ Sulphur / technical feed silos => Technical and filler silos
++ 3 Final ribbon blender: ribbon P*1.8
+> 3 Final blending
+> 4 Sieving
+= Copper hydroxide WDG
+= Glyphosate 75 WDG
+~ Sulphur / technical feed silos => Technical and filler silos
+= Dustable sulphur powder
+- Carrier dryer; Dryer hot-air heater; Coating drum / blender
++ 3 Air-classifying mill: mill_pin P*1
++ 3 Ribbon blender: ribbon P*1.6
+> 3 Milling & blending
+= Diammonium phosphate
+= Monoammonium phosphate
+= Calcium ammonium phosphate-sulphate
+- Pre-mixer; Lump crusher
++ 0 Ammonia storage: bullet P*8
++ 0 Phosphoric acid tanks: tank_frp P*30 x2
++ 1 Pre-neutraliser reactor: vessel_ss P*2
++ 4 Ammonia recovery scrubber: absorber P*2
+> 1 Neutralisation
+= Ammonium nitrate and CAN
+= Nitrophosphate fertilizer
+- Pre-mixer; Lump crusher
++ 0 Acid tanks: tank_ss P*20 x2
++ 1 Neutralising reactor: vessel_ss P*1
++ 1 Solution evaporator: evap_film P*10
+> 1 Neutralisation & evaporation
+= Calcium nitrate fertilizer
+- Pre-mixer; Lump crusher
++ 0 Nitric acid tanks: tank_ss P*20 x2
++ 1 Limestone digestion reactors: vessel_ss P*4 x2
++ 1 Solution filter: filterpress P*5
++ 1 Solution evaporator: evap_film P*25
+> 1 Digestion & evaporation
+= Sulphur-coated and controlled-release urea
+- Rotary drum granulator; Rotary dryer; Lump crusher; Pre-mixer
+~ Hot-gas furnace => Urea preheater
+~ Coating drum => Sealant drum
++ 2 Molten-sulphur tank and spray pumps: tank_ss P*8
++ 3 Sulphur coating drum: drum_gran P*2
+> 1 Weighing & preheating
+> 2 Sulphur melting
+> 3 Coating
+= Vermicompost and potting soil
+- Pellet mill; Dryer
+= Municipal solid waste composting
+- Pellet mill; Dryer
++ 1 Magnetic separator: magsep F*1
++ 1 Waste sorting line: sort_line F*0.5
+
+# ---- paint, home and personal care
+= Textured plasters and wall putty
+= Tile adhesive and grout
+- Bead mill; Mill-base holding vessels; Let-down mixing tanks
++ 1 Paste mixers: kneader P*1.4 x2
+> 1 Paste mixing
+> 2 Additives & transfer
+= Liquid waterproofing
+- Bead mill; Mill-base holding vessels
+= Printing inks
+- Cartridge filling line; Vacuum disperser
++ 2 Bead mills: mill_bead P*0.6 x2
+= Refractory and foundry chemicals
+= Chewing-gum base and food waxes
+- Cartridge filling line; Vacuum disperser
+= Thinners and paint removers
+- Water treatment unit; Treated-water tank
+~ Active-matter storage tanks => Solvent storage tanks
+~ Jacketed mixing vessels => Closed blending vessels
+> 1 Solvent receiving
+= Ultra-pure water and battery water
+- Active-matter storage tanks; Dosing system; Jacketed mixing vessels
++ 2 Ion-exchange polishing columns: ionex P*2 x2
+> 2 Polishing
+= Liquid hand soap and shower gel
+= Shampoo and conditioner
+- Tube filling line; Hot-water storage loop
+~ Vacuum emulsifying vessels => Main mixing vessels
+= Toothpaste
+- Bottle filling line
+= Shoe polish and household waxes
+- Purified water unit; Hot-water storage loop
+~ Vacuum emulsifying vessels => Wax melting and mixing vessels
+~ Bottle filling line => Tin and jar filling line
+- Tube filling line
+= Incense, bakhoor and frankincense products
+- Alcohol tank; Compounding vessels; Maceration tanks; Glycol chiller; Polishing filter; Bottle filling and crimping line
++ 0 Wood, resin and powder store: warehouse FD*20
++ 1 Grinding mill: mill_pin P*0.3
++ 1 Paste kneader: kneader P*0.8
++ 2 Stick and tablet forming machines: stamp_form P*0.5
++ 3 Drying room: dryer_tray P*60
++ 4 Jar and pouch filling: fill_pouch P*1
+> 1 Grinding & kneading
+> 2 Forming
+> 3 Drying
+= Flavours and fragrances compounding
+- Maceration tanks; Bottle filling and crimping line; Cartoning machine
++ 4 Drum and can filling: fill_drum P*1
+> 2 Blending control
+= Matches and fire lighters
+- Dough kneader; Sheet extruder; Pulveriser
+~ Powder blender => Wax and fibre mixer
+~ Stamping and forming machines => Block pressing and dipping machines
+> 2 Wax melting
++ 2 Wax melting tank: vessel_ss P*2
+> 3 Pressing & dipping
+
+# ---- food and drink
+= Water in returnable gallons
+- PET preform moulding
+~ Bottle blowing, filling and capping line => Gallon washing, filling and capping line: fill_bottle P*1
+~ Shrink-wrapper and palletiser => Rack loading
+= Fresh pomegranate and citrus juice
+- UHT steriliser; Aseptic buffer tank; Aseptic glycol cooler; Aseptic carton filling line
+~ Fruit and concentrate cold store => Fruit cold store
++ 3 Flash pasteuriser: pasteur V*1
+= Iced tea and coffee drinks
+- Fruit washing and sorting line; Juice extractors; Pulp decanter; Pulp finisher and strainer
+~ Fruit and concentrate cold store => Tea, coffee and sugar store: warehouse =400
++ 1 Brewing and extraction tanks: tank_ss P*2 x2
++ 1 Extract filter: filter_leaf P*4
+> 1 Brewing & filtering
+= Coconut water and plant drinks
+~ Fruit and concentrate cold store => Nut, grain and concentrate store
+~ Fruit washing and sorting line => Cleaning and soaking line
+~ Juice extractors => Wet grinding mills
+= Date vinegar and natural vinegar
+- Malt mill; Malt conveying and cleaning; Wort kettle; Wort cooler; Whirlpool; Kettle steam heater; Carbonator
+~ Malt silos => Date and molasses store: warehouse FD*20
+~ Mash tun and lauter tun => Date pulping and extraction tank
+~ Fermentation / maturation tanks => Alcohol fermentation tanks
+~ Can and bottle filling line => Bottle filling line
++ 3 Acetification tanks with air: fermenter_big P*160
+> 1 Extraction
+> 2 Juice filtering
++ 2 Juice filter: filterpress P*4
+= Flavoured and UHT milk
+~ Carton filling line => Aseptic carton filling line
++ 2 UHT steriliser: uht V*1
+= Recombined milk from powder
+- Cream separator
+~ Raw milk tanks, insulated => Recombined milk tanks, insulated
++ 1 Powder mixing vessel: vessel_ss P*2
+= Desserts and custard
+- Separator
+~ Incubation tanks => Cooking and holding tanks
+= Mozzarella and pizza cheese
+- Processing kettle; Ripening rooms
+~ Moulding and pressing line => Cooker-stretcher and moulding line
+= Butter
+- Ghee kettles; Clarifier separator
+= Frying shortening and bakery fats
+- Ghee kettles; Clarifier separator
+~ Cream and oil tanks => Oil and fat tanks
+~ Continuous butter maker / votator => Votator with crystalliser
+~ Tub and tin filling => Tub, tin and carton filling
+= Egg powder and mayonnaise base
+- Falling-film evaporator; Evaporator condenser; Concentrate tanks
+~ Separator => Egg filter and churning tank: filter_cart P*10
++ 0 Egg washing and breaking machine: egg_line F*1
+= Infant formula and cereal
+~ Fluid-bed cooler => Fluid-bed agglomerator and cooler
+= Red meat slaughter and cutting
+- Scalding hot-water boiler tank
+= Surimi and breaded fish products
+~ Raw meat cold store => Raw fish cold store
+~ Smoke and cooking chambers => Steam cooking chambers
+= Shrimp and lobster freezing
+~ Gutting and filleting line => Peeling and deveining line
+= Frozen and dried sea cucumber and abalone
+~ Gutting and filleting line => Cleaning and boiling line
++ 2 Drying cabinets: dryer_tray P*60
+= Rendering and animal by-product meal
+~ Raw fish bins => Raw by-product bins
+~ Fish-oil tanks => Tallow tanks
+= Tomato paste and ketchup
+~ Pulper / depitter => Hot-break pulper and finisher
+= Seaweed products
+= Pectin and dietary fibre from fruit waste
+- Jar, pouch and drum filling; Syrup pasteuriser; Product tanks
+~ Clarified juice tanks => Clear extract tanks
++ 4 Precipitation tanks: vessel_ss P*8 x2
++ 4 Press for the precipitate: screwpress P*1
++ 4 Belt dryer: dryer_belt P*600
++ 5 Powder mill: mill_pin P*1
++ 5 Bagging line: bagging P*1
+> 4 Concentration, precipitation & drying
+> 5 Milling & packing
+= Pulses and grain cleaning
+~ Hulling and whitening machines => Hulling and splitting machines
+= Semolina and bulgur
+~ Flour silos => Semolina and bulgur silos
+= Arabic flat bread
+~ Divider and moulder => Divider and sheeter
+~ Slicing and bagging machines => Stacking and bagging machines
+= Instant noodles
+~ Vacuum pasta extruder => Dough sheeting and cutting line: dough P*1
+~ Pre-dryer => Steaming tunnel
+~ Main dryer => Continuous fryer: fryer P*1
+> 2 Sheeting & cutting
+> 3 Steaming
+> 4 Frying & cooling
+= Breakfast cereals and oats
+- Frying-oil tank; Washing, peeling and slicing line; Continuous fryer
+~ Raw material cold store => Grain and sugar store: warehouse FD*20
+~ Snack extruder => Cereal cooker-extruder
+~ Seasoning drum => Coating drum
++ 1 Mixing and dosing: doser P*1
++ 2 Flaking rolls: calender P*0.6
+> 1 Mixing
+> 2 Extruding & flaking
+= Potato chips and snacks
+- Snack extruder; Belt dryer
+> 3 Draining & sorting
++ 3 Optical sorter: sorter P*1.1
+= Extruded corn snacks and popcorn
+- Washing, peeling and slicing line; Continuous fryer; Frying-oil tank
+~ Raw material cold store => Corn grits store: warehouse FD*20
++ 1 Mixing and moistening: mix_paddle P*1.2
+> 1 Mixing
+> 2 Extruding
+= Frozen dough and pastry
+- Washing, peeling and cutting line; Optical sorter; Blancher; Continuous fryer
+~ Raw material cold store => Flour and fat store: warehouse FD*20
++ 1 Dough mixers: dough P*1
++ 2 Sheeting, folding and cutting line: dough P*0.8
++ 3 Resting room: cure_ch P*0.6
+> 1 Dough mixing
+> 2 Sheeting & forming
+> 3 Resting
+= Frozen vegetables and fruit
+- Continuous fryer
+> 3 Cooling & draining
++ 3 Water chiller for cooling: chiller P*60
+= Ready meals and prepared foods
+- Optical sorter; Blancher
++ 2 Cooking kettles and ovens: cooker P*1 x2
+~ Pouch packing => Tray filling and sealing
+> 2 Cooking
+> 3 Frying & portioning
+= Catering and central kitchen
+- Optical sorter; Blancher; IQF tunnel freezer
++ 2 Cooking kettles and ovens: cooker P*1 x2
++ 4 Blast chillers: blast_fr P*1
+~ Pouch packing => Tray filling and sealing
+~ Frozen store => Chilled store
+> 2 Cooking
+> 3 Frying & portioning
+> 4 Blast chilling
+= Date bars and stuffed dates
+- Refiner and conche; Dissolving kettles; Vacuum cooker; Sugar silo
+~ Fat and syrup tanks => Chocolate and syrup tanks
++ 0 Date cold store: cold_store PD*15
++ 1 Date pitting and mincing machine: date_line P*1.1
++ 2 Nut and date mixer: mix_paddle P*1.2
+> 1 Pitting & mincing
+> 2 Mixing
+= Chocolate
+- Vacuum cooker; Dissolving kettles
++ 1 Cocoa butter melting tanks: vessel_ss P*2 x2
+> 1 Melting & mixing
+> 2 Refining & conching
+= Sugar confectionery and halwa
+- Refiner and conche
+= Halva and Turkish delight
+~ Refiner and conche => Sesame roasting and grinding mill
+= Chewing gum
+- Vacuum cooker; Dissolving kettles
+~ Refiner and conche => Gum mixers: kneader P*0.8 x2
++ 4 Coating pans: drum_gran P*1
+> 1 Gum-base melting
++ 1 Gum-base melting tank: vessel_ss P*2
+> 2 Mixing
+= Psyllium, senna and plant powders
+= Spices and seasoning blends
+- Roaster; Smoke afterburner
++ 2 Steam steriliser: eto V*12
+> 2 Sterilising
+= Turmeric, ginger and garlic powders
+- Roaster; Smoke afterburner
++ 1 Washing and slicing line: prep_line F*1
++ 2 Belt dryer: dryer_belt P*2500
+> 2 Drying
+= Tea blending and packing
+- Roaster; Smoke afterburner; Grinding mills
+> 2 Sieving
++ 2 Sieve: sifter P*1
+> 3 Blending
+~ Vacuum and pouch packing machines => Tea-bag and pouch packing machines
+= Roasted nuts and seeds
+- Grinding mills
+~ Tumbling blender => Salting and coating drum
+= Sesame oil and tahina
+= Peanut butter and nut spreads
+~ Vacuum and pouch packing machines => Jar filling line: fill_jar P*1
+= Baking powder and cake mixes
+- Fluid-bed granulator
+> 3 Sieving & dust control
+= Hummus, falafel and chilled dips
+~ Finished-goods warehouse => Chilled store: cold_store PD*15
+= Ketchup and table sauces
+- Washing and cutting line
+~ Vacuum emulsifying vessels => Vacuum mixing and de-aerating vessels
+= Mayonnaise and dressings
+- Washing and cutting line; Cooking kettles
+> 1 Weighing
++ 1 Weighing and dosing: doser P*1
+> 2 Emulsifying
+= Jams and fruit preserves
+- Homogeniser; Sachet machines
+~ Vacuum emulsifying vessels => Vacuum cooking pans
+~ Paste, oil and vinegar tanks => Syrup and pulp tanks
+= Pickles and olives
+- Homogeniser; Sachet machines; Vacuum emulsifying vessels; Cooking kettles
+~ Paste, oil and vinegar tanks => Brine and vinegar tanks
++ 2 Brining and fermentation tanks: tank_frp PD*30 x4
++ 4 Jar pasteuriser: retort P*1.1
+> 2 Brining & fermentation
+> 3 Desalting & holding
+= Wheat starch and gluten
+= Soy and pea protein isolate
+- Steeping and degermination section; Steep-water evaporator; Conversion reactors; Evaporator
+> 1 Milling & dough or slurry making
++ 1 Slurry mixing tanks: vessel_ss P*4 x2
+~ Germ and fibre screens => Fibre screens
+~ Starch and gluten separators => Starch and protein separators
+= Pet food
+~ Pellet mills with conditioners => Cooking extruder: pasta_ext P*1
++ 3 Belt dryer: dryer_belt P*200
++ 4 Fat and flavour coating drum: drum_gran P*1
+= Mineral licks and premixes
+- Hammer mills; Counter-flow cooler
+~ Pellet mills with conditioners => Block press: roll_press P*1
+~ Grain silos => Mineral and carrier silos
+
+# ---- metals and engineering
+= Steel billets
+- Reheating furnace; Bar and rod rolling mill
+> 4 Billet cooling
+= Stainless steel long products
++ 2 Argon-oxygen refining converter: converter P*1.3
+= Green steel
+~ Gas reformer => Hydrogen gas heater: fired_heater H*0.8
+~ Process gas compressors => Hydrogen recycle compressors
+> 2 Hydrogen heating
+= Tinplate
+- Colour coating line; Solvent oxidiser
+~ Continuous annealing and galvanising line => Continuous annealing and electro-tinning line
+= PC strand and wire ropes
+- Galvanising line
+~ Mesh, nail and forming machines => Stranding and closing machines: strander P*0.8
+~ Annealing furnace => Stress-relieving furnace
+= Bolts, nuts and fasteners
+~ Mesh, nail and forming machines => Cold-forging and thread-rolling machines
+~ Annealing furnace => Hardening and tempering furnace
+= Springs and grating
+~ Mesh, nail and forming machines => Spring coiling and grating welding machines
+~ Annealing furnace => Hardening and tempering furnace
+= Aluminium windows, doors and facades
+~ Laser cutting and punching line => Profile saws and machining centres
+~ Press brakes and roll formers => Glass cutting and sealing line
+~ Spot and robotic welding => Corner crimping machines
+- Surface treatment and powder-coating line
+> 4 Glazing & inspection
++ 4 Glazing and test station: test_bay P*0.3
+= LPG cylinders and gas cylinders
+~ Press brakes and roll formers => Deep-drawing presses
+~ Assembly line => Heat-treatment and pressure-test line
+= Aluminium beverage cans
+~ Body and end presses => Cupping, drawing and ironing machines
+= Steel drums
+~ Body and end presses => Body rolling, welding and end presses
+= Copper and brass tubes and sheets
+- Anodising tank line; Powder-coating line; Effluent neutralising
+~ Ageing furnace => Bright annealing furnace
++ 4 Drawing benches and rolling mill: wire_line P*1
+> 4 Drawing & rolling
+= Aluminium wire rod and conductors
+= Copper rods and wires
+~ Cold rolling mills => Rod rolling and wire drawing machines
+~ Slitters and rewinders => Stranding machines and coilers
+= Lead refining and alloys
+- Eddy-current separator
+~ Shredder and magnetic separator => Battery breaker and separator
+~ Scrap yard => Used-battery store
++ 3 Refining kettles: ladle_furnace P*0.4
+= Antimony, tin and specialty metal ingots
+- Shredder and magnetic separator; Eddy-current separator
+> 1 Charge preparation
++ 1 Crusher and charge mixer: hammer P*1
+= Aluminium castings and wheels
+= Zinc alloys and die-cast parts
+- Sand silos; Core making machine; Sand and dust bag filter; Pouring conveyor
+~ Sand preparation and moulding line => Pressure die-casting machines: diecast P*1
+~ Shake-out and shot-blasting => Trimming and shot-blasting
+> 2 Die casting
+> 3 Trimming
++ 3 Trimming presses: stamp_form P*0.5
+= Steel grinding balls
+- CNC machining centres; Dies
+~ Forging presses => Ball forging and rolling machines
+> 4 Sorting
+= Silicon carbide
+~ Submerged arc furnaces => Acheson resistance furnaces
+= Magnesium metal
+~ Submerged arc furnaces => Silicothermic reduction furnaces
+~ Furnace transformers => Vacuum system: vacuum P*60 x2
+~ Ore dryer => Dolomite calcining kiln: kiln_rot P*2.2 x4
+= Abrasives
+~ Submerged arc furnaces => Tilting arc fusion furnaces
+= Zinc ingots
+- Solvent-extraction mixer-settlers; Organic tanks
+~ Stripping machine and cathode store => Cathode stripping machine
++ 1 Concentrate roaster: reactor_fluid P*7
++ 3 Purification tanks with zinc dust: vessel_ss P*8 x2
++ 5 Cathode melting and casting furnace: furnace_al P*1.02
+> 3 Solution purification
+= Rare-earth and critical-mineral separation
+- Electrowinning cells; Rectifier; Stripping machine and cathode store
++ 4 Precipitation tanks: vessel_ss P*8 x2
++ 4 Filter press: filterpress P*5
++ 4 Calcining kiln: calciner P*0.9
++ 5 Drum filling: fill_drum P*1
+> 4 Precipitation & calcining
+= Nickel hydroxide precipitate
+- Electrowinning cells; Rectifier; Stripping machine and cathode store
++ 4 Precipitation tanks: vessel_ss P*8 x2
++ 4 Filter press: filterpress P*22
++ 5 Bagging line: bagging P*1
+> 4 Precipitation & filtering
+= Iron ore concentrate
+- Flotation cell banks
+> 2 Magnetic separation
+= Copper concentrate
+= Fluorspar concentrate
+- Gravity / magnetic separators
+= Aluminium powder and paste
+- Powder mixer; Forming presses; Sintering / baking furnace
+~ Atomising tower / extrusion press => Atomising tower
++ 3 Ball mill for flakes and paste: ball_mill P*0.6
++ 4 Air classifier: air_class P*1
+> 3 Milling
+> 4 Classifying
+= Metal powders and sintered parts
+= Permanent magnets
+~ Atomising tower / extrusion press => Atomising tower
+= Welding electrodes and wires
+- Induction melting furnace
+~ Atomising tower / extrusion press => Electrode extrusion press
+~ Forming presses => Wire drawing and core cutting machines
+~ Sintering / baking furnace => Baking furnace
+= Tungsten and hard-metal products
+= Grinding wheels and abrasive paper
+- Induction melting furnace; Atomising tower / extrusion press
++ 2 Ball mill: ball_mill P*0.6
+> 2 Milling & mixing
+
+# ---- minerals, cement, glass
+= Integrated hydrated lime
+~ Bulk loading and bagging => Hydrated-lime bagging and loading
++ 4 Lime hydrator: mix_paddle P*2
++ 4 Hydrate air classifier: air_class P*1.1
++ 4 Hydrator bag filter: bagfilter P*4500
+> 4 Cooling & hydration
+= Clinker for export
+- Cement mill; Mill bag filter; Cement silos
+~ Bagging and truck loading => Clinker loading station: loadout P*2
+> 4 Clinker storage
+> 5 Loading
+= Raw gypsum
+= Limestone aggregate for export
+= Crushed stone aggregates
+- Sand washer
+= Construction and demolition waste recycling
+- Sand washer; Shaping crusher
++ 3 Magnetic separator: magsep F*1
++ 3 Air classifier for light waste: air_class P*1
+> 3 Steel & light-waste removal
+= Guar gum and food thickeners
+- Jaw crusher
+~ Raw rock stockpile => Guar split store: warehouse FD*20
+~ Rotary dryer => Fluid-bed dryer: dryer_fb P*160
++ 1 Dehusking and splitting mill: hammer P*1
+= Expansive demolition mortar
+~ Raw rock stockpile => Lime and cement store: warehouse FD*20
+- Rotary dryer
++ 2 Weighing and mixing: ribbon P*1.8
+> 2 Mixing
+= Zeolite and natural mineral cat litter
+~ Vertical roller / ball mill => Roll crusher: roll_press P*1
+~ Air classifier => Granule screens: screen P*0.5
+= Kaolin
+- Gravity spirals
+~ Log washer and attrition cells => Blunger and hydrocyclones
+~ Raw sand stockpile => Raw kaolin stockpile
+~ Dewatering screens => Filter presses: filterpress P*22 x2
++ 4 Calciner: calciner P*0.9
+= Chromite ore concentrate
+= Manganese ore concentrate
+~ Raw sand stockpile => Raw ore stockpile
++ 1 Crusher and rod mill: ball_mill P*0.6
+= Phosphogypsum and by-product gypsum board plaster
+- Jaw crusher
+~ Gypsum rock stockpile => By-product gypsum store
++ 1 Washing tank and belt filter: filter_belt P*7
+> 1 Washing & dewatering
+= Terrazzo and cement tiles
+~ Block-making machine with handling => Hydraulic tile press line
++ 5 Tile grinding and polishing line: polish_st P*1
+= Mineral carbonation products
+~ Curing chambers and racks => Carbon dioxide curing chambers
++ 4 Liquid carbon dioxide tank: cryo_tank =30
+= Sulphur concrete and sulphur-extended products
+- Curing chambers and racks
+~ Cement silos => Heated sulphur tank: tank_ss P*24
+~ Batching and mixing plant => Heated batching and mixing plant
+> 4 Cooling
+= GRC and decorative concrete
+- Rebar cutting, bending and cage welding; Steam boiler
+~ Precast moulds and casting beds => Spray-up station and moulds
+> 1 Glass-fibre & mix preparation
+= Artificial stone veneer and decorative panels
+- Rebar cutting, bending and cage welding; Overhead cranes; Steam boiler
+> 1 Mix & colour preparation
+= Sand-lime bricks
+- Slurry tanks; Casting moulds; Cutting machine; Ball mill
+~ Batching and casting mixer => Batching mixer and lime reactor
++ 3 Hydraulic brick presses: press_tile P*1.05
+> 1 Sand screening
++ 1 Sand screen: screen P*0.5
+> 2 Mixing & lime slaking
+> 3 Pressing
+= Salt blocks and Himalayan-type salt products
+- Resin and curing line; Slurry thickener and filter press
+> 3 Shaping
+= Refractory bricks and castables
+~ Vacuum extruder and cutter => Hydraulic brick presses: press_tile P*1.05
+= Solar glass
+~ Tin bath and annealing lehr => Patterned-glass rolling machine and annealing lehr
++ 5 Tempering and coating line: temper P*0.8
+= Pharmaceutical glass vials
+~ Forming (IS) machines => Tube drawing and vial-forming machines
+= Glass tableware
+~ Forming (IS) machines => Press-and-blow forming machines
+= Tempered and laminated glass
+- Insulating-glass line
+= Insulating glass units and mirrors
+- Laminating line and autoclave
+= Windscreens and automotive glass
+- Insulating-glass line
+~ Tempering furnace => Bending and tempering furnace
+= Basalt fibre
+= Glass-fibre rovings and mats
+~ Fibre spinners and collecting chamber => Bushings and winders: bushing P*0.7
+~ Curing oven => Roving drying oven
+~ Compression packing => Packing line
+~ Binder preparation => Sizing preparation
+= Refractory ceramic fibre and insulation blankets
+- Binder preparation
+~ Curing oven => Needling and heat-setting line
+= Lightweight expanded clay aggregate
+~ Raw mineral stockpile => Clay stockpile
+~ Feed bin and elevator => Clay kneader and pelletiser: pan_gran P*1.1
+~ Expansion kiln => Rotary expansion kiln
+= Diatomite and filter aids
+~ Expansion kiln => Calcining kiln
+
+# ---- pharmaceuticals and medical
+= Effervescent tablets
+- Film-coating pans
+~ Blister packing lines => Tube packing lines
+= Oral powder sachets
+- Capsule filling machines; Blister packing lines; Fluid-bed granulator
+> 2 Blending
+= Gelatine capsules
+- Fluid-bed granulator; Blister packing lines; Sachet and bottle filling; Sieve; Bin blender
+~ Capsule filling machines => Capsule dipping, drying and joining machines
++ 1 Gelatine melting tanks: vessel_ss P*8 x2
+> 1 Gelatine melting
+> 2 Colouring & conditioning
+= Antiseptic solutions
+- Sugar syrup vessel; Syrup filter; Homogeniser
+> 2 Dispensing & dissolving
+= Suppositories
+~ Tube filling and crimping machines => Suppository moulding and sealing machines
+= Eye and ear drops
+- Freeze dryer; Depyrogenation tunnel
+~ Vial washing, filling and closing line => Sterile dropper-bottle filling line
+= Insulin and pre-filled syringes
+- Freeze dryer
+~ Vial washing, filling and closing line => Syringe and cartridge filling line
+= Plasma-derived products and albumin
+- Seed bioreactors; Production bioreactors
+~ Media and buffer vessels => Plasma pooling and buffer vessels
++ 0 Plasma cold store: cold_store =400
++ 1 Plasma thawing vessel: vessel_ss =2
++ 2 Alcohol fractionation vessels: reactor_ss =3 x4
+> 1 Thawing
+> 2 Fractionation
+= Rose water and floral waters
+- Solvent tank; Falling-film concentrator; Vacuum / spray dryer; Capsule and tablet machine; Cutting mill
+~ Botanical store => Fresh petal cold store: cold_store =200
+~ Extraction vessels => Steam distillation stills
+~ Filter press => Polishing filter
++ 3 Oil-water separator: settler P*2
++ 4 Maturing tanks: tank_ss P*20 x2
+> 1 Petal receiving
+> 2 Steam distillation
+> 3 Oil separation & filtering
+> 4 Maturing
+= Medical disposables
+- Tube extrusion line
+> 2 Printing
++ 2 Barrel printing machine: print_flexo P*0.3
+= Contact lenses and spectacle lenses
+~ Vacuum furnace => Vacuum coating chamber
+~ CNC machining centres => Lens moulding and lathe machines
+
+# ---- plastics, paper, textile, wood
+= Wood-plastic composite decking
+= uPVC window profiles
+- Socketing machine
+~ Pipe extrusion lines => Profile extrusion lines
+~ Pressure-test laboratory => Product test laboratory
+~ Pipe yard => Profile store
+= HDPE pipes
+= Corrugated drainage pipes and cable ducts
+- Socketing machine
+= Drip irrigation pipes and fittings
+- Socketing machine
+~ Pipe extrusion lines => Drip-line extrusion and dripper inserting lines
+= Fibreglass boats, tanks and panels
+- Hydrostatic test bay
+~ Filament winding and moulding stations => Laminating and moulding stations
+= Carbon-fibre and composite parts
+- Hydrostatic test bay
+~ Filament winding and moulding stations => Prepreg lay-up and moulding stations
+~ Glass-fibre store => Carbon-fibre cold store: cold_store =200
++ 3 Curing autoclave: autoclave_b P*1
+= Agricultural and greenhouse film
+- Flexographic printing press; Solvent oxidiser
+~ Bag-making and slitting machines => Folding and winding machines
+> 3 Winding
+= Stretch film and shrink wrap
+= Geomembranes and pond liners
+- Coating and laminating line; Printing press
+~ Cast and stretching film line => Cast film and sheet line
+> 3 Cooling & winding
+= BOPP film
+= BOPET polyester film
+- Printing press
+= Plastic optical fibre conduits and cable accessories
+~ Injection moulding machines => Conduit extrusion and injection machines
+= Jerrycans, drums and blow-moulded containers
+- PET preform moulding system; Dehumidifying dryer; High-pressure air compressor
+~ PET resin silos => Polyethylene resin silos
+~ Blow-moulding machines => Extrusion blow-moulding machines
+> 1 Colour dosing
++ 1 Gravimetric dosing: doser P*1
+> 2 Mould change & regrind
++ 2 Regrind granulator: cutter P*0.1
+= PVC and rigid sheets
+- Thermoforming machines; Moulds; Cup printing; Skeleton regrind granulators
++ 3 Sheet cutting and trim regrind: cutter P*0.1
+> 3 Cooling & cutting
+> 4 Inspection
+= Extruded polystyrene boards
+= Polyethylene foam and thermal insulation tubes
+- Fume scrubber
+~ Polyol and isocyanate tanks => Polymer granule silos: silo FD*4 x2
+~ Metering unit => Foam extruders with gas injection: extr_comp P*1 x2
+> 1 Extrusion & gas injection
+= Foam cups and food trays
+- Hot-wire cutting line
+~ Block and shape moulding machines => Cup and tray moulding machines
+= Aluminium composite panels
+- Polyol and isocyanate tanks; High-pressure foam metering unit
+~ Steel coil store => Aluminium coil store
+~ Roll-forming line => Coil cleaning and coating line
++ 0 Polymer and mineral filler silos: silo FD*4 x2
++ 2 Core sheet extruder: sheet_extr P*1
+> 1 Coil cleaning & coating
+> 2 Core extrusion
+= Synthetic ropes and nets
+- Circular looms; Extrusion laminating line; Printing press
+~ Cutting and sewing machines => Rope twisting and netting machines
+> 3 Twisting & braiding
++ 3 Twisting and braiding machines: strander P*0.8
+> 4 Heat setting
++ 4 Heat-setting oven: dryer_belt P*80
+= Retreaded tyres
+- Calender line; Curing presses
+~ Building and winding machines => Tread building machines
++ 1 Casing inspection and buffing machines: cnc P*0.15
+> 1 Inspection, buffing & rubber mixing
+= Rubber mats and flooring
+- Rubber extruder; Curing autoclave; Building and winding machines
+> 3 Cutting to size
+= Recycled PET flakes
+- Repelletising extruder
+= Food-grade rPET pellets
++ 5 Solid-state decontamination reactor: silo P*14
+= Duplex board and grey board
++ 4 Board coating station: tufting P*0.3
+= Paper bags and sacks
+- Die-cutting and foiling
+~ Folding and gluing machines => Bag tube-making and bottoming machines
+= Books and commercial printing
+= Notebooks and stationery
+~ Die-cutting and foiling => Folding, gathering and cutting machines
+~ Folding and gluing machines => Binding and stitching machines
+= Paper tubes, cores and honeycomb panels
+- Plate-making room; Offset / flexographic presses; Solvent vapour filter; Die-cutting and foiling
+~ Folding and gluing machines => Tube winding and honeycomb gluing machines
++ 3 Paper slitting machines: converting P*1
++ 2 Glue preparation tank: vessel_ss P*0.5
+> 1 Paper receiving
+> 2 Glue preparation
+> 3 Slitting
+> 4 Winding & gluing
+= Wax, thermal and coated paper rolls
+- Plate-making room; Die-cutting and foiling
+~ Offset / flexographic presses => Paper coating and drying line
+~ Folding and gluing machines => Slitting and rewinding machines
+> 1 Coating preparation
++ 1 Coating mixing vessel: vessel_ss P*0.5
+= Wet wipes
+- Absorbent-polymer silo; Pulp hammer mill; Dust extraction filter; Hot-melt units
+~ Pulp and roll store => Nonwoven roll store
+~ Diaper / pad forming lines => Folding and wetting lines
++ 1 Lotion mixing vessel: vessel_ss P*2
+> 1 Lotion preparation
+> 2 Folding & wetting
+> 3 Cutting & stacking
+= Filter bags and industrial filters
+- Absorbent-polymer silo; Pulp hammer mill; Hot-melt units
+~ Pulp and roll store => Filter-fabric store
+~ Diaper / pad forming lines => Cutting, sewing and welding lines
+> 1 Fabric finishing
+> 2 Cutting & sewing
+> 3 Assembly
+= Laminate flooring and melamine boards
+- Veneer dryer; Clipping and grading line; Resin tanks; Cold pre-press
+~ Veneer and board store => Board and impregnated-paper store
+~ Glue spreading and lay-up line => Paper and board lay-up line
+> 1 Board sorting
+= Wooden pallets and crates
+- Edge-banding and CNC drilling; Spray booths and drying
+~ Panel saws and planers => Timber saws and planers
+~ Assembly line => Nailing and assembly line
+> 4 Heat treatment
++ 4 Heat-treatment chamber: dryer_belt P*80
+= Upholstered furniture and sofas
+~ Edge-banding and CNC drilling => Fabric and foam cutting and sewing
+~ Spray booths and drying => Upholstering stations
+= Charcoal briquettes
+~ Pellet mills => Briquetting presses: roll_press P*1
++ 2 Carbonisation kiln: kiln_rot P*2.2
++ 3 Starch binder mixer: mix_paddle P*1.2
++ 5 Briquette dryer: dryer_belt P*200
+> 2 Drying & carbonising
+= Bio-based activated sorbents for oil spill
+~ Pellet mills => Activation and coating drum: drum_gran P*2
+= Knitted fabric
+- Warping and sizing; Weaving machines
+> 1 Yarn winding
+= Woven cotton fabric
+= Polyester fabric and curtains
+= Denim fabric
+= Towels and terry products
+- Knitting machines
+= Polyester filament yarn
+~ Winders / tow cutters => Yarn winders
+= Artificial grass
+- Weaving looms
+~ Yarn extrusion line => Grass yarn extrusion line
+= Wool and goat-hair handicraft weaving
+- Yarn extrusion line; Tufting machines; Latex backing line; Drying oven
+~ Resin and yarn store => Wool and yarn store
++ 1 Carding and spinning machines: spinning P*0.2
+> 1 Spinning
+> 3 Finishing
+= Leather goods and bags
+- Sole injection machines; Moulds
+~ Lasting and cementing line => Assembly and finishing line
+> 3 Edge finishing
+
+# ---- assembly, electrical, water, waste
+= Battery energy-storage container assembly
+= Diesel generator sets
+= Elevators and escalators
+= Industrial fans and compressors
+- Injection moulding machines; Moulds and press tools
+> 2 Welding
++ 2 Welding stations: weld_line P*0.4
+= Heat exchangers and radiators
+- Cabinet foaming station; Refrigerant charging unit
+= Cooling towers and air-handling units
+- Cabinet foaming station; Refrigerant charging unit; Leak test
+= Water heaters and solar water heaters
+- Coil bending, fin press and brazing; Refrigerant charging unit
++ 2 Tank welding line: weld_line P*0.4
+= Washing machines and home appliances
+- Coil bending, fin press and brazing; Refrigerant charging unit; Cabinet foaming station
++ 2 Injection moulding machines: imm P*0.2
+= Low-voltage building wires
+- Armouring and sheathing lines; Sheathing extruder
+> 4 Coiling
+= Fibre-optic cables
+- Wire drawing machines; Annealer
+~ Copper / aluminium rod store => Optical-fibre store
+~ Stranding machines => Fibre colouring and loose-tube stranding lines
+~ High-voltage test bay => Optical test bay
+> 1 Fibre preparation
+= Copper busbars and enamelled winding wire
+- Stranding machines; Insulation extrusion lines; Armouring and sheathing lines; Sheathing extruder
+~ High-voltage test bay => Electrical test bay
+~ Compound silos => Enamel tanks: tank_ss P*4
++ 2 Busbar extrusion press: press_ext P*0.6
++ 3 Enamelling ovens: dryer_belt P*600
+> 2 Busbar extrusion
+> 3 Enamelling
+> 4 Spooling
+= Electric motors and generators
+- Transformer-oil treatment and tanks
+~ Tank welding and painting => Frame casting and shaft machining
+~ Vacuum drying oven => Varnish impregnation oven
+= LED lighting
+~ Punching and bending line => Electronics (SMT) assembly line: smt P*0.2
+~ Powder-coating line => Housing coating line
+= Switches, sockets and wiring accessories
+- Electronics (SMT) assembly lines; Clean-room air handling; Fume extraction filter
+~ Housing moulding machines => Housing and frame moulding machines: imm P*0.6
++ 1 Metal stamping presses: stamp_form P*0.4
++ 4 Moulds and press tools: moulds P*0.6
++ 4 Automatic assembly machines: assembly_med P*0.3
+> 1 Contact stamping
+= Printed circuit board assembly
+- Housing moulding machines
+= Trucks, trailers and tanker bodies
+- Trim assembly line
+> 3 Axle & suspension fitting
+= Boats and marine vessels
+- Robotic welding cells; Paint oven oxidiser
+~ Pre-treatment and paint shop => Hull blasting and paint shop
+~ End-of-line test bay => Water test basin
+= Brackish-water treatment for industry
+~ Intake basin and screens => Well-water receiving basin
+~ High-pressure pumps and RO trains => Brackish-water RO trains
+= Produced-water treatment
+- Sludge digester; Aeration basins with blowers; Secondary clarifiers
+~ Inlet screens => Oil-water separators
++ 2 Walnut-shell filters: sandfilter V*1.4 x2
++ 3 Evaporation ponds and reed beds: aer_basin V*8 x2
+> 2 Filtration
+> 3 Polishing ponds
+= Hazardous waste incineration
+= Medical waste treatment
+- Steam turbine generator
+~ Waste-heat boiler => Waste-heat boiler and gas cooler
+= Steel scrap processing
+- Waste sorting line; Optical sorter
+~ Trommel and conveyors => Feed conveyors
+> 2 Shearing
++ 2 Scrap shear: shredder F*0.5
+= Glass recycling
+- Balers
+~ Shredder => Glass crusher
+~ Bale store => Cullet store
+= Paper recycling
+- Shredder; Magnetic and eddy-current separators
+> 3 Inspection
+= End-of-life vehicle dismantling
+- Leaching / smelting unit; Off-gas scrubber
+~ Dismantling line => Fluid draining and dismantling line
+> 4 Baling
++ 4 Baler: baler P*1
+= Copper recovery from cables
+- Leaching / smelting unit; Off-gas scrubber
+~ Dismantling line => Cable stripping line
+~ Shredder with dust filter => Cable granulators
+> 4 Density separation
++ 4 Density separation tables: gravity F*0.5

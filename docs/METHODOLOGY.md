@@ -107,7 +107,8 @@ prices and × CEPCI(target)/CEPCI(quote year) escalation; each is tagged `docume
 
 **Process library.** `ofa/knowledge/catalog/` holds 909 processes in 15 industries (908 in the lists; the marble-waste case is found by
 typing its name). Each one names its plant type, a typical size, its raw materials per tonne, electricity, heat, water, by-products,
-packaging and, for 164 of them, its reactions. `ofa/knowledge/routes/` holds the 277 plant types used by the lists (plus two generic
+packaging and, for 164 of them, its reactions. Products that share a plant type but not every machine
+are written in `catalog/variants.txt` (302 products: machines left out, renamed or added). `ofa/knowledge/routes/` holds the 277 plant types used by the lists (plus two generic
 ones for typed products), each with its own six process steps, main machines, staff and plot area. The consumptions are engineering
 estimates written for this tool, except where a reaction fixes them; every value is shown as a draft until the user confirms it.
 

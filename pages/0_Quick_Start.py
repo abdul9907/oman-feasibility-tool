@@ -14,7 +14,7 @@ from ofa.data.guidance import how_to_obtain
 from ofa.defaults import INDUSTRIES
 from ofa.knowledge import catalog
 from ofa.knowledge.processes import PLACEHOLDER, find_template
-from ofa.knowledge.routes import routes
+from ofa.knowledge.variants import route_for
 from ofa.reporting import bfd
 from ofa.research import lookup
 from ofa.research.claude_research import research_template
@@ -80,7 +80,7 @@ def closest_process() -> str | None:
             help="Machines, energy use, staff and building time come from this process, scaled to your capacity. Its raw materials "
                  "are only placeholders: type your own recipe below.")
         if pid:
-            r = routes()[lib[pid].route]
+            r = route_for(pid)
             st.caption(f"Plant type: {r.name}. Steps: " + " → ".join(r.steps) + ".")
         if found["readings"]:
             with st.expander(f"Published reading ({len(found['readings'])})"):
