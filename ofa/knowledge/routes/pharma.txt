@@ -27,20 +27,26 @@
 4 Clean-room air handling: isolator =1800
 5 Blister packing lines: blister P*700
 5 Finished-goods store: warehouse SD*60
-@pharma_liquid|Syrups, suspensions and oral liquids|fluid rho=1.15 env=liquid_blending staff=2:12/44/14 land=2:8000 build=1 inv=10@2 hours=16 pct=.08 logi=30 util=power,air,water,boiler,effluent lines=1 bop=0.7
+@pharma_liquid|Syrups, suspensions and oral liquids|fluid rho=1.15 env=liquid_blending staff=2:12/44/14 land=2:8000 build=1 inv=10@2 hours=16 pct=.08 logi=30 util=power,air,water,boiler,effluent lines=1 bop=0.1
 > Quarantine & dispensing|Purified water|Syrup preparation|Mixing & homogenising|Filtration|Bottle filling & store
 0 Raw material quarantine store: warehouse FD*40
 0 Dispensing booths: isolator =200
 1 Purified water system: ro_pack V*4
 1 Purified water loop tank: tank_day V*5
+1 Ultraviolet and electro-deionisation unit: ionex V*3
 2 Sugar syrup vessel: tank_day V*3
+2 Syrup filter: filter_cart V*15
 3 Manufacturing vessels: tank_day V*5 x2
 3 Homogeniser: homogen V*1.5
+3 Transfer pumps and piping skid: pump V*4 x3
+3 Finished-syrup holding tanks: tank_day V*5 x2
 4 Filter press / cartridge filters: filter_cart V*20
 4 Clean-room air handling: isolator =900
 5 Bottle washing, filling and capping line: fill_jar P*2
 5 Cartoning and case packing: packer P*1
 5 Finished-goods store: warehouse VD*50
+5 Laboratory and stability testing: test_bay P*0.3
+5 Labelling and serialisation line: packer P*1
 @pharma_cream|Ointments, creams, gels and suppositories|fluid rho=1 env=liquid_blending staff=1:10/36/12 land=1:7000 build=1 inv=8.5@1 hours=16 pct=.08 logi=50 util=power,air,water,boiler,effluent lines=1 bop=0.25
 > Quarantine & dispensing|Purified water|Phase melting|Vacuum emulsifying|Tube filling|Cartoning & store
 0 Raw material quarantine store: warehouse FD*60
@@ -53,35 +59,47 @@
 4 Clean-room air handling: isolator =900
 5 Cartoning machine: assembly_med P*0.3
 5 Finished-goods store: warehouse VD*60
-@sterile_liquids|Intravenous fluids and large-volume sterile solutions|fluid rho=1 env=sterile_liquids staff=20:22/76/18 land=20:18000 build=2 inv=30@20 pct=.05 logi=12 util=power,air,water,boiler,chiller,effluent lines=1 bop=0.6
+@sterile_liquids|Intravenous fluids and large-volume sterile solutions|fluid rho=1 env=sterile_liquids staff=20:22/76/18 land=20:18000 build=2 inv=30@20 pct=.05 logi=12 util=power,air,water,boiler,chiller,effluent lines=1 bop=0.1
 > Quarantine & dispensing|Water for injection|Solution preparation|Sterile filtration|Form-fill-seal / bag filling|Terminal sterilising & packing
 0 Raw material quarantine store: warehouse FD*20
 0 Polymer granule silo: silo =40
 1 Purified water unit: ro_pack V*3
 1 Water-for-injection still: wfi V*1.5
 1 Hot WFI storage tank: tank_ss V*4
+1 Clean-steam generator: evaporator V*6
 2 Solution preparation vessels: tank_day V*4 x2
+2 Transfer pumps: pump V*3 x4
 3 Sterile filter skid: filter_cart V*15
 3 Buffer vessels: vessel_ss V*2 x2
 4 Form-fill-seal machines: ffs_ster P*1000
 4 Clean-room air handling: isolator =1500
+4 Cartridge clean compressed-air unit: comp_screw P*60
 5 Steam sterilisers: eto V*12
 5 Inspection and case packing: packer P*1
 5 Finished-goods store: warehouse VD*30
-@sterile_vial|Injectables, vaccines and biosimilars (vials, ampoules, syringes)|fluid rho=1 env=sterile_liquids staff=.2:30/64/20 land=.2:12000 build=2 inv=38@.2 hours=16 pct=.08 logi=200 util=power,air,water,boiler,chiller,effluent lines=1 bop=0.6
+5 Steriliser loading conveyors: conveyor P*5 x2
+5 Leak detection and labelling: packer P*1
+5 Quality control laboratory equipment: test_bay P*0.02
+@sterile_vial|Injectables, vaccines and biosimilars (vials, ampoules, syringes)|fluid rho=1 env=sterile_liquids staff=.2:30/64/20 land=.2:12000 build=2 inv=38@.2 hours=16 pct=.08 logi=200 util=power,air,water,boiler,chiller,effluent lines=1 bop=0.25
 > Quarantine & dispensing|Water for injection|Formulation|Sterile filtration|Aseptic filling & freeze drying|Inspection, packing & cold store
 0 Raw material cold store: cold_store =200
 0 Dispensing isolators: isolator =200
 1 Purified water unit: ro_pack =4
 1 Water-for-injection still: wfi =1.5
+1 Clean-steam generator: evaporator =20
+1 Hot water-for-injection loop tank: tank_ss =12
 2 Formulation vessels: tank_day V*20 x2
+2 Holding vessels: tank_day V*20 x2
 3 Ultrafiltration and sterile filter skid: chroma P*1000*.02
 4 Vial washing, filling and closing line: vial_line P*3000
 4 Freeze dryer: dryer_freeze =60
 4 Clean-room air handling: isolator =2500
+4 Depyrogenation tunnel: dryer_tray =40
+4 Steam steriliser for parts: eto =3
 5 Automatic inspection and labelling: assembly_med =0.15
 5 Cartoning: packer =0.3
 5 Finished-goods cold store: cold_store =1500
+5 Quality control laboratory equipment: test_bay =0.1
 @biopharma|Biopharmaceutical active substance (cell culture and purification)|fluid rho=1 env=sterile_liquids staff=.01:36/64/22 land=.01:12000 build=3 inv=70@.01 pct=.08 logi=1000 util=power,air,water,boiler,chiller,effluent bop=0.1
 > Media preparation|Seed train|Production bioreactor|Clarification|Chromatography & UF|Formulation & cold store
 0 Media and buffer vessels: tank_day =8 x4
@@ -112,21 +130,32 @@
 4 Vent scrubber and thermal oxidiser: oxidiser =6000
 5 Clean-room air handling: isolator =800
 5 Drum filling: fill_drum =0.2
-@api_ferment|Antibiotics and vitamins by fermentation|solid_fluid rho=1 bulk=.6 solid=1 env=fermentation staff=1:22/90/14 land=1:35000 build=2 inv=70@1 pct=.05 logi=40 util=power,air,water,boiler,cooling,chiller,effluent bop=0.95
+@api_ferment|Antibiotics and vitamins by fermentation|solid_fluid rho=1 bulk=.6 solid=1 env=fermentation staff=1:22/90/14 land=1:35000 build=2 inv=70@1 pct=.05 logi=40 util=power,air,water,boiler,cooling,chiller,effluent bop=0.45
 > Media preparation|Seed & main fermentation|Broth filtration|Solvent extraction|Crystallisation & drying|Milling & packing
 0 Glucose and media tanks: tank_ss P*250 x2
 0 Continuous steriliser: uht P*40
+0 Sterile air filters: filter_cart P*400 x2
 1 Seed fermenters: fermenter P*100 x2
 1 Main fermenters: fermenter_big P*2200 x4
 1 Air compressors: comp_centr P*6000
+1 Broth holding tanks: tank_ss P*800 x2
+1 Fermenter cooling exchangers: hx_ss P*500 x2
 2 Rotary vacuum filters: filter_rvd P*100
+2 Broth pre-treatment tanks: vessel_ss P*150 x2
+2 Mycelium sludge decanter: decanter P*12
 3 Centrifugal extractors: separator_c P*60 x2
 3 Solvent recovery column: column_ss P*100
+3 Solvent tanks: tank_ss P*200 x3
+3 Mother-liquor evaporator: evap_film P*250
 4 Crystalliser: crystalliser_b P*60 x2
 4 Vacuum dryer: dryer_vac P*600
+4 Agitated crystal filter: filter_leaf P*50
+4 Solvent condensers: hx_ss P*300 x2
+4 Vent thermal oxidiser: oxidiser P*15000
 5 Mill and sieve: mill_pin P*1
 5 Clean-room air handling: isolator =800
 5 Drum filling: fill_drum P*1
+5 Purified water unit: wfi P*8
 @herbal|Herbal extracts, essential oils and nutraceuticals|solid_fluid rho=.95 bulk=.5 solid=1 env=pharma_solid staff=.5:8/36/12 land=.5:9000 build=1 inv=7@.5 hours=16 pct=.08 logi=40 util=power,air,water,boiler,chiller,effluent bop=0.35
 > Botanical store|Cutting & grinding|Extraction / distillation|Filtration & concentration|Drying|Filling & packing
 0 Botanical store: warehouse FD*30

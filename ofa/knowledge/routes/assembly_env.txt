@@ -208,17 +208,24 @@
 4 Screens and dust filter: bagfilter P*4000
 5 Oil tanks: tank_cs P*25 x2
 5 Carbon / crumb bagging: bagging P*1
-@mushroom|Controlled-environment biological production (algae, mushrooms, hydroponics)|solid bulk=.3 solid=1 env=food_processing staff=2:6/50/8 land=2:30000 build=1 inv=8@2 pct=.05 logi=40 util=power,water,air,chiller bop=0.9
+@mushroom|Controlled-environment biological production (algae, mushrooms, hydroponics)|solid bulk=.3 solid=1 env=food_processing staff=2:6/50/8 land=2:30000 build=1 inv=8@2 pct=.05 logi=40 util=power,water,air,chiller bop=0.3
 > Substrate / nutrient store|Substrate preparation|Sterilising|Growing|Harvesting|Drying, packing & cold store
 0 Substrate store: warehouse FD*20
 1 Mixing and bagging: mix_paddle F*2
+1 Substrate conveyor: conveyor F*3
 2 Autoclave: retort F*0.8
+2 Steam steriliser boiler skid: oil_heater H*0.6
 3 Growing rooms / ponds: cold_store PD*350
 3 Climate chillers: chiller P*1800
+3 Air handling and humidifying units: fan P*60000 x4
+3 Nutrient solution tank: tank_frp P*30
+3 Nutrient dosing and water unit: ro_pack P*10
 4 Harvesting line: prep_line P*1.2
+4 Sorting table: sorter P*1.2
 5 Dryer: dryer_belt P*600
 5 Tray packing: fill_pouch P*1
 5 Chilled store: cold_store PD*15
+5 Rapid cooling unit: blast_fr P*0.5
 @algae|Microalgae and spirulina|solid_fluid rho=1 bulk=.5 solid=1 env=food_processing staff=.3:7/24/6 land=.3:120000 build=1 inv=9@.3 pct=.05 logi=60 util=power,water,air bop=0.25
 > Nutrient store|Culture preparation|Open-pond growth|Harvesting & filtration|Spray drying|Packing & store
 0 Nutrient store: warehouse FD*20

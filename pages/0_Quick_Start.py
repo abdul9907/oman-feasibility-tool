@@ -13,7 +13,6 @@ from ofa.data.apply import apply_location
 from ofa.data.guidance import how_to_obtain
 from ofa.defaults import INDUSTRIES
 from ofa.knowledge import catalog
-from ofa.knowledge import equipment as eq
 from ofa.knowledge.processes import PLACEHOLDER, find_template
 from ofa.knowledge.routes import routes
 from ofa.reporting import bfd
