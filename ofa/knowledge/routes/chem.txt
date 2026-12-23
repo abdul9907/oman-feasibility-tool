@@ -17,7 +17,7 @@
 @ammonia|Ammonia synthesis (reforming and Haber-Bosch)|fluid rho=.68 env=ammonia staff=660:25/110/20 land=660:200000 build=3 life=25 inv=950@660 util=power,cooling,water,flare,nitrogen,effluent bop=0.45
 > Desulphurisation|Reforming|Shift & CO₂ removal|Syngas compression|Ammonia synthesis|Refrigeration & storage
 0 Desulphuriser vessels: reactor_fix P*0.5 x2
-0 Natural gas compressor: comp_centr P*25
+0 Feed gas compressor: comp_centr P*25
 1 Primary reformer: reformer H*0.5
 1 Secondary reformer: reactor_fix P*0.6
 1 Waste-heat boiler: boiler_wh H*0.3

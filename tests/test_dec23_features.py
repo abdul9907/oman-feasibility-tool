@@ -246,7 +246,8 @@ def test_exports_agree_with_the_engine(which, reg):
     assert {"Environment", "Impact register", "Evidence", "Assumptions"} <= set(wb.sheetnames)
     assert len(ws._charts) == 2
     prs = Presentation(io.BytesIO(build_pptx(b)))
-    assert 9 <= len(prs.slides) <= 12
+    titles = [sh.text_frame.text for sl in prs.slides for sh in sl.shapes if sh.has_text_frame]
+    assert 9 <= len(prs.slides) <= 13 and any(t.startswith("Plant: ") for t in titles)
     text = "\n".join(s.text_frame.text for sl in prs.slides for s in sl.shapes if s.has_text_frame)
     assert all(sl.shapes.title.text_frame.text for sl in prs.slides)
     assert b.evidence.verdict in text
@@ -361,8 +362,10 @@ def test_environment_summary_and_register(reg):
     assert s["co2_t_yr"] == pytest.approx(s["co2_direct"] + s["co2_indirect"]) and s["co2_indirect"] > 0
     for r in ea.impact_register(case("a", reg), s):
         assert 1 <= r["residual"] <= r["score"] <= 25 and r["mitigation"]
-    unknown = ea.summary(typed(reg, "Camel leather shoes"))
+    unknown = ea.summary(typed(reg, "Quantum dot display film"))
     assert any("not in the knowledge base" in g for g in unknown["gaps"])
+    listed = ea.summary(typed(reg, "Camel leather shoes"))           # a library process without a recorded emission
+    assert any("no process emission or waste" in g for g in listed["gaps"])
 
 
 # ------------------------------------------------------------------ pages
