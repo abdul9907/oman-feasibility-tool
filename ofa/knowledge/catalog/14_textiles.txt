@@ -14,7 +14,7 @@ Protective workwear and safety vests; workwear, safety clothing | garments | 1.5
 Technical and coated fabrics (tarpaulin, tents); tarpaulin, tents, coated fabric, canvas | carpet | 8 | yarnp:.4,pvc:.4,dop_:.22 | 900,3,1 | 630612@4100 | P;x=.8
 Nonwoven fabric; nonwoven fabric, nonwoven, spunbond | nonwoven_line | 15 | pp:1.03,masterb:.01 | 1100,0,.5 | 560312@2700 | P
 Geotextiles; geotextile, geotextiles | nonwoven_line | 15 | pp:.9,psf:.12,masterb:.01 | 800,.5,.2 | 560314@2300 | P;x=.85
-Filter bags and industrial filters; filter bags, air filters, oil filters | hygiene_conv | 2 | nonw:.55,crc:.4,adh:.03,fasten:.03 | 1200,.5,.2 | 842139@15500 | X
+Filter bags and industrial filters; filter bags, air filters, oil filters|hygiene_conv|2|nonw:.55,crc:.4,adh:.03,fasten:.03|1200,.5,.2|842139@8500|X
 Polyester staple fibre (from chips or flakes); polyester staple fibre, psf | fibre | 40 | petflk:1.06 | 500,3,2 | 550320@1200 | P;x=.85
 Polyester filament yarn; polyester filament yarn, poy, dty | fibre | 40 | pet_chip:1.02 | 1400,1.5,2 | 540233@1700 | X;x=1.1
 Polypropylene fibre for concrete and carpets | fibre | 8 | pp:1.03,masterb:.02 | 1000,0,1 | 550340@2100 | X
@@ -25,5 +25,5 @@ Leather goods and bags; leather goods, handbags, bags | footwear | .3 | leather_
 Footwear and safety shoes; footwear, shoes, safety shoes, sandals | footwear | 1 | leather_:.24,purr:.45,sbr:.15,fabricp:.12,nr:.1 | 2400,1.5,1 | 640399@17500 | X;pk=5
 Wool and goat-hair handicraft weaving | carpet | .3 | wool:1.2,dyes:.02 | 1200,5,20 | 570110@21000 | X
 Threads, zips and trimmings; sewing thread, zippers | textiles | 2 | yarnp:.95,dyes:.02,brass:.05 | 3500,9,20 | 540110@6900 | X
-Mattress and pillow covers and quilts; pillows, quilts, blankets | garments | 2 | psf:.65,fabricp:.36 | 700,1,.3 | 940440@4900 | X;pk=2.5
+Mattress and pillow covers and quilts; pillows, quilts, blankets|garments|2|psf:.65,fabricp:.36|700,1,.3|940440@4900|X;pk=2.5;st=.35
 Medical textiles and compression garments | garments | .3 | yarnp:.85,yarnc:.25,latex:.05 | 3000,6,3 | 611510@36000 | X;pk=8

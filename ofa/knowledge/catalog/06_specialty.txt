@@ -29,7 +29,7 @@ Toilet soap bars; soap, soap bar, toilet soap | soap_bar | 15 | palm:.62,coconut
 Laundry soap; laundry soap bar | soap_bar | 15 | palmst:.55,naoh:.09,silicate:.12,talc:.08 | 110,1.8,.4 | 340119@1150 | X;by=glycerine:.05@700
 Olive oil soap (Aleppo type); natural soap, olive soap | soap_bar | 1 | oliveo:.65,coconut:.1,naoh:.12 | 120,2,.4 | 340111@6500 | X;pk=3
 Shampoo and conditioner; shampoo, hair conditioner | cosmetic_cream | 8 | sles:.14,betaine:.05,silox:.01,cationic:.008,fragr:.008 | 40,.25,.85 | 330510@2300 | L
-Skin creams and lotions; cosmetics, skin cream, body lotion, cream | cosmetic_cream | 3 | baseoil:.08,glycerine:.06,stearic:.04,emuls:.03,fragr:.006 | 90,.5,.85 | 330499@6200 | L;pk=3
+Skin creams and lotions; cosmetics, skin cream, body lotion, cream|cosmetic_cream|3|baseoil:.08,glycerine:.06,stearic:.04,emuls:.03,fragr:.006|90,.5,.85|330499@5000|L;pk=3
 Sunscreen | cosmetic_cream | 1 | zno:.1,coconut:.12,emuls:.05,fragr:.004,silox:.04 | 120,.6,.7 | 330499@8500 | L;pk=4
 Toothpaste | cosmetic_cream | 8 | sorbitol:.4,silgel:.2,sles:.02,cmc:.012,flavour:.01,naf:.002 | 90,.2,.35 | 330610@3300 | L;pk=2.4
 Hair colour and styling products; hair dye, hair gel | cosmetic_cream | 2 | fattyalc:.08,h2o2:.1,dyes:.02,acrylem:.03,fragr:.006 | 90,.4,.8 | 330590@5600 | L;pk=3.5
@@ -38,7 +38,7 @@ Perfumes and body sprays; perfume, perfumes, cologne | perfume | 1.5 | ethanol:.
 Incense, bakhoor and frankincense products; bakhoor, incense, frankincense products | perfume | .5 | frank:.4,charp:.35,fragr:.1,sugar:.15 | 200,.5,.1 | 330741@7800 | X;pk=8;solid;bulk=.5
 Air fresheners | aerosol | 5 | ethanol:.15,fragr:.01,lpg:.3 | 60,0,.5 | 330749@3100 | C;pk=2.3
 Insecticide and disinfectant aerosols; insecticide spray | aerosol | 5 | solvent:.25,insect:.008,lpg:.35 | 60,0,.4 | 380891@3600 | C;pk=2.3
-Shaving foam and deodorant sprays; deodorant, shaving foam | aerosol | 4 | stearic:.06,ethanol:.3,lpg:.25,fragr:.012 | 70,.1,.4 | 330720@5200 | C;pk=2.6
+Shaving foam and deodorant sprays; deodorant, shaving foam|aerosol|4|stearic:.06,ethanol:.3,lpg:.25,fragr:.012|70,.1,.4|330720@4400|C;pk=2.6
 Car care products; car shampoo, car polish, car wax | liquid_blend | 8 | sles:.06,wax:.03,silox:.03,solvent:.1 | 15,.1,.78 | 340530@1600 | L
 Swimming pool chemicals (tablets) | agro_dust | 5 | poolc:1.01 | 60,0,0 | 380894@2300 | D
 Concrete admixtures (superplasticiser); superplasticizer, concrete admixture | liquid_blend | 25 | pce:.32,lignos:.08,sorbitol:.03,biocide:.001 | 12,0,.58 | 382440@820 | D
@@ -56,7 +56,7 @@ Photographic and electroplating chemicals; electroplating chemicals | batch_chem
 Oilfield biocides (glutaraldehyde, THPS); oilfield biocide | liquid_blend | 8 | biocide:.35 | 12,0,.65 | 380894@2500 | D
 Citric acid descalers and food-plant cleaners; descaler, cip chemicals | liquid_blend | 10 | citric:.12,h3po4:.18,nonionic:.02 | 12,0,.68 | 340250@850 | D
 Refractory and foundry chemicals; foundry coatings | adhesive | 5 | graphite:.25,ethanol:.35,phr:.1,zircon:.25 | 60,.1,.1 | 382499@1600 | D;x=.7
-Catalyst manufacturing (supported metal oxides); catalysts | calcine_pigment | 3 | alumina_cal:.8,niso4:.35,cuso4:.1,naoh:.2 | 900,18,15 | 381511@14500 | x=2.2;U
+Catalyst manufacturing (supported metal oxides); catalysts|calcine_pigment|3|alumina_cal:.8,niso4:.35,cuso4:.1,naoh:.2|900,18,15|381511@9500|x=2.2;U
 Expansive demolition mortar; expansive mortar, demolition mortar | mineral_grinding | 5 | quicklime:.92,cement:.08,pce:.01 | 90,.2,0 | 382440@620 | B;x=.6
 Chewing-gum base and food waxes | adhesive | 3 | pvaem:.25,wax:.25,limestone:.25,emuls:.05,butylr:.2 | 260,.6,.2 | 382499@3200 | X
 Shoe polish and household waxes; shoe polish | cosmetic_cream | 2 | wax:.3,solvent:.55,dyes:.01,emuls:.04 | 60,.4,.1 | 340510@3900 | C;pk=3

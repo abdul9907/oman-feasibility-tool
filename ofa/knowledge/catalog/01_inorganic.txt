@@ -1,5 +1,5 @@
 # industry: Chemicals and petrochemicals
-Sulphuric acid; sulfuric acid, h2so4, oleum | sulfuric_acid | 330 | sulphur:.334 | 60,0,3 | 280700@80 | rx=2 S + 3 O2 + 2 H2O -> 2 H2SO4;by=steam:1.1@12;co2=0
+Sulphuric acid; sulfuric acid, h2so4, oleum|sulfuric_acid|330|sulphur:.334|60,0,3|280700@120|rx=2 S + 3 O2 + 2 H2O -> 2 H2SO4;by=steam:1.1@12;co2=0
 Oleum and liquid sulphur trioxide; oleum, so3 | sulfuric_acid | 100 | sulphur:.41 | 75,0,2 | 280700@140 | rx=2 S + 3 O2 -> 2 SO3;x=1.15
 Nitric acid; hno3 | nitric_acid | 200 | nh3:.285 | 30,0,4 | 280800@330 | rx=NH3 + 2 O2 -> HNO3 + H2O;by=steam:.6@12
 Hydrochloric acid (32 %); hydrochloric acid, muriatic acid, hcl | hcl_synthesis | 60 | cl2:.312,h2:.009 | 25,0,2 | 280610@150 | rx=H2 + Cl2 -> 2 HCl
@@ -7,13 +7,13 @@ Phosphoric acid (merchant grade); phosphoric acid, h3po4 | phosphoric_acid | 150
 Purified phosphoric acid (food grade) | liq_rxn_distill | 40 | h3po4:1.05,mibk:.004 | 90,3,5 | 280920@1150 | rho=1.6
 Hydrofluoric acid (anhydrous); hydrofluoric acid, hydrogen fluoride | hf_kiln | 20 | fluorspar:2.2,h2so4:2.7 | 280,7,6 | 281111@1750 | rx=CaF2 + H2SO4 -> 2 HF + CaSO4
 Aluminium fluoride; alf3 | hf_kiln | 20 | fluorspar:1.5,h2so4:1.9,alohyd:1.04 | 220,6,5 | 282612@1400 | rx=6 HF + 2 Al(OH)3 -> 2 AlF3 + 6 H2O;solid
-Synthetic cryolite | inorg_precip | 10 | hf:.6,alohyd:.4,soda:.8 | 180,5,8 | 282630@1300 |
+Synthetic cryolite|inorg_precip|10|hf:.6,alohyd:.4,soda:.8|180,5,8|282630@1500
 Sodium fluoride | inorg_precip | 5 | hf:.5,soda:1.28 | 150,4,6 | 282619@1400 | rx=2 HF + Na2CO3 -> 2 NaF + H2O + CO2
 Boric acid | crystal_salt | 30 | borax:1.6,h2so4:.82 | 120,4,6 | 281000@850 | rx=Na2B4O7 + H2SO4 + 5 H2O -> 4 H3BO3 + Na2SO4
 Caustic soda and chlorine (chlor-alkali); caustic soda / chlorine, caustic soda, sodium hydroxide, naoh, chlor-alkali | chlor_alkali | 100 | salt:1.55,naoh:.02,h2so4:.02 | 2350,1.8,6 | 281511@430 | rx=2 NaCl + 2 H2O -> 2 NaOH + Cl2 + H2;by=chlorine:.886@200;by=hydrogen:.025@1000
 Chlorine (liquid) | chlor_alkali | 90 | salt:1.75,naoh:.02,h2so4:.02 | 2650,1.5,6 | 280110@320 | by=caustic soda:1.13@350;by=hydrogen:.028@1000;rx=2 NaCl + 2 H2O -> 2 NaOH + Cl2 + H2
 Potassium hydroxide; caustic potash | chlor_alkali | 40 | potash:1.36,h2so4:.02 | 1900,2,5 | 281520@950 | rx=2 KCl + 2 H2O -> 2 KOH + Cl2 + H2;by=chlorine:.63@200
-Sodium hypochlorite (industrial, 12 %); sodium hypochlorite, bleach liquor | bleach_fill | 40 | cl2:.125,naoh:.142 | 15,0,.9 | 282890@190 | rx=2 NaOH + Cl2 -> NaClO + NaCl + H2O;D
+Sodium hypochlorite (industrial, 12 %); sodium hypochlorite, bleach liquor|bleach_fill|40|cl2:.125,naoh:.142|15,0,.9|282890@220|rx=2 NaOH + Cl2 -> NaClO + NaCl + H2O;D;pk=.25
 Calcium hypochlorite; pool chlorine | inorg_precip | 15 | cl2:1.05,hlime:1.0,naoh:.3 | 350,8,8 | 282810@1500 | D
 Sodium chlorate | electrochem_salt | 40 | salt:.57,hcl:.02 | 5200,1.6,6 | 282911@600 | rx=NaCl + 3 H2O -> NaClO3 + 3 H2
 Sodium chlorite | electrochem_salt | 5 | salt:.7,h2o2:.6,naoh:.6 | 3800,5,8 | 282890@1900 | D
@@ -23,26 +23,26 @@ Sodium percarbonate | inorg_precip | 20 | soda:.72,h2o2:.66 | 180,3,3 | 283699@6
 Sodium perborate | inorg_precip | 10 | borax:.65,h2o2:.48,naoh:.27 | 200,3,4 | 284030@900 |
 Soda ash (light and dense); soda ash, sodium carbonate | soda_ash | 300 | salt:1.6,limestone:1.25,coke:.08,nh3:.003 | 90,11,12 | 283620@290 | rx=2 NaCl + CaCO3 -> Na2CO3 + CaCl2;co2=.25
 Sodium bicarbonate; baking soda | crystal_salt | 40 | soda:.66,co2:.28 | 120,1.2,2 | 283630@330 | rx=Na2CO3 + CO2 + H2O -> 2 NaHCO3
-Sodium sulphate; salt cake | crystal_salt | 50 | h2so4:.72,naoh:.58 | 90,3.5,4 | 283311@180 | rx=2 NaOH + H2SO4 -> Na2SO4 + 2 H2O
+Sodium sulphate; salt cake|mannheim|50|salt:.84,h2so4:.71|70,2.2,.5|283311@180|rx=2 NaCl + H2SO4 -> Na2SO4 + 2 HCl;by=hydrochloric acid (32 %):1.55@85
 Sodium sulphite | crystal_salt | 20 | sulphur:.27,soda:.87 | 130,3,4 | 283210@500 |
 Sodium metabisulphite | crystal_salt | 20 | sulphur:.35,soda:.58 | 120,2,3 | 283210@420 | rx=2 S + 2 O2 + Na2CO3 -> Na2S2O5 + CO2
 Sodium thiosulphate | crystal_salt | 10 | na2so3:.53,sulphur:.14 | 90,2.5,4 | 283230@430 |
-Sodium hydrosulphite | batch_chem | 10 | formic:.55,naoh:.5,sulphur:.42,methanol:.05 | 250,5,8 | 283110@1050 | x=1.2
+Sodium hydrosulphite|batch_chem|10|formic:.55,naoh:.5,sulphur:.42,methanol:.05|250,5,8|283110@1150|x=.8
 Sodium sulphide | crystal_salt | 15 | na2so4:1.25,coal:.4 | 90,6,3 | 283010@520 |
 Sodium silicate (water glass); water glass, sodium silicate, silicate | silicate | 60 | silica:.31,soda:.145 | 45,2.2,.8 | 283919@280 | rx=Na2CO3 + 3 SiO2 -> Na2SiO3·2SiO2 + CO2;co2=.06
 Sodium metasilicate | crystal_salt | 15 | silica:.3,naoh:.42 | 120,4,2 | 283911@480 | rx=2 NaOH + SiO2 -> Na2SiO3 + H2O
 Precipitated silica | inorg_precip | 20 | silicate:3.2,h2so4:.55 | 300,14,25 | 281122@1100 |
 Silica gel desiccant | inorg_precip | 5 | silicate:3.4,h2so4:.6 | 350,16,30 | 281122@1500 |
 Fumed silica | gas_ox | 5 | simet:.55,hcl_g:.6,h2:.08 | 2500,10,10 | 281122@4500 | solid;rho=1;bulk=.1;x=1.4
-Zeolite 4A; zeolite, molecular sieve | inorg_precip | 20 | silicate:1.75,alohyd:.45,naoh:.18 | 160,7,15 | 284210@600 |
-Magnesium oxide (seawater magnesia); magnesium oxide, magnesia | calcine_pigment | 40 | dolomite:3.2,seawater:300 | 180,12,8 | 251990@520 | co2=1.3
+Zeolite 4A; zeolite, molecular sieve|inorg_precip|20|silicate:1.75,alohyd:.45,naoh:.18|160,7,15|284210@720
+Magnesium oxide (seawater magnesia); magnesium oxide, magnesia|sw_magnesia|40|dolomite:3.2,seawater:300|180,12,8|251990@800|co2=1.3
 Magnesium hydroxide | inorg_precip | 20 | quicklime:1.0,seawater:400 | 150,4,15 | 281610@550 | rx=MgCl2 + Ca(OH)2 -> Mg(OH)2 + CaCl2
-Magnesium sulphate (Epsom salt); epsom salt, magnesium sulphate | crystal_salt | 30 | magnesite:.38,h2so4:.42 | 60,1.8,2 | 283321@190 | rx=MgCO3 + H2SO4 + 6 H2O -> MgSO4·7H2O + CO2
+Magnesium sulphate (Epsom salt); epsom salt, magnesium sulphate|crystal_salt|30|magnesite:.38,h2so4:.42|60,1.8,2|283321@330|rx=MgCO3 + H2SO4 + 6 H2O -> MgSO4·7H2O + CO2
 Magnesium chloride flakes | solar_salt | 60 | seawater:120 | 70,3.5,1 | 282731@190 | x=.8
 Calcium chloride; cacl2 | crystal_salt | 50 | limestone:.95,hcl_g:.68 | 60,4,1 | 282720@230 | rx=CaCO3 + 2 HCl -> CaCl2 + H2O + CO2
 Calcium carbide | fe_alloy | 60 | quicklime:.95,coke:.62 | 3200,1,2 | 284910@850 | rx=CaO + 3 C -> CaC2 + CO;co2=1.1
 Acetylene (cylinders); acetylene | acetylene | 1 | cac2:3.1,acetone:.06 | 300,0,6 | 290129@6500 | rx=CaC2 + 2 H2O -> C2H2 + Ca(OH)2
-Calcium nitrate (solution and granules) | crystal_salt | 30 | limestone:.62,hno3:.78,nh3:.03 | 60,2,1 | 310260@320 | rx=CaCO3 + 2 HNO3 -> Ca(NO3)2 + H2O + CO2
+Calcium nitrate (solution and granules)|crystal_salt|30|limestone:.62,hno3:.78,nh3:.03|60,2,1|310260@390|rx=CaCO3 + 2 HNO3 -> Ca(NO3)2 + H2O + CO2
 Barium sulphate (precipitated) | inorg_precip | 15 | barite:1.35,coal:.3,h2so4:.45 | 160,8,6 | 283327@750 |
 Barium carbonate | inorg_precip | 15 | barite:1.45,coal:.35,co2:.28 | 170,9,6 | 283660@700 |
 Strontium carbonate | inorg_precip | 10 | barite:1.6,coal:.35,co2:.32 | 180,10,6 | 283692@1000 |
@@ -51,10 +51,10 @@ Polyaluminium chloride; pac coagulant | crystal_salt | 30 | alohyd:.47,hcl:.36,h
 Aluminium hydroxide (Bayer process); alumina trihydrate | inorg_precip | 150 | bauxite:1.75,naoh:.06,quicklime:.03 | 130,5,4 | 281830@450 | x=1.2
 Alumina (smelter grade); alumina refinery | inorg_precip | 800 | bauxite:2.3,naoh:.08,quicklime:.04 | 250,10,4 | 281820@440 | x=1.6;co2=0
 Ferric chloride solution | absorb_solution | 30 | scrap:.15,hcl:.17,cl2:.09 | 20,.2,.6 | 282739@330 |
-Ferrous sulphate | crystal_salt | 30 | scrap:.21,h2so4:.37 | 25,.7,.5 | 283329@170 | rx=Fe + H2SO4 -> FeSO4 + H2
+Ferrous sulphate|crystal_salt|30|scrap:.21,h2so4:.37|25,.7,.5|283329@220|rx=Fe + H2SO4 -> FeSO4 + H2;x=.7;st=.7
 Copper sulphate | crystal_salt | 10 | cusc:.262,h2so4:.41 | 90,2,1.5 | 283325@2700 | rx=2 Cu + 2 H2SO4 + O2 -> 2 CuSO4 + 2 H2O
 Copper oxychloride | inorg_precip | 5 | cusc:.62,hcl:.2,hlime:.1 | 250,5,6 | 282741@6300 |
-Zinc sulphate | crystal_salt | 15 | zno:.47,h2so4:.57 | 60,2,1 | 283329@850 | rx=ZnO + H2SO4 -> ZnSO4 + H2O;x=.9
+Zinc sulphate|crystal_salt|15|znash:.5,h2so4:.57|60,2,1|283329@850|rx=ZnO + H2SO4 -> ZnSO4 + H2O;x=.9
 Zinc oxide | calcine_pigment | 20 | znin:.82 | 150,5,1 | 281700@2650 | rx=2 Zn + O2 -> 2 ZnO;x=.8
 Zinc chloride | crystal_salt | 8 | znin:.49,hcl:.56 | 80,3,1 | 282739@1500 | rx=Zn + 2 HCl -> ZnCl2 + H2
 Manganese dioxide (electrolytic) | electrochem_salt | 15 | mn_ore:2.2,h2so4:.4 | 2400,8,10 | 282010@2100 |
@@ -71,21 +71,21 @@ Iron oxide pigments | calcine_pigment | 15 | feso4:2.0,naoh:.3,scrap:.35 | 250,9
 Carbon black | carbothermic | 50 | fueloil:1.75 | 450,0,8 | 280300@1450 | co2=1.9;x=1.1
 Activated carbon | activated_carbon | 5 | palmres:3.5,coal:1.2,hcl:.06 | 550,14,6 | 380210@2200 | co2=1.5
 Phosphorus trichloride | chlorination | 20 | p4:.235,cl2:.8 | 90,1,3 | 281213@1250 | rx=P4 + 6 Cl2 -> 4 PCl3;x=.7
-Phosphorus oxychloride | chlorination | 20 | glycine_:.92,o2:.12 | 90,1,3 | 281212@1150 | rx=2 PCl3 + O2 -> 2 POCl3;x=.7
+Phosphorus oxychloride|chlorination|20|glycine_:.92,o2:.12|90,1,3|281212@1800|rx=2 PCl3 + O2 -> 2 POCl3;x=.7
 Sodium tripolyphosphate; stpp | crystal_salt | 40 | h3po4:.95,soda:.75 | 120,7,2 | 283531@1150 |
 Disodium and monosodium phosphate | crystal_salt | 15 | h3po4:.84,soda:.76 | 80,3,2 | 283522@1100 |
 Dicalcium phosphate (feed grade); dcp feed, dicalcium phosphate | inorg_precip | 60 | h3po4:.68,limestone:.62 | 70,2.5,2 | 283525@620 | rx=CaCO3 + H3PO4 + H2O -> CaHPO4·2H2O + CO2;x=.7
-Ammonium chloride | crystal_salt | 30 | nh3:.33,hcl_g:.7 | 80,2.5,2 | 282710@260 | rx=NH3 + HCl -> NH4Cl
+Ammonium chloride|crystal_salt|30|nh3:.33,hcl_g:.7|80,2.5,2|282710@330|rx=NH3 + HCl -> NH4Cl
 Ammonium bicarbonate | crystal_salt | 20 | nh3:.23,co2:.6 | 120,1,2 | 283699@290 | rx=NH3 + CO2 + H2O -> NH4HCO3
 Ammonia solution (25 %); aqua ammonia, ammonium hydroxide | absorb_solution | 20 | nh3:.255 | 15,0,.8 | 281420@190 |
 Sodium cyanide | batch_chem | 30 | nh3:.39,naoh:.85,ng:.45 | 400,8,8 | 283711@2300 | x=1.4;rx=HCN + NaOH -> NaCN + H2O
 Carbon disulphide | gas_ox | 30 | ng:.26,sulphur:.95 | 180,6,4 | 281310@700 | rx=CH4 + 4 S -> CS2 + 2 H2S;x=.9;by=sulphur recovered:.05@150
 Hydrazine hydrate | batch_chem | 10 | urea:.98,cl2:1.5,naoh:2.6 | 600,20,20 | 282510@3500 | x=1.3
-Bromine | solar_salt | 10 | cl2:.55,h2so4:.12,seawater:300 | 400,9,6 | 280130@3300 | x=2.2;rx=2 NaBr + Cl2 -> 2 NaCl + Br2
+Bromine|bromine|10|cl2:.55,h2so4:.12,bittern:450|1500,12,20|280130@3000|rx=2 NaBr + Cl2 -> 2 NaCl + Br2
 Hydrobromic acid and bromides | crystal_salt | 8 | br2:.55,naoh:.32 | 120,3,3 | 282751@2600 |
 Iodine derivatives (potassium iodide) | crystal_salt | .5 | i2:.79,koh:.36 | 200,4,5 | 282760@57000 | rx=KOH + HI -> KI + H2O
-Table and industrial salt (solar); salt, table salt, sea salt, industrial salt | solar_salt | 200 | seawater:45 | 35,.4,.4 | 250100@75 | J
-Refined iodised salt; iodised salt | solar_salt | 60 | salt:1.08,i2:.00004 | 90,1.2,1.5 | 250100@140 | U;x=1.1
+Table and industrial salt (solar); salt, table salt, sea salt, industrial salt|solar_salt|200|seawater:45|35,.4,.4|250100@75|J;note=needs about 20 m² of ponds per t/yr; a coastal concession is usual because industrial-estate rent is too high for ponds
+Refined iodised salt; iodised salt|salt_refine|60|salt:1.08,i2:.00004|90,1.2,1.5|250100@140|U;pk=.12
 Precipitated calcium carbonate (from limestone); pcc from limestone | pcc_marble | 60 | limestone:1.75 | 110,6.5,3 | 283650@330 | rx=CaCO3 -> CaO + CO2;co2=0
 Calcium formate | crystal_salt | 15 | formic:.75,hlime:.59 | 60,2,1 | 291512@620 | rx=Ca(OH)2 + 2 HCOOH -> Ca(HCOO)2 + 2 H2O
 Sulphur (granulated from liquid); sulphur granulation | fertilizer_granulation | 300 | sulphur:1.005 | 18,.1,.4 | 250300@210 | x=.45

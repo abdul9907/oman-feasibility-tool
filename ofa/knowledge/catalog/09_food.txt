@@ -20,7 +20,7 @@ Butter; butter | butter_ghee | 8 | butteroil:.82,culture:.0002 | 220,.6,2 | 0405
 Ghee and margarine; ghee, margarine, vegetable ghee, shortening | butter_ghee | 15 | palm:.86,soyoil:.1,emuls:.005,vitamins:.0001 | 150,.6,1 | 151710@1650 | C;pk=.6
 Milk powder; milk powder | milk_powder | 15 | milk:8.1 | 420,11,6 | 040221@4500 | U;pk=.5;x=1.1
 Whey powder and lactose | milk_powder | 15 | wheyl:16 | 450,13,5 | 040410@1250 | B
-Infant formula and cereal; infant formula, baby food | milk_powder | 8 | smp:.35,wheyd:.4,sunoil:.25,vitamins:.006 | 600,9,5 | 190110@11500 | C;pk=2;x=1.3
+Infant formula and cereal; infant formula, baby food|milk_powder|8|smp:.35,wheyd:.4,sunoil:.25,vitamins:.006|600,9,5|190110@8500|C;pk=2;x=1.3
 Condensed and evaporated milk; evaporated milk, condensed milk | canning | 20 | smp:.2,palm:.08,sugar:.2,emuls:.002 | 130,1.6,2 | 040291@1500 | C;pk=.55
 Ice cream; ice cream, frozen dessert | ice_cream | 6 | smp:.1,sugar:.14,coconut:.1,emuls:.006,flavour:.003 | 650,1,4 | 210500@3400 | X;pk=3
 Camel milk products; camel milk | dairy_liquid | 3 | milkc:1.05,culture:.0003 | 250,1.5,4 | 040120@4600 | pk=.8
@@ -44,7 +44,7 @@ Surimi and breaded fish products; fish fingers | meat_products | 6 | fish:1.05,f
 Poultry processing (fresh and frozen chicken); poultry, chicken processing, poultry slaughterhouse | meat_poultry | 20 | live:1.38 | 260,.7,12 | 020712@2350 | U;by=offal for rendering:.2@60
 Red meat slaughter and cutting; slaughterhouse, abattoir, meat processing | meat_poultry | 8 | cattle:1.75 | 300,.9,10 | 020422@6300 | U;by=hides and offal:.25@350
 Burgers, sausages and nuggets; processed meat, burger, sausages, nuggets | meat_products | 10 | chicken:.6,beef:.18,flour:.12,sunoil:.06,spices:.01 | 600,2,6 | 160232@5200 | X;pk=2
-Rendering and animal by-product meal; rendering, meat meal | fish_meal | 12 | offal:3.6 | 200,7,2 | 230110@620 | B;by=animal fat:.5@800
+Rendering and animal by-product meal; rendering, meat meal|fish_meal|12|offal:3.6|200,7,2|230110@620|B;by=animal fat:.3@700
 Eggs (graded and liquid); eggs, liquid egg, egg processing | eggs | 6 | eggs:1.18 | 160,.8,4 | 040819@2500 | X;pk=1.5
 Egg powder and mayonnaise base | milk_powder | 3 | eggs:4.6 | 900,14,8 | 040891@9500 | B;x=.9
 Bakery products (bread); bakery products, bread, bakery | bakery | 12 | flour:.68,sugar:.03,yeast:.012,sunoil:.02,salt:.012 | 180,1.6,.9 | 190590@1500 | U;pk=.45
@@ -57,7 +57,7 @@ Pasta and macaroni; pasta, macaroni, spaghetti | pasta | 25 | semolina:1.03 | 17
 Instant noodles; noodles | pasta | 15 | flour:.86,palm:.17,spices:.03,flavour:.004 | 250,3,1.2 | 190230@2000 | U;pk=.8
 Flour milling; wheat flour, flour mill, flour | flour | 150 | wheat:1.3 | 75,.02,.08 | 110100@430 | B;by=bran:.27@210
 Semolina and bulgur; semolina, bulgur | flour | 60 | wheat:1.42 | 90,.3,.12 | 110311@560 | B;by=bran:.35@210
-Breakfast cereals and oats; breakfast cereal, corn flakes, oats | snack | 8 | corn:.75,sugar:.18,wheat:.25,vitamins:.001 | 450,4.5,.8 | 190410@2700 | X;pk=2.5
+Breakfast cereals and oats; breakfast cereal, corn flakes, oats|snack|8|corn:.75,sugar:.18,wheat:.25,vitamins:.001|450,4.5,.8|190410@2300|X;pk=2.5
 Rice milling and packing; rice milling, rice | rice | 50 | paddy:1.12 | 45,.02,.03 | 100630@760 | B;by=bran and broken rice:.1@250
 Pulses and grain cleaning; lentils, chickpeas, pulses | rice | 20 | pulses:1.05 | 30,0,.02 | 071340@980 | B;x=.8
 Potato chips and snacks; potato chips, crisps, snacks, chips | snack | 8 | potato:3.7,sunoil:.36,spices:.02 | 450,6,4 | 200520@3900 | U;pk=1.6
@@ -90,9 +90,9 @@ Liquid sugar and invert syrup | liquid_blend | 30 | sugar:.69,citric:.0005 | 12,
 Glucose syrup and maize starch; glucose syrup, starch, corn starch, maltodextrin | starch | 100 | corn:1.55,h2so4:.004,culture:.0005 | 230,4.5,2.5 | 170230@560 | by=corn gluten feed and oil:.42@260
 Wheat starch and gluten; wheat gluten | starch | 60 | flour:1.45 | 350,5.5,3 | 110811@600 | by=vital gluten:.16@1700;by=feed solids:.25@180
 Soy and pea protein isolate; protein isolate, pea protein | starch | 15 | soymeal:2.3,naoh:.03,hcl:.04 | 900,13,20 | 350400@3500 | by=fibre feed:1.1@180;x=1.4
-Salt (food grade, packed); food salt, cooking salt | solar_salt | 40 | salt:1.06,i2:.00004 | 60,.8,1 | 250100@180 | U;pk=.6
+Salt (food grade, packed); food salt, cooking salt|salt_refine|40|salt:1.06,i2:.00004|60,.8,1|250100@180|U;pk=.12
 Baker's yeast; yeast | yeast_ferment | 20 | molasses:4.2,nh3:.05,as_:.06,h2so4:.03 | 1900,9,40 | 210210@1900 | X;x=1.05
-Citric acid; citric acid | yeast_ferment | 30 | glucose:1.45,hlime:.6,h2so4:.75 | 1300,14,30 | 291814@1050 | B;x=1.0
+Citric acid; citric acid|yeast_ferment|30|glucose:1.45,hlime:.6,h2so4:.75|1300,14,30|291814@1250|B;x=1.0
 Monosodium glutamate and lysine; monosodium glutamate, lysine, amino acids | yeast_ferment | 30 | glucose:2.1,nh3:.28,naoh:.22,h2so4:.4 | 1700,18,35 | 292242@1450 | B
 Food enzymes and starter cultures; enzymes | yeast_ferment | 1 | glucose:6,soymeal:2,as_:.4 | 9000,60,120 | 350790@16500 | U
 Bouillon cubes and soup powder; bouillon, stock cubes, soup powder | dry_mix_food | 6 | salt:.5,msg:.15,starch:.12,palm:.14,spices:.05,flavour:.02 | 180,.4,.1 | 210410@3500 | X;pk=3
@@ -101,14 +101,14 @@ Baking powder and cake mixes; cake mix, baking powder | dry_mix_food | 6 | flour
 Food colours, flavours and emulsifiers | dry_mix_food | 3 | emuls:.6,dyes:.04,flavour:.08,glucose:.3 | 250,.6,.2 | 330210@7600 | D
 Animal feed (poultry and livestock); animal feed, poultry feed, cattle feed, feed mill, feed | feed_mill | 100 | corn:.55,soymeal:.25,bran:.15,limestone:.03,premix:.02 | 45,.12,.06 | 230990@480 | B
 Fish and shrimp feed; fish feed, aquafeed | feed_mill | 20 | fishmeal:.25,soymeal:.35,wheat:.28,sunoil:.08,premix:.03 | 160,.9,.35 | 230990@1350 | B;x=1.5
-Pet food; pet food, dog food, cat food | feed_mill | 15 | chicken:.12,corn:.4,soymeal:.22,palmst:.06,premix:.03,bran:.15 | 190,1.3,.4 | 230910@2300 | U;pk=.7;x=1.7
+Pet food; pet food, dog food, cat food|feed_mill|15|chicken:.12,corn:.4,soymeal:.22,palmst:.06,premix:.03,bran:.15|190,1.3,.4|230910@1800|U;pk=.7;x=1.7
 Mineral licks and premixes; feed premix, mineral blocks | feed_mill | 10 | salt:.35,limestone:.35,micro:.06,molasses:.15,vitamins:.008 | 40,.1,.02 | 230990@650 | B;x=.8
 Alfalfa and Rhodes grass bales and pellets; alfalfa, hay pellets, fodder | wood_pellet | 40 | fodder:1.08 | 90,.4,.02 | 121410@330 | B
-Block and tube ice; ice, ice factory | salt_ice | 30 | salt:.002 | 85,0,1.25 | 220190@45 | U;pk=.03
+Block and tube ice; ice, ice factory|salt_ice|30|salt:.002|85,0,1.25|220190@75|U;pk=.03
 Hydroponic vegetables and mushrooms; mushrooms, hydroponic vegetables | mushroom | 2 | wheat:.5,manure:1.2,gypsum:.08 | 1800,1.5,18 | 070951@3900 | X;pk=2
 Spirulina and microalgae; spirulina, algae, microalgae | algae | .3 | nahco3:1.2,urea:.35,co2:1.2,map:.05 | 8000,12,120 | 121221@14500 | U;pk=2
-Seaweed products (agar, carrageenan); agar, carrageenan, seaweed processing | syrup_extract | 2 | seaweed:4.2,koh:.3,hcl:.1 | 900,35,60 | 130231@13500 | B
-Pectin and dietary fibre from fruit waste; pectin | syrup_extract | 2 | citrusw:12,hcl:.3,ethanol:.5 | 1500,45,60 | 130220@10500 | B
+Seaweed products (agar, carrageenan); agar, carrageenan, seaweed processing|syrup_extract|2|seaweed:4.2,koh:.3,hcl:.1|900,35,60|130231@11500|B
+Pectin and dietary fibre from fruit waste; pectin|syrup_extract|2|citrusw:12,hcl:.3,ethanol:1.2|2500,70,80|130220@9000|B;x=2
 Guar gum and food thickeners; guar gum | mineral_grinding | 8 | guarseed:1.4 | 350,2,.8 | 130232@2000 | B;x=.7
 Aloe vera and natural extracts; aloe vera | syrup_extract | 2 | veg:9,citric:.01 | 500,14,12 | 130219@6800 | D
 Dried fruit, vegetables and lime; dried fruit, dried vegetables, dried lime | frozen_fries | 3 | fruit:4.5 | 350,9,6 | 081340@4600 | U;x=.7

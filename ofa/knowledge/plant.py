@@ -17,6 +17,7 @@ from .routes import Route, evaluate, routes
 FX = 0.3845                     # OMR per USD (the rial is pegged)
 KW_PER_MMBTU_H = 293.07
 MMBTU_PER_T_GAS = 49.0          # natural gas, higher heating value about 51.7 GJ/t
+DILUTE = ("seawater", "bittern")        # pumped straight through, never stored: outside the raw-material duty F
 RAW_BULK = 0.8                  # t/m³, mean for stored raw materials
 SIZE_DRAFT = "AI draft – unverified size"
 DRAFT = "AI draft – unverified"
@@ -107,9 +108,14 @@ def representatives() -> dict:
     return {r: sorted(ps, key=lambda p: p.kty)[len(ps) // 2] for r, ps in by.items()}
 
 
+def stored_raw(p: catalog.Process) -> float:
+    """Tonnes of raw materials handled and stored per tonne of product (without sea water and brines)."""
+    return sum(q for mid, q in p.raws if mid not in DILUTE) or 1.0
+
+
 def process_context(p: catalog.Process, tpy: float, hours: float = 0, days: float = 0) -> dict:
     r = routes()[p.route]
-    return context(tpy, hours or r.hours, days or r.days, raw=sum(q for _, q in p.raws) or 1.0, kwh=p.kwh, mmbtu=p.mmbtu, water=p.water,
+    return context(tpy, hours or r.hours, days or r.days, raw=stored_raw(p), kwh=p.kwh, mmbtu=p.mmbtu, water=p.water,
                    rho=p.rho or r.rho or 1.0, bulk=p.bulk or r.bulk)
 
 
@@ -119,16 +125,19 @@ def process_items(p: catalog.Process, tpy: float, hours: float = 0, days: float 
 
 # ------------------------------------------------------------------------------------------------ prices
 def usd_price(hs: str, screening: float) -> tuple[float, str, str]:
-    """(USD/t, status, basis). The tool's screening price for the grade, kept inside the middle half of the import unit values
-    of its HS code. When the code's median is more than three times off (a broad code mixes very different goods), the
-    screening price stands alone and says so."""
+    """(USD/t, status, basis). ``screening`` is the tool's own price for the grade meant here. It counts as confirmed by trade
+    statistics when it lies inside the middle half of the import unit values of its HS code; a small distance (a third) is
+    corrected to the nearest end. Further away the code mixes other grades or branded goods, so the screening price stands
+    alone and says so."""
     t = trade_prices.price(hs) if hs else None
     if t and t["n"] >= 3 and screening / 3 <= t["usd"] <= screening * 3:
         usd = min(max(screening, t["low"]), t["high"])
-        return usd, TRADE, (f"{usd:,.0f} USD/t, inside the import unit values of HS {hs} in {min(t['years'])}-{max(t['years'])}: median "
-                            f"{t['usd']:,.0f}, middle half {t['low']:,.0f} to {t['high']:,.0f} USD/t ({t['n']} country-years, UN "
-                            "Comtrade). Border values of mixed grades, not a quotation")
-    why = (f"; the trade average of HS {hs} ({t['usd']:,.0f} USD/t) covers other goods too and was not used" if t else "")
+        if screening / 1.35 <= usd <= screening * 1.35:
+            return usd, TRADE, (f"{usd:,.0f} USD/t, inside the import unit values of HS {hs} in {min(t['years'])}-{max(t['years'])}: median "
+                                f"{t['usd']:,.0f}, middle half {t['low']:,.0f} to {t['high']:,.0f} USD/t ({t['n']} country-years, UN "
+                                "Comtrade). Border values of mixed grades, not a quotation")
+    why = (f". The import values of HS {hs} (middle half {t['low']:,.0f} to {t['high']:,.0f} USD/t, UN Comtrade) cover other grades and "
+           "branded goods too and were not used" if t else "")
     return screening, SCREEN_PRICE, f"Screening price of about {screening:,.0f} USD/t{why}. Replace it with a quotation"
 
 
@@ -187,6 +196,7 @@ def template(pid: str) -> dict:
         mats.append(dict(name="Water", category="Water", unit="m3", sc=p.water, basis=DRAFT, note="Process and make-up water", price=0.0,
                          price_basis=None, imported=False, step=1))
     ref, eng, ops, adm = r.staff
+    ops *= p.st
     land_exp = 1.0 if any(e[2].startswith("pond") for e in r.equipment) else 0.5        # ponds grow with the output
     feed = sum(q for mid, q in p.raws if mid == "ng" and "rawgas" not in p.flags)
     kgas = {} if not feed else {"carbon_in_product": 0.0 if p.route in ("hydrogen", "ammonia", "dri") else round(0.7 * feed * 2.74, 3)}

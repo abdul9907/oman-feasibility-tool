@@ -81,7 +81,7 @@ nacl_p|Salt, purified|85|250100|
 na2so4|Sodium sulphate|130|283311|
 naclo|Sodium hypochlorite solution|180|282890|L
 na2so3|Sodium sulphite|450|283220|
-silicate|Sodium silicate|330|283919|
+silicate|Sodium silicate solution (about 36 % solids)|210|-|
 stpp|Sodium tripolyphosphate|1200|283531|
 cacl2|Calcium chloride|230|282720|
 mgso4|Magnesium sulphate|180|283321|
@@ -362,7 +362,7 @@ teal|Bulk tea|2700|090240|
 spices|Whole spices|2700|090421|
 turmeric|Turmeric and ginger|1500|091030|
 dates|Raw dates|700|080410|L
-datew|Low-grade dates|300|-|L
+datew|Low-grade dates (culls and by-products)|140|-|L
 fish|Fresh fish (mixed)|1500|030389|L
 fishl|Small pelagic fish|350|-|L
 tuna|Tuna|1800|030342|L
@@ -374,7 +374,9 @@ cattle|Live cattle and goats|2900|010410|L
 eggs|Shell eggs|1400|040721|L
 potato|Potatoes|280|070190|L
 veg|Fresh vegetables|450|070999|L
-tomato|Tomatoes|400|070200|L
+tomato|Tomatoes for processing|130|-|L
+bittern|Brine or bittern with about 0.2 % bromide|0.5|-|L
+znash|Zinc ash and dross (as zinc oxide)|1150|-|
 tompaste|Tomato paste|1150|200290|
 fruit|Fresh fruit|650|080450|L
 citrus|Citrus fruit|550|080510|L

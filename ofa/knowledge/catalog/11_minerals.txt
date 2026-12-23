@@ -5,7 +5,7 @@ Limestone / lime (quicklime); limestone / lime, quicklime, lime, burnt lime | li
 Hydrated lime; hydrated lime, slaked lime, calcium hydroxide | lime_hydration | 80 | quicklime:.78 | 25,0,.65 | 252220@130 | rx=CaO + H2O -> Ca(OH)2;B
 Integrated hydrated lime (from limestone); integrated hydrated lime | lime_calcination | 100 | limestone:1.4 | 55,3.1,.7 | 252220@130 | rx=CaCO3 -> CaO + CO2;co2=0;x=1.2;B
 Dolomitic lime and dead-burned dolomite; dolime, burnt dolomite | lime_calcination | 150 | dolomite:1.95 | 40,4.6,.05 | 251820@130 | rx=CaCO3·MgCO3 -> CaO·MgO + 2 CO2;co2=0
-Limestone aggregate for export; limestone export, crushed limestone | aggregate | 1500 | limestone_m:1.03 | 4,0,.05 | 251710@11 |
+Limestone aggregate for export; limestone export, crushed limestone|aggregate|1500|limestone_m:1.03|4,0,.05|251710@16
 Ground calcium carbonate (GCC); ground calcium carbonate, gcc, calcium carbonate, limestone powder | mineral_grinding | 80 | limestone:1.03 | 55,.08,0 | 283650@95 | J
 Ultrafine and coated calcium carbonate; coated calcium carbonate, ultrafine calcium carbonate | ultrafine_gcc | 50 | marble:1.03,stearic:.01 | 160,.15,0 | 283650@170 | B
 Precipitated calcium carbonate from marble waste; marble pcc, calcium carbonate from marble | pcc_marble | 50 | marble:1.78 | 115,6.5,3 | 283650@330 | rx=CaCO3 -> CaO + CO2;co2=0
@@ -29,26 +29,26 @@ Iron ore concentrate; iron ore, magnetite concentrate | beneficiation | 600 | fe
 Phosphogypsum and by-product gypsum board plaster | gypsum | 100 | gypsum:1.25 | 45,1.2,.05 | 252020@80 | J
 Bauxite calcination and refractory aggregates; calcined bauxite | calcine_pigment | 60 | bauxite:1.55 | 70,6,.1 | 260600@420 | x=.8
 Abrasives (fused alumina); fused alumina, abrasives | fe_alloy | 25 | bauxite:1.45,coke:.06 | 3000,.3,2 | 281810@850 | co2=.2
-Grinding wheels and abrasive paper; grinding wheels, sandpaper | powder_metal | 4 | sil_carb:.45,alumina_cal:.45,phr:.12 | 900,3,.5 | 680422@6500 | X
+Grinding wheels and abrasive paper; grinding wheels, sandpaper|powder_metal|4|sil_carb:.45,alumina_cal:.45,phr:.12|900,3,.5|680422@5400|X
 Salt blocks and Himalayan-type salt products | stone_cutting | 5 | salt:1.1 | 60,0,.1 | 250100@330 | X
 Basalt fibre; basalt fiber | mineral_wool | 10 | basalt:1.12,epoxyr:.01 | 2200,9,1 | 681599@2700 | X;x=1.6
 Zeolite and natural mineral cat litter; cat litter | mineral_grinding | 30 | benton_l:1.25 | 45,1,.02 | 382499@280 | U;pk=.35
-Graphite electrodes and carbon blocks; graphite electrodes, carbon electrodes | calcine_pigment | 20 | petcoke:1.0,pitch:.28 | 5500,9,2 | 854511@4200 | x=2.6;co2=.6
+Graphite electrodes and carbon blocks; graphite electrodes, carbon electrodes|calcine_pigment|20|petcoke:1.0,pitch:.28|5500,9,2|854511@3500|x=2.6;co2=.6
 # industry: Building materials
-Cement (Portland); cement, portland cement, opc | cement | 1000 | limestone:1.35,clay:.18,gypsum:.045,feo_l:.02 | 95,2.95,.2 | 252329@62 | rx=5 CaO + 2 SiO2 -> Ca3SiO5 + Ca2SiO4;co2=.48;B
+Cement (Portland); cement, portland cement, opc|cement|1000|limestone:1.35,clay:.18,gypsum:.045,feo_l:.02|95,2.95,.2|252329@72|rx=5 CaO + 2 SiO2 -> Ca3SiO5 + Ca2SiO4;co2=.48;B
 White cement; white cement | cement | 200 | limestone:1.45,kaolin:.16,gypsum:.045 | 130,5.2,.2 | 252321@175 | co2=.5;x=1.35;B
-Clinker for export; clinker | cement | 1500 | limestone:1.42,clay:.19,feo_l:.02 | 65,3.1,.15 | 252310@42 | co2=.52;x=.85
+Clinker for export; clinker|cement|1500|limestone:1.42,clay:.19,feo_l:.02|65,3.1,.15|252310@50|co2=.52;x=.85
 Cement grinding from clinker; cement grinding, clinker grinding | cement_grinding | 500 | clinker:.92,gypsum:.045,limestone:.04 | 38,0,.02 | 252329@62 | B
 Slag and fly-ash blended cement; ggbs, slag cement, green cement | cement_grinding | 500 | slag:1.02 | 45,.25,.02 | 261800@62 | J
 Oil-well cement | cement_grinding | 200 | clinker:.96,gypsum:.045 | 45,0,.02 | 252329@95 | J
 Ready-mix concrete; ready-mix concrete, ready mix, concrete | concrete | 300 | cement:.145,sand:.32,gravel:.47,pce:.0012 | 3,0,.08 | 382450@34 |
-Concrete blocks; concrete blocks, blocks, hollow blocks | concrete_block | 100 | cement:.1,sand:.45,gravel:.44 | 9,0,.08 | 681011@36 |
+Concrete blocks; concrete blocks, blocks, hollow blocks|concrete_block|100|cement:.1,sand:.45,gravel:.44|9,0,.08|681011@45
 Interlocking pavers and kerbstones; interlock, pavers, kerbstones, interlocking tiles | concrete_block | 100 | cement:.14,sand:.42,gravel:.43,fe2o3:.001 | 10,0,.08 | 681019@52 |
 Precast concrete elements; precast concrete, precast, hollow core slabs | precast | 80 | cement:.15,sand:.32,gravel:.47,rebar:.035,pce:.0015 | 15,.12,.09 | 681091@115 |
-Concrete pipes and manholes; concrete pipes, box culverts | precast | 60 | cement:.16,sand:.33,gravel:.46,rebar:.03 | 14,.12,.09 | 681099@105 |
+Concrete pipes and manholes; concrete pipes, box culverts|precast|60|cement:.16,sand:.33,gravel:.46,rebar:.03|14,.12,.09|681099@150
 GRC and decorative concrete; grc, glass reinforced concrete | precast | 10 | wcement:.45,silica:.5,gf:.04,acrylem:.03 | 45,.1,.2 | 681099@480 | x=.8
-Autoclaved aerated concrete blocks; aac, aac blocks, thermal blocks, thermalite | aac | 100 | silica:.62,cement:.18,quicklime:.12,gypsum:.03,alpow:.0009 | 22,.42,.4 | 681011@75 | P
-Sand-lime (calcium silicate) bricks; sand lime bricks | aac | 100 | silica:.92,quicklime:.08 | 18,.38,.2 | 681011@52 | x=.85
+Autoclaved aerated concrete blocks; aac, aac blocks, thermal blocks, thermalite|aac|100|silica:.62,cement:.18,quicklime:.12,gypsum:.03,alpow:.0009|22,.42,.4|681011@120|P
+Sand-lime (calcium silicate) bricks; sand lime bricks|aac|100|silica:.92,quicklime:.08|18,.38,.2|681011@85|x=.6
 Dry-mix mortar and tile adhesive; dry mix mortar, mortar, tile adhesive, plaster mix, grout | dry_mortar | 100 | sand:.72,cement:.27,cmc:.0015,limestone:.03 | 12,.12,0 | 382450@72 | B
 Gypsum plaster (bagged, machine applied) | gypsum | 120 | gypsum:1.17,perlite:.01,hlime:.02,cmc:.001 | 42,1,.05 | 252020@98 | B
 Gypsum board; gypsum board, plasterboard, drywall | gypsum_board | 150 | gypsum:1.05,boardp:.055,starch:.005 | 45,1.9,.6 | 680911@215 | P
@@ -56,13 +56,13 @@ Gypsum ceiling tiles and cornices; ceiling tiles, ceilings | gypsum_board | 20 |
 Ceramic tiles; ceramic tiles, tiles, wall tiles, floor tiles, porcelain tiles | tiles | 120 | clay:.55,feldspar:.35,silica:.15,frit:.05 | 130,2.4,.5 | 690721@330 | X;pk=.3
 Sanitary ware; sanitary ware, sanitaryware, toilets, wash basins | sanitaryware | 12 | kaolin:.45,feldspar:.35,silica:.25,frit:.08 | 700,11,4 | 691010@1750 | X
 Tableware and porcelain; ceramic tableware, porcelain | sanitaryware | 5 | kaolin:.6,feldspar:.35,silica:.25,frit:.08 | 1100,20,5 | 691110@2700 | X;pk=2.5
-Technical ceramics and insulators; electrical insulators, technical ceramics | sanitaryware | 5 | kaolin:.45,alumina_cal:.35,feldspar:.3,frit:.03 | 1200,16,3 | 854620@4200 | X
+Technical ceramics and insulators; electrical insulators, technical ceramics|sanitaryware|5|kaolin:.45,alumina_cal:.35,feldspar:.3,frit:.03|1200,16,3|854620@3800|X
 Pottery and roof tiles; pottery, roof tiles, clay roof tiles | brick | 40 | clay:1.35 | 70,2.3,.4 | 690510@190 |
 Clay bricks; bricks, clay bricks, red bricks | brick | 100 | clay:1.3 | 45,1.7,.3 | 690410@72 |
-Refractory bricks and castables; refractory, refractory bricks, fire bricks | brick | 25 | bauxite:.7,kaolin:.45,cement:.04 | 160,5,.2 | 690220@820 | x=1.2;P
+Refractory bricks and castables; refractory, refractory bricks, fire bricks|brick|25|bauxite:0.9,kaolin:.45,cement:.04|160,7,.2|690220@760|x=1.2;P
 Float glass; glass, float glass, flat glass | glass | 180 | silica:.72,soda:.22,dolomite:.18,limestone:.05,na2so4:.01,cullet:.18 | 130,6.6,.4 | 700529@480 | rx=Na2CO3 + CaCO3 + 6 SiO2 -> Na2O·CaO·6SiO2 + 2 CO2;co2=.18
 Glass bottles and jars; glass bottles, glass containers, glass jars | glass_container | 80 | silica:.5,soda:.16,limestone:.13,feldspar:.05,cullet:.35 | 330,5.2,.8 | 701090@620 | P;co2=.12
-Glass tableware; glassware, tableware glass | glass_container | 20 | silica:.72,soda:.24,limestone:.15,feldspar:.05 | 700,11,1.5 | 701337@1900 | X;pk=2
+Glass tableware; glassware, tableware glass|glass_container|20|silica:.72,soda:.24,limestone:.15,feldspar:.05|700,11,1.5|701337@1600|X;pk=2
 Tempered and laminated glass; tempered glass, laminated glass, safety glass | glass_process | 15 | glassf:1.1,pvbf:.03 | 420,.2,1 | 700721@1500 | P
 Insulating glass units and mirrors; double glazing, mirrors | glass_process | 10 | glassf:1.08,alext:.02,silox:.015,silver:.000005 | 180,.1,.8 | 700800@1400 | P
 Windscreens and automotive glass; automotive glass, windshield | glass_process | 10 | glassf:1.2,pvbf:.06 | 900,1,1.5 | 700721@2700 | X;x=1.6
@@ -74,8 +74,8 @@ Calcium silicate and fibre-cement boards; fibre cement board, calcium silicate b
 Hot-mix asphalt; asphalt, asphalt concrete, hot mix asphalt | asphalt | 200 | gravel:.7,sand:.26,bitumen:.045 | 5,.28,0 | 271500@52 |
 Bituminous waterproofing membranes; waterproofing membrane, bitumen membrane, roofing felt | waterproofing | 20 | bitumen:.55,bitemul:.07,limestone:.27,nonw:.05,ldpe:.02 | 110,.9,.1 | 680710@850 | P
 Liquid waterproofing (acrylic and bitumen) | paint_water | 10 | acrylem:.35,limestone:.35,bitumen:.1,addit:.015 | 50,0,.25 | 321490@1300 | C;pk=.35
-Crushed stone aggregates; aggregates, crushed stone, quarry, gravel | aggregate | 1000 | rock:1.06 | 4,0,.06 | 251710@11 |
-Washed and manufactured sand; manufactured sand, washed sand | aggregate | 500 | rock:1.15 | 7,0,.3 | 250590@13 |
+Crushed stone aggregates; aggregates, crushed stone, quarry, gravel|aggregate|1000|rock:1.06|4,0,.06|251710@16
+Washed and manufactured sand; manufactured sand, washed sand|aggregate|500|rock:1.15|7,0,.3|250590@18
 Terrazzo and cement tiles; terrazzo, cement tiles | concrete_block | 25 | wcement:.2,marble:.75,cement:.08 | 40,0,.3 | 681019@210 | x=1.6
 Sandwich panels (polyurethane and rock wool); sandwich panels, insulated panels | panel | 20 | prep:.72,polyol:.12,mdi:.17 | 90,.3,.05 | 730890@2350 | P
 Expanded polystyrene blocks and insulated concrete; eps panels, insulation boards | eps | 4 | eps:1.03 | 700,18,8 | 392111@3300 | P;pk=4
@@ -84,5 +84,5 @@ Prefabricated houses and site cabins; prefabricated houses, portable cabins, por
 Wood-plastic composite decking; wpc, wood plastic composite | polymer_processing | 10 | palmres:.6,plw:.38,masterb:.05 | 550,.6,.3 | 391690@1150 | P
 Artificial stone veneer and decorative panels | precast | 15 | wcement:.3,perlite:.1,gravel:.5,fe2o3:.01 | 40,.05,.15 | 681099@300 | X;x=.7
 Concrete railway sleepers and poles; railway sleepers, concrete poles | precast | 60 | cement:.17,sand:.32,gravel:.46,wrod:.03 | 22,.15,.09 | 681099@160 |
-Desert sand bricks and compressed earth blocks | concrete_block | 40 | sand:.9,cement:.07,hlime:.03 | 8,0,.08 | 681011@34 | x=.7
+Desert sand bricks and compressed earth blocks|concrete_block|40|sand:.9,cement:.07,hlime:.03|8,0,.08|681011@50|x=.7
 Refractory ceramic fibre and insulation blankets | mineral_wool | 5 | kaolin:.75,alumina_cal:.45 | 3200,2,1 | 680610@3300 | X

@@ -1,28 +1,28 @@
 # industry: Water, recycling and environment
 Seawater desalination (reverse osmosis); desalination, desalinated water, swro, seawater desalination | desalination | 15000 | hlime:.00004,co2:.00004,antisc:.000004,h2so4:.00002 | 3.4,0,0 | -@0.95 | unitnote=1 t is about 1 m³ of water;logi=0
 Brackish-water treatment for industry; process water, demineralised water, industrial water | desalination | 5000 | hlime:.00003,antisc:.000005,naoh:.00002 | 1.3,0,0 | -@0.85 | x=.55;logi=0
-Treated wastewater for reuse; wastewater treatment, water treatment, treated effluent, sewage treatment | water_treat | 3000 | naclo:.00005,antisc:.00001 | .9,0,0 | -@0.6 | logi=0
-Produced-water treatment (oilfield) | water_treat | 5000 | antisc:.00003,naclo:.00003 | 1.2,0,0 | -@0.8 | logi=0
+Treated wastewater for reuse; wastewater treatment, water treatment, treated effluent, sewage treatment|water_treat|3000|naclo:.00005,antisc:.00001|.9,0,0|-@0.9|logi=0
+Produced-water treatment (oilfield)|water_treat|5000|antisc:.00003,naclo:.00003|1.2,0,0|-@1.1|logi=0
 Ultra-pure water and battery water; distilled water, battery water, ultrapure water | liquid_blend | 20 | antisc:.00001,hdpe:.03 | 15,0,1.6 | 285390@260 | pk=.1;x=.6
 Material recovery facility (sorted recyclables); waste sorting, material recovery facility, waste recycling | waste_sort | 60 | msw:2.8 | 45,.05,.05 | 470790@130 | by=gate fee for received waste:2.8@14
-Construction and demolition waste recycling; construction waste recycling, demolition waste | aggregate | 400 | cdw:1.12 | 6,.02,.05 | 251710@6 | by=gate fee for received waste:1.12@4;by=recovered steel:.01@330
+Construction and demolition waste recycling; construction waste recycling, demolition waste|aggregate|400|cdw:1.12|6,.02,.05|251710@9|by=gate fee for received waste:1.12@4;by=recovered steel:.01@330
 Steel scrap processing (shredding and baling); scrap processing, scrap yard, metal recycling | waste_sort | 60 | elv:1.2 | 60,0,.05 | 720449@395 | x=1.2;by=non-ferrous metals:.03@1700
 Electronic waste recycling; e-waste, e-waste recycling, electronic waste recycling | ewaste | 10 | ewaste:1.6,h2so4:.1 | 600,1.5,2 | 740400@3900 |
 Lithium-battery recycling (black mass); lithium battery recycling, black mass | ewaste | 8 | libw:2.1,n2:.2 | 800,1,2 | 382549@5600 |
 End-of-life vehicle dismantling; car recycling, vehicle recycling | ewaste | 20 | elv:1.25 | 90,0,.1 | 720449@420 | by=used parts and non-ferrous metals:.08@2200
 Tyre recycling (rubber crumb); tyre recycling, rubber crumb, tire recycling, crumb rubber | tyre_recycle | 15 | tyrew:1.55 | 380,0,.1 | 400400@340 | by=recovered steel wire:.28@280;x=.8
-Tyre pyrolysis (oil and carbon); tyre pyrolysis | tyre_recycle | 15 | tyrew:2.35 | 180,.6,.3 | 271019@480 | by=recovered carbon black and steel:1.1@120
-Glass recycling (cullet); glass recycling, cullet | waste_sort | 40 | glassw:1.15 | 25,0,.1 | 700100@75 | x=.8
+Tyre pyrolysis (oil and carbon); tyre pyrolysis|tyre_recycle|15|tyrew:2.35|180,.6,.3|271019@480|by=recovered carbon black and steel:.9@70
+Glass recycling (cullet); glass recycling, cullet|waste_sort|40|glassw:1.15|25,0,.1|700100@100|x=.6
 Paper recycling (sorted bales); paper recycling | waste_sort | 60 | wastepr:1.08 | 25,0,0 | 470710@200 | x=.7
 Copper recovery from cables; cable recycling | ewaste | 6 | cablesc:1.95 | 280,0,.1 | 740400@7300 | by=plastic granules:.85@120
 Hazardous waste incineration; hazardous waste treatment, industrial waste treatment | wte | 20 | sludge:1,hlime:.03,naoh:.02,actc:.002 | 250,3,1.5 | -@480 | note=treatment fee per tonne of waste;x=1.3
-Oily sludge treatment and oil recovery; oily sludge, oil sludge treatment | used_oil | 20 | sludge:4,antisc:.01 | 150,4,2 | 271019@420 | by=treatment fee for received sludge:4@75
+Oily sludge treatment and oil recovery; oily sludge, oil sludge treatment|used_oil|20|sludge:4,antisc:.01|150,4,2|271019@420|by=treatment fee for received sludge:4@30
 Medical waste treatment; medical waste, medical waste treatment | wte | 5 | sludge:1,hlime:.03,naoh:.02 | 200,3,1 | -@620 | note=treatment fee per tonne of waste
 Municipal solid waste composting; msw composting, municipal compost | compost | 60 | msw:2.2 | 35,.1,.4 | 310100@45 | by=gate fee for received waste:2.2@14
 Food-waste to animal feed (insect protein); insect protein, black soldier fly | fish_meal | 5 | biowaste:9 | 700,7,2 | 230110@1350 | by=insect fat and fertiliser:2.4@90
 Solvent recovery and recycling; solvent recovery, solvent recycling | liq_rxn_distill | 10 | spentsol:1.3 | 60,4,.5 | 381400@850 | x=.55;by=treatment fee for received solvent:1.3@60
 Used cooking oil collection and pretreatment; used cooking oil, uco | biodiesel | 20 | ucor:1.12 | 20,.8,.2 | 151800@880 | x=.4
 Carbon capture and liquefaction; carbon capture, ccus, co2 capture | co2_recovery | 200 | mea:.0016 | 190,3.2,1.5 | 281121@95 | by=carbon credit (assumption):1@25
-Mineral carbonation products (carbonated aggregates); mineral carbonation, peridotite carbonation | concrete_block | 40 | slag:.62,co2:.09,gravel:.3 | 25,.1,.08 | 681019@52 | x=1.3
-Bio-based activated sorbents for oil spill | wood_pellet | 5 | palmres:1.4,wax:.05 | 180,1.5,.1 | 382499@850 | B
+Mineral carbonation products (carbonated aggregates); mineral carbonation, peridotite carbonation|concrete_block|40|slag:.62,co2:.09,gravel:.3|25,.1,.08|681019@72|x=1.3
+Bio-based activated sorbents for oil spill|wood_pellet|5|palmres:1.4,wax:.05|180,1.5,.1|382499@680|B
 Sulphur concrete and sulphur-extended products; sulphur concrete, sulfur concrete | concrete_block | 40 | sulphur:.14,sand:.45,gravel:.42 | 15,.2,0 | 681019@75 | x=1.2

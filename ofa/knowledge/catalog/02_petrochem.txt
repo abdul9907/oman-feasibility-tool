@@ -1,7 +1,7 @@
 # industry: Chemicals and petrochemicals
 Methanol; methyl alcohol | syngas_methanol | 1000 | ng:.6 | 60,14,2.5 | 290511@330 | rx=CH4 + H2O -> CO + 3 H2 ; CO + 2 H2 -> CH3OH;feedgas
 Dimethyl ether; dme | liq_rxn_distill | 200 | methanol:1.42 | 40,1.8,1 | 290919@620 | rx=2 CH3OH -> CH3OCH3 + H2O;rho=.67
-Formaldehyde (37 % formalin); formaldehyde, formalin | gas_ox | 60 | methanol:.44 | 60,0,1.5 | 291211@280 | rx=2 CH3OH + O2 -> 2 HCHO + 2 H2O;x=.55;by=steam:.5@12
+Formaldehyde (37 % formalin); formaldehyde, formalin|gas_ox|60|methanol:.44|60,0,1.5|291211@340|rx=2 CH3OH + O2 -> 2 HCHO + 2 H2O;x=.55;by=steam:.5@12
 Paraformaldehyde | gas_ox | 20 | methanol:1.2 | 250,6,2 | 291260@780 |
 Hexamine; hexamethylenetetramine | crystal_salt | 15 | formalin:3.6,nh3:.51 | 120,6,4 | 293369@1050 | rx=6 HCHO + 4 NH3 -> C6H12N4 + 6 H2O
 Acetic acid (methanol carbonylation); acetic acid | liq_rxn_distill | 300 | methanol:.54,ng:.32,catal:.00002 | 150,4,3 | 291521@520 | rx=CH3OH + CO -> CH3COOH;x=1.5
@@ -70,7 +70,7 @@ Acetaldehyde | gas_ox | 50 | ethylene:.67 | 100,3,3 | 291212@1150 | rx=2 C2H4 + 
 Ethanol (synthetic, hydration) | liq_rxn_distill | 100 | ethylene:.63 | 80,7,2 | 220710@850 | rx=C2H4 + H2O -> C2H6O;x=1.2
 Pentaerythritol | crystal_salt | 25 | formalin:4.0,acetald:.42,naoh:.36 | 300,14,8 | 290542@1900 | x=1.4
 Trimethylolpropane and neopentyl glycol | crystal_salt | 20 | formalin:2.6,butanol:.75,naoh:.35 | 300,12,8 | 290541@1950 | x=1.5
-Ethylene dichloride; edc | chlorination | 200 | ethylene:.29,cl2:.725 | 30,1,2 | 290315@350 | rx=C2H4 + Cl2 -> C2H4Cl2;x=.6
+Ethylene dichloride; edc|chlorination|200|ethylene:.29,cl2:.725|30,1,2|290315@420|rx=C2H4 + Cl2 -> C2H4Cl2;x=.6
 Vinyl chloride monomer; vcm | chlorination | 250 | ethylene:.47,cl2:.6,o2:.14 | 120,4.5,4 | 290321@720 | rx=C2H4 + Cl2 -> C2H3Cl + HCl;x=1.2
 Epichlorohydrin | chlorination | 60 | glycerine:1.1,hcl_g:.86,naoh:.47 | 120,8,8 | 291030@1350 | rx=C3H8O3 + 2 HCl -> C3H6Cl2O + 2 H2O
 Chloromethanes (methylene chloride and chloroform); methylene chloride, chloroform | chlorination | 80 | methanol:.42,cl2:1.35 | 200,5,4 | 290312@520 | by=hydrochloric acid:.35@60
@@ -87,11 +87,11 @@ Fatty acids and glycerine (fat splitting); fatty acids | liq_rxn_distill | 60 | 
 Fatty alcohols | liq_rxn_distill | 60 | coconut:1.18,h2:.025,catal:.0005 | 150,5,3 | 290517@1950 | by=glycerine:.12@700;x=1.2
 Refined glycerine; glycerine, glycerol | liq_rxn_distill | 20 | fattyac:.05,glycerine:1.15,actc:.004 | 60,5,2 | 290545@1100 | x=.6
 Stearic acid | liq_rxn_distill | 30 | palmst:1.08,h2:.002 | 80,4,2 | 291570@1250 | solid;bulk=.6;by=glycerine:.1@700
-Metal stearates (calcium, zinc) | batch_chem | 8 | stearic:.92,zno:.08,hlime:.06 | 90,2,2 | 291570@1700 |
+Metal stearates (calcium, zinc)|inorg_precip|8|stearic:.92,zno:.08,hlime:.06|90,2,2|291570@1700|x=.4
 Lactic acid | ethanol_ferm | 40 | glucose:1.25,hlime:.45,h2so4:.6 | 700,14,15 | 291811@1450 | x=1.3
 Triacetin | liq_rxn_distill | 10 | glycerine:.45,aa:.9 | 80,4,2 | 291539@1450 | rx=C3H8O3 + 3 CH3COOH -> C9H14O6 + 3 H2O
 Dimethyl sulphoxide; dmso | liq_rxn_distill | 10 | methanol:.95,sulphur:.5,o2:.25 | 200,8,4 | 293090@1900 |
-Methionine (feed grade) | batch_chem | 50 | acrylic:.55,mercaptan:.38,hcn:.4,nh3:.12 | 700,18,10 | 293040@2600 | x=2.2
+Methionine (feed grade)|batch_chem|50|acrylic:.55,mercaptan:.38,hcn:.4,nh3:.12|700,18,10|293040@2700|x=1.6
 Biodegradable solvent and terpene cleaner base | liq_rxn_distill | 10 | citrus:.02,ethanol:.35,aa:.4,solvent:.35 | 60,2,1 | 291539@1500 | x=.8
 Ammonium thiosulphate and amine absorbents (gas treating); gas treating amines, mdea | liq_rxn_distill | 20 | eo:.76,methylamine:.28 | 60,3,1 | 292217@1500 | rx=2 C2H4O + CH3NH2 -> C5H13NO2
 Corrosion inhibitors (oilfield) ; corrosion inhibitor | batch_chem | 10 | fattyac:.4,mea:.18,methanol:.3 | 60,1.5,1 | 381121@1900 | D;x=.45

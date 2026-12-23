@@ -6,7 +6,7 @@ One line per process in the ``NN_sector.txt`` files::
 
 ``options`` (separated by ``;``): ``rx=`` reaction; ``by=name:t per t@USD/t`` by-product; ``co2=`` process CO₂ t/t;
 ``rho=``/``bulk=`` density; ``solid``; ``x=`` multiplier on the size of special machines (a simpler or heavier plant than
-the route's reference); ``pk=`` packaging multiplier; one capital letter = packaging type; ``logi=`` delivery OMR/t;
+the route's reference); ``st=`` multiplier on the operators; ``pk=`` packaging multiplier; one capital letter = packaging type; ``logi=`` delivery OMR/t;
 ``note=`` remark; ``tolling`` service price.
 
 Consumptions are screening figures written for this tool from general process knowledge (stoichiometry, typical yields and
@@ -59,6 +59,7 @@ class Process:
     bulk: float = 0.0
     solid: object = None
     x: float = 1.0
+    st: float = 1.0                 # multiplier on the route's operators (more or less automated than usual)
     packs: str = ""
     pk: float = 1.0
     logi: float = -1.0
@@ -116,7 +117,7 @@ def _parse(ln: str, industry: str) -> Process:
                 p.byproducts.append((n.strip(), float(t), float(u)))
             elif k in ("note", "unitnote"):
                 p.note = v
-            elif k in ("co2", "rho", "bulk", "x", "pk", "logi"):
+            elif k in ("co2", "rho", "bulk", "x", "st", "pk", "logi"):
                 setattr(p, k, float(v))
             else:
                 raise ValueError(f"{name}: unknown option {o}")

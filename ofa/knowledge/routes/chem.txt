@@ -476,3 +476,67 @@
 4 Vent scrubber: scrubber P*500
 5 Solution storage tanks: tank_ss VD*8 x2
 5 Drum and tanker filling: fill_drum P*0.5
+@bromine|Bromine from brine (steaming-out process)|fluid rho=3.1 env=chlor_alkali staff=10:8/32/7 land=10:30000 build=2 inv=30@10 util=power,cooling,water,boiler,effluent bop=0.5
+> Brine intake & preheating|Acidification & chlorination|Steam stripping|Condensing & phase separation|Bromine distillation & drying|Storage & drumming
+0 Brine feed pumps: pump P*420 x2
+0 Brine preheater, titanium plates: hx_plate P*420 x2
+1 Acid dosing tank: tank_frp P*20
+1 Chlorine drums and evaporator: bullet P*25
+2 Bromine stripping tower, glass-lined: column_ss P*40
+3 Bromine condensers: hx_ss P*60 x2
+3 Bromine / water separator: settler P*2
+4 Bromine purification column: column_ss P*4
+4 Sulphuric acid drying tower: absorber P*3
+5 Bromine storage tanks, lead-lined: bullet VD*8 x2
+5 Drum and ISO-tank filling: fill_drum P*1.2
+5 Vent-gas scrubber: scrubber P*2500
+@salt_refine|Salt refining, iodising and packing|solid bulk=1.1 solid=1 env=minerals staff=50:4/34/7 land=50:14000 build=1 inv=9@50 util=power,water,air lines=1
+> Raw salt store|Washing & grinding|Centrifuging|Drying & cooling|Iodising & screening|Packing
+0 Raw salt stockpile: stockpile FD*20
+0 Feed conveyor: conveyor F*1.4
+1 Salt washing screw classifier: washer F*1
+1 Wet grinding mill: hammer F*1
+2 Brine clarifier: clarifier P*4
+2 Pusher centrifuge: centrifuge P*1.05
+3 Fluid-bed dryer / cooler: dryer_fb P*40
+3 Cyclone and bag filter: bagfilter P*1500
+4 Iodate and anti-caking dosing: doser P*1
+4 Vibrating screens: screen P*0.6
+4 Bucket elevator: elevator P*1.2
+5 Refined salt silo: silo SD*2
+5 Pouch and carton packing machines: fill_pouch P*0.5
+5 Bagging and palletising line: bagging P*0.6
+5 Finished-goods warehouse: warehouse SD*15
+@sw_magnesia|Seawater magnesia (dolomite and sea water)|solid_fluid rho=1.2 bulk=1.1 solid=1 env=lime_calcination staff=40:10/60/10 land=40:60000 build=2 inv=65@40 util=power,cooling,water,air bop=0.3
+> Dolomite store & sea-water intake|Dolomite calcining|Reaction with sea water|Settling & washing|Filtration|Calcining & bagging
+0 Dolomite silos: silo FD*3 x3
+0 Sea-water intake: intake P*300
+0 Sea-water pumps: pump P*150 x3
+1 Dolomite rotary kiln: kiln_rot P*1.7
+1 Kiln bag filter: bagfilter P*9000
+2 Slaker and reaction tanks: vat_wood P*25 x3
+3 Magnesium hydroxide thickeners: clarifier P*110 x4
+3 Washing thickener: clarifier P*90 x2
+4 Vacuum drum filters: filter_rvd P*14 x2
+5 Magnesia rotary kiln: kiln_rot P*1.1
+5 Clinker cooler: cooler P*1.05
+5 Product mill: hammer P*1
+5 Product silos: silo SD*4 x2
+5 Bagging line: bagging P*1
+@mannheim|Mannheim furnace (sulphate salts and hydrochloric acid)|solid_fluid bulk=1.2 solid=1 env=sulfuric_acid staff=50:7/45/8 land=50:22000 build=2 inv=26@50 util=power,cooling,water,boiler bop=0.4
+> Salt & acid store|Mannheim furnace reaction|Cooling & neutralising|Hydrochloric acid absorption|Crushing & screening|Storage & packing
+0 Salt silo: silo FD*5 x2
+0 Sulphuric acid tanks: tank_cs P*30 x2
+0 Weigh feeders: screwconv F*1.4 x2
+1 Mannheim muffle furnaces: mannheim_f P*0.5 x2
+2 Cooling drums: cooler P*0.6 x2
+2 Neutralising mixer: mix_paddle P*1.05
+3 Graphite gas coolers: hx_ss P*8 x2
+3 Falling-film HCl absorbers: absorber P*2.5 x2
+3 Hydrochloric acid tanks: tank_frp P*45 x3
+3 Tail-gas scrubber: scrubber P*900
+4 Hammer mill: hammer P*1.05
+4 Vibrating screen: screen P*0.6
+4 Bucket elevator: elevator P*1.2
+5 Product silos: silo SD*4 x2
+5 Bagging line: bagging P*1.1

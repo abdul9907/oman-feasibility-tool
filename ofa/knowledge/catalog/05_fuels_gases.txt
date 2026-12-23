@@ -35,7 +35,7 @@ Biomass pellets (palm fronds); wood pellets, biomass pellets | wood_pellet | 30 
 Charcoal briquettes; charcoal, bbq charcoal | wood_pellet | 10 | palmres:4,starch:.05 | 150,.3,.3 | 440290@480 | B;x=1.2
 Biogas and biomethane; biogas, biomethane | biogas | 5 | biowaste:14 | 350,1,2 | 271129@480 | by=digestate fertiliser:8@8
 Fuel oil blending and marine fuel; marine fuel, bunker fuel | lube_blend | 300 | fueloil:.8,gasoil:.2 | 4,.05,0 | 271019@560 | x=.8
-Electricity from solid waste (waste to energy); waste to energy | wte | 100 | msw:1.0,hlime:.012,actc:.0006 | 80,.2,.5 | -@45 | by=electricity (kWh-equivalent):.55@30;note=gate fee
+Electricity from solid waste (waste to energy); waste to energy|wte|100|msw:1.0,hlime:.012,actc:.0006|80,.2,.5|-@120|by=electricity (kWh-equivalent):.55@30;note=gate fee
 # industry: Industrial gases
 Oxygen and nitrogen (air separation); oxygen / nitrogen (air separation), oxygen, nitrogen, liquid oxygen, liquid nitrogen | air_separation | 300 | actc:.00001 | 420,0,1.5 | 280440@90 |
 Argon; liquid argon | air_separation | 10 | actc:.00001 | 1200,0,3 | 280421@420 | x=1.8;by=liquid nitrogen and oxygen:3@60
@@ -46,10 +46,10 @@ Green hydrogen (water electrolysis); green hydrogen, electrolytic hydrogen | hyd
 Green hydrogen derivatives (e-ammonia, e-methanol); green hydrogen derivatives | green_ammonia | 100 | catal:.00004 | 10400,0,1.8 | 281410@680 | rx=N2 + 3 H2 -> 2 NH3
 Carbon dioxide (food grade, liquid); carbon dioxide, co2, liquid co2 | co2_recovery | 50 | mea:.0015,actc:.0003 | 180,2.6,1.5 | 281121@120 |
 Dry ice | co2_recovery | 15 | co2:1.6 | 220,0,.3 | 281121@330 | x=1.1;solid;bulk=.8
-Helium recovery and purification; helium | air_separation | .5 | ng:.0 | 9000,0,20 | 280429@42000 | x=4;by=nitrogen:30@40
+Helium recovery and purification; helium|air_separation|.5|ng:60|15000,0,20|280429@42000|x=4;by=nitrogen:30@40;rawgas
 Nitrous oxide (medical); nitrous oxide | absorb_solution | 1 | an_n:1.95,naoh:.02 | 500,3,5 | 281129@2300 | rx=NH4NO3 -> N2O + 2 H2O;x=1.6
 Mixed and calibration gases; specialty gases, welding gas mixtures | cylinder_gas | 5 | n2:.6,co2:.2,o2:.22 | 250,0,.2 | 280429@650 |
 Synthesis gas and carbon monoxide; carbon monoxide, syngas | hydrogen | 50 | ng:.72 | 300,9,3 | 281129@380 | rx=CH4 + H2O -> CO + 3 H2;by=hydrogen:.2@1300;feedgas;x=.65
-Compressed air and nitrogen for industry (pipeline) | cylinder_gas | 100 | actc:.00001 | 140,0,.1 | 280430@45 |
+Compressed air and nitrogen for industry (pipeline)|air_separation|100|actc:.00001|140,0,.1|280430@85
 Refrigerant blending and cylinder filling; refrigerant filling | cylinder_gas | 3 | r134:1.01 | 60,0,.05 | 290345@6900 |
-Ozone-safe fire-fighting gases and extinguisher filling; fire extinguisher, fire extinguishers | cylinder_gas | 2 | co2:.35,map:.2,crc:.55 | 250,.5,.3 | 842410@4200 | x=1.4
+Ozone-safe fire-fighting gases and extinguisher filling; fire extinguisher, fire extinguishers|cylinder_gas|2|co2:.35,map:.2,crc:.55,brass:0.08|250,.5,.3|842410@3200|x=1.4

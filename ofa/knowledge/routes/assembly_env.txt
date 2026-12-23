@@ -132,7 +132,7 @@
 > Sea-water intake|Pre-treatment|Cartridge filtration|Reverse osmosis|Remineralisation|Storage & distribution
 0 Intake basin and screens: intake V*1
 0 Intake pumps: pump V*0.55 x4
-1 Dissolved-air flotation: daf V*2.3
+1 Coagulant and chlorine dosing: doser V*0.005
 1 Media filters: sandfilter V*2.3
 2 Cartridge filters: filter_cart V*0.6
 3 High-pressure pumps and RO trains: ro_sea V*1
@@ -146,8 +146,8 @@
 0 Inlet pumps: pump V*0.55 x3
 1 Flotation unit: daf V*0.8
 2 Aeration basins with blowers: aer_basin V*8 x2
-3 Secondary clarifiers: clarifier V*0.9 x2
-4 Media and membrane filters: uf V*15
+3 Secondary clarifiers: clarifier V*0.6 x2
+4 Media and membrane filters: uf V*7
 4 Disinfection: doser =1
 5 Treated-water tank: tank_cs VD*0.25
 5 Sludge decanter: decanter V*0.012

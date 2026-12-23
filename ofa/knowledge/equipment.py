@@ -250,13 +250,14 @@ def project_context(p, family: str, process: Optional[str] = None) -> dict:
 
     def use(cat, factor=1.0):
         return sum(m.specific_consumption * (unit_factor(cat, m.unit) or 1.0) for m in p.opex.materials if m.category == cat) * factor / per
-    raw = sum(m.specific_consumption for m in p.opex.materials if m.unit == "t" and m.category == "Raw materials") / per
+    dilute = {catalog.materials()[mid].name for mid in plant.DILUTE}
+    raw = sum(m.specific_consumption for m in p.opex.materials if m.unit == "t" and m.category == "Raw materials" and m.name not in dilute) / per
     heat = use("Natural gas") + use("LPG", MMBTU_PER_T)
     feed = sum(q for mid, q in ref.raws if mid == "ng") if ref else 0.0
     if feed and heat:                                   # part of the gas is raw material, not heat
         heat = max(heat - feed * plant.MMBTU_PER_T_GAS, 0.3 * heat)
     return plant.context(annual_tonnes(p), p.spec.hours_per_day, p.spec.days_per_year,
-                         raw=raw or (sum(q for _, q in ref.raws) if ref else 0) or 1.0, kwh=use("Electricity") or (ref.kwh if ref else 150),
+                         raw=raw or (plant.stored_raw(ref) if ref else 1.0), kwh=use("Electricity") or (ref.kwh if ref else 150),
                          mmbtu=heat or (ref.mmbtu if ref else 0.0), water=use("Water") or (ref.water if ref else 0.5),
                          rho=(ref.rho if ref else 0) or r.rho or 1.0, bulk=(ref.bulk if ref else 0) or r.bulk)
 

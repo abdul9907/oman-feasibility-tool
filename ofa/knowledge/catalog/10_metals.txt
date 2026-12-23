@@ -18,8 +18,8 @@ Bolts, nuts and fasteners; bolts, nuts, fasteners, screws | wire_products | 10 |
 Springs and grating | wire_products | 5 | wrod:1.1,znin:.06 | 300,1.8,.5 | 732020@2500 | X;x=1.2
 Structural steel and pre-engineered buildings; structural steel, steel structures, pre engineered buildings, steel fabrication | steel_fab | 20 | plate:.8,sect:.27,epoxyr:.008,flux:.012 | 160,.1,.2 | 730890@1950 |
 Storage tanks and silos (steel fabrication); steel tanks, silos | steel_fab | 10 | plate:1.07,flux:.015,epoxyr:.01 | 180,.1,.3 | 730900@2500 |
-Pressure vessels and heat exchangers; pressure vessels, process equipment fabrication | steel_fab | 5 | plate:.85,ssteel:.2,castings:.06,flux:.02 | 420,.8,.6 | 841989@6500 | x=1.4
-Boilers and fired heaters | steel_fab | 4 | plate:.75,mould:.2,castings:.05,flux:.02,motors:.02 | 420,.8,.6 | 840212@6200 | x=1.4
+Pressure vessels and heat exchangers; pressure vessels, process equipment fabrication|steel_fab|5|plate:.85,ssteel:.2,castings:.06,flux:.02|420,.8,.6|841989@5000|x=1.4
+Boilers and fired heaters|steel_fab|4|plate:.75,mould:.2,castings:.05,flux:.02,motors:.02|420,.8,.6|840212@4800|x=1.4
 Metal doors, cabinets and shelving; steel doors, metal cabinets, shelving, steel furniture | sheet_metal | 5 | crc:1.06,polyesterr:.02,fasten:.03 | 300,1,.5 | 940320@2600 | X
 Air ducts and cable trays; cable tray, air ducts, hvac ducts | sheet_metal | 8 | giz:1.07,fasten:.02 | 120,.1,.1 | 730890@1800 | x=.8
 Kitchen and stainless steel equipment; stainless steel sinks, cookware, kitchen equipment | sheet_metal | 2 | ssteel:1.15,fasten:.02 | 650,.4,1 | 732393@6200 | X
@@ -28,7 +28,7 @@ Metal cans and closures; metal cans, food cans, crown caps | can_making | 15 | t
 Aluminium beverage cans; aluminum cans, beverage cans | can_making | 15 | alsh:1.2,epoxyr:.03 | 1600,5,3 | 761290@6200 | X;x=2.2;by=aluminium scrap:.18@1600
 Steel drums; steel drums, drums | can_making | 15 | crc:1.09,epoxyr:.012 | 200,1,.3 | 731010@1700 | x=.7
 LPG cylinders and gas cylinders; gas cylinders | sheet_metal | 8 | hrc:1.18,brass:.012,flux:.015,znin:.008 | 420,1.6,.6 | 731100@2100 | x=1.2
-Hot-dip galvanising service; hot dip galvanizing, galvanizing | galvanizing | 30 | znin:.065,hcl:.02,nh4cl:.002 | 45,.9,.15 | -@190 | tolling;note=service price per tonne of customers' steel
+Hot-dip galvanising service; hot dip galvanizing, galvanizing|galvanizing|30|znin:.065,hcl:.02,nh4cl:.002|45,.9,.15|-@330|tolling;note=service price per tonne of customers' steel
 Primary aluminium; aluminium smelter, aluminum smelter, primary aluminum | al_smelter | 300 | alumina:1.93,petcoke:.36,pitch:.09,naf:.017 | 14200,2.6,1 | 760110@2550 | rx=2 Al2O3 + 3 C -> 4 Al + 3 CO2;co2=1.6
 Aluminium products (extruded profiles); aluminium products, aluminum profiles, aluminium extrusion, aluminium profiles | al_extrusion | 15 | albil:1.2,polyesterr:.025 | 850,3.2,3 | 760421@4100 | X;pk=.6;by=aluminium scrap:.17@1800
 Aluminium billets from scrap and primary metal; aluminium billet, secondary aluminium | secondary_al | 30 | alin:.4,alsc:.66,mgin:.006 | 160,3.4,1 | 760120@2700 |
@@ -59,13 +59,13 @@ Precious metal refining and jewellery; jewellery, jewelry, silver | jewellery | 
 Iron and steel castings (manhole covers, pump bodies); iron casting, foundry, castings, manhole covers | foundry | 8 | scrap:.6,pig:.5,fesi:.02,silica:.4 | 1300,1.8,2 | 732510@1750 |
 Steel grinding balls; grinding balls, grinding media | forging | 25 | billet:1.06 | 250,3.6,1 | 732591@1150 | x=.9
 Forged flanges and fittings; flanges, pipe fittings, forgings | forging | 8 | billet:1.32,mould:.06 | 700,8,2 | 730791@3300 | X;by=steel scrap:.25@330
-Valves and wellhead equipment; valves, wellheads, oilfield equipment | machining | 2 | castings:.75,mould:.35,ssteel:.06,fasten:.05 | 2200,2,3 | 848180@18500 | X
+Valves and wellhead equipment; valves, wellheads, oilfield equipment|machining|2|castings:.75,mould:.35,ssteel:.06,fasten:.05|2200,2,3|848180@14500|X
 Pumps; pumps, water pumps, submersible pumps | machining | 3 | castings:.6,ssteel:.15,motors:.28,bearings:.01 | 1500,1,2 | 841370@10800 | X
 Machined spare parts and tools; machine shop, spare parts, cnc machining, precision parts | machining | 1 | mould:1.35,ssteel:.1 | 3200,1.5,3 | 848790@14500 | X;by=steel turnings:.4@330
 Gears, shafts and bearings housings; gearbox | machining | 2 | castings:.5,mould:.65,bearings:.03 | 2300,2,2 | 848340@14200 | X
 Drill bits and carbide tools; drill bits | machining | .5 | tungsten:.25,mould:.9 | 5000,2,4 | 820719@42000 | X
 Welding electrodes and wires; welding electrodes, welding rods | powder_metal | 8 | wrod:.75,flux:.28,silicate:.06 | 380,1.8,.4 | 831110@2100 | X
-Metal powders and sintered parts; powder metallurgy, sintered parts | powder_metal | 3 | scrap:.7,cusc:.04,nick:.01,graphite:.006,pig:.35 | 2200,5,4 | 732690@7200 | X;x=1.2
+Metal powders and sintered parts; powder metallurgy, sintered parts|powder_metal|3|scrap:.7,cusc:.04,nick:.01,graphite:.006,pig:.35|2200,5,4|732690@5600|X;x=1.2
 Permanent magnets | powder_metal | 1 | rare:.34,pig:.75 | 6000,2,6 | 850511@36000 | X;x=2.5
 Tungsten and hard-metal products | powder_metal | .3 | tungsten:1.02,coso4:.2 | 9000,3,10 | 820900@75000 | X;x=1.3
 Rare-earth and critical-mineral separation; rare earths | hydromet | 5 | rareconc:2.2,hcl:3,naoh:1.2 | 9000,40,60 | 284690@17500 | x=1.2

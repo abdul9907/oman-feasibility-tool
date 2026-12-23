@@ -21,7 +21,7 @@ Plastic crates, pallets and bins; plastic crates, plastic pallets, waste bins | 
 Caps and closures; bottle caps, closures, plastic caps | injection | 6 | hdpe:1.0,masterb:.02 | 1900,0,.4 | 392350@3400 | X;pk=1.2
 Pipe fittings (injection moulded); pvc fittings, plastic fittings | injection | 5 | pvc:.92,limestone:.05,masterb:.05 | 1400,0,.4 | 391740@3400 | X
 Plastic furniture and toys; plastic chairs, toys | injection | 6 | pp:.88,limestone:.1,masterb:.04 | 1300,0,.3 | 940370@3000 | X;pk=2
-Plastic automotive and appliance parts | injection | 5 | pp:.5,abs:.45,pa6:.06,masterb:.02 | 2200,0,.4 | 392690@6400 | X
+Plastic automotive and appliance parts|injection|5|pp:.5,abs:.45,pa6:.06,masterb:.02|2200,0,.4|392690@5000|X
 Water tanks (rotational moulding); water tanks, plastic tanks, rotomoulding | grp | 6 | ldpe:1.03,masterb:.03 | 350,3.5,.1 | 392510@2300 | x=.6
 Jerrycans, drums and blow-moulded containers; jerrycans, plastic drums, blow moulding | pet_bottle | 10 | hdpe:1.01,masterb:.02 | 1300,0,.4 | 392330@2100 | P;x=.85
 Disposable cups, plates and trays; plastic cups, disposable cups, disposable plates, food containers | thermoform | 8 | ps:.35,pp:.68,masterb:.02 | 1500,0,.4 | 392410@2700 | X;pk=2.5
@@ -41,5 +41,5 @@ Rubber hoses, belts and seals; rubber products, rubber hose, conveyor belts, rub
 Rubber mats and flooring; rubber mats | rubber_goods | 8 | crumb:.75,sbr:.12,purr:.08 | 500,2,.5 | 401691@1700 | P;x=.6
 Polyurethane sandwich shoe soles and wheels | injection | 4 | purr:.35,polyol:.4,mdi:.3 | 900,.5,.3 | 640620@4600 | X
 Synthetic ropes and nets; ropes, fishing nets, nets | woven_bag | 4 | pp:.6,pa6:.42,masterb:.02 | 1500,0,.3 | 560749@5200 | X
-Plastic optical fibre conduits and cable accessories | injection | 4 | pvc:.5,pp:.45,masterb:.05,fasten:.03 | 1400,0,.3 | 392690@4300 | X
-Carbon-fibre and composite parts; carbon fibre, composites | grp | .5 | cfib:.62,epoxyr:.45 | 6000,8,1 | 681519@52000 | X;x=1.7
+Plastic optical fibre conduits and cable accessories|injection|4|pvc:.5,pp:.45,masterb:.05,fasten:.03|1400,0,.3|392690@3700|X
+Carbon-fibre and composite parts; carbon fibre, composites|grp|.5|cfib:.62,epoxyr:.45|6000,8,1|681519@42000|X;x=1.7

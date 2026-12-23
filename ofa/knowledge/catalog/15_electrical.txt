@@ -28,18 +28,18 @@ Washing machines and home appliances; washing machines, home appliances, cookers
 Gas cookers and burners; gas cookers, gas stove | sheet_metal | 4 | ssteel:.35,crc:.5,brass:.06,glassf:.1,elecpart:.02 | 350,1.6,.5 | 732111@4300 | X
 Elevators and escalators; elevators, lifts, escalators | assembly | 3 | sect:.5,ssteel:.15,motors:.12,castings:.2,elecpart:.04 | 400,.3,.2 | 842810@7900 | P
 Industrial fans and compressors; fans, compressors, blowers | assembly | 3 | crc:.45,castings:.25,motors:.28,bearings:.01 | 500,.5,.2 | 841459@8600 | X
-Machinery and conveyors (engineering workshop); machinery, conveyors, machine building | steel_fab | 3 | sect:.55,plate:.3,motors:.1,bearings:.02,elecpart:.02,sbr:.05 | 350,.1,.2 | 842833@7900 |
+Machinery and conveyors (engineering workshop); machinery, conveyors, machine building|steel_fab|3|sect:.55,plate:.3,motors:.1,bearings:.02,elecpart:.02,sbr:.05|350,.1,.2|842833@6600
 Trucks, trailers and tanker bodies; trailers, trailer, tankers, truck bodies | vehicle | 6 | plate:.42,sect:.3,axl:.22,alsh:.06,epoxyr:.01 | 350,.3,.5 | 871639@4300 | x=.55
 Bus and vehicle assembly; bus assembly, vehicle assembly, car assembly, buses, cars | vehicle | 10 | ckd:.85,engine:.12,glassf:.04,epoxyr:.015 | 700,2,2 | 870210@16500 |
 Electric vehicles and golf carts; electric vehicles, ev, electric cars, golf carts | vehicle | 5 | ckd:.7,licell:.2,motors:.08,elec:.004 | 700,1.6,1.5 | 870380@21500 |
 Drones and small aircraft components; drones, uav | electronics | .01 | cfib:.4,elec:1.2,licell:.4,motors:.2 | 20000,0,3 | 880622@520000 | X
-Boats and marine vessels; boats, ships, shipbuilding, fibreglass boats | vehicle | 4 | upr:.3,gf:.25,alsh:.2,engine:.1,sect:.15,elecpart:.02 | 400,.2,.4 | 890399@18500 | x=.9
+Boats and marine vessels; boats, ships, shipbuilding, fibreglass boats|vehicle|4|upr:.3,gf:.25,alsh:.2,engine:.1,sect:.15,elecpart:.02|400,.2,.4|890399@15000|x=.9
 Wind-turbine towers; wind towers, wind turbine | concrete_wind | 25 | plate:1.05,epoxyr:.02,flux:.02,castings:.05 | 260,.2,.2 | 730820@1900 |
-Wind-turbine blades; wind blades | concrete_wind | 12 | gf:.6,epoxyr:.35,core:.08,adh:.03 | 700,1,.3 | 850300@7200 |
-Electrolyser stack assembly; electrolyzer, electrolysers | assembly | 2 | ssteel:.6,nick:.05,titan:.03,epdm:.05,elecpart:.08,sect:.25 | 900,.2,1 | 854330@32000 | x=1.3
-Automotive parts (radiators, exhausts, brake pads); automotive parts, spare parts for cars, brake pads, car parts | assembly | 3 | crc:.55,castings:.3,phr:.05,barite:.1,sbr:.05 | 900,1.4,.6 | 870899@7600 | X
-Medical and laboratory furniture and instruments | assembly | 1 | ssteel:.6,abs:.2,elecpart:.1,glassf:.1,motors:.05 | 900,.2,.4 | 940290@15500 | X
+Wind-turbine blades; wind blades|concrete_wind|12|gf:.6,epoxyr:.35,core:.08,adh:.03|700,1,.3|850300@6300
+Electrolyser stack assembly; electrolyzer, electrolysers|assembly|2|ssteel:.6,nick:0.15,titan:0.06,epdm:.05,elecpart:0.15,sect:.25|900,.2,1|854330@20000|x=1.3
+Automotive parts (radiators, exhausts, brake pads); automotive parts, spare parts for cars, brake pads, car parts|assembly|3|crc:.55,castings:.3,phr:.05,barite:.1,sbr:.05|900,1.4,.6|870899@6200|X
+Medical and laboratory furniture and instruments|assembly|1|ssteel:.6,abs:.2,elecpart:.1,glassf:.1,motors:.05|900,.2,.4|940290@13000|X
 Irrigation systems and sprinklers; sprinklers, irrigation systems | assembly | 3 | alext:.35,pp:.4,brass:.08,castings:.15,elecpart:.02 | 700,.2,.3 | 842482@7800 | X
-Vending machines and kiosks | assembly | 1 | prep:.6,elec:.02,compressor:.08,glassf:.12,elecpart:.1 | 500,.3,.2 | 847629@15500 | X
-Fire-fighting and safety equipment; firefighting equipment, safety equipment | assembly | 2 | crc:.4,brass:.15,sbr:.15,fabricp:.12,castings:.2 | 600,.5,.3 | 842490@11500 | X
+Vending machines and kiosks|assembly|1|prep:.6,elec:.02,compressor:.08,glassf:.12,elecpart:.1|500,.3,.2|847629@12000|X
+Fire-fighting and safety equipment; firefighting equipment, safety equipment|assembly|2|crc:.4,brass:.15,sbr:.15,fabricp:.12,castings:.2|600,.5,.3|842490@9000|X
 Traffic signs and signboards; signboards, traffic signs | switchgear | 1 | alsh:.7,pc_:.1,reflf:.08,sect:.2 | 400,.3,.2 | 830810@8900 | X

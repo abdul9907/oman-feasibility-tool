@@ -102,6 +102,7 @@ preheater_k|Kiln preheater tower with cyclones|preheater|16,16,75@125|t/h|8|450|
 # ---- kilns, furnaces, metal
 kiln_rot|Rotary kiln|kiln|60,4.4,9@125|t/h|0.5|420|R:125,14e6,.62
 kiln_shaft|Shaft kiln|shaftkiln|7,7,38@12|t/h|1.5|25|R:12,6.5e6,.65
+mannheim_f|Mannheim muffle furnace|furnace_s|9,9,5@2|t/h|0.3|4|R:2,1.3e6,.6
 kiln_tunnel|Tunnel kiln|tunnel|95,6,4.5@8|t/h|0.5|20|R:8,2.6e6,.7
 kiln_roller|Roller kiln|tunnel|120,4,3@8|t/h|0.5|14|R:8,3.2e6,.75
 calciner|Flash / kettle calciner|fluidbed|6,6,20@15|t/h|0.5|80|R:15,2.4e6,.6
