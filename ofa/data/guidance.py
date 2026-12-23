@@ -73,6 +73,8 @@ HOW_TO_OBTAIN: dict[str, tuple[str, str]] = {
     "lpg_industrial": ("Licensed LPG distributors in Oman",
                        "Ask for a delivered bulk price in OMR/t for your monthly tonnage, and whether storage "
                        "vessels and the vaporiser are included."),
+    "lpg_oman_bulk": ("National Gas Company, Muscat Gases or another licensed LPG distributor",
+                      "Ask for the delivered bulk price in OMR/t for your monthly tonnage; it is negotiated."),
     "lpg_cp_propane": ("Saudi Aramco contract price (monthly)", "Read the month's propane price (USD/t) from a trade "
                        "publication; it is an export reference, not an Oman tariff."),
     "lpg_cp_butane": ("Saudi Aramco contract price (monthly)", "As above, butane."),

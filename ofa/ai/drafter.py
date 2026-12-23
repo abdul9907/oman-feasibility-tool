@@ -17,7 +17,7 @@ from ..data import lpg
 from ..data.apply import CRT_THRESHOLD_KWH, annual_electricity_kwh, apply_location, unit_factor
 from ..data.registry import Registry
 from ..defaults import new_project
-from ..knowledge.processes import DRAFT, PLACEHOLDER, STOICH, find_template
+from ..knowledge.processes import DRAFT, LPG_ROUTES, PLACEHOLDER, STOICH, find_template
 from ..models import CAPEX_FACTOR_PRESETS, ByProduct, EquipmentItem, MaterialLine, Project, StaffLine, set_path
 from ..units import OperatingSchedule, rate_to_annual
 
@@ -73,6 +73,12 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
             mats += [dict(name=n, category=n, unit=u, sc=v, basis=DRAFT, note=note, price=0.0, price_basis=None,
                           imported=False, step=2) for n, v, u, note in F["utilities"]]
             T = dict(T, materials=mats)
+        heat = eq.heat_demand(rec["family"], product)
+        if heat and T["unit"] == "t" and not any(m["category"] == "Natural gas" for m in T["materials"]):
+            feed = rec["family"] in ("syngas_methanol", "ammonia")
+            T = dict(T, materials=T["materials"] + [dict(
+                name="Natural gas" + (" (feed + fuel)" if feed else " (process heat)"), category="Natural gas", unit="MMBtu",
+                sc=heat[0], basis=DRAFT, note=heat[1], price=0.0, price_basis=None, imported=False, step=2)])
     if recipe and recipe.strip():
         from ..knowledge.forms import parse_recipe
         lines, notes = parse_recipe(recipe)
@@ -87,11 +93,11 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
             warnings.append(f"Raw materials taken from your recipe ({len(raw)} lines, per {T['unit']} of product). "
                             "Prices you did not type are placeholders: replace them with quotations.")
     if fuel == "LPG":
-        T, kept = _burn_lpg(T)
-        if kept:
-            warnings.append(f"Natural gas is a raw material in this process ({', '.join(kept)}), so LPG cannot replace "
-                            "that part. Its price stays in the draft.")
+        T, feed = _burn_lpg(T, tid)
+        if feed:
+            warnings.append(lpg.FEED_NOTE)
     p = new_project(name or f"{product} plant")
+    p.fuel = dict(p.fuel or {}, choice=fuel)
     p.meta.industry, p.meta.product = industry, product
     p.meta.technology = T["technology"]
     p.meta.description = (f"Inputs drafted by the AI assistant from the {label} "
@@ -107,6 +113,13 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     p.capex.factor_preset = T["preset"]
     p.provenance["capex.factor_preset"] = "ai_draft"
     annual, base = rate_to_annual(s.capacity_value, capacity_unit, OperatingSchedule(s.hours_per_day, s.days_per_year))
+    size = (T.get("per_unit") or {}).get(base)
+    if base != T["unit"] and size:
+        # a plant counted in pieces: turn the tonnes or m³ typed by the user into pieces per day
+        s.capacity_value, s.capacity_unit = round(annual / size / s.days_per_year), "units/day"
+        warnings.append(f"Your capacity of {capacity_value:,g} {capacity_unit} is {s.capacity_value:,.0f} pieces per day "
+                        f"({T['product']}, {size * 1000:g} {'kg' if base == 't' else 'L'} each). Costs and prices are per piece.")
+        annual, base = rate_to_annual(s.capacity_value, s.capacity_unit, OperatingSchedule(s.hours_per_day, s.days_per_year))
     if base != T["unit"]:
         warnings.append(f"The template is per {T['unit']} of product but your capacity is in {base}; "
                         "check every consumption figure.")
@@ -238,19 +251,19 @@ def draft_project(industry: str, product: str, capacity_value: float, capacity_u
     return Draft(p, rows, tid, label, missing, warnings)
 
 
-def _burn_lpg(T: dict) -> tuple[dict, list[str]]:
-    """The template with its natural-gas fuel lines as LPG at equal heat, and the names of gas lines kept
-    because the gas is a raw material."""
-    mats, kept = [], []
+def _burn_lpg(T: dict, tid: str) -> tuple[dict, bool]:
+    """The template with its natural-gas lines as LPG at equal energy, and whether that gas was also a raw material."""
+    mats, feed = [], False
     for m in T["materials"]:
-        if m["category"] == "Natural gas" and "feed" in m["name"].lower():
-            kept.append(m["name"])
-        elif m["category"] == "Natural gas":
+        if m["category"] == "Natural gas":
+            is_feed = "feed" in m["name"].lower()
+            feed = feed or is_feed
             t = float(m["sc"]) * (unit_factor("Natural gas", m["unit"]) or 1.0) / lpg.MMBTU_PER_T
             m = dict(m, name=m["name"].replace("Natural gas", "LPG"), category="LPG", unit="t", sc=float(f"{t:.4g}"),
-                     note=f"{m['sc']:g} {m['unit']} of heat ÷ {lpg.MMBTU_PER_T:.1f} MMBtu per t of LPG. {m['note']}".strip())
+                     note=(f"{m['sc']:g} {m['unit']} of {'feed and fuel' if is_feed else 'heat'} ÷ {lpg.MMBTU_PER_T:.1f} MMBtu per t "
+                           f"of LPG. {'' if is_feed else m['note']}").strip())
         mats.append(m)
-    return dict(T, materials=mats), kept
+    return dict(T, materials=mats, **(LPG_ROUTES.get(tid, {}) if feed else {})), feed
 
 
 def _lpg_storage(p: Project, reg: Registry) -> list[dict]:
@@ -526,6 +539,8 @@ def process_for(p: Project) -> dict:
     if p.process.get("steps"):
         return p.process
     tid, T = find_template(p.meta.product, p.meta.industry)
+    if lpg.uses(p, "LPG") and not lpg.uses(p, "Natural gas"):
+        T = _burn_lpg(T, tid)[0]
     proc = process_from_template(T, tid, "built-in template" if tid != "generic" else "generic template")
     proc["product"] = p.meta.product or T["product"]
     n = len(proc["steps"])

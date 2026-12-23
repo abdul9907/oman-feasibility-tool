@@ -193,7 +193,7 @@ FAMILIES: dict[str, dict] = {
             E("Labelling & packing line", "packaging", None, none, 5),
         ]),
     "syngas_methanol": dict(
-        name="Natural-gas reforming and synthesis (methanol)", rho=0.79, bulk=1.0, solid=False,
+        name="Steam reforming and synthesis (methanol type)", rho=0.79, bulk=1.0, solid=False,
         keywords=["methanol", "syngas", "synthesis gas", "steam reforming", "smr", "dme", "gas to liquids"],
         steps=["Gas desulphurisation", "Steam reforming", "Syngas cooling & compression", "Synthesis loop",
                "Distillation", "Storage & export"],
@@ -984,3 +984,40 @@ def claude_equipment(description: str, tph: float, api_key: Optional[str] = None
     if not items:
         raise ValueError("the AI answer had no usable equipment items")
     return items
+
+
+# Fuel each family needs per tonne of product, MMBtu (1 MMBtu = 1.055 GJ). Screening figures of usual plants, shown as
+# "AI draft - unverified": without them a kiln, dryer or boiler would be drafted with no fuel cost at all.
+FAMILY_HEAT = {
+    "cement": (3.0, "Clinker kiln, about 3.4 GJ per t of clinker at 0.93 t clinker per t"),
+    "glass": (5.7, "Melting furnace and annealing, about 6 GJ/t"),
+    "ceramics": (4.7, "Spray drying and kiln firing, about 5 GJ/t"),
+    "metals": (1.1, "Reheating furnace, about 1.2 GJ/t; melting is electric"),
+    "lime_calcination": (4.0, "Kiln fuel, about 4.2 GJ/t"),
+    "pcc_marble": (5.9, "Calcination and drying"),
+    "food_processing": (2.0, "Steam for heat treatment and evaporation; spray-dried powders need several times more"),
+    "pharma_solid": (0.6, "Hot air for granule drying, about 0.15 t water per t"),
+    "sterile_liquids": (1.3, "Steam for water for injection and sterilisation, about 0.5 t steam per t"),
+    "fertilizer_granulation": (0.4, "Rotary dryer"),
+    "ammonium_sulphate": (1.0, "Steam for evaporation and product drying"),
+    "co2_recovery": (4.1, "Solvent reboiler, about 3.7 GJ per t CO₂ at 85 % boiler efficiency"),
+    "hydrogen_peroxide": (2.0, "Steam for concentrating the product"),
+    "textiles": (4.7, "Hot washing and stenter drying, about 5 GJ/t"),
+    "paper_packaging": (5.7, "Steam for drying the paper web, about 6 GJ/t"),
+    "fermentation": (6.0, "Steam for distillation and dehydration"),
+    "biodiesel": (1.5, "Steam for methanol recovery and drying"),
+    "refining_distillation": (2.0, "Charge heater and reboiler duty"),
+    "chlor_alkali": (2.0, "Caustic concentration"),
+    "urea": (3.0, "Process steam"),
+    "syngas_methanol": (30.0, "Feed and fuel of the reformer"),
+    "ammonia": (30.0, "Feed and fuel of the reformer"),
+}
+# products recognised in a family without heat demand, but that do need it
+PRODUCT_HEAT = {"gypsum board": (3.0, "Gypsum calcining and board drying"), "plasterboard": (3.0, "Gypsum calcining and board drying"),
+                "plaster": (1.0, "Gypsum calcining")}
+
+
+def heat_demand(family: str, product: str) -> tuple[float, str] | None:
+    """(MMBtu per t of product, note) for a product without a template, or None when no heat is known to be needed."""
+    low = (product or "").lower()
+    return next((v for k, v in PRODUCT_HEAT.items() if k in low), None) or FAMILY_HEAT.get(family)

@@ -326,15 +326,18 @@ elif s == "Review":
     st.caption("Secondary assumptions (maintenance %, insurance, overheads, depreciation, working "
                "capital) start from documented published values and are listed, with their basis, "
                "on the Project Overview page, where everything can be edited.")
+    p = project_from_answers(W)
+    if W.get("gas", 0) > 0:
+        burnt = W.get("fuel", "Natural gas")
+        own = (W.get("fuel_prices") or {}).get(burnt)
+        if own is not None:
+            p.user_values[lpg.FUEL_PRICES[burnt][0]] = own
+        if burnt == "LPG":
+            p = lpg.to_lpg(p, registry())[0]
+            better = lpg.gas_check(p, registry())
+            if better:
+                st.warning(better)
     if st.button("Create assessment and calculate", type="primary"):
-        p = project_from_answers(W)
-        if W.get("gas", 0) > 0:
-            burnt = W.get("fuel", "Natural gas")
-            own = (W.get("fuel_prices") or {}).get(burnt)
-            if own is not None:
-                p.user_values[lpg.FUEL_PRICES[burnt][0]] = own
-            if burnt == "LPG":
-                p = lpg.to_lpg(p, registry())[0]
         set_project(p)
         st.session_state["wiz_step"] = 0
         st.switch_page("pages/3_Results_Dashboard.py")

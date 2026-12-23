@@ -1,14 +1,17 @@
 """LPG (liquefied petroleum gas) as an alternative fuel to natural gas: prices, energy equivalence, storage.
 
-What is published and used here (retrieved 23 Dec 2026):
-* Saudi Aramco contract price (CP) for December 2026: propane 730 USD/t, butane 790 USD/t. The CP is the
-  reference price for LPG exported from the Gulf (f.o.b.).
+What was found (retrieved 23 Dec 2026):
+* 75 OMR/t: bulk LPG price to industry in Oman, stated by the chief executive of National Gas Company SAOG (the largest
+  bulk supplier) on its results call of 26 Aug 2026. The price is subsidised at source and negotiated, not a tariff. It is
+  read from a machine transcript, so it is used as an estimate to confirm. Cross-check: the regulated 1.9 OMR per 22 kg
+  cylinder (Oman Observer, 31 Aug 2026) is 86 OMR/t.
+* Saudi Aramco contract price (CP) for December 2026: propane 730 USD/t, butane 790 USD/t. It is the export value, shown
+  as the price to expect if the subsidy ended.
 * 61 OMR/t: price from the Omani production source to cylinder-filling companies from 1 May 2017 (Ministry of Oil
-  and Gas statement, Al Watan, 2 May 2017). It is dated and applied to filling companies, not to factories.
+  and Gas statement, Al Watan, 2 May 2017). Dated; kept in the database for reference.
 * IPCC 2006 defaults for LPG: 47.3 GJ/t net calorific value, 63.1 kg CO₂/GJ.
 
-What is NOT published: an LPG tariff for industrial users in Oman. The tool says so, starts from the CP (what the
-gas would cost on the export market) as a labelled estimate, and lets the user enter a supplier's price.
+No official LPG tariff for factories was found. The tool says so and lets the user enter a supplier's price.
 """
 from __future__ import annotations
 
@@ -29,6 +32,9 @@ MMBTU_PER_T = LPG_NCV_GJ_T / GJ_PER_MMBTU            # 44.83 MMBtu (net) per ton
 LPG_TCO2_PER_T = LPG_NCV_GJ_T * 63.1 / 1000          # 2.985 t CO₂ per tonne burnt
 PROPANE_SHARE = 0.5                                  # commercial propane-butane mix, screening assumption
 
+FEED_NOTE = ("In this process the fuel is also the raw material. LPG now supplies both, at equal energy. A plant fed with LPG "
+             "also needs a pre-reformer, which is not in the equipment cost: confirm the design and the LPG use with the "
+             "technology licensor.")
 STORAGE_DAYS = 7.0                                   # on-site storage added to the equipment when LPG is chosen
 FUEL_PRICES = {"Natural gas": ("natural_gas_industrial", "USD/MMBtu"), "LPG": ("lpg_industrial", "OMR/t")}
 STORAGE_NAME, VAPORISER_NAME = "LPG storage vessels", "LPG vaporiser"
@@ -41,16 +47,28 @@ def price(p: Project, reg) -> dict:
     if own is not None:
         return dict(value=float(own), tag="user_value:lpg_industrial", param=reg.get("lpg_industrial"),
                     note="Your LPG price, used as entered")
+    export = export_value(p, reg)
+    later = f" The export value is about {export:,.0f} OMR/t, which is the risk if the subsidy ends." if export else ""
+    bulk = reg.get("lpg_oman_bulk")
+    if bulk and bulk["value"] is not None:
+        return dict(value=float(bulk["value"]), tag="estimate:lpg_oman_bulk", param=bulk, note=(
+            f"Bulk LPG price to industry in Oman, {bulk['value']:g} OMR/t, stated by the chief executive of National Gas "
+            f"Company ({bulk['effective']}). It is subsidised and negotiated, not an official tariff: confirm it with your "
+            f"supplier.{later}"))
+    if export is None:
+        return dict(value=None, tag="unavailable", param=reg.get("lpg_industrial"), note="Enter a supplier's price")
+    return dict(value=export, tag="estimate:lpg_aramco_cp", param=reg.get("lpg_cp_propane"), note=(
+        f"Estimate from the Saudi Aramco contract price = {export:,.2f} OMR/t, before delivery. Replace it with your "
+        "supplier's price."))
+
+
+def export_value(p: Project, reg) -> float | None:
+    """Gulf export value of a 50/50 propane-butane mix (Aramco contract price), OMR/t."""
     c3, c4 = reg.get("lpg_cp_propane"), reg.get("lpg_cp_butane")
     fx = p.fx_rates.get("USD") or (reg.get("fx_usd_omr") or {}).get("value")
     if not (c3 and c4 and fx) or c3["value"] is None or c4["value"] is None:
-        return dict(value=None, tag="unavailable", param=reg.get("lpg_industrial"), note="Enter a supplier's price")
-    usd = PROPANE_SHARE * c3["value"] + (1 - PROPANE_SHARE) * c4["value"]
-    value = round(usd * fx, 2)
-    return dict(value=value, tag="estimate:lpg_aramco_cp", param=c3, note=(
-        f"Estimate from the Saudi Aramco contract price, {c3['effective']}: mean of propane {c3['value']:g} and butane "
-        f"{c4['value']:g} USD/t = {usd:g} USD/t × {fx:g} OMR/USD = {value:,.2f} OMR/t, before delivery to your site. Oman "
-        "publishes no LPG tariff for factories: replace it with your supplier's price."))
+        return None
+    return round((PROPANE_SHARE * c3["value"] + (1 - PROPANE_SHARE) * c4["value"]) * fx, 2)
 
 
 def tariff(fuel: str, reg, p: Project | None = None) -> dict:
@@ -73,7 +91,7 @@ def tariff(fuel: str, reg, p: Project | None = None) -> dict:
 
 # --------------------------------------------------------------------------------------- fuel switching
 def is_feedstock(m: MaterialLine) -> bool:
-    """Gas that is (partly) a chemical raw material cannot be swapped for LPG on energy content alone."""
+    """Gas or LPG that is (partly) a chemical raw material of the process, not only a fuel."""
     return "feed" in m.name.lower()
 
 
@@ -97,10 +115,8 @@ def switch_fuel(project: Project, to: str) -> tuple[Project, list[str]]:
     for i, m in enumerate(p.opex.materials):
         if m.category != frm:
             continue
-        if to == "LPG" and is_feedstock(m):
-            notes.append(f"'{m.name}' was kept: part of this gas is a raw material of the process, so LPG cannot "
-                         "replace it without a different process design.")
-            continue
+        if to == "LPG" and is_feedstock(m) and FEED_NOTE not in notes:
+            notes.append(FEED_NOTE)
         f = unit_factor(frm, m.unit)
         if not f:
             notes.append(f"'{m.name}' was kept: its unit '{m.unit}' cannot be converted to energy.")
@@ -121,12 +137,52 @@ def switch_fuel(project: Project, to: str) -> tuple[Project, list[str]]:
             if fd.get("name") == old:
                 fd["name"] = m.name
         changed += 1
+    if changed:
+        _set_route(p, to)
     if to == "Natural gas" and changed:
         remove_storage(p)
     p.fuel = dict(p.fuel or {}, choice=to if changed else (p.fuel or {}).get("choice"), typed_prices=saved)
     if not changed and not notes:
         notes.append(f"The project has no {frm} line to change.")
     return p, notes
+
+
+def _set_route(p: Project, to: str) -> None:
+    """Process texts (technology, reaction, steps) that name the raw material follow it, unless the user changed them."""
+    from ..knowledge.processes import LPG_ROUTES, TEMPLATES
+    tid = (p.process or {}).get("template")
+    if tid not in LPG_ROUTES:
+        return
+    new, old = (LPG_ROUTES[tid], TEMPLATES[tid]) if to == "LPG" else (TEMPLATES[tid], LPG_ROUTES[tid])
+    if p.meta.technology == old["technology"]:
+        p.meta.technology = new["technology"]
+    for k in ("product", "reaction", "steps"):
+        if p.process.get(k) == old[k]:
+            p.process[k] = new[k]
+
+
+def gas_check(p: Project, reg) -> str | None:
+    """A warning when the same plant would be more feasible on natural gas than on LPG, otherwise None."""
+    from ..engine import evaluate
+    from ..models import InputError
+    if not uses(p, "LPG"):
+        return None
+    try:
+        g = to_gas(p, reg)[0]
+        a, b = evaluate(p), evaluate(g)
+    except InputError:
+        return None
+    msp, msp_gas = a.value("msp"), b.value("msp")
+    if msp is None or msp_gas is None or msp - msp_gas <= 0.001 * abs(msp):
+        return None
+    text = (f"**Natural gas would be more feasible than LPG for this plant.** The minimum selling price would be about "
+            f"{msp_gas:,.2f} instead of {msp:,.2f} OMR/{a.base_unit} ({1 - msp_gas / msp:.1%} lower)")
+    if a.value("npv") is not None and b.value("npv") is not None:
+        text += f", and the NPV {(b.value('npv') - a.value('npv')) / 1e6:,.2f} million OMR higher"
+    own = p.user_values.get("natural_gas_industrial")
+    gas = own if own is not None else tariff("Natural gas", reg)["value"]
+    return (text + f". This assumes gas at {gas:g} USD/MMBtu{'' if own is not None else ' (estimate)'} and a gas allocation "
+            "for your site. You can still continue with LPG.")
 
 
 def annual_lpg_t(p: Project, utilization: float | None = None) -> float:
@@ -148,7 +204,7 @@ def storage_design(p: Project, days: float = STORAGE_DAYS) -> dict | None:
     if t_day <= 0:
         return None
     vol = t_day * days / 0.51 / 0.85                 # 0.51 t/m³ liquid, vessels filled to 85 %
-    D, L_max = 3.0, 14.0
+    D, L_max = (3.0, 14.0) if vol <= 1000 else (5.0, 40.0)      # road-delivered vessels, or large ones built on site
     one = math.pi / 4 * D ** 2 * L_max
     n = max(1, math.ceil(vol / one))
     L = max(vol / n / (math.pi / 4 * D ** 2), 3.0)

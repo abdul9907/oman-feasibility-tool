@@ -159,14 +159,26 @@ converted leaves the price empty and the location report says so, instead of mis
 
 ### 4a-bis. LPG instead of natural gas (fuel question)
 * Equal heat: 1 t LPG = 47.3 GJ = 44.8 MMBtu (IPCC 2006 net calorific value); CO₂ 63.1 against 56.1 kg/GJ for gas. Gas used
-  as a feedstock (methanol, ammonia, hydrogen) is not replaced.
+  as a feedstock (methanol, ammonia) is replaced at equal energy too, with a warning: LPG is an established reformer feed but
+  needs a pre-reformer (Johnson Matthey, *Principles of pre-reforming technology*, 2024), which is not in the equipment cost.
 * Only the chosen fuel is priced. The price field next to the fuel question (Quick Start, Setup Wizard, Project Inputs >
   OPEX) starts at the calculated value and can be typed over.
-* Price: your own price if entered. Otherwise the Saudi Aramco contract price (December 2026: propane 730, butane
-  790 USD/t, 50/50 mix), an export reference. **Oman publishes no LPG tariff for factories**; the database says so. The 2017 price of
-  61 OMR/t to cylinder-filling companies is listed in the database for reference and is not used.
+* Price: your own price if entered. Otherwise **75 OMR/t**, the bulk price to industry in Oman stated by the chief executive of
+  National Gas Company on the [results call of 26 August 2026](https://allmind.ai/earnings/event/2957422). It comes from a
+  machine transcript and the price is subsidised and negotiated, so it is an estimate to confirm, **not an official tariff**
+  (none was found for factories). Cross-check: the regulated 1.9 OMR per 22 kg cylinder
+  ([Oman Observer](https://www.omanobserver.om/article/1195388/business/energy/ngc-calls-for-lpg-price-review-amid-rising-costs))
+  is 86 OMR/t. The export value (Saudi Aramco contract price, December 2026: propane 730, butane 790 USD/t, 50/50 mix = 292 OMR/t)
+  is shown as the risk if the subsidy ends.
 * Storage: vessels for 7 days of use plus a vaporiser allowance are added to the equipment cost and removed again
   when the plant returns to gas.
+
+* Warning: with LPG the tool also runs the same plant on natural gas (own gas price, or the estimate) and warns when the
+  minimum selling price would be lower with gas. The choice stays with the user.
+
+### 4a-ter. Fuel use of products without a template
+Families with a kiln, furnace, dryer or boiler are drafted with a screening fuel use per tonne (`FAMILY_HEAT` in
+`ofa/knowledge/equipment.py`), labelled as an unverified AI draft. A project without fuel can get one on Project Inputs > OPEX.
 
 ### 4b. Products without a built-in template
 The process family is recognised from the product name (word match, product > technology > industry). Its six

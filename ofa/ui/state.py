@@ -9,7 +9,7 @@ import streamlit as st
 
 from .. import APP_NAME
 from ..data.apply import apply_location
-from ..data.registry import Registry
+from ..data.registry import SEED, Registry
 from ..engine import evaluate
 from ..models import InputError, Project
 
@@ -27,9 +27,14 @@ def page(title: str, subtitle: str = "", icon: str = "🏭") -> None:
     sidebar_summary()
 
 
-@st.cache_resource
-def registry() -> Registry:
+@st.cache_resource(max_entries=1)
+def _registry(seed_stamp: int) -> Registry:
     return Registry()
+
+
+def registry() -> Registry:
+    """The Oman database, shared by all sessions; opened again when an app update ships a new seed file."""
+    return _registry(SEED.stat().st_mtime_ns)
 
 
 def get_project() -> Optional[Project]:

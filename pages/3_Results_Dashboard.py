@@ -8,6 +8,7 @@ freshness.refresh_if_changed()   # never run a new page with modules from before
 
 from ofa.ai.drafter import process_for
 from ofa.analysis.evidence import assess
+from ofa.data import lpg
 from ofa.reporting import bfd
 from ofa.reporting.assumptions import register, unverified_count
 from ofa.reporting.cashflow_statement import long_table, statement
@@ -23,6 +24,10 @@ p = st.session_state["project"]
 
 for w in r.warnings:
     st.warning(w)
+
+better = lpg.gas_check(p, registry())
+if better:
+    st.warning(better + " To change the fuel, open *Review and edit inputs*, OPEX tab.")
 
 def yrs(x):
     return "Not within lifetime" if x is None else f"{x:.1f} years"

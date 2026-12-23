@@ -214,21 +214,22 @@ with tabs[2]:
     burnt = [m for m in p.opex.materials if m.category in lpg.FUEL_PRICES]
     if burnt:
         now = "LPG" if lpg.uses(p, "LPG") else "Natural gas"
-        can = now == "LPG" or any(not lpg.is_feedstock(m) for m in burnt)
         f1, f2 = st.columns([1, 1.4])
-        pick = f1.radio("**Fuel for heat**", ["Natural gas", "LPG"], index=["Natural gas", "LPG"].index(now), horizontal=True,
-                        key=f"in_fuel_{now}", disabled=not can,
-                        help="LPG supplies the same heat; its storage tanks are added to the equipment.")
-        if not can:
-            f1.caption("Natural gas is a raw material in this process, so LPG cannot replace it.")
+        f1.markdown(f"**Fuel: {now}**")
+        with f1.expander("Change the fuel"):
+            pick = st.radio("Fuel", ["Natural gas", "LPG"], index=["Natural gas", "LPG"].index(now), horizontal=True,
+                            key=f"in_fuel_{now}", label_visibility="collapsed")
+            st.caption("The other fuel supplies the same energy. LPG adds storage tanks to the equipment.")
         if pick != now:
             q, msgs = lpg.to_lpg(p, registry())[:2] if pick == "LPG" else lpg.to_gas(p, registry())
             st.session_state["fuel_notes"] = msgs
             set_project(q)
             st.rerun()
         for msg in st.session_state.pop("fuel_notes", []):
-            f1.warning(msg)
-        # one price field per fuel that is really used: LPG only, unless part of the gas is a raw material
+            st.warning(msg)
+        better = lpg.gas_check(p, registry())
+        if better:
+            st.warning(better)
         for fu in [x for x in ("LPG", "Natural gas") if lpg.uses(p, x)]:
             pid0 = lpg.FUEL_PRICES[fu][0]
             idx = [i for i, m in enumerate(p.opex.materials) if m.category == fu]
@@ -244,11 +245,25 @@ with tabs[2]:
                 else:
                     p.user_values[pid0] = own
                 changed.add("user_values")
+    else:
+        with st.expander("This project uses no fuel. Add fuel for heat"):
+            c1, c2, c3 = st.columns([1.2, 1.2, 1], vertical_alignment="bottom")
+            q = c1.number_input("Heat needed per unit of product (MMBtu)", min_value=0.0, value=0.0, step=0.1, key="in_heat")
+            chosen = c2.radio("Fuel", ["Natural gas", "LPG"], index=int((p.fuel or {}).get("choice") == "LPG"), horizontal=True,
+                              key="in_heat_fuel")
+            if c3.button("Add fuel", disabled=q <= 0):
+                p.opex.materials.append(MaterialLine("Natural gas (process heat)", q, "MMBtu", 0.0, category="Natural gas"))
+                p.provenance[f"opex.materials[{len(p.opex.materials) - 1}].specific_consumption"] = "user_supplied"
+                p.fuel = dict(p.fuel or {}, choice=chosen)
+                set_project(lpg.to_lpg(p, registry())[0] if chosen == "LPG" else p)
+                st.rerun()
     st.markdown("**Variable inputs: materials and utilities** (consumption per unit of product × "
                 "price). Electricity and water prices come from the location data and the "
                 "fuel price from the field above, unless you edit them here.")
     cats = ["Raw materials", "Electricity", "Water", "Natural gas", "LPG", "Other utilities", "Packaging",
             "Other variable"]
+    if lpg.uses(p, "LPG") and not lpg.uses(p, "Natural gas"):
+        cats.remove("Natural gas")
     mt = pd.DataFrame([vars(m) for m in p.opex.materials] or [vars(MaterialLine("", 0, "t", 0))])
     mt = st.data_editor(mt, num_rows="dynamic", use_container_width=True, key="mt", column_config={
         "category": st.column_config.SelectboxColumn(options=cats),

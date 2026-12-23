@@ -40,6 +40,11 @@ def _basis(tag: str | None, reg: Registry) -> tuple[str, str, str, str]:
         from ofa.data.estimates import gas_estimate
         g = gas_estimate()
         return (g["basis"], "Gulf News / Reuters (2012, 2014)", "2026-12-13", g["url"])
+    if tag == "estimate:lpg_oman_bulk":
+        return ("Estimate: bulk LPG price to industry in Oman stated by the chief executive of National Gas Company; "
+                "subsidised and negotiated, not an official tariff. Confirm with your supplier",
+                "National Gas Company SAOG results call, 26 August 2026 (transcript)", "2026-12-23",
+                "https://allmind.ai/earnings/event/2957422")
     if tag == "estimate:lpg_aramco_cp":
         from ofa.data.lpg import CP_URL
         return ("Estimate: Gulf export reference price (50/50 propane and butane). Oman publishes no industrial LPG "

@@ -9,6 +9,7 @@ freshness.refresh_if_changed()   # never run a new page with modules from before
 from ofa.ai.assistant import configured_key
 from ofa.ai.drafter import CLAUDE_DRAFT, WEB_DRAFT, apply_review, draft_project
 from ofa.data import lpg
+from ofa.data.apply import apply_location
 from ofa.data.guidance import how_to_obtain
 from ofa.defaults import INDUSTRIES
 from ofa.knowledge.processes import PLACEHOLDER, find_template
@@ -49,8 +50,8 @@ unit = c4.selectbox("Unit", CAPACITY_UNITS, index=CAPACITY_UNITS.index("t/day"),
 locs = {l["id"]: l["name"] for l in reg.locations()}
 loc = c5.selectbox("4 ● Location in Oman", list(locs), format_func=locs.get, key="qs_loc")
 f1, f2 = st.columns([1, 1.4])
-fuel = f1.radio("5 ● Fuel for heat, if the process needs any", ["Natural gas", "LPG"], horizontal=True, key="qs_fuel",
-                help="LPG supplies the same heat as natural gas. Its storage tanks are added to the equipment.")
+fuel = f1.radio("5 ● Fuel, if the process needs any", ["Natural gas", "LPG"], horizontal=True, key="qs_fuel",
+                help="LPG supplies the same energy as natural gas. Its storage tanks are added to the equipment.")
 fuel_pid, fuel_price = price_field(f2, fuel, reg, key="qs_uv_" + ("lpg_industrial" if fuel == "LPG" else "natural_gas_industrial"))
 fam_choice = None
 if product and tid == "generic":
@@ -164,7 +165,8 @@ needed = {m["id"] for m in d.missing}
 uv = {fuel_pid: fuel_price if fuel_price is not None else lpg.tariff(fuel, reg)["value"]} if fuel_pid in needed else {}
 others = [m for m in d.missing if m["id"] != fuel_pid]        # the fuel price is already asked in question 5
 if not any(m.category == fuel for m in d.project.opex.materials):
-    st.info(f"This draft burns no {fuel if fuel == 'LPG' else 'natural gas'} for heat, so the price in question 5 is not used.")
+    st.info("The tool drafted no fuel for this process, so the price in question 5 is not used. If your plant has a boiler, "
+            "dryer or furnace, approve the draft and add the fuel under *Review and edit inputs*, OPEX tab.")
 if others:
     st.markdown("**Oman values not published as an official figure.** Where the tool can build an initial "
                 "estimate from published figures it is filled in and labelled; change it to your own value "
@@ -182,26 +184,41 @@ if others:
         if m["url"]:
             c.caption(f"[Source to check]({m['url']}) · {m['org']}")
 
-if st.button("Approve draft and calculate", type="primary"):
-    gaps = [m["name"] for m in d.missing if uv.get(m["id"]) is None]
-    if gaps:
-        st.error("Enter these values first (or obtain a quote): " + "; ".join(gaps))
-        st.stop()
+
+
+def reviewed():
+    """The project with the table edits and Oman values as they stand now."""
     recs = [dict(r) for r in d.proposals]
     for r, (_, e) in zip(recs, edited.iterrows()):
         r["value"] = None if pd.isna(e["value"]) else float(e["value"]) if r["path"] else None
         r["include"] = bool(e["include"])
     # an untouched estimate stays tagged as an estimate (applied by the location step), not as the user's value
-    uv = {k: v for k, v in uv.items()
-          if not any(m["id"] == k and m.get("estimate") is not None and v == m["estimate"] for m in d.missing)}
+    q = apply_review(d, recs, {k: v for k, v in uv.items() if not any(
+        m["id"] == k and m.get("estimate") is not None and v == m["estimate"] for m in d.missing)})
+    if price:
+        q.revenue.price = float(price)
+        q.provenance["revenue.price"] = "user_supplied"
+    return q
+
+
+if fuel == "LPG":
     try:
-        p = apply_review(d, recs, uv)
+        better = lpg.gas_check(apply_location(reviewed(), reg, loc)[0], reg)
+    except ValueError:
+        better = None                  # an emptied table cell: reported when the draft is approved
+    if better:
+        st.warning(better + " Approve the draft to go on with LPG, or change question 5.")
+
+if st.button("Approve draft and calculate", type="primary"):
+    gaps = [m["name"] for m in d.missing if uv.get(m["id"]) is None]
+    if gaps:
+        st.error("Enter these values first (or obtain a quote): " + "; ".join(gaps))
+        st.stop()
+    try:
+        p = reviewed()
     except ValueError as e:
         st.error(str(e))
         st.stop()
-    if price:
-        p.revenue.price = float(price)
-        p.provenance["revenue.price"] = "user_supplied"
     if (st.session_state.get("qs_found") or [None])[0] == p.meta.product and st.session_state["qs_found"][1]:
         p.research = dict(p.research or {}, product=p.meta.product, reading=st.session_state["qs_found"][1],
                           retrieved=pd.Timestamp.today().date().isoformat())

@@ -68,7 +68,7 @@ FAMILY_ROWS = {"lime_hydration": {"dust_slaking", "dust_ancillary"},
                "urea": {"nh3", "dust_urea"}, "fertilizer_granulation": {"nh3", "dust_urea"},
                "ammonium_sulphate": {"nh3", "dust_urea"}, "green_ammonia": {"nh3"},
                "ammonia": {"nh3", "no2", "co2", "hc"}}
-CO2_NOTE = ("Printed as 5 g/m³ in the translation. Any natural-gas flue gas (about 8-10 % CO₂) is far above it, "
+CO2_NOTE = ("Printed as 5 g/m³ in the translation. Any flue gas (about 8-10 % CO₂) is far above it, "
             "so this looks like a unit or translation issue: confirm the CO₂ condition with the Environment Authority.")
 SOLID_FAMILIES = {"glass", "ceramics", "metals", "pharma_solid", "polymer_processing", "minerals", "concrete",
                   "fertilizer_granulation", "paper_packaging", "food_processing"}
@@ -104,6 +104,13 @@ def _template(p):
     return TEMPLATES.get(tid) if tid in TEMPLATES and tid != "generic" else None
 
 
+def _fuel_label(p, label: str) -> str:
+    """MD 118/2004 names natural gas; an LPG plant is checked against the same rows, so name its own fuel."""
+    if any(m.category == "LPG" for m in p.opex.materials):
+        return label.replace("natural gas", "LPG (limits of gas firing)" if label.startswith("Firing") else "LPG-fired")
+    return label
+
+
 def _annual_use(p, category: str) -> float:
     """Annual use of a utility at steady output, in its tariff unit (kWh, MMBtu, t of LPG, m³)."""
     out, _ = actual_output(p)
@@ -130,9 +137,13 @@ def fuel_co2(p) -> list[dict]:
                          basis="IPCC 2006 default factor", note=note, fuel="Natural gas", mmbtu=gas))
     lpg = _annual_use(p, "LPG")
     if lpg > 0:
-        rows.append(dict(item="CO₂ from LPG", kind="ghg", amount=lpg * LPG_TCO2_PER_T, unit="t/yr", scope=1,
+        co2, bound = lpg * LPG_TCO2_PER_T, ""
+        if T and T.get("carbon_in_product") and gas <= 0:
+            co2 -= T["carbon_in_product"] * out
+            bound = f"; minus {T['carbon_in_product']} t CO₂-equivalent carbon bound in each t of product"
+        rows.append(dict(item="CO₂ from LPG", kind="ghg", amount=max(co2, 0.0), unit="t/yr", scope=1,
                          basis="IPCC 2006 default factor", fuel="LPG", mmbtu=lpg * MMBTU_PER_T,
-                         note=f"{lpg:,.0f} t LPG/yr × 47.3 GJ/t × 63.1 kg CO₂/GJ"))
+                         note=f"{lpg:,.0f} t LPG/yr × 47.3 GJ/t × 63.1 kg CO₂/GJ" + bound))
     return rows
 
 
@@ -141,7 +152,6 @@ def inventory(p, settings: Optional[dict] = None) -> list[dict]:
     st = settings if settings is not None else (getattr(p, "environment", None) or {})
     out_qty, base = actual_output(p)
     rows = fuel_co2(p)
-    gas_mmbtu = sum(r["mmbtu"] for r in rows if r["fuel"] == "Natural gas")
     burnt = sum(r["mmbtu"] for r in rows)
     T = _template(p)
     kwh = annual_kwh(p)
@@ -157,8 +167,8 @@ def inventory(p, settings: Optional[dict] = None) -> list[dict]:
         for e in T.get("emissions", []):
             name, val, unit, basis = e[0], e[1], e[2], (e[3] if len(e) > 3 else DRAFT)
             low = name.lower()
-            if "co₂" in low and (("flue" in low and burnt > 0) or (gas_fed and gas_mmbtu > 0)):
-                continue        # already counted in the natural-gas CO₂ above
+            if "co₂" in low and (("flue" in low and burnt > 0) or (gas_fed and burnt > 0)):
+                continue        # already counted in the fuel and feed CO₂ above
             per = unit.split("/")[0]
             kind = "ghg" if "co₂" in low else ("water" if any(w in low for w in ("water", "brine", "purge"))
                                                 else "air")
@@ -210,7 +220,7 @@ def air_check(p, design: Optional[dict] = None) -> list[dict]:
             after = val * (1 - typical) if (val is not None and status == "Exceeds limit") else None
             rows.append(dict(value_after=after, after_status="" if after is None else
                              ("Within limit" if after <= limit else "Still above: second stage needed"),
-                             typical_removal=typical, key=k, category=AIR_LIMITS[cat]["label"], pollutant=label, limit_mg_m3=limit,
+                             typical_removal=typical, key=k, category=_fuel_label(p, AIR_LIMITS[cat]["label"]), pollutant=label, limit_mg_m3=limit,
                              value_mg_m3=val, basis=basis, status=status, removal_needed=need,
                              measure=meas if status != "Within limit" else "", note=note,
                              source="MD 118/2004 Annex"))
@@ -225,6 +235,7 @@ def stack_check(p, settings: Optional[dict] = None) -> Optional[dict]:
         kind = ("cement_kiln" if fam == "cement" else "ceramic_kiln" if fam == "ceramics" else
                 "boiler_gas" if any(m.category in ("Natural gas", "LPG") for m in p.opex.materials) else "other")
     label, minimum = STACK_MIN_M[kind]
+    label = _fuel_label(p, label)
     if minimum is None:
         minimum = 2.5 * float(st.get("building_height_m") or 10.0)
         label += f" ({st.get('building_height_m') or 10.0:g} m building)"
@@ -398,7 +409,6 @@ def impact_register(p, summ: Optional[dict] = None) -> list[dict]:
 
 def reduction_options(p, solar_share: float = 0.3, fuel_saving: float = 0.1, summ: Optional[dict] = None) -> list[dict]:
     """Arithmetic effect of simple CO₂ options on this plant's own fuel and power use."""
-    from ..data.lpg import LPG_TCO2_PER_T, MMBTU_PER_T
     s = summ or summary(p)
     fuel = sum(r["amount"] for r in fuel_co2(p))
     rows = []
@@ -408,11 +418,6 @@ def reduction_options(p, solar_share: float = 0.3, fuel_saving: float = 0.1, sum
     if fuel > 0:
         rows.append(dict(option=f"{fuel_saving:.0%} less fuel (heat recovery, insulation, burner tuning)",
                          saving=-fuel_saving * fuel, note="Applied to the fuel burnt"))
-    k_lpg = LPG_TCO2_PER_T / MMBTU_PER_T
-    lp = _annual_use(p, "LPG") * MMBTU_PER_T
-    if lp > 0:
-        rows.append(dict(option="Natural gas instead of LPG", saving=-lp * (k_lpg - NG_TCO2_PER_MMBTU),
-                         note="Needs a gas connection and an allocation"))
     for r in rows:
         r["share"] = r["saving"] / s["co2_t_yr"] if s["co2_t_yr"] else None
     return rows

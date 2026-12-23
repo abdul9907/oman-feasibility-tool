@@ -25,8 +25,8 @@ DEFAULT_VARIATIONS = {
                           "revision (APSR resets the Cost Reflective Tariff annually)."),
     "gas_price": (0.0, +0.20, "Price assumed not to fall; +20 % illustrates a renegotiated gas "
                   "allocation price."),
-    "lpg_price": (-0.12, +0.20, "Only used if the plant burns LPG. −12 % is the average of the 2026 monthly "
-                  "Aramco contract prices against December 2026; +20 % is illustrative."),
+    "lpg_price": (0.0, +0.20, "Only used if the plant burns LPG. Subsidised price assumed not to fall; +20 % illustrates "
+                  "a price revision. Without the subsidy the price would be several times higher."),
     "utilization": (+0.05, -0.10, "Illustrative: steady-state utilization 5 % higher / 10 % "
                     "lower (relative)."),
     "interest_rate": (-0.10, +0.15, "Illustrative change in borrowing cost (relative)."),
