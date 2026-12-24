@@ -21,8 +21,8 @@ Detailed feature list, AI settings, data gaps and code layout of the Oman Indust
 6. **Report**: download the PDF report, the Excel workbook (with charts and an NPV check formula) and an editable
    PowerPoint deck. Choosing LPG or natural gas (Quick Start, Setup Wizard or Project Inputs > OPEX) shows one calculated, editable price for that fuel. **Evidence & price search** (Step 2)
    shows what supports the result and looks up prices in trade statistics.
-7. **Projects**: save, reopen, download or upload assessments; open the four sample projects (A quicklime,
-   B bottled water, C integrated hydrated lime: initially infeasible with five alternatives, D hydrated lime
+7. **Projects**: save, reopen, download or upload assessments; open the three sample projects (A quicklime,
+   C integrated hydrated lime: initially infeasible with five alternatives, D hydrated lime
    from purchased quicklime: feasible, built from the wizard answers in `samples/wizard_answers.py`).
 8. **Data Sources**: browse and update the Oman database (edits are checked and logged); the tab
    *How to obtain a value* says whom to ask for each tariff, tax or rent.
@@ -108,7 +108,7 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 | `ofa/costing/` | Equipment cost equations (`correlations.py`), machine types (`equipment_types.py`), capital factors and CEPCI |
 | `ofa/ui/` | Theme, 3D plant (`machines.py` shapes, `plant3d.py` layout, `plant_image.py` picture for the reports) |
 | `ofa/reporting/` | PDF report, Excel workbook, PowerPoint deck, block flow diagrams |
-| `samples/` | Cases A–D (`build_samples.py` regenerates them; `wizard_answers.py` holds Case D's wizard answers) |
+| `samples/` | Cases A, C and D (`build_samples.py` regenerates them; `wizard_answers.py` holds Case D's wizard answers) |
 | `ofa/documents/` | PDF text/OCR reading and candidate extraction with page numbers; vendor quotation reader (`quotation.py`) |
 | `tests/` | automated tests (see docs/VALIDATION.md) |
 | `validation/` | Independent recalculation and validation-report generator |

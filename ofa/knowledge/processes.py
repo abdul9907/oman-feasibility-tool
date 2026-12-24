@@ -94,7 +94,8 @@ TEMPLATES: dict[str, dict] = {
             mat("Electricity", "Electricity", "kWh", 0.04, DRAFT, "RO pumps, blower, compressors", step=1),
         ],
         emissions=[("RO reject brine", 0.002, "m³/unit", DRAFT)],
-        byproducts=[dict(name="PET scrap", yield_per_unit=0.0002, unit="t", price=120, basis=PLACEHOLDER)],
+        # 1 % of the 25 g preforms is rejected (saleable yield 99 %)
+        byproducts=[dict(name="PET scrap", yield_per_unit=0.00025, unit="kg", price=0.12, basis=PLACEHOLDER)],
         ref_capacity=36_000_000,
         equipment=[("RO + ozonation water treatment", 450_000), ("Blow-fill-cap line", 1_200_000),
                    ("Labelling, packing, palletising", 350_000)],

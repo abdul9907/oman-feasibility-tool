@@ -1,4 +1,4 @@
-"""Build the two validation case studies as project files.
+"""Build the validation case studies as project files.
 
 DATA CLASSIFICATION (shown in the app and the report):
 * Material balances marked STOICHIOMETRIC are derived from chemical equations (traceable).
@@ -16,7 +16,7 @@ from pathlib import Path
 from ofa.data.apply import apply_location
 from ofa.data.registry import Registry
 from ofa.defaults import new_project
-from ofa.models import ByProduct, EquipmentItem, MaterialLine, Project, StaffLine
+from ofa.models import EquipmentItem, MaterialLine, Project, StaffLine
 from ofa.ai.drafter import process_from_template
 from ofa.knowledge.processes import TEMPLATES
 from ofa.storage.projects import save
@@ -84,61 +84,6 @@ def case_a_quicklime(reg: Registry):
     p.spec.location_id = "sezad_duqm"
     p.process = process_from_template(TEMPLATES["quicklime"], "quicklime")
     p, _ = apply_location(p, reg, "sezad_duqm")
-    return p
-
-
-def case_b_bottled_water(reg: Registry):
-    p = new_project("Case B: Bottled drinking water plant (Muscat)")
-    p.meta.industry = "Food and beverage"
-    p.meta.product = "Bottled drinking water, 1.5 L PET"
-    p.meta.technology = "Reverse osmosis + ozonation, blow-fill-cap line"
-    p.meta.description = ("Validation case B (different industry and a count-based unit). All "
-                          "costs and prices are illustrative assumptions, not real plant data.")
-    s = p.spec
-    s.capacity_value, s.capacity_unit = 120_000, "units/day"
-    s.hours_per_day, s.days_per_year = 16, 300
-    s.utilization, s.ramp_up = 0.75, [0.5]
-    s.lifetime_years, s.construction_years = 15, 1
-    s.saleable_yield = 0.99
-    s.compare_locations = ["sohar_ic", "raysut_ic"]
-    p.capex.factor_preset = "fluid"
-    p.capex.equipment = [
-        EquipmentItem("RO + ozonation water treatment", 450_000, "USD", imported=True),
-        EquipmentItem("Blow-fill-cap line", 1_200_000, "USD", imported=True),
-        EquipmentItem("Labelling, packing, palletising", 350_000, "USD", imported=True),
-    ]
-    p.opex.materials = [
-        MaterialLine("PET preform 25 g", 1.0, "unit", 0.012, imported=True),
-        MaterialLine("Cap", 1.0, "unit", 0.002, imported=True),
-        MaterialLine("Label", 1.0, "unit", 0.001),
-        MaterialLine("Shrink film & carton (per bottle)", 1.0, "unit", 0.003),
-        MaterialLine("Water (incl. RO reject)", 0.0025, "m3", 0.0, category="Water"),
-        MaterialLine("Electricity", 0.04, "kWh", 0.0, category="Electricity"),
-    ]
-    p.opex.staff = [StaffLine("Manager & QA", 3, 1500, on_cost_pct=0.145),
-                    StaffLine("Operators", 18, 450, on_cost_pct=0.145),
-                    StaffLine("Drivers & sales", 10, 450, on_cost_pct=0.145)]
-    p.opex.land_area_m2 = 8_000
-    p.opex.logistics_per_unit = 0.010
-    p.opex.variable_pct_revenue = 0.03
-    p.revenue.price = 0.075
-    p.revenue.byproducts = [ByProduct("PET scrap", 0.0002, "t", 120)]
-    p.financing.discount_rate = 0.12
-    p.financing.debt_share = 0.5
-    p.financing.interest_rate = 0.07
-    p.financing.tenor_years = 7
-    p.financing.grace_years = 1
-    p.financing.cost_of_equity = 0.15
-    p.user_values = {"elec_cost_reflective": 0.030}
-    p.incentives_claimed = {"rusayl_ic": ["customs"], "sohar_ic": ["customs"], "raysut_ic": ["customs"]}
-    for i in range(4):
-        p.provenance[f"opex.materials[{i}].price"] = "user_supplied"
-    p.notes = {"illustrative": "All equipment costs, material prices, bottle price (75 baisa), "
-                               "consumptions, staffing and CRT electricity (0.030 OMR/kWh) are "
-                               "illustrative assumptions."}
-    p.spec.location_id = "rusayl_ic"
-    p.process = process_from_template(TEMPLATES["bottled_water"], "bottled_water")
-    p, _ = apply_location(p, reg, "rusayl_ic")
     return p
 
 
@@ -306,7 +251,7 @@ def case_d_hydration_plant(reg: Registry):
 
 def main():
     reg = Registry(":memory:")
-    for builder in (case_a_quicklime, case_b_bottled_water, case_c_integrated_hydrated_lime,
+    for builder in (case_a_quicklime, case_c_integrated_hydrated_lime,
                     case_d_hydration_plant):
         path = save(builder(reg), HERE)
         print("wrote", path)

@@ -21,7 +21,7 @@ comparison, **P6** AI assistant, **P7** PDF and Excel reports, **P8** case studi
 | ID | Requirement (guideline wording, condensed) | Feature in the tool | Module | Part | Verification |
 |---|---|---|---|---|---|
 | G1.1 | Interactive, user-friendly tool for investors to rapidly evaluate preliminary viability of a manufacturing facility in Oman | Guided setup wizard, then results dashboard | `ui/wizard.py`, `ui/dashboard.py` | P4 | Live demo walkthrough |
-| G1.2 | Adaptable to different industries | Industry-agnostic engine; inputs are generic cost lines, not product-specific formulas; two case studies from different industries | `engine/*`, `samples/` | P2, P8 | Case studies A and B |
+| G1.2 | Adaptable to different industries | Industry-agnostic engine; inputs are generic cost lines, not product-specific formulas; 909 library processes in 15 industries | `engine/*`, `ofa/knowledge/` | P2, P8 | `tests/test_catalogue.py`, `tests/test_product_sweep.py` |
 | G1.3 | Adaptable to different capacities and investment scales | Capacity options + custom entry, unit conversion, optional capacity-scaling (six-tenths rule) for CAPEX | `units.py`, `engine/capex.py` | P2, P4 | Unit tests |
 | G1.4 | Adaptable to locations: Sohar, Duqm, Salalah, Muscat, other estates, economic and free zones | Location profiles in the Oman database, selectable in wizard, multi-select for comparison | `data/registry.py` | P3 | Location comparison test |
 | G1.5 | Integrate engineering economics, AI and Oman-specific conditions | Three separate layers: deterministic engine, AI assistant, referenced Oman database | whole architecture | P1 | Architecture doc |
@@ -164,7 +164,7 @@ architecture and assigned to parts P2-P7.
 | Guideline item | Delivered in |
 |---|---|
 | G4.1–G4.6 functional tool, database, indicators, locations, reports | `Home.py`, `pages/`, `ofa/` |
-| G4.7 two case studies + independent verification | `samples/`, `validation/independent_check.py`, `docs/VALIDATION.md` (generated from a test run) |
+| G4.7 two case studies + independent verification | quicklime (`samples/`) and metal food cans (process library, project report), `validation/independent_check.py`, `docs/VALIDATION.md` (generated from a test run) |
 | G6.1 source code, database, instructions | repository, `ofa/data/seed/oman_parameters.json`, `README.md`, user guide (Word, submitted separately) |
 | G6.2 PowerPoint, ≤ 15 slides | submitted separately (15 slides) |
 | G6.3 technical report, ≤ 5 pages | submitted separately, Word and PDF (5 pages) |

@@ -3,7 +3,7 @@
 This script does NOT import the tool's engine or data model. It reads the saved case-study JSON
 files with the standard library, recomputes the economics spreadsheet-style from the formulas in
 docs/METHODOLOGY.md, values the cash flows with numpy-financial, and compares the result with the
-engine. Only the features used by the two cases are implemented; anything else is refused.
+engine. Only the features used by these cases are implemented; anything else is refused.
 
 Run:  python -m validation.independent_check
 """
@@ -16,8 +16,7 @@ import numpy as np
 import numpy_financial as npf
 
 ROOT = Path(__file__).resolve().parents[1]
-# Cases A and B only: C and D use features (stored alternatives, wizard build) checked by the unit tests.
-CASES = sorted((ROOT / "samples").glob("case_[ab]_*.json"))
+CASES = sorted((ROOT / "samples").glob("case_*.json"))
 
 # Peters, Timmerhaus & West (2003), Table 6-9 (fractions of delivered equipment cost), typed in again
 TABLE_6_9 = {
@@ -157,6 +156,8 @@ def compare() -> list[dict]:
         ind, eng = recompute(d), engine_values(path)
         for k in ind:
             a, b = ind[k], eng[k]
+            if a is None and b is None:          # the investment is never paid back
+                continue
             rows.append({"case": d["meta"]["name"], "quantity": k, "independent": a, "engine": b,
                          "rel_diff": abs(a - b) / max(abs(b), 1e-12)})
     return rows
