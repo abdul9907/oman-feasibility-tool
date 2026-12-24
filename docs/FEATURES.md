@@ -99,7 +99,7 @@ The Oman database is re-seeded from `ofa/data/seed/oman_parameters.json` on a fr
 ## 5. Project layout
 | Path | Content |
 |---|---|
-| `Home.py`, `pages/` | Streamlit user interface: `Home.py` holds the step-by-step navigation (Start → Step 1 define → Step 2 results → Step 3 test → Step 4 report → Reference) and applies the theme; 17 pages |
+| `Home.py`, `pages/` | Streamlit user interface: `Home.py` holds the step-by-step navigation (Start → Step 1 define → Step 2 results → Step 3 test → Step 4 report → Reference) and applies the theme; 20 pages |
 | `ofa/engine/` | Deterministic calculation engine (CAPEX, operations, tax, financing, cash flow, indicators) |
 | `ofa/data/` | Oman database (SQLite + JSON seed), location application, free-zone rules (`zone_rules.py`), update files (`updates.py`), source listing |
 | `ofa/analysis/` | Scenarios, sensitivity, location comparison |
