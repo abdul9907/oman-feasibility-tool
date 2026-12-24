@@ -1,32 +1,39 @@
 # Validation report
 
-Generated 12 December 2026 18:18 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
+Generated 24 December 2026 12:47 by `python -m validation.make_report` (Python 3.13.18). Every number below comes from an actual run.
 
 ## 1. Automated test suite
 
-**Result: 454 passed, 0 failed** (pytest exit code 0, 101 s).
+**Result: 2,540 passed, 0 failed, 1 skipped** (pytest exit code 0, 199 s).
 
-| Test file | Passed | Failed | What it checks |
-|---|---:|---:|---|
-| `test_ai.py` | 8 | 0 | AI tools are read-only, proposals need approval, refusal/max-token handling (simulated model) |
-| `test_ai_drafting.py` | 18 | 0 | Offline AI: every drafted value labelled, stoichiometry, drafts run through the engine, unavailable Oman values requested not guessed, review edits, Claude template guard, offline assistant, block flow diagrams, quick-start page |
-| `test_costing.py` | 12 | 0 |  |
-| `test_data.py` | 12 | 0 | Oman database integrity rules, provenance, user values never overwritten, incentives only when claimed, unavailable values block calculation, JSON import |
-| `test_dec12_features.py` | 34 | 0 |  |
-| `test_electricity.py` | 4 | 0 |  |
-| `test_electricity_all_cases.py` | 24 | 0 |  |
-| `test_engine.py` | 57 | 0 | Engine against hand calculations, closed-form results and numpy-financial; double-counting safeguards; IRR none/multiple; MSP; break-even; validation errors |
-| `test_environment.py` | 9 | 0 |  |
-| `test_equipment_intelligence.py` | 26 | 0 |  |
-| `test_independent.py` | 16 | 0 | Independent recalculation of both case studies equals the engine |
-| `test_pdf_extract.py` | 5 | 0 |  |
-| `test_product_sweep.py` | 52 | 0 |  |
-| `test_reporting.py` | 12 | 0 | PDF has all sections and prints the engine NPV; Excel formula NPV equals engine NPV |
-| `test_samples_alternatives.py` | 9 | 0 |  |
-| `test_textbook_example.py` | 32 | 0 | Sullivan et al. Example 5-1 (PW, FW, AW, IRR, paybacks, Table 5-2) run through the engine; textbook answers not present in the engine code |
-| `test_timeline_and_features.py` | 20 | 0 | EOY timeline and phases, cash-flow components add up, lump-sum CAPEX, feasibility gap, manufacture vs trade, Excel template round trip, data guidance coverage |
-| `test_ui_pages.py` | 82 | 0 | Every Streamlit page runs headlessly with both case studies; report button |
-| `test_units.py` | 22 | 0 | Unit conversion and dimension checks (rates, schedules, mass/volume needs density) |
+| Test file | Passed | Failed | Skipped | What it checks |
+|---|---:|---:|---:|---|
+| `test_ai.py` | 8 | 0 | 0 | AI tools are read-only, proposals need approval, refusal/max-token handling (simulated model) |
+| `test_ai_drafting.py` | 18 | 0 | 0 | Offline AI: every drafted value labelled, stoichiometry, drafts run through the engine, unavailable Oman values requested not guessed, review edits, Claude template guard, offline assistant, block flow diagrams, quick-start page |
+| `test_catalogue.py` | 49 | 0 | 0 | Every process of the library is a plant of its own that adds up: reactions, materials, investment, price and reports |
+| `test_costing.py` | 12 | 0 | 0 | Equipment cost correlations checked by hand against the published formulas (Seider et al. 2017, ch. 16) |
+| `test_data.py` | 12 | 0 | 0 | Oman database integrity rules, provenance, user values never overwritten, incentives only when claimed, unavailable values block calculation, JSON import |
+| `test_dec12_features.py` | 36 | 0 | 0 | 12 Dec 2026 additions: EBITDA, free-zone tax-holiday rules, database update files, quotation upload, the marble-waste calcium carbonate process |
+| `test_dec23_features.py` | 1009 | 0 | 0 | LPG fuel option, PowerPoint/Excel exports, evidence grade, sourced price search and environmental additions |
+| `test_electricity.py` | 4 | 0 | 0 | Oman 2026 bulk supply tariffs and the CRT estimate |
+| `test_electricity_all_cases.py` | 24 | 0 | 0 | Electricity tariff for every operating pattern, consumption size, unit and location |
+| `test_engine.py` | 57 | 0 | 0 | Engine against hand calculations, closed-form results and numpy-financial; double-counting safeguards; IRR none/multiple; MSP; break-even; validation errors |
+| `test_environment.py` | 9 | 0 | 0 | Environmental assessment: inventory, Oman limits (cited), exceedance -> corrective measure |
+| `test_equipment_intelligence.py` | 30 | 0 | 0 | Process recognition, typed equipment drafting, costed equipment lists and the 3D sketch |
+| `test_freshness.py` | 1 | 0 | 0 | An app updated in place (Streamlit Community Cloud pulls the new files under the running server) must not mix old and new modules |
+| `test_independent.py` | 16 | 0 | 0 | Independent recalculation of both case studies equals the engine |
+| `test_launcher.py` | 2 | 0 | 0 | The launcher used by the portable Windows download |
+| `test_pdf_extract.py` | 4 | 0 | 1 | PDF reading: text layer + OCR, candidates with page numbers, import only after approval |
+| `test_product_sweep.py` | 911 | 0 | 0 | Sweep: every industry/product in the Quick Start list drafts, approves and evaluates consistently |
+| `test_reporting.py` | 12 | 0 | 0 | PDF has all sections and prints the engine NPV; Excel formula NPV equals engine NPV |
+| `test_samples_alternatives.py` | 9 | 0 | 0 | Samples C and D, the alternatives analysis and the six-tenths rule guards |
+| `test_textbook_example.py` | 32 | 0 | 0 | Sullivan et al. Example 5-1 (PW, FW, AW, IRR, paybacks, Table 5-2) run through the engine; textbook answers not present in the engine code |
+| `test_timeline_and_features.py` | 20 | 0 | 0 | EOY timeline and phases, cash-flow components add up, lump-sum CAPEX, feasibility gap, manufacture vs trade, Excel template round trip, data guidance coverage |
+| `test_ui_pages.py` | 86 | 0 | 0 | Every Streamlit page runs headlessly with both case studies; report button |
+| `test_units.py` | 22 | 0 | 0 | Unit conversion and dimension checks (rates, schedules, mass/volume needs density) |
+| `test_unknown_products.py` | 138 | 0 | 0 | Products the knowledge base does not know (typed by a user, industry "Other" or blank) still draft a process of the right kind and run to a finite result |
+| `test_variants.py` | 14 | 0 | 0 | Products that share a plant type show only the machines they use |
+| `test_wizard_library.py` | 5 | 0 | 0 | The guided setup can start from the process library, and keeps every library figure labelled as a draft |
 
 ## 2. Case studies
 

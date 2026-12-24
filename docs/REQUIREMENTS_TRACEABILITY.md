@@ -160,13 +160,13 @@ architecture and assigned to parts P2-P7.
 | Costs and prices from identified sources, search when a process is not in the library | `ofa/costing/`, `ofa/data/trade_prices.py`, `ofa/research/investigate.py` | `tests/test_costing.py`, `tests/test_dec23_features.py` |
 | Plant picture and equipment list in the reports | `ofa/ui/plant_image.py`, `ofa/reporting/plant.py` | `tests/test_catalogue.py` |
 
-## Final delivery check (4 December 2026)
+## Final delivery check (24 December 2026)
 | Guideline item | Delivered in |
 |---|---|
-| G4.1–G4.6 functional tool, database, indicators, locations, reports | `Home.py`, `pages/1`–`11`, `ofa/` |
+| G4.1–G4.6 functional tool, database, indicators, locations, reports | `Home.py`, `pages/`, `ofa/` |
 | G4.7 two case studies + independent verification | `samples/`, `validation/independent_check.py`, `docs/VALIDATION.md` (generated from a test run) |
-| G6.1 source code, database, instructions | repository, `ofa/data/seed/oman_parameters.json`, `README.md` |
-| G6.2 PowerPoint, ≤ 15 slides | `deliverables/CHPE5412_Oman_Feasibility_Tool_Presentation.pptx` (14 slides) |
-| G6.3 technical report, ≤ 5 pages | `deliverables/CHPE5412_Technical_Report.docx` / `.pdf` (4 pages) |
-| G7 ethical integrity statement | technical report §7, PDF report final section, slide 13 |
+| G6.1 source code, database, instructions | repository, `ofa/data/seed/oman_parameters.json`, `README.md`, user guide (Word, submitted separately) |
+| G6.2 PowerPoint, ≤ 15 slides | submitted separately (15 slides) |
+| G6.3 technical report, ≤ 5 pages | submitted separately, Word and PDF (5 pages) |
+| G7 ethical integrity statement | technical report §7, PDF report final section, slide 15 |
 | G2 AI integration (data assistance, scenario generation, interpretation, decision support) | Quick Start drafting (`ofa/ai/drafter.py`, `ofa/knowledge/`), offline assistant (`ofa/ai/offline.py`), Claude assistant, block flow diagrams (`ofa/reporting/bfd.py`) |
