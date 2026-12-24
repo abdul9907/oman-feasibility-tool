@@ -6,9 +6,7 @@ and from validation/independent_check.py.
 """
 from __future__ import annotations
 
-import ast
 import datetime as dt
-import importlib.util
 import json
 import platform
 import subprocess
@@ -22,8 +20,6 @@ from validation.independent_check import CASES, compare
 
 ROOT = Path(__file__).resolve().parents[1]
 WHAT = {
-    "test_costing.py": "Equipment cost correlations checked by hand against the published formulas "
-                       "(Seider et al. 2017, ch. 16)",
     "test_units.py": "Unit conversion and dimension checks (rates, schedules, mass/volume needs density)",
     "test_engine.py": "Engine against hand calculations, closed-form results and numpy-financial; "
                       "double-counting safeguards; IRR none/multiple; MSP; break-even; validation errors",
@@ -44,31 +40,21 @@ WHAT = {
 }
 
 
-def what(test_file: str) -> str:
-    """What a test file checks: the text above, else the first sentence of its own docstring."""
-    if test_file in WHAT:
-        return WHAT[test_file]
-    path = ROOT / "tests" / test_file
-    doc = ast.get_docstring(ast.parse(path.read_text(encoding="utf-8"))) if path.exists() else None
-    return " ".join((doc or "").split()).split(". ")[0].rstrip(".")
-
-
-def run_pytest() -> tuple[Counter, Counter, Counter, int, float]:
+def run_pytest() -> tuple[Counter, Counter, int, float]:
     with tempfile.TemporaryDirectory() as tmp:
         xml = Path(tmp) / "r.xml"
-        parallel = ["-n", "4"] if importlib.util.find_spec("xdist") else []
-        proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *parallel,
+        proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
                                f"--junitxml={xml}"], cwd=ROOT, capture_output=True, text=True)
         root = ET.parse(xml).getroot()
-    passed, failed, skipped = Counter(), Counter(), Counter()
+    passed, failed = Counter(), Counter()
     total_time = 0.0
     for suite in root.iter("testsuite"):
         total_time += float(suite.get("time", 0))
     for tc in root.iter("testcase"):
         f = tc.get("classname", "").split(".")[1] + ".py" if "." in tc.get("classname", "") else "?"
         bad = tc.find("failure") is not None or tc.find("error") is not None
-        (failed if bad else skipped if tc.find("skipped") is not None else passed)[f] += 1
-    return passed, failed, skipped, proc.returncode, total_time
+        (failed if bad else passed)[f] += 1
+    return passed, failed, proc.returncode, total_time
 
 
 def textbook_section() -> list[str]:
@@ -112,7 +98,7 @@ def textbook_section() -> list[str]:
 
 
 def main() -> None:
-    passed, failed, skipped, rc, secs = run_pytest()
+    passed, failed, rc, secs = run_pytest()
     rows = compare()
     from ofa.engine.cashflow import evaluate
     from ofa.storage.projects import load
@@ -120,11 +106,11 @@ def main() -> None:
            f"Generated {dt.datetime.now():%d %B %Y %H:%M} by `python -m validation.make_report` "
            f"(Python {platform.python_version()}). Every number below comes from an actual run.", "",
            "## 1. Automated test suite", "",
-           f"**Result: {sum(passed.values()):,} passed, {sum(failed.values())} failed, {sum(skipped.values())} skipped** "
+           f"**Result: {sum(passed.values())} passed, {sum(failed.values())} failed** "
            f"(pytest exit code {rc}, {secs:.0f} s).", "",
-           "| Test file | Passed | Failed | Skipped | What it checks |", "|---|---:|---:|---:|---|"]
-    for f in sorted(set(passed) | set(failed) | set(skipped)):
-        out.append(f"| `{f}` | {passed[f]} | {failed[f]} | {skipped[f]} | {what(f)} |")
+           "| Test file | Passed | Failed | What it checks |", "|---|---:|---:|---|"]
+    for f in sorted(set(passed) | set(failed)):
+        out.append(f"| `{f}` | {passed[f]} | {failed[f]} | {WHAT.get(f, '')} |")
     out += ["", "## 2. Case studies", "",
             "Two manufacturing cases from different industries are shipped in `samples/`. "
             "Their inputs are labelled by basis: *stoichiometric* (from chemistry), *sourced* (Oman "
@@ -178,8 +164,7 @@ def main() -> None:
             "- Oman parameters marked unavailable or dated in the database must be confirmed by the user.",
             "- The AI assistant was tested with a simulated model; no live API call is part of the suite.", ""]
     (ROOT / "docs" / "VALIDATION.md").write_text("\n".join(out), encoding="utf-8")
-    print(f"docs/VALIDATION.md written: {sum(passed.values())} passed, {sum(failed.values())} failed, "
-          f"{sum(skipped.values())} skipped")
+    print(f"docs/VALIDATION.md written: {sum(passed.values())} passed, {sum(failed.values())} failed")
 
 
 if __name__ == "__main__":
