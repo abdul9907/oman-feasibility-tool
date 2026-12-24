@@ -61,8 +61,8 @@ with t_b:
                "explanation in docs/VALIDATION.md.")
 
 with t_c:
-    st.markdown("Two worked cases are shipped with the tool. Case A checks a mass-balance-driven process "
-                "plant; case B checks a high-volume packaged-goods plant with a claimed incentive. "
+    st.markdown("Three worked cases are shipped with the tool. Case A checks a mass-balance-driven process "
+                "plant, case C a small plant that is not feasible, and case D a project entered through the wizard. "
                 "Inputs marked illustrative are teaching values, not market data.")
     rows = []
     for s in list_samples():

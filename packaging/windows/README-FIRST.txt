@@ -16,7 +16,7 @@ Start
   (the start file is not signed by a publisher).
 
 Your data
-  - The Oman database and the four sample projects are included.
+  - The Oman database and the three sample projects are included.
   - Projects you save, and your edits to the Oman database, are kept in
     app\data_store inside this folder. They stay there between uses.
   - To move to a newer version of the tool, copy the app\data_store folder from

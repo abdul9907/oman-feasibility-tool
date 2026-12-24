@@ -114,3 +114,10 @@ def test_diagnosis_is_numeric_and_explains_capital_intensity():
     r = evaluate(p)
     q = r.table[r.table.operating_year == r.steady_year].iloc[0].saleable_production
     assert f"{r.value('tci') * crf / q:,.2f}" in text
+
+
+def test_bottled_water_sells_no_more_scrap_than_it_rejects():
+    """The scrap sold can only come from the 1 % of rejected 25 g preforms."""
+    from ofa.knowledge.processes import TEMPLATES
+    scrap = TEMPLATES["bottled_water"]["byproducts"][0]
+    assert scrap["unit"] == "kg" and scrap["yield_per_unit"] == pytest.approx(0.025 * 0.01)

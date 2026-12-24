@@ -6,7 +6,9 @@ and from validation/independent_check.py.
 """
 from __future__ import annotations
 
+import ast
 import datetime as dt
+import importlib.util
 import json
 import platform
 import subprocess
@@ -20,18 +22,20 @@ from validation.independent_check import CASES, compare
 
 ROOT = Path(__file__).resolve().parents[1]
 WHAT = {
+    "test_costing.py": "Equipment cost correlations checked by hand against the published formulas "
+                       "(Seider et al. 2017, ch. 16)",
     "test_units.py": "Unit conversion and dimension checks (rates, schedules, mass/volume needs density)",
     "test_engine.py": "Engine against hand calculations, closed-form results and numpy-financial; "
                       "double-counting safeguards; IRR none/multiple; MSP; break-even; validation errors",
     "test_data.py": "Oman database integrity rules, provenance, user values never overwritten, "
                     "incentives only when claimed, unavailable values block calculation, JSON import",
-    "test_ui_pages.py": "Every Streamlit page runs headlessly with both case studies; report button",
+    "test_ui_pages.py": "Every Streamlit page runs headlessly with every sample case; report button",
     "test_ai.py": "AI tools are read-only, proposals need approval, refusal/max-token handling (simulated model)",
     "test_reporting.py": "PDF has all sections and prints the engine NPV; Excel formula NPV equals engine NPV",
     "test_ai_drafting.py": "Offline AI: every drafted value labelled, stoichiometry, drafts run through the engine, "
                            "unavailable Oman values requested not guessed, review edits, Claude template guard, "
                            "offline assistant, block flow diagrams, quick-start page",
-    "test_independent.py": "Independent recalculation of both case studies equals the engine",
+    "test_independent.py": "Independent recalculation of the sample cases equals the engine",
     "test_textbook_example.py": "Sullivan et al. Example 5-1 (PW, FW, AW, IRR, paybacks, Table 5-2) run "
                                 "through the engine; textbook answers not present in the engine code",
     "test_timeline_and_features.py": "EOY timeline and phases, cash-flow components add up, lump-sum CAPEX, "
@@ -40,21 +44,31 @@ WHAT = {
 }
 
 
-def run_pytest() -> tuple[Counter, Counter, int, float]:
+def what(test_file: str) -> str:
+    """What a test file checks: the text above, else the first sentence of its own docstring."""
+    if test_file in WHAT:
+        return WHAT[test_file]
+    path = ROOT / "tests" / test_file
+    doc = ast.get_docstring(ast.parse(path.read_text(encoding="utf-8"))) if path.exists() else None
+    return " ".join((doc or "").split()).split(". ")[0].rstrip(".")
+
+
+def run_pytest() -> tuple[Counter, Counter, Counter, int, float]:
     with tempfile.TemporaryDirectory() as tmp:
         xml = Path(tmp) / "r.xml"
-        proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+        parallel = ["-n", "4"] if importlib.util.find_spec("xdist") else []
+        proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *parallel,
                                f"--junitxml={xml}"], cwd=ROOT, capture_output=True, text=True)
         root = ET.parse(xml).getroot()
-    passed, failed = Counter(), Counter()
+    passed, failed, skipped = Counter(), Counter(), Counter()
     total_time = 0.0
     for suite in root.iter("testsuite"):
         total_time += float(suite.get("time", 0))
     for tc in root.iter("testcase"):
         f = tc.get("classname", "").split(".")[1] + ".py" if "." in tc.get("classname", "") else "?"
         bad = tc.find("failure") is not None or tc.find("error") is not None
-        (failed if bad else passed)[f] += 1
-    return passed, failed, proc.returncode, total_time
+        (failed if bad else skipped if tc.find("skipped") is not None else passed)[f] += 1
+    return passed, failed, skipped, proc.returncode, total_time
 
 
 def textbook_section() -> list[str]:
@@ -98,7 +112,7 @@ def textbook_section() -> list[str]:
 
 
 def main() -> None:
-    passed, failed, rc, secs = run_pytest()
+    passed, failed, skipped, rc, secs = run_pytest()
     rows = compare()
     from ofa.engine.cashflow import evaluate
     from ofa.storage.projects import load
@@ -106,13 +120,15 @@ def main() -> None:
            f"Generated {dt.datetime.now():%d %B %Y %H:%M} by `python -m validation.make_report` "
            f"(Python {platform.python_version()}). Every number below comes from an actual run.", "",
            "## 1. Automated test suite", "",
-           f"**Result: {sum(passed.values())} passed, {sum(failed.values())} failed** "
+           f"**Result: {sum(passed.values()):,} passed, {sum(failed.values())} failed, {sum(skipped.values())} skipped** "
            f"(pytest exit code {rc}, {secs:.0f} s).", "",
-           "| Test file | Passed | Failed | What it checks |", "|---|---:|---:|---|"]
-    for f in sorted(set(passed) | set(failed)):
-        out.append(f"| `{f}` | {passed[f]} | {failed[f]} | {WHAT.get(f, '')} |")
+           "| Test file | Passed | Failed | Skipped | What it checks |", "|---|---:|---:|---:|---|"]
+    for f in sorted(set(passed) | set(failed) | set(skipped)):
+        out.append(f"| `{f}` | {passed[f]} | {failed[f]} | {skipped[f]} | {what(f)} |")
     out += ["", "## 2. Case studies", "",
-            "Two manufacturing cases from different industries are shipped in `samples/`. "
+            "Three worked cases are shipped in `samples/`: quicklime, an integrated hydrated lime plant that is not "
+            "feasible, and a plant that hydrates purchased quicklime. A case from another industry (metal food cans) is "
+            "drafted from the process library and presented in the project report. "
             "Their inputs are labelled by basis: *stoichiometric* (from chemistry), *sourced* (Oman "
             "database, with URL and date) and *illustrative* (teaching values, not market data). "
             "The cases validate the calculations; they are not investment studies.", ""]
@@ -164,7 +180,8 @@ def main() -> None:
             "- Oman parameters marked unavailable or dated in the database must be confirmed by the user.",
             "- The AI assistant was tested with a simulated model; no live API call is part of the suite.", ""]
     (ROOT / "docs" / "VALIDATION.md").write_text("\n".join(out), encoding="utf-8")
-    print(f"docs/VALIDATION.md written: {sum(passed.values())} passed, {sum(failed.values())} failed")
+    print(f"docs/VALIDATION.md written: {sum(passed.values())} passed, {sum(failed.values())} failed, "
+          f"{sum(skipped.values())} skipped")
 
 
 if __name__ == "__main__":

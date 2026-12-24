@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from test_unknown_products import UNKNOWN  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE = {k: next((ROOT / "samples").glob(f"case_{k}*.json")) for k in "abcd"}
+CASE = {k: next((ROOT / "samples").glob(f"case_{k}*.json")) for k in "acd"}
 
 
 @pytest.fixture(scope="module")
@@ -172,7 +172,7 @@ def test_plants_that_burn_fuel_are_drafted_with_it(reg, product):
 
 def test_fuel_can_be_added_to_a_project_without_any(reg):
     at = AppTest.from_file(str(ROOT / "pages" / "2_Project_Inputs.py"), default_timeout=120)
-    p = case("b", reg)
+    p = case("d", reg)
     assert not lpg.fuel_lines(p)
     at.session_state["project"] = p
     at.run()
@@ -214,7 +214,7 @@ def test_warning_only_when_gas_is_more_feasible(reg):
 
 # ------------------------------------------------------------------ evidence
 def test_shares_add_up_and_samples_keep_their_verdict(reg):
-    for k in "abcd":
+    for k in "acd":
         p = case(k, reg)
         r = evaluate(p)
         e = evidence.assess(p, r)
@@ -232,7 +232,7 @@ def test_no_verdict_when_placeholders_carry_the_cost(reg):
 
 
 # ------------------------------------------------------------------ exports
-@pytest.mark.parametrize("which", ["a", "b", "typed", "typed_price"])
+@pytest.mark.parametrize("which", ["a", "d", "typed", "typed_price"])
 def test_exports_agree_with_the_engine(which, reg):
     p = case(which, reg) if len(which) == 1 else typed(reg, price=400 if "price" in which else None)
     b = build(p, reg)
@@ -262,7 +262,7 @@ def test_exports_agree_with_the_engine(which, reg):
 
 
 def test_excel_keeps_text_that_looks_like_a_formula_as_text(reg):
-    p = case("b", reg)
+    p = case("d", reg)
     p.meta.description = '=HYPERLINK("http://x","y")'
     wb = openpyxl.load_workbook(io.BytesIO(build_xlsx(build(p, reg))))
     vals = [c.value for row in wb["Inputs"].iter_rows() for c in row if isinstance(c.value, str)]
